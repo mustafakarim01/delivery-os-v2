@@ -1,0 +1,25 @@
+artifact_role: research_standards_snapshot
+phase_id: 02_research_and_standards
+generated_at: "2026-07-10T00:00:00.000Z"
+
+project_context:
+  project_name: replace-me
+  adapter: web_app
+  source_of_truth: delivery.config.yaml
+
+standards:
+  - standard_id: std-next-routing
+    topic: Next.js App Router data fetching patterns
+    source_type: official_docs
+    source_url: https://nextjs.org/docs/app/building-your-application/data-fetching
+    retrieved_on: "2026-07-10"
+    version_scope: "Next.js 15"
+    implementation_rule: "Use server data fetching for read paths; avoid client fetch for initial shell."
+    impacted_scope:
+      - Journey-001
+      - Feature-001
+    refresh_trigger: "Upgrade Next.js major/minor version or introduce caching strategy changes."
+    notes: "Confirm against framework changelog before implementation planning."
+
+open_questions:
+  - "Need explicit policy for transient API failures in checkout."

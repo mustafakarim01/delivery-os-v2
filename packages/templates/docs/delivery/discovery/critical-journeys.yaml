@@ -1,0 +1,16 @@
+version: 1
+artifact_role: critical_journeys_catalog
+phase_id: 01_discovery_current_state
+prepared_at: "2026-01-01T12:00:00.000Z"
+critical_journeys:
+  - id: CJ-001
+    title: Replace with critical business flow title
+    actor: Primary role
+    trigger: What starts this flow
+    business_criticality: critical
+    system_ids:
+      - SYS-001
+    physical_touchpoints:
+      - Replace with workplace location or handoff point
+    has_onsite_steps: true
+    maps_to_journey_id: null

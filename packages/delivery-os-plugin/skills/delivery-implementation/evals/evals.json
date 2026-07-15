@@ -1,0 +1,15 @@
+{
+  "skill_name": "delivery-implementation",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "structural-theme-check",
+      "assertions": [
+        "SKILL.md references implementation-trace.yaml",
+        "scripts/run_theme_check.mjs exists",
+        "SKILL.md mentions Theme Check for Shopify stack",
+        "SKILL.md requires delivery-os validate after meaningful changes"
+      ]
+    }
+  ]
+}

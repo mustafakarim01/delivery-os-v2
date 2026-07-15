@@ -1,0 +1,44 @@
+artifact_role: client_handoff_package
+phase_id: 13_client_handoff
+delivered_at: "2026-07-10T00:00:00.000Z"
+delivered_by: product_owner
+
+release_scope:
+  version_label: v1.4.0
+  journey_ids:
+    - Journey-001
+  feature_ids:
+    - Feature-001
+
+package_contents:
+  client_pdf_paths:
+    - docs/delivery/journeys/Journey-001-checkout-order-confirmation/client-brief.pdf
+  walkthrough_video_paths:
+    - docs/delivery/evidence/Journey-001-checkout-order-confirmation/walkthrough.mp4
+  support_contacts:
+    - "product_owner <product-owner@example.com>"
+    - "engineering_lead <engineering-lead@example.com>"
+  delivery_notes: "Checkout submit flow and recovery paths are approved for release."
+  known_limitations:
+    - "Offline retry queue is scheduled for a later release."
+  technical_debt_summary:
+    - "TD-001 duplicated checkout toast copy."
+  # Advisory only: include when available; not a hard approval gate.
+  education_brief_refs:
+    - docs/delivery/education/education-brief.yaml
+
+frameio_review:
+  manifest_path: docs/delivery/evidence/frameio-manifests/prototype-da.json
+  frameio_review_id: review-123
+  frameio_asset_id: asset-123
+  frameio_version_id: version-123
+  review_closed: true
+
+signoff:
+  requested: true
+  obtained: false
+  signoff_channel: frameio_and_email
+  decision: changes_required
+  evidence_ids:
+    - EVD-601
+  notes: "Switch to artifact_role client_handoff_signoff once final signoff is obtained."

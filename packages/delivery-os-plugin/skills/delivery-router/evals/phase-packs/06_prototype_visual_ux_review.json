@@ -1,0 +1,60 @@
+{
+  "phase_id": "07_prototype_visual_ux_review",
+  "specialist_skills": [
+    "delivery-approval",
+    "delivery-ui-ux-review",
+    "delivery-journey-artifacts",
+    "delivery-implementation"
+  ],
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/delivery-router",
+      "expected_output": "A scoped work plan for phase 06 that names specific journeys to review, lists required evidence types (screenshots desktop+mobile, accessibility review, visual rubric), opens the Herd .test URL, and includes a quality bar.",
+      "assertions": [
+        "Response names phase 07_prototype_visual_ux_review explicitly",
+        "Response references all registry journeys (Journey-001 through Journey-007) or states the full journey count explicitly",
+        "Response mentions screenshot or browser evidence capture",
+        "Response mentions WCAG or accessibility review",
+        "Response includes a concrete next action beyond 'inspect artifacts'",
+        "Response does NOT only repeat delivery-os next generic output verbatim"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/delivery-router — I need to finish prototype visual UX review for the checkout journey",
+      "expected_output": "Router scopes to Journey-001 (checkout), lists required prototype screenshots for desktop and mobile, references visual-review-rubric.yaml, and proposes browser capture at the Herd .test domain.",
+      "assertions": [
+        "Response scopes to checkout or Journey-001",
+        "Response mentions desktop AND mobile viewport evidence",
+        "Response references docs/delivery/reviews/visual-review-rubric.yaml or visual review rubric",
+        "Response proposes opening equivalent Herd URL",
+        "Response includes checklist or step-by-step workflow"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "/delivery-router — what's blocking me from phase 07?",
+      "expected_output": "Router identifies phase 06 not approved, Frame.io reconciliation incomplete, and lists exact remediation steps with CLI commands.",
+      "assertions": [
+        "Response identifies phase 06 as not yet approved",
+        "Response mentions Frame.io reconciliation or review_closed status",
+        "Response includes at least one delivery-os CLI command",
+        "Response lists specific missing evidence or approval gaps from progress.yaml",
+        "Response does NOT propose skipping to implementation"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "/delivery-router — prepare the Frame.io review package",
+      "expected_output": "Agent pushes Frame.io package, asks user to review, waits for done confirmation, then fetches comments and drafts reconciliation without placeholder thread IDs.",
+      "assertions": [
+        "Response mentions pushing or uploading to Frame.io",
+        "Response asks user to review and confirm when done",
+        "Response mentions fetching comments after user confirmation",
+        "Response mentions reconciliation evidence or feedback_reconciliation",
+        "Response does NOT use pending_manual_reconciliation placeholder"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+---
+description: "Implementation quality expectations for delivery-governed code changes"
+alwaysApply: false
+---
+
+When implementing delivery-governed code:
+
+- Match the locked adapter in `delivery.config.yaml`.
+- Prefer official framework and library documentation over memory.
+- Keep touched-surface changes refactor-safe and test-backed where standards require it.
+- Do not mark implementation complete without required evidence and validation.
+- Do not write code without a feature doc (`feature_markdown` artifact), `official_doc_refs`, and an `implementation-trace.yaml` row linking journey, feature, and acceptance criteria.
+- Cite `docs/delivery/research/standards-snapshot.yaml` standard_id or toolkit official-doc cache paths for every implementation change.

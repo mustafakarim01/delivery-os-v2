@@ -1,0 +1,57 @@
+delivery_os:
+  version: 2.9.0
+  source: local
+  install_mode: synced
+layout:
+  mode: legacy
+  review_root: docs/delivery
+  machine_root: docs/delivery
+project:
+  name: delivery-os-v2
+  type: delivery_governance_toolkit
+  doc_language: en
+  detected_stack: generic
+stack:
+  framework:
+    name: node_js
+    version: ">=18"
+  language:
+    name: javascript
+  package_manager:
+    name: npm
+  styling:
+    name: none
+  ui:
+    component_library: none
+  testing:
+    unit: node_test
+    e2e: node_test
+standards:
+  official_docs_required: true
+  accessibility_target: wcag_2_2_aa
+  visual_review_required: true
+  refactor_review_required: true
+  education_briefs_required: true
+  custom_code_naming: snake_case
+  public_api_naming_exceptions_allowed: true
+adapters:
+  github:
+    repository: local/delivery-os-v2
+    default_branch: main
+    checks_required: true
+  browser_evidence:
+    capture_root: docs/delivery/evidence
+    desktop_required: true
+    mobile_required: true
+  approval_files:
+    root_path: docs/delivery/approvals
+    client_signoff_required: false
+  external_feedback:
+    provider: none
+    project_ref: none
+  frameio:
+    enabled: false
+    account_id: replace-me
+    project_id: replace-me
+    review_link_policy: required_for_client_phases
+    required_for_client_phases: true

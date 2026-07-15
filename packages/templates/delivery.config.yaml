@@ -1,0 +1,71 @@
+delivery_os:
+  version: "2.8.0"
+  source: "npm"
+  install_mode: "synced"
+
+project:
+  name: "replace-me"
+  type: "web_app"
+
+handoff:
+  require_full_journey_media: true
+
+stack:
+  framework:
+    name: "replace-me"
+    version: "replace-me"
+  language:
+    name: "typescript"
+  package_manager:
+    name: "pnpm"
+  styling:
+    name: "tailwindcss"
+  ui:
+    component_library: "replace-me"
+  testing:
+    unit: "replace-me"
+    e2e: "playwright"
+
+standards:
+  official_docs_required: true
+  accessibility_target: "wcag_2_2_aa"
+  visual_review_required: true
+  refactor_review_required: true
+  education_briefs_required: true
+  custom_code_naming: "snake_case"
+  public_api_naming_exceptions_allowed: true
+
+constitution:
+  required_screen_ids: []
+  min_constitution_score: 60
+
+design_enforcement:
+  theme_css_path: resources/css/app.css
+  fail_on_hardcoded_palette: true
+  required_token_bindings:
+    - brand.primary
+    - brand.secondary
+    - font.family.sans
+
+adapters:
+  github:
+    repository: "replace-me"
+    default_branch: "main"
+    checks_required: true
+  browser_evidence:
+    capture_root: "docs/delivery/evidence"
+    desktop_required: true
+    mobile_required: true
+  approval_files:
+    root_path: "docs/delivery/approvals"
+    client_signoff_required: true
+  external_feedback:
+    provider: "linear"
+    project_ref: "replace-me"
+  frameio:
+    enabled: true
+    account_id: "3ee35dcc-5372-4c23-ab1c-06b7a6fb4095"
+    project_id: "4cd475c0-dd06-448c-b3d2-1bb73c559e88"
+    review_link_policy: "required_for_client_phases"
+    required_for_client_phases: true
+    # Per-repo parent_folder_id: configure via .frameio-upload.local.json or configure-frameio-location.mjs

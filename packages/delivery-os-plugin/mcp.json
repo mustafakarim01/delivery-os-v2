@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "frameio": {
+      "url": "https://next.developer.frame.io/_mcp/server"
+    }
+  },
+  "_delivery_os_notes": {
+    "browser_mcp": "cursor-ide-browser — enable in Cursor Settings > MCP (user-global or project). Do not duplicate with npx puppeteer servers.",
+    "herd_mcp": "user-herd — provided by Laravel Herd; use get_all_sites for local .test domains.",
+    "herd_site_url": "https://__HERD_DOMAIN__",
+    "shopify_mcp": "user-shopify-dev-mcp — add when stack is shopify (injected by install-plugin when registry stack=shopify)."
+  }
+}

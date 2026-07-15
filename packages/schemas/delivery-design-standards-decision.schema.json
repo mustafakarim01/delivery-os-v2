@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-design-standards-decision.schema.json",
+  "title": "Delivery Design Standards Decision",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "phase_id",
+    "decided_at",
+    "design_authority",
+    "enforcement",
+    "interview_answers"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_role": { "type": "string", "const": "design_standards_decision" },
+    "phase_id": { "type": "string", "const": "02_research_and_standards" },
+    "decided_at": { "type": "string", "format": "date-time" },
+    "design_authority": {
+      "type": "string",
+      "enum": [
+        "official_standards_and_stack_docs",
+        "figma_primary",
+        "hybrid_per_project",
+        "delivery_os_default"
+      ]
+    },
+    "enforcement": {
+      "type": "object",
+      "required": [
+        "accessibility_floor",
+        "figma_mandatory",
+        "house_default_without_brand",
+        "rubric_min_score_prototype",
+        "rubric_min_score_production",
+        "fail_on_gate_changes_required",
+        "wcag_checklist_in_validate",
+        "require_standard_id_on_major_findings",
+        "layout_capture_in_validate",
+        "require_state_matrix_rubric_coverage"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "accessibility_floor": { "type": "string", "const": "wcag_2_2_aa" },
+        "figma_mandatory": { "type": "boolean" },
+        "house_default_without_brand": { "type": "boolean" },
+        "rubric_min_score_prototype": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "rubric_min_score_production": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "fail_on_gate_changes_required": { "type": "boolean" },
+        "wcag_checklist_in_validate": { "type": "boolean" },
+        "require_standard_id_on_major_findings": { "type": "boolean" },
+        "layout_capture_in_validate": { "type": "boolean" },
+        "require_state_matrix_rubric_coverage": { "type": "boolean" }
+      }
+    },
+    "stack_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "primary_stacks": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "danish_content_standards_in_snapshot": { "type": "boolean" },
+        "approver_roles": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "toolkit_global_standards": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "project_specific_standards": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "interview_answers": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}

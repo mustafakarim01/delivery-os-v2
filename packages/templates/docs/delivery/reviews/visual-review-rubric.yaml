@@ -1,0 +1,34 @@
+artifact_role: prototype_visual_review
+phase_id: 07_prototype_visual_ux_review
+review_round: 1
+reviewed_at: "2026-07-10T00:00:00.000Z"
+brand_token_compliance: pass
+
+score:
+  visual_consistency: 18
+  interaction_clarity: 18
+  accessibility: 17
+  responsive_behavior: 19
+  copy_quality: 18
+  total: 90
+
+journey_reviews:
+  - journey_id: Journey-001
+    viewport: desktop
+    state_id: checkout-ready-desktop
+    status: changes_required
+    evidence_ref: docs/delivery/evidence/Journey-001/desktop-checkout-ready.png
+    findings:
+      - severity: major
+        issue: Error banner contrast is below target ratio.
+        evidence_ref: docs/delivery/evidence/Journey-001/desktop-checkout-ready.png
+        linked_issue_id: ISSUE-201
+  - journey_id: Journey-001
+    viewport: mobile
+    state_id: checkout-ready-mobile
+    status: pass
+    evidence_ref: docs/delivery/evidence/Journey-001/mobile-checkout-ready.png
+    findings: []
+
+gate_decision: changes_required
+summary_notes: "Fix Issue-201 and rerun review before phase approval."

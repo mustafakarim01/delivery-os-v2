@@ -1,0 +1,17 @@
+---
+description: "Delivery documentation conventions for docs/delivery paths"
+globs: "docs/delivery/**"
+alwaysApply: false
+---
+
+For delivery documentation:
+
+- Keep `progress.yaml` machine-readable and canonical.
+- Keep `registry.yaml` as the journey/feature index.
+- Classify legacy sources in `legacy-source-map.yaml` before reuse.
+- Do not create ad-hoc journey/feature IDs outside the registry.
+- Changes to upstream artifacts require invalidation review via `delivery-os invalidate`.
+- Interview answers must be recorded with answer state and confirmation metadata.
+- Follow `documentation-first-policy.md`; every journey/feature doc requires `official_doc_refs`.
+- Place human-review files in `review/` and AI/machine files in `internal/` under each journey/feature directory.
+- Use audience badges at the top of every document: `> Audience: review` or `> Audience: internal (AI/machine)`.

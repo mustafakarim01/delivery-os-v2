@@ -1,0 +1,33 @@
+artifact_role: screen_spec
+screen_id: lead_list
+journey_ids:
+  - Journey-001
+  - Journey-002
+implementation_path: resources/js/pages/leads/Index.vue
+primary_role_id: office_staff
+primary_purpose: Triage incoming leads and open the next actionable lead quickly.
+primary_action: Open lead detail for the highest-priority row action.
+secondary_actions:
+  - Filter by status
+  - Bulk status change
+  - Log contact from row
+dangerous_action: Bulk status change without reviewing selected leads.
+progressive_disclosure:
+  - Sub-status chips only on kontaktet filter
+hidden_by_default: []
+responsive_notes: Lead table before stat cards on mobile; row actions remain reachable.
+states:
+  empty: Filter-specific empty state from lead_empty_state_for_filter
+  loading: Inertia navigation skeleton
+decisions:
+  - decision: Table-first layout on mobile
+    reason: Office staff primary task is acting on leads, not reading aggregate stats.
+    evidence_class: hypothesis
+    constitution_section: §11
+    validation_plan: "Task test: find and open awaiting-parts lead on 390px viewport
+      in under 30s."
+  - decision: Row primary action mirrors lead-detail status logic
+    reason: Consistency reduces mis-clicks between list and detail.
+    evidence_class: convention
+    constitution_section: §6
+updated_at: 2026-07-12T12:00:00.000Z

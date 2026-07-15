@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-prototype-plan.schema.json",
+  "title": "Delivery Prototype Plan",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "phase_id",
+    "prepared_at",
+    "journey_targets",
+    "acceptance_gates",
+    "state_matrix_ref"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_role": { "type": "string", "const": "prototype_plan" },
+    "phase_id": { "type": "string", "const": "05_prototype_planning" },
+    "prepared_at": { "type": "string", "format": "date-time" },
+    "journey_targets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["journey_id", "feature_ids", "prototype_goal"],
+        "additionalProperties": false,
+        "properties": {
+          "journey_id": { "type": "string", "pattern": "^Journey-[0-9]{3,}$" },
+          "feature_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^Feature-[0-9]{3,}$" }
+          },
+          "prototype_goal": { "type": "string", "minLength": 1 },
+          "out_of_scope": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "acceptance_gates": {
+      "type": "object",
+      "required": [
+        "desktop_review_required",
+        "mobile_review_required",
+        "accessibility_review_required",
+        "stakeholder_review_required"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "desktop_review_required": { "type": "boolean" },
+        "mobile_review_required": { "type": "boolean" },
+        "accessibility_review_required": { "type": "boolean" },
+        "stakeholder_review_required": { "type": "boolean" }
+      }
+    },
+    "state_matrix_ref": { "type": "string", "minLength": 1 }
+  }
+}

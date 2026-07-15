@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-po-chat-audit.schema.json",
+  "title": "Delivery OS PO Chat Audit",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "confirmed_at",
+    "confirmed_by",
+    "confirmation_scope",
+    "confirmation_prompt_hash"
+  ],
+  "properties": {
+    "artifact_role": {
+      "type": "string",
+      "const": "po_chat_audit"
+    },
+    "confirmed_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "confirmed_by": {
+      "type": "string",
+      "minLength": 1
+    },
+    "confirmation_scope": {
+      "type": "object",
+      "properties": {
+        "phase_id": { "type": "string", "minLength": 1 },
+        "journey_ids": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "anyOf": [
+        { "required": ["phase_id"] },
+        { "required": ["journey_ids"], "properties": { "journey_ids": { "minItems": 1 } } }
+      ]
+    },
+    "confirmation_prompt_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "agent_session_id": { "type": "string" },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": true
+}

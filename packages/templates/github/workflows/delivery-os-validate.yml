@@ -1,0 +1,30 @@
+name: delivery-os-validate
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+jobs:
+  delivery_os_validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install project dependencies
+        run: npm ci
+      - name: Validate delivery state
+        run: |
+          if [ -f scripts/delivery-os.mjs ]; then
+            node scripts/delivery-os.mjs validate --validation-mode ci
+          elif [ -x node_modules/.bin/delivery-os ]; then
+            npx delivery-os validate --validation-mode ci
+          elif command -v delivery-os >/dev/null 2>&1; then
+            delivery-os validate --validation-mode ci
+          else
+            echo "delivery-os not installed; add @delivery-os/toolkit and run delivery-os install-plugin"
+            exit 1
+          fi

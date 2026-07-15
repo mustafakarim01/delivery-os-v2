@@ -1,0 +1,25 @@
+version: 1
+phase_id: 13_client_handoff
+rules:
+  - rule_id: walkthrough_qa
+    description: Walkthrough content and recording QA before handoff
+    authority: delivery_os_policy
+    recommendation: relabel_policy_only
+    user_decision: keep
+  - rule_id: unique_journey_media
+    description: Unique PDF and walkthrough per journey
+    authority: delivery_os_policy
+    recommendation: relabel_policy_only
+    user_decision: keep
+  - rule_id: handoff_signoff
+    description: stakeholder-walkthrough-signoff with po_explicit_video_approval
+    authority: delivery_os_policy
+    recommendation: relabel_policy_only
+    user_decision: keep
+  - rule_id: cursor_subagents_delegation
+    description: Phase specialists delegate as Cursor subagents with isolated context per cursor.com/docs/subagents
+    authority: official_docs
+    source_url: "https://cursor.com/docs/subagents"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+    recommendation: keep
+    user_decision: keep

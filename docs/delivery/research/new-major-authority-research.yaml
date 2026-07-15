@@ -1,0 +1,34 @@
+document_type: supplemental_new_major_authority_research
+phase_id: 02_research_and_standards
+snapshot_version: 1.0.1
+generated_at: "2026-07-15T11:53:00Z"
+status: supplemental_non_normative_input
+normative_source:
+  path: docs/delivery/research/standards-snapshot.yaml
+  artifact_role: research_standards_snapshot
+  evidence_id: EVD-011
+reliance_policy: "Do not use this file as a product, phase, implementation, or approval contract. All relied-upon authority, detection, compatibility, lifecycle, privacy, engineering-decision, source-verification, and drift rules are contained in the schema-backed standards snapshot."
+future_use:
+  target: packages/contracts
+  gate: "Only future-state work may promote these research themes into a product contract after journey, feature, acceptance-criteria, and official-source traceability exists."
+research_themes:
+  - exact_project_and_platform_detection
+  - unsupported_and_security_only_laravel_risk_gates
+  - universal_vs_project_specific_authority
+  - business_vs_technical_authority
+  - transparent_engineering_decision_fallback
+  - concurrent_accessibility_security_and_privacy
+  - versioned_snapshot_drift_checks
+  - fail_open_online_warnings_without_live_proof_claims
+normative_standard_ids:
+  - std-project-authority-detection
+  - std-laravel-release-support
+  - std-authority-separation
+  - std-authority-precedence
+  - std-engineering-decision-fallback
+  - std-crosscutting-lifecycle
+  - std-evidence-privacy
+  - std-versioned-snapshot-drift
+  - std-source-verification-evidence
+public_source_limit:
+  iso_12207_2026: "Only the public ISO title, abstract, and scope were used; no paid clauses were accessed or reproduced."

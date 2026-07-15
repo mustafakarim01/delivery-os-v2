@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-implementation-trace.schema.json",
+  "title": "Delivery Implementation Trace",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "phase_id",
+    "generated_at",
+    "trace_rows"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "official_doc_ref": {
+      "type": "object",
+      "required": [
+        "source_type",
+        "source_url",
+        "standard_id",
+        "implementation_rule"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_type": {
+          "type": "string",
+          "enum": ["official_docs", "industry_standard"]
+        },
+        "source_url": { "type": "string", "minLength": 1 },
+        "standard_id": { "type": "string", "minLength": 1 },
+        "toolkit_cache_path": { "type": "string", "minLength": 1 },
+        "retrieved_on": { "type": "string", "format": "date" },
+        "implementation_rule": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "properties": {
+    "artifact_role": {
+      "type": "string",
+      "enum": ["implementation_plan", "implementation_execution", "implementation_trace"]
+    },
+    "phase_id": { "type": "string", "enum": ["09_implementation_planning", "10_implementation"] },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "trace_rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "journey_id",
+          "feature_id",
+          "acceptance_criteria_refs",
+          "changed_files",
+          "test_refs",
+          "evidence_ids",
+          "official_doc_refs"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "journey_id": { "type": "string", "pattern": "^Journey-[0-9]{3,}$" },
+          "feature_id": { "type": "string", "pattern": "^Feature-[0-9]{3,}$" },
+          "acceptance_criteria_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "changed_files": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "test_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["name", "kind", "status"],
+              "additionalProperties": false,
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "kind": { "type": "string", "enum": ["unit", "integration", "e2e", "manual"] },
+                "status": { "type": "string", "enum": ["pass", "fail"] },
+                "path": { "type": "string" }
+              }
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^EVD-[0-9]{3,}$" }
+          },
+          "official_doc_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/official_doc_ref" }
+          },
+          "linked_issue_ids": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "unresolved_risks": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "skill_name": "delivery-journey-artifacts",
+  "queries": [
+    { "query": "create journey markdown spec visual flow pdf and walkthrough video", "should_trigger": true },
+    { "query": "validate client-brief.pdf has no raw pipe-table markdown", "should_trigger": true },
+    { "query": "register journey_pdf artifact for Journey-001 checkout", "should_trigger": true },
+    { "query": "record playwright screencast walkthrough_video with cursor actions", "should_trigger": true },
+    { "query": "delivery-journey-artifacts: verify four artifacts before approval", "should_trigger": true },
+    { "query": "generate danish stakeholder client brief pdf from journey-client.da.md", "should_trigger": true },
+    { "query": "add journey_visual_flow mermaid diagram for checkout", "should_trigger": true },
+    { "query": "validate_pdf_semantics on journey documentation exports", "should_trigger": true },
+    { "query": "fix nginx reverse proxy config", "should_trigger": false },
+    { "query": "implement oauth2 pkce flow", "should_trigger": false },
+    { "query": "write cron job for log rotation", "should_trigger": false },
+    { "query": "migrate mysql database to postgres", "should_trigger": false },
+    { "query": "add dark mode toggle to settings page", "should_trigger": false },
+    { "query": "create rest endpoint for user profile", "should_trigger": false },
+    { "query": "optimize react bundle size with code splitting", "should_trigger": false },
+    { "query": "configure cloudflare dns records", "should_trigger": false },
+    { "query": "write bash script to backup files", "should_trigger": false },
+    { "query": "explain difference between tcp and udp", "should_trigger": false },
+    { "query": "setup monorepo with turborepo", "should_trigger": false },
+    { "query": "generate changelog from git commits", "should_trigger": false }
+  ]
+}

@@ -1,0 +1,30 @@
+artifact_role: design_rationale
+scope_type: journey
+scope_id: Journey-001
+status: accepted
+primary_role_ids:
+  - primary_user
+interview_refs:
+  - interview:users_roles:Q-001
+visual_identity_standard_id: std-brand-colors
+because:
+  - pillar: official_documentation
+    standard_id: std-wcag-22-aa
+    statement_da: "Kontrast og tastaturnavigation følger WCAG 2.2 AA."
+    statement_en: "Contrast and keyboard navigation follow WCAG 2.2 AA."
+  - pillar: user_role
+    role_id: primary_user
+    statement_da: "Primær bruger skal kunne gennemføre rejsen uden support."
+    statement_en: "Primary user must complete the journey without support."
+  - pillar: visual_identity
+    standard_id: std-brand-colors
+    statement_da: "Primær CTA bruger brand.primary fra design-tokens."
+    statement_en: "Primary CTA uses brand.primary from design tokens."
+ai_guidance: "Preserve step-level context; do not hide errors in modals that block recovery."
+official_doc_refs:
+  - source_type: industry_standard
+    source_url: https://www.w3.org/TR/WCAG22/
+    standard_id: std-wcag-22-aa
+    retrieved_on: "2026-07-12"
+    implementation_rule: "Prototype and production UI must pass the Delivery OS scoped WCAG checklist."
+updated_at: "2026-07-12T10:00:00.000Z"

@@ -1,0 +1,51 @@
+artifact_role: design_standards_decision
+phase_id: 02_research_and_standards
+decided_at: "2026-07-15T11:46:12Z"
+design_authority: official_standards_and_stack_docs
+enforcement:
+  accessibility_floor: wcag_2_2_aa
+  figma_mandatory: false
+  house_default_without_brand: true
+  rubric_min_score_prototype: 90
+  rubric_min_score_production: 92
+  fail_on_gate_changes_required: true
+  wcag_checklist_in_validate: true
+  require_standard_id_on_major_findings: true
+  layout_capture_in_validate: true
+  require_state_matrix_rubric_coverage: true
+stack_scope:
+  primary_stacks:
+    - detected_laravel_major
+    - blade_or_livewire_or_inertia_or_headless
+    - detected_frontend_and_component_library
+    - detected_hosting_platform
+  danish_content_standards_in_snapshot: false
+  approver_roles:
+    - product_owner
+    - conditional_risk_or_jurisdiction_specialist
+toolkit_global_standards:
+  - std-php-support-lifecycle
+  - std-composer-lock
+  - std-composer-platform
+  - std-whatwg-html
+  - std-ietf-rfc9110
+  - std-wcag-22-aa
+  - std-w3c-accessibility-lifecycle
+  - std-wai-aria-apg
+  - std-owasp-samm
+  - std-evidence-privacy
+project_specific_standards:
+  - exact_laravel_and_first_party_package_versions
+  - exact_frontend_and_component_library_versions
+  - project_brand_or_approved_design_foundation
+  - integrations_and_hosting_platform
+  - jurisdictions_and_client_constraints
+interview_answers:
+  Q-004: "WCAG 2.2 Level AA is the universal web floor and means all applicable A and AA success criteria, not a six-check subset."
+  Q-005: "Visual authority comes from the detected Laravel frontend stack's current first-party docs, applicable web standards, confirmed context, and approved project or client design foundation."
+  Q-006: "Figma is conditional and becomes a capability adapter only when supplied or explicitly selected."
+  Q-007: "Without a brand system, create a restrained accessible project-specific foundation and obtain business-owner approval; do not impose a fixed Delivery OS brand."
+  Q-008: "Support every detected Laravel frontend architecture and select package documentation from project manifests and lockfiles."
+  Q-009: "Universal authorities and project-specific authorities remain explicitly separated."
+  Q-010: "The product owner approves after independent verification; specialist co-approval is conditional on project risk, jurisdiction, contract, or configured roles."
+notes: "This schema-backed decision is supplementary phase evidence and is intentionally registered without artifact_role because the current artifact registry has no accurate design_standards_decision role; research_standards_snapshot remains the phase gate role. The 90 prototype and 92 production rubric thresholds preserve existing Delivery OS 2.9 internal defaults, not WCAG conformance claims. house_default_without_brand means a project-specific approved foundation, not a fixed toolkit visual brand."

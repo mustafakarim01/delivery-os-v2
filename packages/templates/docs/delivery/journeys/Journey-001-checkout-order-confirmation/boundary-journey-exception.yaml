@@ -1,0 +1,23 @@
+artifact_role: boundary_journey_exception
+journey_id: Journey-001
+exception_kind: boundary_only
+rationale: "This journey is out of the contracted prototype/implementation scope and remains documented as a boundary."
+
+waive_required_artifact_types:
+  - journey_pdf
+  - walkthrough_video
+
+media_policy:
+  fake_media_allowed: false
+  proof_strategy: "Use this exception document plus linked discovery/prototype artifacts; do not fabricate screenshots/videos."
+  notes: "Revisit if the journey enters active delivery scope."
+
+waiver_authority:
+  approved_by: product_owner
+  approved_by_role: product_owner
+  approved_at: "2026-07-10T00:00:00.000Z"
+  expiry_or_revalidation_condition: "Revalidate before any client-facing review that includes this journey."
+  audit_trail:
+    - at: "2026-07-10T00:00:00.000Z"
+      actor: product_owner
+      note: "Marked journey as boundary-only with explicit media exception."

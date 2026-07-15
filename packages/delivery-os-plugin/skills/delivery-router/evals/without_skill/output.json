@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "generated_at": "2026-07-10T16:15:53.501Z",
+  "project": {
+    "name": "app.byenshvidevareservice",
+    "root": "/Users/mustafakarim/Documents/GitHub/app.byenshvidevareservice",
+    "doc_language": "en",
+    "stack": "laravel",
+    "herd_domain": "app.byenshvidevareservice.test",
+    "golden": true
+  },
+  "phase": {
+    "id": "07_prototype_visual_ux_review",
+    "label": "Prototype visual UX review",
+    "status": "in_progress",
+    "specialist_skill": "delivery-ui-ux-review"
+  },
+  "next_step": {
+    "title": "Continue current phase: 07_prototype_visual_ux_review.",
+    "why": "Prototype visual UX review is marked in_progress in progress.yaml.",
+    "action": "Inspect required artifacts/evidence for this phase and propose the next scoped task.",
+    "blocked_from": "Downstream phases until this phase is approved or explicitly marked not_applicable."
+  },
+  "scope": {
+    "journeys": [],
+    "features": [],
+    "journey_count": 0,
+    "feature_count": 0
+  },
+  "requirements": {
+    "evidence": [],
+    "journey_artifact_types": []
+  },
+  "quality_bar": {},
+  "official_docs": [],
+  "mcp_actions": [],
+  "blockers": [],
+  "approval_gaps": [],
+  "work_plan": [],
+  "frameio": {
+    "enabled": false,
+    "workflow": [],
+    "doctor": null
+  },
+  "setup": {
+    "setup_complete": true,
+    "missing_steps": [],
+    "progress_exists": true,
+    "adapter_locked": true,
+    "config_exists": true,
+    "frameio_enabled": true
+  }
+}

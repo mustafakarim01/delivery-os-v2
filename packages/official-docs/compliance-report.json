@@ -1,0 +1,529 @@
+{
+  "generated_at": "2026-07-12T06:14:58.554Z",
+  "toolkit_version": "2.5.1",
+  "summary": {
+    "total": 86,
+    "passed": 85,
+    "failed": 0,
+    "warnings": 1,
+    "ok": true
+  },
+  "checks": [
+    {
+      "id": "plugin.manifest.exists",
+      "category": "plugin",
+      "status": "pass",
+      "message": "Plugin manifest exists"
+    },
+    {
+      "id": "plugin.manifest.name",
+      "category": "plugin",
+      "status": "pass",
+      "message": "Plugin name is valid (delivery-os)"
+    },
+    {
+      "id": "plugin.manifest.version",
+      "category": "plugin",
+      "status": "pass",
+      "message": "Plugin version matches 2.5.1"
+    },
+    {
+      "id": "plugin.manifest.skills",
+      "category": "plugin",
+      "status": "pass",
+      "message": "skills path configured"
+    },
+    {
+      "id": "plugin.manifest.rules",
+      "category": "plugin",
+      "status": "pass",
+      "message": "rules path configured"
+    },
+    {
+      "id": "plugin.manifest.hooks",
+      "category": "plugin",
+      "status": "pass",
+      "message": "hooks path configured"
+    },
+    {
+      "id": "plugin.manifest.mcpServers",
+      "category": "plugin",
+      "status": "pass",
+      "message": "mcpServers path configured"
+    },
+    {
+      "id": "skills.count",
+      "category": "skills",
+      "status": "pass",
+      "message": "16 skills present"
+    },
+    {
+      "id": "skills.delivery-approval.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-approval name matches directory"
+    },
+    {
+      "id": "skills.delivery-approval.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-approval description present"
+    },
+    {
+      "id": "skills.delivery-code.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-code name matches directory"
+    },
+    {
+      "id": "skills.delivery-code.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-code description present"
+    },
+    {
+      "id": "skills.delivery-discovery.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-discovery name matches directory"
+    },
+    {
+      "id": "skills.delivery-discovery.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-discovery description present"
+    },
+    {
+      "id": "skills.delivery-education.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-education name matches directory"
+    },
+    {
+      "id": "skills.delivery-education.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-education description present"
+    },
+    {
+      "id": "skills.delivery-feature-artifacts.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-feature-artifacts name matches directory"
+    },
+    {
+      "id": "skills.delivery-feature-artifacts.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-feature-artifacts description present"
+    },
+    {
+      "id": "skills.delivery-future-state.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-future-state name matches directory"
+    },
+    {
+      "id": "skills.delivery-future-state.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-future-state description present"
+    },
+    {
+      "id": "skills.delivery-handoff.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-handoff name matches directory"
+    },
+    {
+      "id": "skills.delivery-handoff.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-handoff description present"
+    },
+    {
+      "id": "skills.delivery-implementation.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-implementation name matches directory"
+    },
+    {
+      "id": "skills.delivery-implementation.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-implementation description present"
+    },
+    {
+      "id": "skills.delivery-interview.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-interview name matches directory"
+    },
+    {
+      "id": "skills.delivery-interview.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-interview description present"
+    },
+    {
+      "id": "skills.delivery-journey-artifacts.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-journey-artifacts name matches directory"
+    },
+    {
+      "id": "skills.delivery-journey-artifacts.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-journey-artifacts description present"
+    },
+    {
+      "id": "skills.delivery-orchestrator.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-orchestrator name matches directory"
+    },
+    {
+      "id": "skills.delivery-orchestrator.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-orchestrator description present"
+    },
+    {
+      "id": "skills.delivery-prototype.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-prototype name matches directory"
+    },
+    {
+      "id": "skills.delivery-prototype.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-prototype description present"
+    },
+    {
+      "id": "skills.delivery-refactor-quality.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-refactor-quality name matches directory"
+    },
+    {
+      "id": "skills.delivery-refactor-quality.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-refactor-quality description present"
+    },
+    {
+      "id": "skills.delivery-research-standards.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-research-standards name matches directory"
+    },
+    {
+      "id": "skills.delivery-research-standards.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-research-standards description present"
+    },
+    {
+      "id": "skills.delivery-router.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-router name matches directory"
+    },
+    {
+      "id": "skills.delivery-router.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-router description present"
+    },
+    {
+      "id": "skills.delivery-router.disable_model_invocation",
+      "category": "skills",
+      "status": "pass",
+      "message": "Router slash-command mode enabled"
+    },
+    {
+      "id": "skills.delivery-ui-ux-review.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-ui-ux-review name matches directory"
+    },
+    {
+      "id": "skills.delivery-ui-ux-review.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-ui-ux-review description present"
+    },
+    {
+      "id": "rules.count",
+      "category": "rules",
+      "status": "pass",
+      "message": "6 rules present"
+    },
+    {
+      "id": "rules.delivery-docs.mdc.description",
+      "category": "rules",
+      "status": "pass",
+      "message": "delivery-docs.mdc has description"
+    },
+    {
+      "id": "rules.delivery-documentation-first.mdc.description",
+      "category": "rules",
+      "status": "pass",
+      "message": "delivery-documentation-first.mdc has description"
+    },
+    {
+      "id": "rules.delivery-evidence-first.mdc.description",
+      "category": "rules",
+      "status": "pass",
+      "message": "delivery-evidence-first.mdc has description"
+    },
+    {
+      "id": "rules.delivery-governance-gate.mdc.description",
+      "category": "rules",
+      "status": "pass",
+      "message": "delivery-governance-gate.mdc has description"
+    },
+    {
+      "id": "rules.governance.always_apply",
+      "category": "rules",
+      "status": "pass",
+      "message": "Governance gate always applies"
+    },
+    {
+      "id": "rules.implementation-quality.mdc.description",
+      "category": "rules",
+      "status": "pass",
+      "message": "implementation-quality.mdc has description"
+    },
+    {
+      "id": "rules.ui-review.mdc.description",
+      "category": "rules",
+      "status": "pass",
+      "message": "ui-review.mdc has description"
+    },
+    {
+      "id": "hooks.config.parse",
+      "category": "hooks",
+      "status": "pass",
+      "message": "hooks.json parses as valid JSON"
+    },
+    {
+      "id": "hooks.session_start.command",
+      "category": "hooks",
+      "status": "pass",
+      "message": "sessionStart command uses project-root hook path"
+    },
+    {
+      "id": "hooks.session_brief.exists",
+      "category": "hooks",
+      "status": "pass",
+      "message": "session-brief.mjs present"
+    },
+    {
+      "id": "hooks.install_path",
+      "category": "hooks",
+      "status": "pass",
+      "message": "install-plugin maps hooks.json to .cursor/hooks.json (verified by integration test)"
+    },
+    {
+      "id": "mcp.frameio.url",
+      "category": "mcp",
+      "status": "pass",
+      "message": "Frame.io official MCP URL configured"
+    },
+    {
+      "id": "mcp.browser.duplicate",
+      "category": "mcp",
+      "status": "pass",
+      "message": "Browser MCP left to Cursor native settings"
+    },
+    {
+      "id": "schemas.count",
+      "category": "schemas",
+      "status": "pass",
+      "message": "18 JSON schemas present"
+    },
+    {
+      "id": "schemas.brief.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "brief.schema.json parses"
+    },
+    {
+      "id": "schemas.config.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "config.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-boundary-journey-exception.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-boundary-journey-exception.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-client-handoff.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-client-handoff.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-education-brief.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-education-brief.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-feature-official-doc-refs.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-feature-official-doc-refs.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-future-state-spec.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-future-state-spec.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-implementation-trace.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-implementation-trace.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-policy-waiver.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-policy-waiver.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-prototype-plan.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-prototype-plan.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-prototype-state-matrix.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-prototype-state-matrix.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-refactor-technical-debt-review.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-refactor-technical-debt-review.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-research-standards-snapshot.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-research-standards-snapshot.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-visual-review-rubric.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-visual-review-rubric.schema.json parses"
+    },
+    {
+      "id": "schemas.interview.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "interview.schema.json parses"
+    },
+    {
+      "id": "schemas.official-doc-ref.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "official-doc-ref.schema.json parses"
+    },
+    {
+      "id": "schemas.progress.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "progress.schema.json parses"
+    },
+    {
+      "id": "schemas.registry.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "registry.schema.json parses"
+    },
+    {
+      "id": "schemas.brief.exists",
+      "category": "schemas",
+      "status": "pass",
+      "message": "brief.schema.json present"
+    },
+    {
+      "id": "official_docs.fetch_failed",
+      "category": "official_docs",
+      "status": "pass",
+      "message": "Official docs fetch report has 0 failures"
+    },
+    {
+      "id": "official_docs.staleness",
+      "category": "official_docs",
+      "status": "pass",
+      "message": "Official docs fetched within 90 days"
+    },
+    {
+      "id": "version.package_json",
+      "category": "version",
+      "status": "pass",
+      "message": "package.json version synced"
+    },
+    {
+      "id": "version.plugin_manifest",
+      "category": "version",
+      "status": "pass",
+      "message": "plugin.json version synced"
+    },
+    {
+      "id": "version.delivered_constant",
+      "category": "version",
+      "status": "pass",
+      "message": "DELIVERY_OS_VERSION constant set"
+    },
+    {
+      "id": "evals.delivery-router.cases",
+      "category": "evals",
+      "status": "pass",
+      "message": "delivery-router has 4 structural eval case(s)"
+    },
+    {
+      "id": "evals.delivery-approval.cases",
+      "category": "evals",
+      "status": "pass",
+      "message": "delivery-approval has 1 structural eval case(s)"
+    },
+    {
+      "id": "evals.delivery-ui-ux-review.cases",
+      "category": "evals",
+      "status": "pass",
+      "message": "delivery-ui-ux-review has 1 structural eval case(s)"
+    },
+    {
+      "id": "evals.delivery-journey-artifacts.cases",
+      "category": "evals",
+      "status": "pass",
+      "message": "delivery-journey-artifacts has 1 structural eval case(s)"
+    },
+    {
+      "id": "evals.delivery-implementation.cases",
+      "category": "evals",
+      "status": "pass",
+      "message": "delivery-implementation has 1 structural eval case(s)"
+    },
+    {
+      "id": "evals.coverage.honest_limit",
+      "category": "evals",
+      "status": "warn",
+      "message": "11 skills without structural evals (documented limit): delivery-code, delivery-discovery, delivery-education, delivery-feature-artifacts, delivery-future-state, delivery-handoff, delivery-interview, delivery-orchestrator, delivery-prototype, delivery-refactor-quality, delivery-research-standards"
+    }
+  ]
+}

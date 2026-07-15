@@ -1,0 +1,10 @@
+version: 1
+phase_id: 06_prototype_build
+domains:
+  - id: prototype_build_assumptions
+    label: Prototype build assumptions
+    required: true
+    seed_questions:
+      - Are design constitution screen specs confirmed for every prototype surface?
+      - Which prototype shortcuts are acceptable (mock data, hardcoded flows)?
+      - What must not be faked in the prototype (permissions, destructive actions)?

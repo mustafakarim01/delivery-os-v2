@@ -1,0 +1,9 @@
+artifact_role: client_pdf_source_manifest
+journey_id: Journey-001
+primary_source: docs/delivery/journeys/Journey-001-checkout-order-confirmation/review/journey-client.da.md
+supporting_sources:
+  - docs/delivery/journeys/Journey-001-checkout-order-confirmation/internal/journey-spec.md
+  - docs/delivery/journeys/Journey-001-checkout-order-confirmation/internal/visual-flow.mmd
+output_path: docs/delivery/journeys/Journey-001-checkout-order-confirmation/review/client-brief.pdf
+generated_at: "2026-07-10T00:00:00.000Z"
+reviewed_by: product_owner

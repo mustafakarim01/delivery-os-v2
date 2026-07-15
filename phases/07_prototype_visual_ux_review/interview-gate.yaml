@@ -1,0 +1,17 @@
+version: 1
+phase_id: 07_prototype_visual_ux_review
+domains:
+  - id: frameio_location
+    label: Frame.io upload location
+    required: true
+    seed_questions:
+      - What is the client name folder in the shared a-round Frame.io project?
+      - What is the application name under 5. Programmering?
+      - Has delivery-os frameio interview been run and confirmed for this repo?
+  - id: prototype_ux_review
+    label: Prototype UX review criteria
+    required: true
+    seed_questions:
+      - Is WCAG 2.2 AA the acceptance floor for prototype review?
+      - Which viewports must be reviewed — desktop only, or desktop and mobile?
+      - What visual rubric score threshold blocks prototype approval?

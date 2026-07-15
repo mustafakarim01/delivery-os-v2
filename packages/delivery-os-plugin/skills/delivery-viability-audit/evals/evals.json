@@ -1,0 +1,17 @@
+{
+  "skill_name": "delivery-viability-audit",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "structural-viability-audit",
+      "assertions": [
+        "SKILL.md requires read-only until Phase 3 interview is complete",
+        "assets/paste-prompt.md exists in bundle",
+        "SKILL.md references delivery-os audit viability",
+        "SKILL.md forbids zero comments as Frame.io signoff",
+        "SKILL.md separates validator_gap viability_gap and false_pass",
+        "SKILL.md requires delivery-os validate --validation-mode router"
+      ]
+    }
+  ]
+}

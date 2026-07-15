@@ -1,0 +1,187 @@
+{
+  "skill_name": "delivery-implementation",
+  "passed": 20,
+  "total": 20,
+  "results": [
+    {
+      "query": "plan implementation trace for approved checkout journey",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.08333333333333333,
+      "keyword_hits": 1,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "run shopify theme check before implementation merge",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.16666666666666666,
+      "keyword_hits": 2,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "map code changes to journey-001 scope in implementation trace",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.08333333333333333,
+      "keyword_hits": 1,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "delivery-implementation phase 09 coding with validate gates",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.16666666666666666,
+      "keyword_hits": 2,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "create implementation_plan artifact for phase 08",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.08333333333333333,
+      "keyword_hits": 1,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "run delivery-os iteration-close after implementation changes",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.08333333333333333,
+      "keyword_hits": 1,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "implementation trace links acceptance criteria to files changed",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.16666666666666666,
+      "keyword_hits": 2,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "apply official docs snapshots during implementation planning",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.16666666666666666,
+      "keyword_hits": 2,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "design marketing landing page hero section",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "write frame.io api integration from scratch",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "create jira tickets for sprint planning",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0.041666666666666664,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "configure google analytics events",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "parse excel spreadsheet into json",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "setup local postgres with docker",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "implement websocket chat server",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "write regex to validate phone numbers",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "create slack bot for standups",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "optimize sql join query performance",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "generate ssh key pair ed25519",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "explain cap theorem in distributed systems",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    }
+  ]
+}

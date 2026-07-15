@@ -1,0 +1,38 @@
+artifact_role: education_brief
+created_at: "2026-07-10T00:00:00.000Z"
+phase_id: 10_implementation
+
+audience:
+  - backend_team
+  - frontend_team
+  - qa_team
+
+journey_scope:
+  - Journey-001
+feature_scope:
+  - Feature-001
+
+change_summary: "Checkout submit now uses unified error normalization and stricter validation paths."
+architecture_impact: "Order creation flow now depends on centralized payment error mapping utility."
+workflow_changes: "QA must verify both desktop and mobile retry behavior before signoff."
+
+required_reading:
+  - title: Checkout implementation trace
+    reference: docs/delivery/implementation/implementation-trace.yaml
+    reason: Maps acceptance criteria to changed files and tests.
+  - title: Future-state spec
+    reference: docs/delivery/future-state/future-state-spec.yaml
+    reason: Defines expected failure and recovery behavior.
+
+checkpoints:
+  - checkpoint_id: EDU-001
+    owner: qa_lead
+    evidence_ref: docs/delivery/evidence/education/qa-walkthrough-notes.md
+    status: completed
+    notes: "QA team reviewed retry and timeout handling."
+
+acknowledgement:
+  required: true
+  obtained: false
+  evidence_ids:
+    - EVD-501

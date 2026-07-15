@@ -1,0 +1,10 @@
+{
+  "model": "composer-2.5",
+  "golden_project_path": "/Users/mustafakarim/Documents/GitHub/app.byenshvidevareservice",
+  "skill_name": "delivery-router",
+  "skill_path": ".cursor/skills/delivery-router",
+  "with_skill_setting_sources": ["project"],
+  "without_skill_setting_sources": [],
+  "max_eval_cases": 4,
+  "timeout_ms": 300000
+}

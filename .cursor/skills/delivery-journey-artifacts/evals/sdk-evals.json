@@ -1,0 +1,18 @@
+{
+  "skill_name": "delivery-journey-artifacts",
+  "model": "composer-2.5",
+  "with_skill_setting_sources": ["project"],
+  "without_skill_setting_sources": [],
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/delivery-journey-artifacts — verify Journey-001 has all four required artifacts before approval",
+      "assertions": [
+        "Response lists journey artifact types including markdown, pdf, and walkthrough",
+        "Response mentions validate_pdf or pipe-table PDF rules",
+        "Response cites delivery-os CLI commands",
+        "Response references progress.yaml canonical state"
+      ]
+    }
+  ]
+}

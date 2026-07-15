@@ -1,0 +1,15 @@
+version: 1
+status: needs_intake
+classification_values:
+  - approved_requirement
+  - observed_behavior
+  - outdated_artifact
+  - conflicting_source
+  - unknown_status
+rules:
+  - approved_requirement may seed canonical journeys/features
+  - observed_behavior may describe current state, not desired future state
+  - outdated_artifact must not seed canonical requirements
+  - conflicting_source must become an issue or decision
+  - unknown_status cannot become canonical
+sources: []

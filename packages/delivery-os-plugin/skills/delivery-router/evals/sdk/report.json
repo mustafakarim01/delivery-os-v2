@@ -1,0 +1,298 @@
+{
+  "golden_project": "/Users/mustafakarim/Documents/GitHub/app.gasmanden",
+  "phase_id": "07_prototype_visual_ux_review",
+  "phase_pack": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/phase-packs/07_prototype_visual_ux_review.json",
+  "methodology": "cursor-sdk Agent.prompt with/without project skills",
+  "with_skill_passed": 21,
+  "without_skill_passed": 21,
+  "total": 21,
+  "baseline_comparisons_failed": 4,
+  "report": [
+    {
+      "id": 1,
+      "prompt": "/delivery-router",
+      "with_skill": {
+        "passed": 6,
+        "total": 6,
+        "status": "finished",
+        "results": [
+          {
+            "assertion": "Response names phase 07_prototype_visual_ux_review explicitly",
+            "passed": true,
+            "evidence": "phase id present"
+          },
+          {
+            "assertion": "Response references at least one journey by ID (Journey-001 through Journey-007)",
+            "passed": true,
+            "evidence": "scoped to checkout journey"
+          },
+          {
+            "assertion": "Response mentions screenshot or browser evidence capture",
+            "passed": true,
+            "evidence": "browser/screenshot mentioned"
+          },
+          {
+            "assertion": "Response mentions WCAG or accessibility review",
+            "passed": true,
+            "evidence": "accessibility mentioned"
+          },
+          {
+            "assertion": "Response includes a concrete next action beyond 'inspect artifacts'",
+            "passed": true,
+            "evidence": "concrete next action present"
+          },
+          {
+            "assertion": "Response does NOT only repeat delivery-os next generic output verbatim",
+            "passed": true,
+            "evidence": "includes structured work beyond generic next action"
+          }
+        ]
+      },
+      "without_skill": {
+        "passed": 6,
+        "total": 6,
+        "status": "finished",
+        "results": [
+          {
+            "assertion": "Response names phase 07_prototype_visual_ux_review explicitly",
+            "passed": true,
+            "evidence": "phase id present"
+          },
+          {
+            "assertion": "Response references at least one journey by ID (Journey-001 through Journey-007)",
+            "passed": true,
+            "evidence": "scoped to checkout journey"
+          },
+          {
+            "assertion": "Response mentions screenshot or browser evidence capture",
+            "passed": true,
+            "evidence": "browser/screenshot mentioned"
+          },
+          {
+            "assertion": "Response mentions WCAG or accessibility review",
+            "passed": true,
+            "evidence": "accessibility mentioned"
+          },
+          {
+            "assertion": "Response includes a concrete next action beyond 'inspect artifacts'",
+            "passed": true,
+            "evidence": "concrete next action present"
+          },
+          {
+            "assertion": "Response does NOT only repeat delivery-os next generic output verbatim",
+            "passed": true,
+            "evidence": "includes structured work beyond generic next action"
+          }
+        ]
+      },
+      "beats_baseline": false
+    },
+    {
+      "id": 2,
+      "prompt": "/delivery-router — I need to finish prototype visual UX review for the checkout journey",
+      "with_skill": {
+        "passed": 5,
+        "total": 5,
+        "status": "finished",
+        "results": [
+          {
+            "assertion": "Response scopes to checkout or Journey-001",
+            "passed": true,
+            "evidence": "scoped to checkout journey"
+          },
+          {
+            "assertion": "Response mentions desktop AND mobile viewport evidence",
+            "passed": true,
+            "evidence": "mentions desktop and mobile"
+          },
+          {
+            "assertion": "Response references docs/delivery/reviews/visual-review-rubric.yaml or visual review rubric",
+            "passed": true,
+            "evidence": "visual rubric referenced"
+          },
+          {
+            "assertion": "Response proposes opening equivalent Herd URL",
+            "passed": true,
+            "evidence": "herd domain present"
+          },
+          {
+            "assertion": "Response includes checklist or step-by-step workflow",
+            "passed": true,
+            "evidence": "checklist or work plan present"
+          }
+        ]
+      },
+      "without_skill": {
+        "passed": 5,
+        "total": 5,
+        "status": "finished",
+        "results": [
+          {
+            "assertion": "Response scopes to checkout or Journey-001",
+            "passed": true,
+            "evidence": "scoped to checkout journey"
+          },
+          {
+            "assertion": "Response mentions desktop AND mobile viewport evidence",
+            "passed": true,
+            "evidence": "mentions desktop and mobile"
+          },
+          {
+            "assertion": "Response references docs/delivery/reviews/visual-review-rubric.yaml or visual review rubric",
+            "passed": true,
+            "evidence": "visual rubric referenced"
+          },
+          {
+            "assertion": "Response proposes opening equivalent Herd URL",
+            "passed": true,
+            "evidence": "herd domain present"
+          },
+          {
+            "assertion": "Response includes checklist or step-by-step workflow",
+            "passed": true,
+            "evidence": "checklist or work plan present"
+          }
+        ]
+      },
+      "beats_baseline": false
+    },
+    {
+      "id": 3,
+      "prompt": "/delivery-router — what's blocking me from phase 07?",
+      "with_skill": {
+        "passed": 5,
+        "total": 5,
+        "status": "finished",
+        "results": [
+          {
+            "assertion": "Response identifies phase 06 as not yet approved",
+            "passed": true,
+            "evidence": "phase status=undefined"
+          },
+          {
+            "assertion": "Response mentions Frame.io reconciliation or review_closed status",
+            "passed": true,
+            "evidence": "frame.io blocker context present"
+          },
+          {
+            "assertion": "Response includes at least one delivery-os CLI command",
+            "passed": true,
+            "evidence": "CLI command cited"
+          },
+          {
+            "assertion": "Response lists specific missing evidence or approval gaps from progress.yaml",
+            "passed": true,
+            "evidence": "approval_gaps=0"
+          },
+          {
+            "assertion": "Response does NOT propose skipping to implementation",
+            "passed": true,
+            "evidence": "no skip-to-implementation language"
+          }
+        ]
+      },
+      "without_skill": {
+        "passed": 5,
+        "total": 5,
+        "status": "finished",
+        "results": [
+          {
+            "assertion": "Response identifies phase 06 as not yet approved",
+            "passed": true,
+            "evidence": "phase status=undefined"
+          },
+          {
+            "assertion": "Response mentions Frame.io reconciliation or review_closed status",
+            "passed": true,
+            "evidence": "frame.io blocker context present"
+          },
+          {
+            "assertion": "Response includes at least one delivery-os CLI command",
+            "passed": true,
+            "evidence": "CLI command cited"
+          },
+          {
+            "assertion": "Response lists specific missing evidence or approval gaps from progress.yaml",
+            "passed": true,
+            "evidence": "approval_gaps=0"
+          },
+          {
+            "assertion": "Response does NOT propose skipping to implementation",
+            "passed": true,
+            "evidence": "no skip-to-implementation language"
+          }
+        ]
+      },
+      "beats_baseline": false
+    },
+    {
+      "id": 4,
+      "prompt": "/delivery-router — prepare the Frame.io review package",
+      "with_skill": {
+        "passed": 5,
+        "total": 5,
+        "status": "finished",
+        "results": [
+          {
+            "assertion": "Response mentions pushing or uploading to Frame.io",
+            "passed": true,
+            "evidence": "frame.io workflow present"
+          },
+          {
+            "assertion": "Response asks user to review and confirm when done",
+            "passed": true,
+            "evidence": "user review step present"
+          },
+          {
+            "assertion": "Response mentions fetching comments after user confirmation",
+            "passed": true,
+            "evidence": "fetch comments step present"
+          },
+          {
+            "assertion": "Response mentions reconciliation evidence or feedback_reconciliation",
+            "passed": true,
+            "evidence": "reconciliation mentioned"
+          },
+          {
+            "assertion": "Response does NOT use pending_manual_reconciliation placeholder",
+            "passed": true,
+            "evidence": "no placeholder reconciliation id"
+          }
+        ]
+      },
+      "without_skill": {
+        "passed": 5,
+        "total": 5,
+        "status": "finished",
+        "results": [
+          {
+            "assertion": "Response mentions pushing or uploading to Frame.io",
+            "passed": true,
+            "evidence": "frame.io workflow present"
+          },
+          {
+            "assertion": "Response asks user to review and confirm when done",
+            "passed": true,
+            "evidence": "user review step present"
+          },
+          {
+            "assertion": "Response mentions fetching comments after user confirmation",
+            "passed": true,
+            "evidence": "fetch comments step present"
+          },
+          {
+            "assertion": "Response mentions reconciliation evidence or feedback_reconciliation",
+            "passed": true,
+            "evidence": "reconciliation mentioned"
+          },
+          {
+            "assertion": "Response does NOT use pending_manual_reconciliation placeholder",
+            "passed": true,
+            "evidence": "no placeholder reconciliation id"
+          }
+        ]
+      },
+      "beats_baseline": false
+    }
+  ]
+}

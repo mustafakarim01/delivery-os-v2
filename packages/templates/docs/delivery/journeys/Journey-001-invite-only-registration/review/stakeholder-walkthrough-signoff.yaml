@@ -1,0 +1,8 @@
+artifact_role: stakeholder_walkthrough_signoff
+journey_id: Journey-001
+reviewed_on_frameio: false
+po_explicit_video_approval: false
+reviewed_at: null
+reviewed_by: product_owner
+issues: []
+notes: Set po_explicit_video_approval to true only after explicit product-owner confirmation in chat following Frame.io review.

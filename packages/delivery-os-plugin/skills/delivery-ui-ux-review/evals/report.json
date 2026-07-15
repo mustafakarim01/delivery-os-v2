@@ -1,0 +1,38 @@
+{
+  "skill_name": "delivery-ui-ux-review",
+  "skill_report": [
+    {
+      "id": 1,
+      "prompt": "structural-wcag-and-rubric",
+      "passed": 5,
+      "total": 5,
+      "results": [
+        {
+          "assertion": "SKILL.md references WCAG or accessibility review",
+          "passed": true,
+          "evidence": "accessibility referenced"
+        },
+        {
+          "assertion": "SKILL.md requires desktop and mobile evidence",
+          "passed": true,
+          "evidence": "viewport coverage documented"
+        },
+        {
+          "assertion": "references/wcag-aa-checklist.md exists",
+          "passed": true,
+          "evidence": "accessibility referenced"
+        },
+        {
+          "assertion": "scripts/validate_wcag_aa.mjs exists",
+          "passed": true,
+          "evidence": "accessibility referenced"
+        },
+        {
+          "assertion": "SKILL.md references visual-review-rubric.yaml",
+          "passed": true,
+          "evidence": "rubric referenced"
+        }
+      ]
+    }
+  ]
+}

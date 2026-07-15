@@ -1,0 +1,110 @@
+version: 2
+delivery_os:
+  version: "2.7.0"
+  source: "local"
+project:
+  name: "fixture-valid"
+  current_phase: "00_project_setup"
+  adapter_locked: false
+phases:
+  00_project_setup: { status: in_progress }
+  02_research_and_standards: { status: blocked }
+  01_discovery_current_state: { status: blocked }
+  03_future_state_journeys_features: { status: blocked }
+  04_workplace_journey_validation: { status: blocked }
+  05_prototype_planning: { status: blocked }
+  06_prototype_build: { status: blocked }
+  07_prototype_visual_ux_review: { status: blocked }
+  08_prototype_approval: { status: blocked }
+  09_implementation_planning: { status: blocked }
+  10_implementation: { status: blocked }
+  11_refactor_and_code_quality_review: { status: blocked }
+  12_production_visual_ux_review: { status: blocked }
+  13_client_handoff: { status: blocked }
+journeys: {}
+features: {}
+interview:
+  status: complete
+  domains:
+    - users_roles
+    - workflows
+    - data
+    - permissions
+    - validation
+    - edge_cases
+    - integrations
+    - approvals
+    - recovery
+  questions:
+    - id: Q-001
+      domain: users_roles
+      prompt: Which roles can approve release milestones?
+      answer_state: confirmed
+      answer: Product owner approves delivery milestones.
+      confirmed_by: product_owner
+      confirmed_at: "2026-07-09T12:00:00.000Z"
+    - id: Q-002
+      domain: workflows
+      prompt: What is the required delivery workflow?
+      answer_state: confirmed
+      answer: Delivery starts at intake and ends with handoff.
+      confirmed_by: product_owner
+      confirmed_at: "2026-07-09T12:00:00.000Z"
+    - id: Q-003
+      domain: data
+      prompt: What system stores source-of-truth records?
+      answer_state: confirmed
+      answer: Postgres stores source-of-truth operational data.
+      confirmed_by: product_owner
+      confirmed_at: "2026-07-09T12:00:00.000Z"
+    - id: Q-004
+      domain: permissions
+      prompt: How is access restricted?
+      answer_state: confirmed
+      answer: Role checks enforce least-privilege access.
+      confirmed_by: product_owner
+      confirmed_at: "2026-07-09T12:00:00.000Z"
+    - id: Q-005
+      domain: validation
+      prompt: Which validation rules are mandatory?
+      answer_state: confirmed
+      answer: Server validation blocks invalid state changes.
+      confirmed_by: product_owner
+      confirmed_at: "2026-07-09T12:00:00.000Z"
+    - id: Q-006
+      domain: edge_cases
+      prompt: How are outages and retries handled?
+      answer_state: confirmed
+      answer: Retry paths handle external outages gracefully.
+      confirmed_by: product_owner
+      confirmed_at: "2026-07-09T12:00:00.000Z"
+    - id: Q-007
+      domain: integrations
+      prompt: Which external services are integrated?
+      answer_state: confirmed
+      answer: GitHub and Frame.io provide review integrations.
+      confirmed_by: product_owner
+      confirmed_at: "2026-07-09T12:00:00.000Z"
+    - id: Q-008
+      domain: approvals
+      prompt: Who must approve releases?
+      answer_state: confirmed
+      answer: Product owner signs off each gated release.
+      confirmed_by: product_owner
+      confirmed_at: "2026-07-09T12:00:00.000Z"
+    - id: Q-009
+      domain: recovery
+      prompt: What is the incident recovery path?
+      answer_state: confirmed
+      answer: Runbook rollback and paging handle incidents.
+      confirmed_by: product_owner
+      confirmed_at: "2026-07-09T12:00:00.000Z"
+artifacts: {}
+approvals: []
+evidence: []
+invalidations: []
+reviews: []
+issues: {}
+education: {}
+technical_debt: []
+policy_waivers: []

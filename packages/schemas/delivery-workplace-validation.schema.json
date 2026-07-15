@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-workplace-validation.schema.json",
+  "title": "Delivery Workplace Validation",
+  "type": "object",
+  "required": ["version", "artifact_role", "phase_id", "meeting", "journey_validations", "coverage_summary"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "artifact_role": { "type": "string", "const": "workplace_validation_meeting" },
+    "phase_id": { "type": "string", "const": "04_workplace_journey_validation" },
+    "prepared_at": { "type": "string", "format": "date-time" },
+    "meeting": {
+      "type": "object",
+      "required": ["status", "location"],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["pending_scheduled", "scheduled", "completed"]
+        },
+        "scheduled_date": { "type": "string", "format": "date" },
+        "location": { "type": "string", "minLength": 1 },
+        "attendees": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "journey_validations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["journey_id", "business_flow_confirmed", "physical_flow_confirmed"],
+        "additionalProperties": false,
+        "properties": {
+          "journey_id": { "type": "string", "pattern": "^Journey-[0-9]{3,}$" },
+          "critical_journey_ref": { "type": "string", "pattern": "^CJ-[0-9]{3,}$" },
+          "critical_journey_refs": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^CJ-[0-9]{3,}$" }
+          },
+          "business_flow_confirmed": { "type": "boolean" },
+          "physical_flow_confirmed": { "type": "boolean" },
+          "gaps": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "coverage_summary": {
+      "type": "object",
+      "required": ["all_critical_journeys_mapped"],
+      "additionalProperties": false,
+      "properties": {
+        "all_critical_journeys_mapped": { "type": "boolean" },
+        "unmapped_critical_journeys": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^CJ-[0-9]{3,}$" }
+        }
+      }
+    }
+  }
+}

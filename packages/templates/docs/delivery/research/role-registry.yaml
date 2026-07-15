@@ -1,0 +1,18 @@
+artifact_role: role_registry
+phase_id: 02_research_and_standards
+generated_at: "2026-07-12T10:00:00.000Z"
+
+context_of_use_standard_id: std-iso-9241-210
+interview_refs:
+  - interview:users_roles:Q-001
+
+roles:
+  - role_id: primary_user
+    label_da: Primær bruger
+    label_en: Primary user
+    goals:
+      - Complete the primary workflow without support
+    constraints:
+      - Must understand field-level errors and recovery paths
+    interview_refs:
+      - interview:users_roles:Q-001

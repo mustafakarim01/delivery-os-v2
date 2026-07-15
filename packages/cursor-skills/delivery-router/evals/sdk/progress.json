@@ -1,0 +1,13 @@
+{
+  "eval_name": "delivery-router",
+  "golden_project": "/Users/mustafakarim/Documents/GitHub/app.gasmanden",
+  "started_at": "2026-07-10T15:48:30.474Z",
+  "updated_at": "2026-07-10T16:04:48.418Z",
+  "completed_steps": 8,
+  "total_steps": 8,
+  "message": "complete",
+  "status": "failed",
+  "with_skill_passed": 21,
+  "total": 21,
+  "baseline_comparisons_failed": 4
+}

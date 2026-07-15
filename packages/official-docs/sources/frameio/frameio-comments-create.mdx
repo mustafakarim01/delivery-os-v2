@@ -1,0 +1,1138 @@
+---
+source_id: frameio-comments-create
+source_url: "https://next.developer.frame.io/platform/api-reference/comments/create.mdx"
+fetched_at: 2026-07-15T12:04:35.149Z
+relevance: "Comment thread contract"
+title: "frameio-comments-create"
+---
+## Fetched public source
+
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://next.developer.frame.io/llms.txt.
+> For AI client integration (Claude Code, Cursor, etc.), connect to the MCP server at https://next.developer.frame.io/_mcp/server.
+
+# Create comment
+
+POST https://api.frame.io/v4/accounts/{account_id}/files/{file_id}/comments
+Content-Type: application/json
+
+Create a comment on a file. <br/>Rate Limits: 100 calls per 1.00 minute(s) per account_user
+
+Reference: https://next.developer.frame.io/platform/api-reference/comments/create
+
+## OpenAPI Specification
+
+```yaml
+openapi: 3.1.0
+info:
+  title: v4
+  version: 1.0.0
+paths:
+  /v4/accounts/{account_id}/files/{file_id}/comments:
+    post:
+      operationId: create
+      summary: Create comment
+      description: >-
+        Create a comment on a file. <br/>Rate Limits: 100 calls per 1.00
+        minute(s) per account_user
+      tags:
+        - comments
+      parameters:
+        - name: account_id
+          in: path
+          description: ''
+          required: true
+          schema:
+            $ref: '#/components/schemas/FrameOrAdobeId'
+        - name: file_id
+          in: path
+          description: ''
+          required: true
+          schema:
+            $ref: '#/components/schemas/FrameOrAdobeId'
+        - name: timestamp_as_timecode
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: boolean
+        - name: Authorization
+          in: header
+          description: Bearer authentication
+          required: true
+          schema:
+            type: string
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conflict'
+        '422':
+          description: Unprocessable content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnprocessableContent'
+        '429':
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TooManyRequests'
+      requestBody:
+        description: Comment params body
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCommentParams'
+servers:
+  - url: https://api.frame.io
+    description: https://api.frame.io
+components:
+  schemas:
+    FrameOrAdobeId:
+      type: string
+      description: >-
+        A Frame.io or Adobe entity identifier. Typically a Frame.io UUID. But
+        for accounts, projects, folders, files, and version stacks that reside
+        in Adobe cloud storage, which is the case for Workfront-connected
+        accounts and projects, an Adobe-assigned id may also be used
+        interchangeably. These ids must be prefixed with `adobe:` (e.g.
+        `adobe:<adobe_org_id>` for an account, `adobe:<adobe_asset_id>` for a
+        project or folder, `adobe:`adobe:<adobe_asset_id>|<version>` for a file
+        asset).
+      title: FrameOrAdobeId
+    Anchor:
+      type: object
+      properties:
+        x:
+          type: string
+          title: float
+          description: Horizontal comment anchor location.
+        'y':
+          type: string
+          title: float
+          description: Vertical comment anchor location.
+      required:
+        - x
+        - 'y'
+      title: Anchor
+    AttachmentInput:
+      type: object
+      properties:
+        file_size:
+          type: integer
+          description: Attachment file size in bytes (up to 5TB)
+        media_type:
+          type: string
+          description: File media type
+        name:
+          type: string
+          description: Filename
+      required:
+        - file_size
+        - media_type
+        - name
+      description: Input for creating a comment attachment
+      title: AttachmentInput
+    LinkParams:
+      type: object
+      properties:
+        end_index:
+          type: integer
+          description: End index of link text
+        start_index:
+          type: integer
+          description: Start index of link text
+        url:
+          type: string
+          description: Link URL
+      required:
+        - end_index
+        - start_index
+        - url
+      title: LinkParams
+    TextReviewAnnotationBounds:
+      type: object
+      properties:
+        height:
+          type: number
+          format: double
+          description: Height of the rectangle
+        width:
+          type: number
+          format: double
+          description: Width of the rectangle
+        x:
+          type: number
+          format: double
+          description: Left corner position.
+        'y':
+          type: number
+          format: double
+          description: Bottom corner position.
+      required:
+        - height
+        - width
+        - x
+        - 'y'
+      title: TextReviewAnnotationBounds
+    TextReviewAnnotationTextReviewAnnotationType:
+      type: string
+      enum:
+        - highlight
+        - insert
+        - remove
+        - replace
+      description: 'The type of text review annotation. '
+      title: TextReviewAnnotationTextReviewAnnotationType
+    TextReviewAnnotation:
+      type: object
+      properties:
+        bounds:
+          type: array
+          items:
+            $ref: '#/components/schemas/TextReviewAnnotationBounds'
+          description: >-
+            An array of bounds representing a multiline selection origin at the
+            lower-left corner.
+        selection_text:
+          type:
+            - string
+            - 'null'
+          description: Selected text from the document.
+        suggested_text:
+          type:
+            - string
+            - 'null'
+          description: Suggested replacement or insertion text.
+        text_review_annotation_type:
+          $ref: '#/components/schemas/TextReviewAnnotationTextReviewAnnotationType'
+          description: 'The type of text review annotation. '
+      required:
+        - bounds
+        - selection_text
+        - suggested_text
+        - text_review_annotation_type
+      title: TextReviewAnnotation
+    TimeStamp:
+      oneOf:
+        - type: string
+          format: HH:MM:SS:FF
+        - type: integer
+      title: TimeStamp
+    CreateCommentParamsData:
+      type: object
+      properties:
+        anchor:
+          oneOf:
+            - $ref: '#/components/schemas/Anchor'
+            - type: 'null'
+          description: Comment anchor location. {(x, y) | 0 <= x <= 1, 0 <= y <= 1}.
+        annotation:
+          type:
+            - string
+            - 'null'
+          description: >-
+            JSON geometry for on-screen drawings. Allowed for document, image,
+            video, or stream file types. JSON must be stringified
+        attachments:
+          type: array
+          items:
+            $ref: '#/components/schemas/AttachmentInput'
+          description: Optional attachments to create with the comment (max 6 attachments)
+        completed:
+          type:
+            - boolean
+            - 'null'
+          description: Comment completion status
+        duration:
+          type:
+            - integer
+            - 'null'
+          description: >-
+            Duration of comment in frames. Requires presence of timestamp
+            parameter
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/LinkParams'
+          description: Comment text links.
+        page:
+          type:
+            - integer
+            - 'null'
+          description: Document page. Only allowed when file type is a pdf document
+        text:
+          type: string
+          description: Comment text (required)
+        text_review_annotation:
+          $ref: '#/components/schemas/TextReviewAnnotation'
+          description: Text review annotation details for comments left on text documents.
+        timestamp:
+          $ref: '#/components/schemas/TimeStamp'
+      required:
+        - text
+      title: CreateCommentParamsData
+    CreateCommentParams:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/CreateCommentParamsData'
+      required:
+        - data
+      description: Frame.io create comment params
+      title: CreateCommentParams
+    CommentAttachment:
+      type: object
+      properties:
+        created_at:
+          type: string
+          format: date-time
+          description: Creation timestamp
+        file_size:
+          type: integer
+          description: Attachment file size in bytes (up to 5TB)
+        id:
+          type: string
+          format: uuid
+          description: Comment attachment ID
+        media_type:
+          type:
+            - string
+            - 'null'
+          description: File media type
+        name:
+          type: string
+          description: File name for the attachment
+        upload_urls:
+          type:
+            - array
+            - 'null'
+          items:
+            type: string
+          description: >-
+            Comment attachment upload URLs. Number of URLs returned will vary
+            depending on the file size.
+      required:
+        - created_at
+        - file_size
+        - id
+        - media_type
+        - name
+      title: CommentAttachment
+    Link:
+      type: object
+      properties:
+        end_index:
+          type: integer
+          description: End index of link text
+        start_index:
+          type: integer
+          description: Start index of link text
+        text:
+          type: string
+          description: Link text
+        url:
+          type: string
+          description: Link URL
+      required:
+        - end_index
+        - start_index
+        - text
+        - url
+      title: Link
+    Mention:
+      type: object
+      properties:
+        end_index:
+          type: integer
+          description: End index of mention text
+        start_index:
+          type: integer
+          description: Start index of mention text
+        text:
+          type: string
+          description: Mention text
+        user_id:
+          type: string
+          format: uuid
+          description: Mentioned user ID
+      required:
+        - end_index
+        - start_index
+        - text
+        - user_id
+      title: Mention
+    Comment:
+      type: object
+      properties:
+        anchor:
+          oneOf:
+            - $ref: '#/components/schemas/Anchor'
+            - type: 'null'
+          description: Comment anchor location. {(x, y) | 0 <= x <= 1, 0 <= y <= 1}.
+        annotation:
+          type:
+            - string
+            - 'null'
+        attachments:
+          type:
+            - array
+            - 'null'
+          items:
+            $ref: '#/components/schemas/CommentAttachment'
+          description: Attachments associated with this comment (0-6 attachments allowed)
+        completed_at:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: Completion timestamp
+        completer_id:
+          type:
+            - string
+            - 'null'
+          format: uuid
+          description: ID of user who marked the comment as completed
+        created_at:
+          type: string
+          format: date-time
+          description: Creation timestamp
+        duration:
+          type:
+            - integer
+            - 'null'
+          description: >-
+            Duration of comment in frames. Requires presence of timestamp
+            parameter
+        file_id:
+          type: string
+          format: uuid
+          description: File ID
+        id:
+          type: string
+          format: uuid
+          description: Comment ID
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+          description: Links
+        mentions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Mention'
+          description: Mentions
+        page:
+          type:
+            - integer
+            - 'null'
+          description: Document page
+        text:
+          type: string
+          description: Comment text
+        text_edited_at:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: Text edited timestamp
+        text_review_annotation:
+          oneOf:
+            - $ref: '#/components/schemas/TextReviewAnnotation'
+            - type: 'null'
+          description: Text review annotation details for comments left on text documents.
+        timestamp:
+          $ref: '#/components/schemas/TimeStamp'
+        updated_at:
+          type: string
+          format: date-time
+          description: Update timestamp
+      required:
+        - annotation
+        - attachments
+        - completed_at
+        - completer_id
+        - created_at
+        - duration
+        - file_id
+        - id
+        - links
+        - mentions
+        - page
+        - text
+        - text_edited_at
+        - text_review_annotation
+        - timestamp
+        - updated_at
+      title: Comment
+    CommentResponse:
+      type: object
+      properties:
+        data:
+          $ref: '#/components/schemas/Comment'
+      required:
+        - data
+      title: CommentResponse
+    BadRequestErrorsItemsSource:
+      type: object
+      properties:
+        pointer:
+          type: string
+      title: BadRequestErrorsItemsSource
+    BadRequestErrorsItems:
+      type: object
+      properties:
+        detail:
+          type: string
+        source:
+          $ref: '#/components/schemas/BadRequestErrorsItemsSource'
+        title:
+          type: string
+      required:
+        - detail
+      title: BadRequestErrorsItems
+    BadRequest:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/BadRequestErrorsItems'
+      required:
+        - errors
+      title: BadRequest
+    UnauthorizedErrorsItemsSource:
+      type: object
+      properties:
+        pointer:
+          type: string
+      title: UnauthorizedErrorsItemsSource
+    UnauthorizedErrorsItems:
+      type: object
+      properties:
+        detail:
+          type: string
+        source:
+          $ref: '#/components/schemas/UnauthorizedErrorsItemsSource'
+        title:
+          type: string
+      required:
+        - detail
+      title: UnauthorizedErrorsItems
+    Unauthorized:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/UnauthorizedErrorsItems'
+      required:
+        - errors
+      title: Unauthorized
+    ForbiddenErrorsItemsSource:
+      type: object
+      properties:
+        pointer:
+          type: string
+      title: ForbiddenErrorsItemsSource
+    ForbiddenErrorsItems:
+      type: object
+      properties:
+        detail:
+          type: string
+        source:
+          $ref: '#/components/schemas/ForbiddenErrorsItemsSource'
+        title:
+          type: string
+      required:
+        - detail
+      title: ForbiddenErrorsItems
+    Forbidden:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/ForbiddenErrorsItems'
+      required:
+        - errors
+      title: Forbidden
+    NotFoundErrorsItemsSource:
+      type: object
+      properties:
+        pointer:
+          type: string
+      title: NotFoundErrorsItemsSource
+    NotFoundErrorsItems:
+      type: object
+      properties:
+        detail:
+          type: string
+        source:
+          $ref: '#/components/schemas/NotFoundErrorsItemsSource'
+        title:
+          type: string
+      required:
+        - detail
+      title: NotFoundErrorsItems
+    NotFound:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/NotFoundErrorsItems'
+      required:
+        - errors
+      title: NotFound
+    ConflictErrorsItemsSource:
+      type: object
+      properties:
+        pointer:
+          type: string
+      title: ConflictErrorsItemsSource
+    ConflictErrorsItems:
+      type: object
+      properties:
+        detail:
+          type: string
+        source:
+          $ref: '#/components/schemas/ConflictErrorsItemsSource'
+        title:
+          type: string
+      required:
+        - detail
+      title: ConflictErrorsItems
+    Conflict:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConflictErrorsItems'
+      required:
+        - errors
+      title: Conflict
+    UnprocessableContentErrorsItemsSource:
+      type: object
+      properties:
+        pointer:
+          type: string
+      title: UnprocessableContentErrorsItemsSource
+    UnprocessableContentErrorsItems:
+      type: object
+      properties:
+        detail:
+          type: string
+        source:
+          $ref: '#/components/schemas/UnprocessableContentErrorsItemsSource'
+        title:
+          type: string
+      required:
+        - detail
+      title: UnprocessableContentErrorsItems
+    UnprocessableContent:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/UnprocessableContentErrorsItems'
+      required:
+        - errors
+      title: UnprocessableContent
+    TooManyRequestsErrorsItemsSource:
+      type: object
+      properties:
+        pointer:
+          type: string
+      title: TooManyRequestsErrorsItemsSource
+    TooManyRequestsErrorsItems:
+      type: object
+      properties:
+        detail:
+          type: string
+        source:
+          $ref: '#/components/schemas/TooManyRequestsErrorsItemsSource'
+        title:
+          type: string
+      required:
+        - detail
+      title: TooManyRequestsErrorsItems
+    TooManyRequests:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/TooManyRequestsErrorsItems'
+      required:
+        - errors
+      title: TooManyRequests
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+
+```
+
+## Examples
+
+
+
+**Request**
+
+```json
+{
+  "data": {
+    "text": "This is great!",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "annotation": "[{\"tool\":\"rect\",\"color\":\"#F22237\",\"size\":8,\"x\":0.277726001863933,\"y\":0.12909555568499534,\"w\":0.3153168321877913,\"h\":0.5308131407269339,\"ix\":0.277726001863933,\"iy\":0.12909555568499534,\"radius\":8}]",
+    "attachments": [
+      {
+        "file_size": 1024000,
+        "media_type": "image/png",
+        "name": "screenshot.png"
+      }
+    ],
+    "completed": false,
+    "duration": 10,
+    "links": [
+      {
+        "end_index": 13,
+        "start_index": 5,
+        "url": "https://www.example.com"
+      }
+    ],
+    "page": 4,
+    "text_review_annotation": {
+      "bounds": [
+        {
+          "height": 42,
+          "width": 130,
+          "x": 12.5,
+          "y": 24
+        }
+      ],
+      "selection_text": "existing copy",
+      "suggested_text": "updated copy",
+      "text_review_annotation_type": "replace"
+    },
+    "timestamp": "00:00:02:12"
+  }
+}
+```
+
+**Response**
+
+```json
+{
+  "data": {
+    "annotation": "annotation",
+    "attachments": [
+      {
+        "created_at": "2024-02-02T21:19:24.828948Z",
+        "file_size": 1024000,
+        "id": "325ce490-eeac-4b84-879d-57d2a939bfae",
+        "media_type": "image/png",
+        "name": "screenshot.png",
+        "upload_urls": [
+          "https://s3.amazonaws.com/bucket/part1?signature=..."
+        ]
+      }
+    ],
+    "completed_at": null,
+    "completer_id": null,
+    "created_at": "2024-02-02T21:19:24.828948Z",
+    "duration": 10,
+    "file_id": "4ae08df1-b419-4897-aba5-560198a18237",
+    "id": "e175e1ac-6215-45d9-80b9-c8eaea9e9f62",
+    "links": [
+      {
+        "end_index": 13,
+        "start_index": 5,
+        "text": "Test User",
+        "url": "https://www.example.com"
+      }
+    ],
+    "mentions": [
+      {
+        "end_index": 13,
+        "start_index": 5,
+        "text": "Test User",
+        "user_id": "76c3a29a-a691-4077-b771-367b549afe0b"
+      }
+    ],
+    "page": 1,
+    "text": "This is great!",
+    "text_edited_at": "2024-02-02T21:19:24.828948Z",
+    "text_review_annotation": {
+      "bounds": [
+        {
+          "height": 42,
+          "width": 130,
+          "x": 12.5,
+          "y": 24
+        }
+      ],
+      "selection_text": "existing copy",
+      "suggested_text": "updated copy",
+      "text_review_annotation_type": "replace"
+    },
+    "timestamp": 123,
+    "updated_at": "2024-02-02T21:19:24.828948Z",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  }
+}
+```
+
+**SDK Code**
+
+```typescript
+import { FrameioClient } from "frameio";
+
+async function main() {
+    const client = new FrameioClient({
+        token: "YOUR_TOKEN_HERE",
+    });
+    await client.comments.create("a37ca86a-7696-43df-8a59-ce8f2afc041f", "00a6d78c-a7a8-4bf7-8245-64ca862651ba", {
+        data: {
+            text: "This is great!",
+            anchor: {
+                x: 0.5,
+                y: 0.5,
+            },
+            annotation: "[{\"tool\":\"rect\",\"color\":\"#F22237\",\"size\":8,\"x\":0.277726001863933,\"y\":0.12909555568499534,\"w\":0.3153168321877913,\"h\":0.5308131407269339,\"ix\":0.277726001863933,\"iy\":0.12909555568499534,\"radius\":8}]",
+            attachments: [
+                {
+                    fileSize: 1024000,
+                    mediaType: "image/png",
+                    name: "screenshot.png",
+                },
+            ],
+            completed: false,
+            duration: 10,
+            links: [
+                {
+                    endIndex: 13,
+                    startIndex: 5,
+                    url: "https://www.example.com",
+                },
+            ],
+            page: 4,
+            textReviewAnnotation: {
+                bounds: [
+                    {
+                        height: 42,
+                        width: 130,
+                        x: 12.5,
+                        y: 24,
+                    },
+                ],
+                selectionText: "existing copy",
+                suggestedText: "updated copy",
+                textReviewAnnotationType: "replace",
+            },
+            timestamp: "00:00:02:12",
+        },
+    });
+}
+main();
+
+```
+
+```python
+from frameio import Frameio, Anchor, AttachmentInput, LinkParams, TextReviewAnnotation, TextReviewAnnotationBounds
+from frameio.comments import CreateCommentParamsData
+
+client = Frameio(
+    token="YOUR_TOKEN_HERE",
+)
+
+client.comments.create(
+    account_id="a37ca86a-7696-43df-8a59-ce8f2afc041f",
+    file_id="00a6d78c-a7a8-4bf7-8245-64ca862651ba",
+    data=CreateCommentParamsData(
+        text="This is great!",
+        anchor=Anchor(
+            x=0.5,
+            y=0.5,
+        ),
+        annotation="[{\"tool\":\"rect\",\"color\":\"#F22237\",\"size\":8,\"x\":0.277726001863933,\"y\":0.12909555568499534,\"w\":0.3153168321877913,\"h\":0.5308131407269339,\"ix\":0.277726001863933,\"iy\":0.12909555568499534,\"radius\":8}]",
+        attachments=[
+            AttachmentInput(
+                file_size=1024000,
+                media_type="image/png",
+                name="screenshot.png",
+            )
+        ],
+        completed=False,
+        duration=10,
+        links=[
+            LinkParams(
+                end_index=13,
+                start_index=5,
+                url="https://www.example.com",
+            )
+        ],
+        page=4,
+        text_review_annotation=TextReviewAnnotation(
+            bounds=[
+                TextReviewAnnotationBounds(
+                    height=42,
+                    width=130,
+                    x=12.5,
+                    y=24,
+                )
+            ],
+            selection_text="existing copy",
+            suggested_text="updated copy",
+            text_review_annotation_type="replace",
+        ),
+        timestamp="00:00:02:12",
+    ),
+)
+
+```
+
+```go
+package main
+
+import (
+	"fmt"
+	"strings"
+	"net/http"
+	"io"
+)
+
+func main() {
+
+	url := "https://api.frame.io/v4/accounts/a37ca86a-7696-43df-8a59-ce8f2afc041f/files/00a6d78c-a7a8-4bf7-8245-64ca862651ba/comments"
+
+	payload := strings.NewReader("{\n  \"data\": {\n    \"text\": \"This is great!\",\n    \"anchor\": {\n      \"x\": 0.5,\n      \"y\": 0.5\n    },\n    \"annotation\": \"[{\\\"tool\\\":\\\"rect\\\",\\\"color\\\":\\\"#F22237\\\",\\\"size\\\":8,\\\"x\\\":0.277726001863933,\\\"y\\\":0.12909555568499534,\\\"w\\\":0.3153168321877913,\\\"h\\\":0.5308131407269339,\\\"ix\\\":0.277726001863933,\\\"iy\\\":0.12909555568499534,\\\"radius\\\":8}]\",\n    \"attachments\": [\n      {\n        \"file_size\": 1024000,\n        \"media_type\": \"image/png\",\n        \"name\": \"screenshot.png\"\n      }\n    ],\n    \"completed\": false,\n    \"duration\": 10,\n    \"links\": [\n      {\n        \"end_index\": 13,\n        \"start_index\": 5,\n        \"url\": \"https://www.example.com\"\n      }\n    ],\n    \"page\": 4,\n    \"text_review_annotation\": {\n      \"bounds\": [\n        {\n          \"height\": 42,\n          \"width\": 130,\n          \"x\": 12.5,\n          \"y\": 24\n        }\n      ],\n      \"selection_text\": \"existing copy\",\n      \"suggested_text\": \"updated copy\",\n      \"text_review_annotation_type\": \"replace\"\n    },\n    \"timestamp\": \"00:00:02:12\"\n  }\n}")
+
+	req, _ := http.NewRequest("POST", url, payload)
+
+	req.Header.Add("Authorization", "Bearer <token>")
+	req.Header.Add("Content-Type", "application/json")
+
+	res, _ := http.DefaultClient.Do(req)
+
+	defer res.Body.Close()
+	body, _ := io.ReadAll(res.Body)
+
+	fmt.Println(res)
+	fmt.Println(string(body))
+
+}
+```
+
+```ruby
+require 'uri'
+require 'net/http'
+
+url = URI("https://api.frame.io/v4/accounts/a37ca86a-7696-43df-8a59-ce8f2afc041f/files/00a6d78c-a7a8-4bf7-8245-64ca862651ba/comments")
+
+http = Net::HTTP.new(url.host, url.port)
+http.use_ssl = true
+
+request = Net::HTTP::Post.new(url)
+request["Authorization"] = 'Bearer <token>'
+request["Content-Type"] = 'application/json'
+request.body = "{\n  \"data\": {\n    \"text\": \"This is great!\",\n    \"anchor\": {\n      \"x\": 0.5,\n      \"y\": 0.5\n    },\n    \"annotation\": \"[{\\\"tool\\\":\\\"rect\\\",\\\"color\\\":\\\"#F22237\\\",\\\"size\\\":8,\\\"x\\\":0.277726001863933,\\\"y\\\":0.12909555568499534,\\\"w\\\":0.3153168321877913,\\\"h\\\":0.5308131407269339,\\\"ix\\\":0.277726001863933,\\\"iy\\\":0.12909555568499534,\\\"radius\\\":8}]\",\n    \"attachments\": [\n      {\n        \"file_size\": 1024000,\n        \"media_type\": \"image/png\",\n        \"name\": \"screenshot.png\"\n      }\n    ],\n    \"completed\": false,\n    \"duration\": 10,\n    \"links\": [\n      {\n        \"end_index\": 13,\n        \"start_index\": 5,\n        \"url\": \"https://www.example.com\"\n      }\n    ],\n    \"page\": 4,\n    \"text_review_annotation\": {\n      \"bounds\": [\n        {\n          \"height\": 42,\n          \"width\": 130,\n          \"x\": 12.5,\n          \"y\": 24\n        }\n      ],\n      \"selection_text\": \"existing copy\",\n      \"suggested_text\": \"updated copy\",\n      \"text_review_annotation_type\": \"replace\"\n    },\n    \"timestamp\": \"00:00:02:12\"\n  }\n}"
+
+response = http.request(request)
+puts response.read_body
+```
+
+```java
+import com.mashape.unirest.http.HttpResponse;
+import com.mashape.unirest.http.Unirest;
+
+HttpResponse<String> response = Unirest.post("https://api.frame.io/v4/accounts/a37ca86a-7696-43df-8a59-ce8f2afc041f/files/00a6d78c-a7a8-4bf7-8245-64ca862651ba/comments")
+  .header("Authorization", "Bearer <token>")
+  .header("Content-Type", "application/json")
+  .body("{\n  \"data\": {\n    \"text\": \"This is great!\",\n    \"anchor\": {\n      \"x\": 0.5,\n      \"y\": 0.5\n    },\n    \"annotation\": \"[{\\\"tool\\\":\\\"rect\\\",\\\"color\\\":\\\"#F22237\\\",\\\"size\\\":8,\\\"x\\\":0.277726001863933,\\\"y\\\":0.12909555568499534,\\\"w\\\":0.3153168321877913,\\\"h\\\":0.5308131407269339,\\\"ix\\\":0.277726001863933,\\\"iy\\\":0.12909555568499534,\\\"radius\\\":8}]\",\n    \"attachments\": [\n      {\n        \"file_size\": 1024000,\n        \"media_type\": \"image/png\",\n        \"name\": \"screenshot.png\"\n      }\n    ],\n    \"completed\": false,\n    \"duration\": 10,\n    \"links\": [\n      {\n        \"end_index\": 13,\n        \"start_index\": 5,\n        \"url\": \"https://www.example.com\"\n      }\n    ],\n    \"page\": 4,\n    \"text_review_annotation\": {\n      \"bounds\": [\n        {\n          \"height\": 42,\n          \"width\": 130,\n          \"x\": 12.5,\n          \"y\": 24\n        }\n      ],\n      \"selection_text\": \"existing copy\",\n      \"suggested_text\": \"updated copy\",\n      \"text_review_annotation_type\": \"replace\"\n    },\n    \"timestamp\": \"00:00:02:12\"\n  }\n}")
+  .asString();
+```
+
+```php
+<?php
+require_once('vendor/autoload.php');
+
+$client = new \GuzzleHttp\Client();
+
+$response = $client->request('POST', 'https://api.frame.io/v4/accounts/a37ca86a-7696-43df-8a59-ce8f2afc041f/files/00a6d78c-a7a8-4bf7-8245-64ca862651ba/comments', [
+  'body' => '{
+  "data": {
+    "text": "This is great!",
+    "anchor": {
+      "x": 0.5,
+      "y": 0.5
+    },
+    "annotation": "[{\\"tool\\":\\"rect\\",\\"color\\":\\"#F22237\\",\\"size\\":8,\\"x\\":0.277726001863933,\\"y\\":0.12909555568499534,\\"w\\":0.3153168321877913,\\"h\\":0.5308131407269339,\\"ix\\":0.277726001863933,\\"iy\\":0.12909555568499534,\\"radius\\":8}]",
+    "attachments": [
+      {
+        "file_size": 1024000,
+        "media_type": "image/png",
+        "name": "screenshot.png"
+      }
+    ],
+    "completed": false,
+    "duration": 10,
+    "links": [
+      {
+        "end_index": 13,
+        "start_index": 5,
+        "url": "https://www.example.com"
+      }
+    ],
+    "page": 4,
+    "text_review_annotation": {
+      "bounds": [
+        {
+          "height": 42,
+          "width": 130,
+          "x": 12.5,
+          "y": 24
+        }
+      ],
+      "selection_text": "existing copy",
+      "suggested_text": "updated copy",
+      "text_review_annotation_type": "replace"
+    },
+    "timestamp": "00:00:02:12"
+  }
+}',
+  'headers' => [
+    'Authorization' => 'Bearer <token>',
+    'Content-Type' => 'application/json',
+  ],
+]);
+
+echo $response->getBody();
+```
+
+```csharp
+using RestSharp;
+
+var client = new RestClient("https://api.frame.io/v4/accounts/a37ca86a-7696-43df-8a59-ce8f2afc041f/files/00a6d78c-a7a8-4bf7-8245-64ca862651ba/comments");
+var request = new RestRequest(Method.POST);
+request.AddHeader("Authorization", "Bearer <token>");
+request.AddHeader("Content-Type", "application/json");
+request.AddParameter("application/json", "{\n  \"data\": {\n    \"text\": \"This is great!\",\n    \"anchor\": {\n      \"x\": 0.5,\n      \"y\": 0.5\n    },\n    \"annotation\": \"[{\\\"tool\\\":\\\"rect\\\",\\\"color\\\":\\\"#F22237\\\",\\\"size\\\":8,\\\"x\\\":0.277726001863933,\\\"y\\\":0.12909555568499534,\\\"w\\\":0.3153168321877913,\\\"h\\\":0.5308131407269339,\\\"ix\\\":0.277726001863933,\\\"iy\\\":0.12909555568499534,\\\"radius\\\":8}]\",\n    \"attachments\": [\n      {\n        \"file_size\": 1024000,\n        \"media_type\": \"image/png\",\n        \"name\": \"screenshot.png\"\n      }\n    ],\n    \"completed\": false,\n    \"duration\": 10,\n    \"links\": [\n      {\n        \"end_index\": 13,\n        \"start_index\": 5,\n        \"url\": \"https://www.example.com\"\n      }\n    ],\n    \"page\": 4,\n    \"text_review_annotation\": {\n      \"bounds\": [\n        {\n          \"height\": 42,\n          \"width\": 130,\n          \"x\": 12.5,\n          \"y\": 24\n        }\n      ],\n      \"selection_text\": \"existing copy\",\n      \"suggested_text\": \"updated copy\",\n      \"text_review_annotation_type\": \"replace\"\n    },\n    \"timestamp\": \"00:00:02:12\"\n  }\n}", ParameterType.RequestBody);
+IRestResponse response = client.Execute(request);
+```
+
+```swift
+import Foundation
+
+let headers = [
+  "Authorization": "Bearer <token>",
+  "Content-Type": "application/json"
+]
+let parameters = ["data": [
+    "text": "This is great!",
+    "anchor": [
+      "x": 0.5,
+      "y": 0.5
+    ],
+    "annotation": "[{\"tool\":\"rect\",\"color\":\"#F22237\",\"size\":8,\"x\":0.277726001863933,\"y\":0.12909555568499534,\"w\":0.3153168321877913,\"h\":0.5308131407269339,\"ix\":0.277726001863933,\"iy\":0.12909555568499534,\"radius\":8}]",
+    "attachments": [
+      [
+        "file_size": 1024000,
+        "media_type": "image/png",
+        "name": "screenshot.png"
+      ]
+    ],
+    "completed": false,
+    "duration": 10,
+    "links": [
+      [
+        "end_index": 13,
+        "start_index": 5,
+        "url": "https://www.example.com"
+      ]
+    ],
+    "page": 4,
+    "text_review_annotation": [
+      "bounds": [
+        [
+          "height": 42,
+          "width": 130,
+          "x": 12.5,
+          "y": 24
+        ]
+      ],
+      "selection_text": "existing copy",
+      "suggested_text": "updated copy",
+      "text_review_annotation_type": "replace"
+    ],
+    "timestamp": "00:00:02:12"
+  ]] as [String : Any]
+
+let postData = JSONSerialization.data(withJSONObject: parameters, options: [])
+
+let request = NSMutableURLRequest(url: NSURL(string: "https://api.frame.io/v4/accounts/a37ca86a-7696-43df-8a59-ce8f2afc041f/files/00a6d78c-a7a8-4bf7-8245-64ca862651ba/comments")! as URL,
+                                        cachePolicy: .useProtocolCachePolicy,
+                                    timeoutInterval: 10.0)
+request.httpMethod = "POST"
+request.allHTTPHeaderFields = headers
+request.httpBody = postData as Data
+
+let session = URLSession.shared
+let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
+  if (error != nil) {
+    print(error as Any)
+  } else {
+    let httpResponse = response as? HTTPURLResponse
+    print(httpResponse)
+  }
+})
+
+dataTask.resume()
+```
+
+## Delivery OS interpretation
+
+Comment thread contract

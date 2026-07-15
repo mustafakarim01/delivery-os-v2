@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "id": "comment-page1-a",
+      "text": "First page comment A",
+      "timestamp": 100
+    },
+    {
+      "id": "comment-page1-b",
+      "text": "First page comment B",
+      "timestamp": 200
+    }
+  ],
+  "links": {
+    "next": "/v4/accounts/acct-1/files/file-1/comments?after=cursor-page-2"
+  },
+  "total_count": 3
+}

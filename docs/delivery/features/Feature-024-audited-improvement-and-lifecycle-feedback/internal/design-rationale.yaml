@@ -1,0 +1,54 @@
+artifact_role: design_rationale
+scope_type: feature
+scope_id: Feature-024
+journey_id: Journey-008
+contract_version: 3.0.0-draft.2
+revision: 2
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.1
+  previous_hash: sha256:0eaba0c53d711df4609c3ed35ca6431f354af64926f4fc8c141c2988fb6a227b
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
+    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
+    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+status: proposed
+primary_role_ids:
+  - role_builder
+  - role_product_owner
+  - role_client_reviewer
+  - role_capability_adapter
+  - role_independent_verifier
+interview_refs:
+  - Q-014
+  - Q-025
+  - Q-028
+  - Q-031
+  - Q-032
+  - Q-034
+  - Q-035
+  - Q-036
+visual_identity_standard_id: std-design-authority-selection
+because:
+  - pillar: official_documentation
+    standard_id: std-w3c-accessibility-lifecycle
+    statement_da: "English-project rationale: Iterative accessibility practice directly governs the feature behavior described above."
+    statement_en: Iterative accessibility practice directly governs the feature behavior described above.
+  - pillar: user_role
+    role_id: role_builder
+    statement_da: "English-project rationale: Post-release learning changes the right requirement/flow instead of becoming detached backlog notes."
+    statement_en: Post-release learning changes the right requirement/flow instead of becoming detached backlog notes.
+  - pillar: visual_identity
+    standard_id: std-design-authority-selection
+    statement_da: "English-project rationale: any visible state uses the approved project design authority and complete applicable accessibility behavior."
+    statement_en: Any visible state uses the approved project design authority and complete applicable accessibility behavior.
+ai_guidance: English owner materials only. Show decision, consequence, tradeoff, cost, example, and direct citation. Preserve N/A rationale exactly.
+official_doc_refs:
+  - source_type: industry_standard
+    source_url: https://www.w3.org/WAI/planning/involving-users/
+    standard_id: std-w3c-accessibility-lifecycle
+    toolkit_cache_path: packages/official-docs/sources/wai/wai-involving-users.md
+    retrieved_on: 2026-07-15
+    topic: Iterative accessibility practice
+    implementation_rule: Address accessibility from planning onward, involve people with disabilities where proportionate and feasible, test iteratively, and monitor after change. These activities may overlap and do not imply a mandatory sequential lifecycle.
+updated_at: 2026-07-15T12:40:29.525Z

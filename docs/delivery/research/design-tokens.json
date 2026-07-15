@@ -1,0 +1,31 @@
+{
+  "color": {
+    "text": {
+      "$type": "color",
+      "$value": "#172033",
+      "$description": "Default decision-material text"
+    },
+    "surface": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Default reading surface"
+    },
+    "action": {
+      "$type": "color",
+      "$value": "#174EA6",
+      "$description": "Primary action and link color"
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "#B42318",
+      "$description": "Destructive, blocked, and failure emphasis paired with text"
+    }
+  },
+  "typography": {
+    "body": {
+      "$type": "fontFamily",
+      "$value": ["system-ui", "sans-serif"],
+      "$description": "Portable system reading stack"
+    }
+  }
+}

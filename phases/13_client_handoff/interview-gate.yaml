@@ -1,0 +1,12 @@
+version: 1
+phase_id: 13_client_handoff
+domains:
+  - id: recovery
+    label: Recovery, support, and handoff
+    required: true
+    seed_questions:
+      - How should users recover from errors in production?
+      - What support or escalation path exists after launch?
+      - What monitoring or alerting is required?
+      - What must be included in the client handoff package?
+      - Who provides final handoff signoff and walkthrough video approval?

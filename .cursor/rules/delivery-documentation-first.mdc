@@ -1,0 +1,16 @@
+---
+description: "Documentation-first enforcement for journeys, features, and implementation. Never create delivery artifacts or code without official documentation."
+alwaysApply: true
+---
+# @delivery-os/managed version=2.9.0
+
+Documentation-first delivery is mandatory:
+
+- Read `docs/delivery/documentation-first-policy.md` before journey, feature, or implementation work.
+- Never create or edit journey/feature docs without `official_doc_refs` citing `docs/delivery/research/standards-snapshot.yaml` standard_id or toolkit `packages/official-docs/sources/` paths.
+- Never create a feature that is not referenced by at least one journey step `feature_ids` entry in `future-state/future-state-spec.yaml`.
+- Never write implementation code without a trace row linking `journey_id`, `feature_id`, acceptance criteria, and `official_doc_refs`.
+- Every journey step in `happy_path` and `alternate_paths` must map to documented features with registered `feature_markdown` and `feature_official_doc_refs` artifacts.
+- Place human-review files under `review/` and AI/machine files under `internal/` within each journey/feature directory.
+- Use audience badges: `> Audience: review` or `> Audience: internal (AI/machine)` at the top of every delivery document.
+- Run `delivery-os validate` after meaningful changes; do not proceed on validation failures unless explicitly remediating blockers.

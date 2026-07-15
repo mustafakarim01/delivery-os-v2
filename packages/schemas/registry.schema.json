@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/registry.schema.json",
+  "title": "Delivery OS Registry",
+  "type": "object",
+  "required": ["version", "journeys", "features"],
+  "$defs": {
+    "contract_lineage": {
+      "type": "object",
+      "required": ["status", "compatibility"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "type": "string", "enum": ["initial_version", "supersedes"] },
+        "initial_version_marker": { "type": "boolean" },
+        "previous_contract_version": { "type": "string", "minLength": 1 },
+        "previous_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "compatibility": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "initial_version" } }, "required": ["status"] },
+          "then": {
+            "required": ["initial_version_marker"],
+            "properties": { "initial_version_marker": { "const": true } }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "supersedes" } }, "required": ["status"] },
+          "then": { "required": ["previous_contract_version", "previous_hash"] }
+        }
+      ]
+    }
+  },
+  "properties": {
+    "version": { "type": "integer", "const": 2 },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "revision": { "type": "integer", "minimum": 1 },
+    "lineage": { "$ref": "#/$defs/contract_lineage" },
+    "journeys": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["title", "status"],
+        "properties": {
+          "title": { "type": "string" },
+          "status": { "type": "string" },
+          "contract_version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+          },
+          "revision": { "type": "integer", "minimum": 1 },
+          "lineage": { "$ref": "#/$defs/contract_lineage" },
+          "source_journey_ids": { "type": "array", "items": { "type": "string" } },
+          "actor_role_ids": { "type": "array", "items": { "type": "string" } },
+          "feature_ids": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "features": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["title", "journey_id", "status"],
+        "properties": {
+          "title": { "type": "string" },
+          "journey_id": { "type": "string" },
+          "journey_ids": { "type": "array", "items": { "type": "string" } },
+          "status": { "type": "string" },
+          "contract_version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+          },
+          "revision": { "type": "integer", "minimum": 1 },
+          "lineage": { "$ref": "#/$defs/contract_lineage" }
+        }
+      }
+    }
+  }
+}

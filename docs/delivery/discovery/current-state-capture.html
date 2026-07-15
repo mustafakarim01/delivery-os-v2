@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery OS 2.x current-state capture</title>
+</head>
+<body>
+  <p><strong>Audience:</strong> review</p>
+  <h1>Delivery OS 2.x current-state capture</h1>
+  <p>Captured 2026-07-15 from the repository-local CLI and canonical files.</p>
+
+  <h2>Canonical state</h2>
+  <ul>
+    <li>Project: delivery-os-v2</li>
+    <li>Toolkit version: 2.9.0</li>
+    <li>Current phase: 01_discovery_current_state</li>
+    <li>Phase status: in_progress</li>
+    <li>Phase 01 interview status: complete</li>
+    <li>Adapter: locked</li>
+    <li>Frame.io: disabled</li>
+  </ul>
+
+  <h2>Observed command results before discovery evidence registration</h2>
+  <dl>
+    <dt><code>node src/cli/delivery-os.mjs status</code></dt>
+    <dd>
+      Exit 0. Reported the global interview as blocked by later-phase questions,
+      while canonical phase 01 interview status was complete.
+    </dd>
+    <dt><code>node src/cli/delivery-os.mjs brief --json</code></dt>
+    <dd>
+      Exit 0. Reported phase effective_status as blocked, instructed the router
+      to continue phase 01, and listed current_state_capture,
+      existing_systems_map, and critical_journeys_catalog as missing.
+    </dd>
+    <dt><code>node src/cli/delivery-os.mjs next</code></dt>
+    <dd>Exit 0. Instructed the operator to continue phase 01.</dd>
+    <dt><code>node scripts/delivery-os.mjs validate --validation-mode ci</code></dt>
+    <dd>
+      Exit 0 with “delivery-os validation passed” despite the brief listing all
+      required phase 01 evidence as missing.
+    </dd>
+    <dt><code>node src/cli/delivery-os.mjs app-surface scan</code></dt>
+    <dd>
+      Exit 1 with “no supported app-surface adapter detected for this
+      repository”.
+    </dd>
+  </dl>
+
+  <h2>Code-backed observations</h2>
+  <ul>
+    <li>
+      <code>src/lib/governance/phases.mjs</code> defines version 2.9.0 and the
+      ordered 14-phase lifecycle.
+    </li>
+    <li>
+      <code>src/lib/setup/orchestrate.mjs</code> constructs fixed legacy
+      <code>docs/delivery</code> paths, while brief and validation paths use
+      dynamic layout resolution.
+    </li>
+    <li>
+      <code>src/cli/delivery-os.mjs</code> exposes optional enforcement and
+      pre-commit setup flags.
+    </li>
+    <li>
+      Router and skill eval fixtures contain absolute developer-local golden
+      project paths.
+    </li>
+    <li>
+      Active generated and installed assets contain managed 2.9.0, 2.8.0, and
+      2.6.0 version markers.
+    </li>
+  </ul>
+
+  <h2>Capture limitation</h2>
+  <p>
+    This repository is a Node CLI toolkit and has no supported browser
+    application surface. This browser-readable snapshot records the actual CLI
+    surface and command outcomes; it is not a fabricated application screenshot.
+  </p>
+</body>
+</html>

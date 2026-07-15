@@ -1,0 +1,52 @@
+version: 1
+status: classified
+sources:
+  - path: docs/DAY1.md
+    hash: sha256:73639cc905b013bd90553626f56f973027356dded5535421c09bf24419be35e4
+    exists: true
+    classification: outdated_artifact
+    mapped_to: []
+    notes: Delivery OS 2.x baseline evidence only; superseded by the confirmed
+      major-redesign contract.
+  - path: docs/DELIVERY_OS_BUSINESS_FLOW.da.md
+    hash: sha256:744e194f7cbb0cabecdb698a4a759284ac3d852681298d1bb9ffb42c80af33fd
+    exists: true
+    classification: outdated_artifact
+    mapped_to: []
+    notes: Delivery OS 2.x baseline evidence only; superseded by the confirmed
+      major-redesign contract.
+  - path: docs/DELIVERY_OS_BUSINESS_FLOW.md
+    hash: sha256:1dd7f3a97a7c2d122c58d66244a8e1fcb9df72a7314b4e514649a18f976c041e
+    exists: true
+    classification: outdated_artifact
+    mapped_to: []
+    notes: Delivery OS 2.x baseline evidence only; superseded by the confirmed
+      major-redesign contract.
+  - path: docs/DOCUMENTATION_FIRST_ROLLOUT_REPORT.md
+    hash: sha256:1ce69bbb2a45af42fcfa5be4f98b253aa0f17887169e0782bf62e873bb823068
+    exists: true
+    classification: outdated_artifact
+    mapped_to: []
+    notes: Delivery OS 2.x baseline evidence only; superseded by the confirmed
+      major-redesign contract.
+  - path: docs/INDEX.md
+    hash: sha256:affdfaa58ceb4365375dadd1b6a35042ba42b203d19e00376ab65e4c1f227e12
+    exists: true
+    classification: outdated_artifact
+    mapped_to: []
+    notes: Delivery OS 2.x baseline evidence only; superseded by the confirmed
+      major-redesign contract.
+  - path: docs/MULTI_PROJECT_VERIFICATION.md
+    hash: sha256:917661ba762984f19d77cf29c1a85fdfe110b9e121ebecd04fabbc111ff4b0d8
+    exists: true
+    classification: outdated_artifact
+    mapped_to: []
+    notes: Delivery OS 2.x baseline evidence only; superseded by the confirmed
+      major-redesign contract.
+  - path: docs/SETUP_VERIFICATION.md
+    hash: sha256:225533b1093a7910dac8ecdc8887cd4492c726a73d20c22a415ce8c4b07e5929
+    exists: true
+    classification: outdated_artifact
+    mapped_to: []
+    notes: Delivery OS 2.x baseline evidence only; superseded by the confirmed
+      major-redesign contract.

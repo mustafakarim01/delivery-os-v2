@@ -1,0 +1,17 @@
+{
+  "skill_name": "delivery-approval",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "structural-frameio-workflow",
+      "assertions": [
+        "SKILL.md documents Frame.io review loop steps",
+        "SKILL.md requires YAML reconciliation artifact paths",
+        "SKILL.md orders fix and re-record before Frame.io re-upload",
+        "Skill bundle mentions fetch_frameio_comments.mjs",
+        "Skill bundle mentions grade-all before implemented status",
+        "Skill bundle forbids folder-as-review-id placeholders"
+      ]
+    }
+  ]
+}

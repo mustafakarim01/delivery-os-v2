@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-client-handoff.schema.json",
+  "title": "Delivery Client Handoff",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "phase_id",
+    "delivered_at",
+    "release_scope",
+    "package_contents",
+    "signoff"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_role": { "type": "string", "enum": ["client_handoff_package", "client_handoff_signoff"] },
+    "phase_id": { "type": "string", "const": "13_client_handoff" },
+    "delivered_at": { "type": "string", "format": "date-time" },
+    "delivered_by": { "type": "string", "minLength": 1 },
+    "release_scope": {
+      "type": "object",
+      "required": ["version_label", "journey_ids", "feature_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "version_label": { "type": "string", "minLength": 1 },
+        "journey_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^Journey-[0-9]{3,}$" }
+        },
+        "feature_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^Feature-[0-9]{3,}$" }
+        }
+      }
+    },
+    "package_contents": {
+      "type": "object",
+      "required": [
+        "client_pdf_paths",
+        "walkthrough_video_paths",
+        "support_contacts",
+        "delivery_notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "client_pdf_paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "walkthrough_video_paths": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "support_contacts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "delivery_notes": { "type": "string", "minLength": 1 },
+        "known_limitations": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "technical_debt_summary": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "education_brief_refs": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "frameio_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "manifest_path": { "type": "string" },
+        "frameio_review_id": { "type": "string" },
+        "frameio_asset_id": { "type": "string" },
+        "frameio_version_id": { "type": "string" },
+        "review_closed": { "type": "boolean" }
+      }
+    },
+    "signoff": {
+      "type": "object",
+      "required": ["requested", "obtained", "signoff_channel", "evidence_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "requested": { "type": "boolean" },
+        "obtained": { "type": "boolean" },
+        "signoff_channel": { "type": "string", "minLength": 1 },
+        "decision": { "type": "string", "enum": ["approved", "changes_required", "rejected"] },
+        "evidence_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^EVD-[0-9]{3,}$" }
+        },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

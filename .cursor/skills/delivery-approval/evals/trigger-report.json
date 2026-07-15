@@ -1,0 +1,187 @@
+{
+  "skill_name": "delivery-approval",
+  "passed": 20,
+  "total": 20,
+  "results": [
+    {
+      "query": "record prototype client approval with frame.io reconciliation evidence",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.25,
+      "keyword_hits": 3,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "delivery-approval: close review with review_closed true",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.25,
+      "keyword_hits": 3,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "prepare feedback_reconciliation yaml for stakeholder comments",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.16666666666666666,
+      "keyword_hits": 2,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "what approvals are missing before phase 07?",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.08333333333333333,
+      "keyword_hits": 1,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "handle changes_required outcome from client review",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.08333333333333333,
+      "keyword_hits": 1,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "register frameio_review evidence with comment thread ids",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.16666666666666666,
+      "keyword_hits": 2,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "product owner signoff for prototype approval gate",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.16666666666666666,
+      "keyword_hits": 2,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "exception handling for not_applicable approval phase",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.16666666666666666,
+      "keyword_hits": 2,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "fix css grid layout on homepage",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "generate openapi spec from laravel routes",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "run phpunit tests in parallel",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "create shopify discount code api integration",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "translate ui strings to danish",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "debug websocket connection timeout",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "write sql query for monthly revenue",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "configure github actions cache for node",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "add eslint rule for snake_case",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "build docker image for staging",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "explain binary search algorithm",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "create figma component variants",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    }
+  ]
+}

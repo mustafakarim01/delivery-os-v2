@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-role-registry.schema.json",
+  "title": "Delivery Role Registry",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "phase_id",
+    "generated_at",
+    "context_of_use_standard_id",
+    "roles"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_role": { "type": "string", "const": "role_registry" },
+    "phase_id": { "type": "string", "const": "02_research_and_standards" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "context_of_use_standard_id": { "type": "string", "minLength": 1 },
+    "interview_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["role_id", "label_da", "goals", "constraints"],
+        "additionalProperties": false,
+        "properties": {
+          "role_id": { "type": "string", "minLength": 1 },
+          "label_da": { "type": "string", "minLength": 1 },
+          "label_en": { "type": "string", "minLength": 1 },
+          "goals": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "constraints": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "interview_refs": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    }
+  }
+}

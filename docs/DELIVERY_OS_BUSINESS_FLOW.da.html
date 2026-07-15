@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Delivery OS v2 — Forretningsguide for ejere</title>
+  <style>@page {
+  size: A4;
+  margin: 18mm 16mm 22mm 16mm;
+}
+
+html {
+  font-size: 10.5pt;
+  color: #1a1a2e;
+}
+
+body {
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  line-height: 1.55;
+  max-width: 100%;
+}
+
+h1 {
+  font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 26pt;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 0.4em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 15pt;
+  font-weight: 650;
+  color: #1e3a5f;
+  margin: 1.8em 0 0.6em;
+  padding-bottom: 0.25em;
+  border-bottom: 2px solid #dbeafe;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 12pt;
+  font-weight: 650;
+  color: #1d4ed8;
+  margin: 1.4em 0 0.5em;
+  page-break-after: avoid;
+}
+
+p, li {
+  orphans: 3;
+  widows: 3;
+}
+
+strong {
+  color: #0f172a;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #cbd5e1;
+  margin: 1.5em 0;
+}
+
+blockquote, .lead {
+  font-size: 11pt;
+  color: #334155;
+  border-left: 4px solid #3b82f6;
+  margin: 1em 0;
+  padding: 0.6em 1em;
+  background: #f8fafc;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1em 0 1.2em;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+
+th {
+  font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-align: left;
+  background: #1e3a5f;
+  color: #fff;
+  padding: 0.55em 0.7em;
+  font-weight: 600;
+}
+
+td {
+  border: 1px solid #e2e8f0;
+  padding: 0.5em 0.7em;
+  vertical-align: top;
+}
+
+tr:nth-child(even) td {
+  background: #f8fafc;
+}
+
+ul, ol {
+  margin: 0.4em 0 0.8em;
+  padding-left: 1.4em;
+}
+
+li {
+  margin: 0.25em 0;
+}
+
+code {
+  font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88em;
+  background: #f1f5f9;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+  color: #0f172a;
+}
+
+.phase-card {
+  border: 1px solid #dbeafe;
+  border-radius: 8px;
+  padding: 0.9em 1.1em;
+  margin: 1em 0 1.2em;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  page-break-inside: avoid;
+}
+
+.phase-card h3 {
+  margin-top: 0;
+  color: #1e40af;
+}
+
+.phase-label {
+  font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 8.5pt;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 0.8em 0 0.2em;
+}
+
+.pipeline {
+  display: block;
+  margin: 1.2em 0 1.5em;
+  padding: 1em;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  page-break-inside: avoid;
+}
+
+.pipeline-step {
+  display: block;
+  margin: 0.35em 0;
+  padding: 0.45em 0.7em;
+  background: #fff;
+  border-left: 4px solid #3b82f6;
+  font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 9.5pt;
+}
+
+.pipeline-arrow {
+  display: block;
+  text-align: center;
+  color: #64748b;
+  font-size: 10pt;
+  margin: 0.1em 0;
+}
+
+.cover-meta {
+  font-family: "Avenir Next", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 10pt;
+  color: #475569;
+  margin-bottom: 1.5em;
+}
+
+.glossary dt {
+  font-weight: 700;
+  color: #1e3a5f;
+  margin-top: 0.7em;
+}
+
+.glossary dd {
+  margin: 0.2em 0 0.6em 1em;
+}
+
+.footer-note {
+  margin-top: 2em;
+  font-size: 9pt;
+  color: #64748b;
+  text-align: center;
+  font-style: italic;
+}
+
+h2, .phase-card {
+  break-inside: avoid-page;
+}
+</style>
+</head>
+<body>
+<h1>Delivery OS v2 — Forretningsguide for ejere</h1>
+<div class="cover-meta"><p><strong>Målgruppe:</strong> Forretningsejere, produktejere og interessenter, der skal forstå, hvordan et softwareprojekt bevæger sig fra idé til overdragelse — uden at læse teknisk dokumentation.</p>
+<p><strong>Version:</strong> Delivery OS v2.5.1</p>
+</div><hr>
+<h2>Hvem er denne guide til?</h2>
+<p>Hvis du ejer eller godkender et softwareprojekt, besvarer Delivery OS fire spørgsmål på hvert trin:</p>
+<ol>
+<li><strong>Hvad bygger vi?</strong></li>
+<li><strong>Hvem har formelt godkendt det?</strong></li>
+<li><strong>Hvilket bevis har vi for, at det virker og ser rigtigt ud?</strong></li>
+<li><strong>Hvad er næste sikre skridt — og hvad blokerer fremskridt?</strong></li>
+</ol>
+<p>Delivery OS er et governance-system til AI-assisteret softwarelevering. Dit leveranceteam bruger Cursor til at bygge; Delivery OS sikrer, at de bygger det rigtige, i den rigtige rækkefølge, med dokumenterede beslutninger og beviser, du kan gennemgå.</p>
+<p>Denne guide gennemgår hele leveringsforløbet trin for trin.</p>
+<hr>
+<h2>Den store idé</h2>
+<p>De fleste softwareprojekter fejler på forudsigelige måder: bygningen starter, før kravene er klare, godkendelser sker i chat og er svære at bevise senere, screenshots og testresultater ligger spredt, og når kravene ændrer sig, bliver den gamle plan aldrig officielt trukket tilbage.</p>
+<p>Delivery OS erstatter uformelt fremskridt med en <strong>kontrolleret 13-trins pipeline</strong>. Hvert trin har et klart formål, krævet bevis og en formel godkendelse, før projektet går videre. AI kan arbejde hurtigt; systemet sænker farten på de tidspunkter, hvor forretningsrisikoen er størst.</p>
+<p>Delivery OS er <strong>ikke</strong> et projektstyringsværktøj, et designtool eller en erstatning for din dømmekraft. Det er driftsmanualen, der holder leveringen ærlig, sporbar og klar til kundeoverdragelse.</p>
+<hr>
+<h2>Sådan bevæger et projekt sig</h2>
+<p>Alle projekter følger samme sekvens. Du kan ikke springe trin over: hvis en gate ikke er opfyldt, bliver projektet stående, indtil manglen er rettet, eller du eksplicit håndterer en ændring.</p>
+<div class="pipeline">
+<span class="pipeline-step">Trin 0 — Projektopsætning</span>
+<span class="pipeline-arrow">↓</span>
+<span class="pipeline-step">Trin 1 — Research og standarder</span>
+<span class="pipeline-arrow">↓</span>
+<span class="pipeline-step">Interviewgate (tværgående)</span>
+<span class="pipeline-arrow">↓</span>
+<span class="pipeline-step">Trin 2 — Discovery: nuværende tilstand</span>
+<span class="pipeline-arrow">↓</span>
+<span class="pipeline-step">Trin 3 — Fremtidig tilstand: journeys og features</span>
+<span class="pipeline-arrow">↓</span>
+<span class="pipeline-step">Trin 4 — Prototypeplanlægning</span>
+<span class="pipeline-arrow">↓</span>
+<span class="pipeline-step">Trin 5 — Prototypebygning</span>
+<span class="pipeline-arrow">↓</span>
+<span class="pipeline-step">Trin 6 — Prototype: visuel og UX-gennemgang</span>
+<span class="pipeline-arrow">↓</span>
+<span class="pipeline-step">Trin 7 — Prototypegodkendelse</span>
+<span class="pipeline-arrow">↓</span>
+<span class="pipeline-step">Trin 8 — Implementeringsplanlægning</span>
+<span class="pipeline-arrow">↓</span>
+<span class="pipeline-step">Trin 9 — Implementering</span>
+<span class="pipeline-arrow">↓</span>
+<span class="pipeline-step">Trin 10 — Refaktorering og kvalitetsgennemgang</span>
+<span class="pipeline-arrow">↓</span>
+<span class="pipeline-step">Trin 11 — Produktion: visuel og UX-gennemgang</span>
+<span class="pipeline-arrow">↓</span>
+<span class="pipeline-step">Trin 12 — Kundeoverdragelse</span>
+</div><p><strong>Interviewgaten</strong> ligger på tværs af de tidlige faser: centrale forretningsspørgsmål skal besvares, før discovery, design eller byggearbejde behandles som endeligt.</p>
+<p>Til enhver tid kan dit leveranceteam køre en validering. Hvis noget krævet mangler — ubesvarede spørgsmål, manglende godkendelser, placeholder-screenshots — fejler projektet lukket, indtil det er rettet. Det beskytter dig mod stille afvigelse.</p>
+<hr>
+<h2>Trin for trin: alle 13 faser</h2>
+<p>Hver fase nedenfor følger samme struktur: hvad der sker, din rolle, hvad der skal være sandt for at gå videre, og typiske blokeringer.</p>
+<hr>
+<div class="phase-card"><h3>Trin 0 — Projektopsætning</h3>
+<div class="phase-label">Hvad sker der?</div><p>Leveranceteamet opretter projektets governance-struktur: konfiguration, mappestruktur, officiel statusopfølgning og Cursor-regler, der styrer AI-arbejdet. Projektets &quot;spilleregler&quot; (teknologistak, kvalitetsforventninger, gennemgangsværktøjer) registreres i én konfigurationsfil og låses, når de er aftalt.</p>
+<div class="phase-label">Din rolle</div><p>Bekræft projektets omfang og <strong>opsætningstilstand</strong>. Du behøver ikke selv køre opsætningen — men du bør vide, at dette trin findes, så senere godkendelser har et ordentligt fundament.</p>
+<table>
+<thead>
+<tr>
+<th>Tilstand</th>
+<th>Brug når</th>
+<th>Hvad det betyder for dig</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>light</strong></td>
+<td>Interne værktøjer, spikes, repos uden kundegodkendelse</td>
+<td>Lettere interview, ingen Frame.io, færre formelle godkendelseskrav</td>
+</tr>
+<tr>
+<td><strong>standard</strong></td>
+<td>Standard kunde- og interessentprojekter</td>
+<td>Fuld governance med enforcement; Frame.io er valgfrit</td>
+</tr>
+<tr>
+<td><strong>full</strong></td>
+<td>Kundeprojekter med Frame.io og CI-enforcement</td>
+<td>Strammest godkendelsesforløb — eksterne gennemgangsværktøjer og automatiserede kvalitetsgates aktiveret</td>
+</tr>
+</tbody></table>
+<div class="phase-label">Hvad skal være sandt for at gå videre</div><ul>
+<li>Leveringsstrukturen er initialiseret.</li>
+<li>Projektkonfigurationen er gyldig og, når den er klar, låst, så reglerne ikke kan ændres i det skjulte.</li>
+<li>Cursor governance-plugin er installeret, så AI-assistenter følger samme proces.</li>
+</ul>
+<div class="phase-label">Typiske blokeringer</div><ul>
+<li>Manglende eller placeholder-konfiguration.</li>
+<li>Adapter ikke låst, mens teamet forsøger at godkende senere faser (krævet i <code>standard</code>- og <code>full</code>-tilstand).</li>
+</ul>
+</div><div class="phase-card"><h3>Trin 1 — Research og standarder</h3>
+<div class="phase-label">Hvad sker der?</div><p>Før design eller bygning identificerer teamet <strong>autoritative kilder</strong>: officiel framework-dokumentation, tilgængelighedsstandarder og kvalitetsregler, der styrer alle senere beslutninger. Disse registreres i et standardsnapshot, der bliver referencen for journeys, features og implementering.</p>
+<div class="phase-label">Din rolle</div><p>Validér, at standarderne matcher dine forventninger (for eksempel tilgængelighedsniveau, understøttede platforme, integrationsgrænser). Her bliver &quot;vi følger officiel best practice&quot; et dokumenteret faktum — ikke en antagelse.</p>
+<div class="phase-label">Hvad skal være sandt for at gå videre</div><ul>
+<li>Et research- og standardsnapshot er registreret og godkendt for denne fase.</li>
+</ul>
+<div class="phase-label">Typiske blokeringer</div><ul>
+<li>Standardsnapshot mangler eller er ikke godkendt.</li>
+<li>Interviewspørgsmål er stadig ubesvarede (se regler nedenfor).</li>
+</ul>
+</div><div class="phase-card"><h3>Trin 2 — Discovery: nuværende tilstand</h3>
+<div class="phase-label">Hvad sker der?</div><p>Teamet dokumenterer <strong>hvad der findes i dag</strong>: nuværende workflows, systemer, pain points og begrænsninger. Gamle noter og screenshots klassificeres — stadig gyldige, forældede eller kun baggrund — i stedet for at blive antaget som sandhed.</p>
+<div class="phase-label">Din rolle</div><p>Gennemgå fortællingen om nuværende tilstand for nøjagtighed. Ret alt, der ikke matcher, hvordan forretningen faktisk fungerer i dag. Discovery er kun nyttig, hvis den er ærlig.</p>
+<div class="phase-label">Hvad skal være sandt for at gå videre</div><ul>
+<li>Bevis for nuværende tilstand er registreret (for eksempel strukturerede noter plus understøttende captures af det live eller gamle system).</li>
+</ul>
+<div class="phase-label">Typiske blokeringer</div><ul>
+<li><strong>Legacy intake ufuldstændig</strong> — på migrerede eller eksisterende projekter skal gammel dokumentation formelt klassificeres, før den kan betros (se regler nedenfor).</li>
+<li>Interview ufuldstændigt — discovery kan ikke fortsætte, mens centrale forretningsspørgsmål stadig er åbne.</li>
+<li>Dokumentation af nuværende tilstand modsiger godkendte interview-svar.</li>
+</ul>
+</div><div class="phase-card"><h3>Trin 3 — Fremtidig tilstand: journeys og features</h3>
+<div class="phase-label">Hvad sker der?</div><p>Dette er kerne-designtrinnet. Teamet definerer:</p>
+<ul>
+<li><strong>Journeys</strong> — komplette forretningsforløb (for eksempel &quot;kundehenvendelse til gennemført besøg&quot;).</li>
+<li><strong>Features</strong> — konkrete bygbare kapabiliteter, der understøtter disse forløb.</li>
+<li><strong>Documentation-first mapping</strong> — hvert trin i hver journey skal kædes til mindst én feature, og hver feature skal citere autoritative standarder.</li>
+</ul>
+<p>Dokumenter er opdelt for din bekvemmelighed:</p>
+<ul>
+<li><strong>Review-mappe</strong> — resuméer i klart sprog og interessentpakker, du bør læse og godkende.</li>
+<li><strong>Internal-mappe</strong> — detaljerede maskinspecifikationer og officielle dokumentationsreferencer til leveranceteamet og AI.</li>
+</ul>
+<p>Et master review-indeks lister alle filer, der kræver din opmærksomhed.</p>
+<div class="phase-label">Din rolle</div><p>Læs journey-resuméer og feature-resuméer. Bekræft, at de beskriver, hvad du vil have produktet til at gøre. Udfordr alt, der er vagt, mangler eller ikke stemmer overens med, hvordan din forretning fungerer. Godkend denne fase, når den fremtidige tilstand matcher din intention.</p>
+<div class="phase-label">Hvad skal være sandt for at gå videre</div><ul>
+<li>Specifikation af fremtidig tilstand er godkendt.</li>
+<li>Hver journey har en registreret skriftlig specifikation.</li>
+<li>Hver feature har en fuld spec og registrerede officielle dokumentationsreferencer.</li>
+<li>Hvert journey-trin refererer til features, der er fuldt dokumenteret.</li>
+</ul>
+<div class="phase-label">Typiske blokeringer</div><ul>
+<li>Journey-trin uden tilknyttede features.</li>
+<li>Features dokumenteret, men aldrig refereret af noget journey-trin.</li>
+<li>Manglende citater til godkendte standarder.</li>
+<li>Review-indeks lister ikke reelle review-stier.</li>
+</ul>
+</div><div class="phase-card"><h3>Trin 4 — Prototypeplanlægning</h3>
+<div class="phase-label">Hvad sker der?</div><p>Teamet beslutter <strong>hvad prototypen skal bevise</strong>, før fuld bygning: hvilke journeys der skal forhåndsvises, hvilke skærme der betyder noget, og hvad &quot;god nok til gennemgang&quot; betyder. Det holder prototypearbejdet fokuseret og billigere end at bygge hele produktet.</p>
+<div class="phase-label">Din rolle</div><p>Aftal prototypeomfanget. Beslut, hvilke forløb der er kritiske at se og godkende visuelt, før I forpligter jer til fuld implementering.</p>
+<div class="phase-label">Hvad skal være sandt for at gå videre</div><ul>
+<li>Prototypeplandokument godkendt for denne fase.</li>
+</ul>
+<div class="phase-label">Typiske blokeringer</div><ul>
+<li>Plan mangler eller er ikke godkendt.</li>
+<li>Prototypeomfang uklart — forsøg på at forhåndsvise alt på én gang.</li>
+</ul>
+</div><div class="phase-card"><h3>Trin 5 — Prototypebygning</h3>
+<div class="phase-label">Hvad sker der?</div><p>Leveranceteamet bygger en <strong>fungerende forhåndsvisning</strong> af de aftalte forløb — ikke det endelige produkt, men noget du kan klikke igennem og reagere på. Visuelle flowdiagrammer opdateres, så de matcher.</p>
+<div class="phase-label">Din rolle</div><p>Forstå, at dette er et gennemgangsværktøj, ikke produktionsklar software. Du gennemgår det formelt i de næste trin.</p>
+<div class="phase-label">Hvad skal være sandt for at gå videre</div><ul>
+<li>Bevis for prototypebygning registreret (screenshots, optagelser eller strukturerede browser-captures).</li>
+<li>Visuelle journey-flows registreret for journeys i scope.</li>
+</ul>
+<div class="phase-label">Typiske blokeringer</div><ul>
+<li>Placeholder- eller tomme capture-filer.</li>
+<li>Visuelle flows mangler for journeys i scope.</li>
+</ul>
+</div><div class="phase-card"><h3>Trin 6 — Prototype: visuel og UX-gennemgang</h3>
+<div class="phase-label">Hvad sker der?</div><p>Prototypen gennemgås for <strong>hvordan den ser ud og opfører sig</strong> på desktop og mobil, plus tilgængelighed mod aftalte standarder. Dette er et kundevendt checkpoint: produktet skal se og føles rigtigt ud, før du godkender retningen.</p>
+<div class="phase-label">Din rolle</div><p>Gennemgå screenshots og walkthroughs. Notér alt, der er forkert med layout, formuleringer, flow eller mobiloplevelse. Tilgængelighedsfund bør være synlige og handlingsbare. Dette er din sidste store &quot;look and feel&quot;-gate før formel prototypegodkendelse.</p>
+<div class="phase-label">Hvad skal være sandt for at gå videre</div><ul>
+<li>Bevis for visuel desktop-gennemgang.</li>
+<li>Bevis for visuel mobil-gennemgang.</li>
+<li>Bevis for tilgængelighedsgennemgang.</li>
+<li>Når Frame.io er aktiveret, skal gennemgangskommentarer afstemmes, og alle tråde skal lukkes, før denne fase kan gå videre.</li>
+</ul>
+<div class="phase-label">Når gennemgangen finder problemer</div><p>Hvis visuel eller tilgængelighedsgennemgang afslører problemer, går fasen i status <strong>ændringer krævet</strong>. Teamet retter problemerne, registrerer opdateret bevis, og du gennemgår igen, før formel godkendelse kan fortsætte. Denne rework-løkke forhindrer godkendelse af kendte fejl.</p>
+<div class="phase-label">Typiske blokeringer</div><ul>
+<li>Manglende mobil-screenshots.</li>
+<li>Duplikerede eller placeholder-billeder.</li>
+<li>Tilgængelighedsrapport mangler eller er ikke knyttet til denne fase.</li>
+<li>Åbne Frame.io-gennemgangstråde ikke afstemt (når Frame.io er aktiveret).</li>
+</ul>
+</div><div class="phase-card"><h3>Trin 7 — Prototypegodkendelse</h3>
+<div class="phase-label">Hvad sker der?</div><p>Du giver <strong>formel godkendelse</strong> af prototyperetningen. Når Frame.io eller lignende gennemgangsværktøjer er aktiveret, indsamles interessentkommentarer, afstemmes tråd for tråd og lukkes, før godkendelsen registreres.</p>
+<div class="phase-label">Din rolle</div><p>Dette er en eksplicit forretningsbeslutning: &quot;Ja, byg det rigtige produkt langs disse linjer.&quot; Godkendelsen registreres med hvem der godkendte, hvornår og et fingeraftryk af de godkendte materialer — ikke bare et mundtligt OK.</p>
+<div class="phase-label">Hvad skal være sandt for at gå videre</div><ul>
+<li>Bevis for kunde- eller produktejer-gennemgang registreret.</li>
+<li>Ekstern feedback afstemt, når gennemgangsværktøjer er i brug.</li>
+<li>Formel godkendelse registreret for denne fase.</li>
+</ul>
+<div class="phase-label">Typiske blokeringer</div><ul>
+<li>Åbne gennemgangstråde ikke afstemt.</li>
+<li>Interessentgodkendelse ikke dokumenteret.</li>
+<li>Godkendte filer ændret efter godkendelse uden ny godkendelsescyklus.</li>
+</ul>
+</div><div class="phase-card"><h3>Trin 8 — Implementeringsplanlægning</h3>
+<div class="phase-label">Hvad sker der?</div><p>Teamet producerer en <strong>byggeplan</strong>, der knytter hvert stykke arbejde til journeys, features, acceptkriterier og officielle dokumentationsreferencer. Du ser, hvad der skal bygges, hvordan det kortlægger til det, du godkendte, og hvordan færdiggørelse testes.</p>
+<div class="phase-label">Din rolle</div><p>Bekræft, at planen dækker det, du godkendte i prototypen. Sørg for, at intet vigtigt er droppet eller tilføjet uden diskussion.</p>
+<div class="phase-label">Hvad skal være sandt for at gå videre</div><ul>
+<li>Implementeringsplandokument godkendt.</li>
+<li>Trace-rækker kæder features til acceptkriterier og autoritative referencer (documentation-first-regel).</li>
+</ul>
+<div class="phase-label">Typiske blokeringer</div><ul>
+<li>Plan godkendt, mens prototypegodkendelse stadig er ufuldstændig.</li>
+<li>Implementeringsspor mangler officielle dokumentationsreferencer.</li>
+</ul>
+</div><div class="phase-card"><h3>Trin 9 — Implementering</h3>
+<div class="phase-label">Hvad sker der?</div><p>Leveranceteamet <strong>bygger det godkendte produkt</strong>. Arbejdet spores mod planen; automatiserede tests og CI-kontroller giver objektivt bevis for, at koden opfører sig som forventet.</p>
+<div class="phase-label">Din rolle</div><p>Vær tilgængelig til afklaring af krav, men modstå scope-ændringer uden en invalidationsproces (se regler nedenfor). Forvent bevis for, at tests består, og automatiserede kontroller lykkes.</p>
+<div class="phase-label">Hvad skal være sandt for at gå videre</div><ul>
+<li>Bevis for testresultater registreret.</li>
+<li>Bevis for GitHub- eller CI-kontrol registreret.</li>
+</ul>
+<div class="phase-label">Typiske blokeringer</div><ul>
+<li>Fejlende tests præsenteret som færdigt arbejde.</li>
+<li>Arbejde kan ikke spores tilbage til godkendte features og journeys.</li>
+</ul>
+</div><div class="phase-card"><h3>Trin 10 — Refaktorering og kvalitetsgennemgang</h3>
+<div class="phase-label">Hvad sker der?</div><p>Efter den første bygning <strong>gennemgår og rydder teamet op</strong> i teknisk kvalitet: struktur, vedligeholdelse og konsistens. Det beskytter de langsigtede ejerskabsomkostninger, selv når features &quot;virker&quot; på overfladen.</p>
+<div class="phase-label">Din rolle</div><p>Du gennemgår typisk ikke kode direkte. Du bør forvente, at denne gate er gennemført før produktionsvisuel gennemgang — den forhindrer overdragelse af skrøbeligt arbejde.</p>
+<div class="phase-label">Hvad skal være sandt for at gå videre</div><ul>
+<li>Testbevis opdateret for denne fase.</li>
+<li>CI- eller kvalitetskontrolbevis opdateret.</li>
+</ul>
+<div class="phase-label">Typiske blokeringer</div><ul>
+<li>Oprydning springes over på grund af stramme deadlines.</li>
+<li>Kvalitetskontroller fejler.</li>
+</ul>
+</div><div class="phase-card"><h3>Trin 11 — Produktion: visuel og UX-gennemgang</h3>
+<div class="phase-label">Hvad sker der?</div><p>Det <strong>live eller staging-produkt</strong> gennemgås på samme måde som prototypen: desktop, mobil og tilgængelighed. Det bekræfter, at det kunderne faktisk ser, matcher det, der blev aftalt.</p>
+<div class="phase-label">Din rolle</div><p>Samme som prototypevisuel gennemgang, men på det rigtige produkt. Behandl dette som det endelige UX-checkpoint før overdragelse.</p>
+<div class="phase-label">Hvad skal være sandt for at gå videre</div><ul>
+<li>Bevis for produktions-desktop-gennemgang.</li>
+<li>Bevis for produktionsmobil-gennemgang.</li>
+<li>Bevis for produktionstilgængelighedsgennemgang.</li>
+<li>Når Frame.io er aktiveret, skal gennemgangskommentarer afstemmes, og alle tråde skal lukkes, før denne fase kan gå videre.</li>
+</ul>
+<div class="phase-label">Når gennemgangen finder problemer</div><p>Samme som prototypevisuel gennemgang: hvis der findes problemer, går fasen i status <strong>ændringer krævet</strong>. Teamet retter problemerne, registrerer opdateret bevis, og du gennemgår igen, før fasen kan godkendes.</p>
+<div class="phase-label">Typiske blokeringer</div><ul>
+<li>Staging-miljø er ikke repræsentativt for produktion.</li>
+<li>Mobil- eller tilgængelighedsbevis mangler.</li>
+<li>Åbne Frame.io-gennemgangstråde ikke afstemt (når Frame.io er aktiveret).</li>
+</ul>
+</div><div class="phase-card"><h3>Trin 12 — Kundeoverdragelse</h3>
+<div class="phase-label">Hvad sker der?</div><p>Projektet <strong>pakkes til ejerskab</strong>: endelig status, beslutninger, kendte issues, teknisk gæld, bevismanifester, journey-PDF&#39;er og walkthrough-materialer. Overdragelse er ikke &quot;koden er færdig&quot; — det er &quot;her er alt, hvad du behøver for at eje og drive dette.&quot;</p>
+<div class="phase-label">Din rolle</div><p>Gennemgå overdragelsespakken. Bekræft, at du forstår, hvad der blev leveret, hvad der blev udskudt, og hvilket bevis der understøtter godkendelsen. Giv endelig overdragelsesgodkendelse, når du er tilfreds.</p>
+<div class="phase-label">Hvad skal være sandt for at gå videre</div><ul>
+<li>Kundeoverdragelsespakke godkendt.</li>
+<li>Bevis for overdragelsesgodkendelse registreret.</li>
+<li>Journey-kunde-PDF&#39;er og walkthrough-videoer på plads for alle journeys i scope.</li>
+<li>Når Frame.io er aktiveret, skal gennemgangskommentarer afstemmes, og alle tråde skal lukkes, før denne fase kan gå videre.</li>
+</ul>
+<div class="phase-label">Typiske blokeringer</div><ul>
+<li>Manglende walkthrough- eller PDF-artefakter.</li>
+<li>Åbne issues ikke dokumenteret.</li>
+<li>Overdragelsesgodkendelse uden understøttende bevis.</li>
+<li>Åbne Frame.io-gennemgangstråde ikke afstemt (når Frame.io er aktiveret).</li>
+</ul>
+</div><hr>
+<h2>Regler der gælder på tværs</h2>
+<p>Disse regler er ikke separate faser — de beskytter hvert trin ovenfor.</p>
+<h3>Interviewgate</h3>
+<p>Før discovery, fremtidig-tilstand-design eller implementering kan behandles som endeligt, skal projektet besvare strukturerede spørgsmål om brugere, workflows, data, tilladelser, validering, edge cases, integrationer, godkendelser, kundebegrænsninger og recovery. Ubesvarede, ukendte eller bestridte svar <strong>blokerer fremskridt</strong>. For dig betyder det flere spørgsmål tidligt — og langt mindre omkostningsfuldt rework senere.</p>
+<h3>Legacy intake-gate</h3>
+<p>På migrerede eller eksisterende projekter kører teamet <strong>legacy intake</strong>, før discovery kan behandles som endeligt. Gammel dokumentation, screenshots og noter klassificeres som stadig gyldige, forældede eller kun baggrund — de er bevis, ikke sandhed, indtil de er formelt klassificeret. Denne gate er aktiveret som standard i <code>standard</code>- og <code>full</code>-opsætningstilstande. For dig betyder det, at teamet ikke i det skjulte behandler gamle materialer som aktuelle krav.</p>
+<h3>Documentation-first</h3>
+<p>Intet journey-, feature- eller implementeringsarbejde betragtes som færdigt uden autoritativ dokumentation:</p>
+<ul>
+<li>Hver journey og feature citerer godkendte standarder fra research-fasen.</li>
+<li>Hvert journey-trin kortlægger til mindst én dokumenteret feature.</li>
+<li>Hvert implementeringselement kædes tilbage til journeys, features, acceptkriterier og officielle referencer.</li>
+</ul>
+<p>Hvis dokumentation og kode er uenige, vinder dokumentationen, indtil du eksplicit ændrer kravene.</p>
+<p>Hver feature har sin egen markdown-spec (<code>feature-spec.md</code> til teamet, <code>feature-summary.md</code> til dig). Filen <code>future-state-spec.yaml</code> er et maskinlæsbart indeks, der kæder journey-trin til feature-ID&#39;er til automatiseret validering — den erstatter ikke de per-feature-dokumenter, du læser til godkendelse.</p>
+<h3>Review vs. interne dokumenter</h3>
+<p>Du bør fokusere på <strong>review</strong>-materialer: journey-kundenarrativer, feature-resuméer, PDF&#39;er og review-indekset. <strong>Interne</strong> (maskin-)materialer er detaljerede specs til leveranceteamet og AI — nøjagtige, men ikke ment til linje-for-linje-læsning af ejeren, medmindre du vælger det.</p>
+<p><strong>Hvor filer ligger:</strong> Nye projekter bruger som standard en <strong>split layout</strong>. Interessentmaterialer ligger under <code>docs/delivery/review/</code>; maskinspecs og governance-tilstand ligger under <code>docs/delivery/machine/</code>. Review vs. intern-konceptet er uændret — kun mapperødderne er anderledes.</p>
+<table>
+<thead>
+<tr>
+<th>Hvad du gennemgår</th>
+<th>Split layout-sti (nuværende standard)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Journey-kundenarrativer og PDF&#39;er</td>
+<td><code>docs/delivery/review/journeys/{id}/</code></td>
+</tr>
+<tr>
+<td>Feature-resuméer</td>
+<td><code>docs/delivery/review/features/{id}/</code></td>
+</tr>
+<tr>
+<td>Review-indeks</td>
+<td><code>docs/delivery/review/REVIEW-INDEX.md</code></td>
+</tr>
+<tr>
+<td>Overdragelsespakke</td>
+<td><code>docs/delivery/review/handoff/</code></td>
+</tr>
+</tbody></table>
+<p>Ældre projekter kan bruge en <strong>legacy layout</strong> med <code>review/</code>- og <code>internal/</code>-undermapper inde i hver journey- eller feature-mappe (for eksempel <code>docs/delivery/journeys/{id}/review/</code>). Spørg dit leveranceteam, hvilken layout dit projekt bruger.</p>
+<p>Når <strong>Frame.io</strong> er aktiveret, kræver kundevendte faser (prototypevisuel gennemgang, prototypegodkendelse, produktionsvisuel gennemgang og overdragelse), at eksterne gennemgangskommentarer afstemmes og lukkes, før fasen kan gå videre.</p>
+<h3>Journeys og features</h3>
+<ul>
+<li>En <strong>journey</strong> er en end-to-end-forretningsfortælling.</li>
+<li>En <strong>feature</strong> er en bygbar enhed, der understøtter ét eller flere journey-trin.</li>
+</ul>
+<p>Hver journey bør på sigt inkludere en skriftlig spec, et visuelt flowdiagram, en kundevendt PDF og en walkthrough-video eller -script — så du kan godkende forløb ud fra et forretningsperspektiv, ikke kun et teknisk.</p>
+<h3>Bevis (evidence)</h3>
+<p>Bevis er dokumentation for, at arbejde er udført og kontrolleret: screenshots, testresultater, godkendelsesfiler, tilgængelighedsrapporter, ekstern feedback. Hvert element registreres med type, fase, tidsstempel og et fil-fingeraftryk. Hvis nogen ændrer en fil efter godkendelse, kan systemet opdage mismatch.</p>
+<h3>Godkendelser</h3>
+<p>Godkendelser er formelle registreringer: hvem besluttede, hvornår og præcis hvad der blev godkendt. Uformel aftale i e-mail eller chat er ikke tilstrækkelig for gatede faser. Kundevendte faser har strengere godkendelseskrav.</p>
+<h3>Invalidationer</h3>
+<p>Når krav ændrer sig, markeres gamle journeys, features eller godkendelser <strong>eksplicit som ugyldige</strong> i stedet for at blive overskrevet i det skjulte. Teamet skal derefter producere nyt bevis og nye godkendelser. For dig skaber det et klart revisionsspor for scope-ændringer i stedet for skjult afvigelse.</p>
+<h3>Faseundtagelser</h3>
+<p>En fase kan formelt markeres som <strong>ikke relevant</strong>, når den genuint ikke gælder for dit projekt (for eksempel at springe prototypearbejde over på et ren dokumentationsengagement). Det kræver et dokumenteret undtagelsesartefakt og din formelle produktejer-godkendelse — det er ikke et uformelt skip. Nedstrømsfaser kan ikke gå videre, før undtagelsen er korrekt registreret.</p>
+<hr>
+<h2>Hvad du bør forvente</h2>
+<p>At bruge Delivery OS vil føles mere struktureret end en uformel bygning:</p>
+<ul>
+<li>Flere spørgsmål i starten.</li>
+<li>Flere skriftlige beslutninger og synlige checkpoints.</li>
+<li>Flere formelle godkendelser ved prototype og overdragelse.</li>
+<li>Mere dokumentation knyttet til milepæle.</li>
+</ul>
+<p>Til gengæld får du mindre tvetydighed, mindre overraskende rework, klarere ansvar og en overdragelsespakke, du faktisk kan bruge, når udviklingen slutter.</p>
+<hr>
+<h2>Kort ordliste</h2>
+<div class="glossary"><p><strong>Journey</strong> — Et komplet forretningsforløb fra trigger til udfald (for eksempel lead-henvendelse til gennemført besøg).</p>
+<p><strong>Feature</strong> — En specifik kapabilitet, der understøtter ét eller flere journey-trin (for eksempel automatiseret henvendelsesindtag).</p>
+<p><strong>Bevis (evidence)</strong> — Registreret dokumentation for, at arbejde er udført eller gennemgået (screenshot, testresultat, godkendelsesfil osv.).</p>
+<p><strong>Godkendelse</strong> — En formel registreret signoff, der knytter en beslutning til en person, et tidsstempel og et godkendt artefakt.</p>
+<p><strong>Validering</strong> — En automatiseret kontrol, der sikrer, at krævede regler, bevis og godkendelser er opfyldt, før projektet går videre.</p>
+<p><strong>Adapter lock</strong> — Projektets leveringsregler (stack, kvalitetsniveau, gennemgangsværktøjer) er fastlåst i konfigurationen, så de ikke kan ændres midt i projektet uden eksplicit ændring.</p>
+<p><strong>Invalidation</strong> — En kontrolleret markering af, at tidligere arbejde er forældet efter en kravændring; udløser ny godkendelse.</p>
+<p><strong>Ikke relevant (not applicable)</strong> — En formel fasefritagelse registreret med et dokumenteret undtagelsesartefakt og produktejer-godkendelse, når en livscyklusfase genuint ikke gælder for projektet.</p>
+<p><strong>Ændringer krævet (changes required)</strong> — En fasestatus, der angiver, at visuel eller UX-gennemgang fandt problemer, der skal rettes og gennemgås igen, før godkendelse kan fortsætte.</p>
+<p><strong>Review-indeks</strong> — Ét indgangspunkt, der lister alle dokumenter, der kræver menneskelig gennemgang og godkendelse.</p>
+</div><hr>
+<h2>Den korteste mentale model</h2>
+<div class="lead"><p><strong>Cursor hjælper med at bygge software. Delivery OS sikrer, at den rigtige software bygges — i den rigtige rækkefølge, med bevis og med din godkendelse på de tidspunkter, der betyder noget.</strong></p>
+</div><p>Har du spørgsmål til et specifikt projekts status, så spørg dit leveranceteam om den aktuelle fase, åbne blokeringer og review-indekset. Til teknisk opsætning bruger de Day 1-tjeklisten i toolkit&#39;et; denne guide er forretningskortet over, hvor den proces fører hen.</p>
+<div class="footer-note"><p>Delivery OS v2 — Forretningsguide for ejere</p>
+</div>
+
+
+</body>
+</html>

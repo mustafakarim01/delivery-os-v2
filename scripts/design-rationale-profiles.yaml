@@ -1,0 +1,139 @@
+byenshvidevareservice:
+  project_label: Byens Hvidevare Service
+  source_type: extracted
+  brand_primary: "#155dfc"
+  brand_secondary: "#f9fafb"
+  font_stack: Instrument Sans
+  summary_da: Byens Hvidevare Service bruger blå primær handling (#155dfc), lys grå baggrund (#f9fafb) og Instrument Sans — udledt fra eksisterende app og prototype.
+  visual_statement_da: Primære handlinger bruger brand.primary (#155dfc); baggrund bruger brand.surface (#f9fafb).
+  ai_context: Ordrestyring handoffs and Danish status copy
+  default_standard_id: std-wcag-22-aa
+  roles:
+    - role_id: office_staff
+      label_da: Kontorpersonale
+      label_en: Office staff
+      goals: [Håndtere leads, planlægning og status uden at miste Ordrestyring-kontekst]
+      constraints: [Dansk UI-tekst, Tydelige fejl- og genopretningstilstande]
+    - role_id: technician
+      label_da: Tekniker
+      label_en: Technician
+      goals: [Udføre feltbesøg og dokumentation på mobil]
+      constraints: [Store touch targets, Minimal kontor-navigation under besøg]
+    - role_id: billing_admin
+      label_da: Faktureringsansvarlig
+      label_en: Billing admin
+      goals: [Klargøre fakturering og materialer med sporbarhed]
+      constraints: [Godkendelsesflow før udsendelse]
+    - role_id: customer
+      label_da: Kunde
+      label_en: Customer
+      goals: [Forstå status på henvendelse og besøg]
+      constraints: [SMS/e-mail touchpoints på dansk]
+
+gasmanden:
+  project_label: Gasmanden
+  source_type: interview_generated
+  brand_primary: "#0B3D2E"
+  brand_secondary: "#F4A118"
+  font_stack: Inter
+  summary_da: Gasmanden bruger grøn primær (#0B3D2E), orange accent (#F4A118) og Inter — dansk UI med WCAG 2.2 AA kontrast i staff- og kundeportal.
+  visual_statement_da: Primær CTA bruger brand.primary (#0B3D2E); accent og statusmarkører bruger brand.secondary (#F4A118).
+  ai_context: Danish copy, team-scoped RBAC, and audit-friendly override affordances
+  default_standard_id: std-wcag-22-aa
+  roles:
+    - role_id: office_staff
+      label_da: Kontor/dispatch
+      label_en: Office dispatch
+      goals: [Planlægge og dispatche feltarbejde på tværs af teams]
+      constraints: [Team-afgrænset dataadgang, Tydelige fejltilstande]
+    - role_id: technician
+      label_da: Tekniker
+      label_en: Technician
+      goals: [Udføre tildelte arbejdsordrer på mobil]
+      constraints: [Ser kun egne/team jobs, Store touch targets]
+    - role_id: customer
+      label_da: Kunde
+      label_en: Customer
+      goals: [Se besøg, tilbud og fakturaer i kundeportalen]
+      constraints: [Kun egne data via kunde-login]
+    - role_id: manager
+      label_da: Leder
+      label_en: Manager
+      goals: [Godkende garanti og undtagelser med sporbarhed]
+      constraints: [Elevated actions logges i audit trail]
+
+brammersfestmad:
+  project_label: Brammers Festmad
+  source_type: extracted
+  brand_primary: "#1b1b18"
+  brand_secondary: "#faf8f5"
+  font_stack: system-ui
+  summary_da: Brammers Festmad bruger varm off-white baggrund (#f8f6f3), mørk tekst (#1b1b18) og catering-paneler (#faf8f5) — udledt fra app CSS og prototype.
+  visual_statement_da: Catering-paneler og ordreoversigt bruger brand.surface (#faf8f5); primær tekst og CTA bruger brand.primary (#1b1b18).
+  ai_context: Danish catering operations copy, margin review beside order total, allergen capture
+  default_standard_id: STD-ACCESSIBILITY
+  roles:
+    - role_id: customer
+      label_da: Kunde
+      label_en: Customer
+      goals: [Indsende catering-forespørgsel og modtage bekræftelse]
+      constraints: [Gæstewizard uden login, Dansk fejltekst]
+    - role_id: office_staff
+      label_da: Kontorpersonale
+      label_en: Office staff
+      goals: [Matche kunde, oprette produktionsordre og bekræfte med margin/allergener]
+      constraints: [Margin under threshold kræver godkendelse, Dansk stakeholder-copy]
+
+forenica:
+  project_label: Forenica
+  source_type: extracted
+  brand_primary: "hsl(197 68% 32%)"
+  brand_secondary: "#ffffff"
+  font_stack: Instrument Sans
+  summary_da: Forenica bruger blå-grøn primær (hsl 197 68% 32%)), hvid baggrund og Instrument Sans — udledt fra tenant app CSS.
+  visual_statement_da: Primær navigation og CTA følger brand.primary; tenant-white labels på mørk primær.
+  ai_context: Multi-tenant landlord/tenant hosts, Danish member flows, Stripe/manual billing paths
+  default_standard_id: STD-LARAVEL-001
+  roles:
+    - role_id: tenant_admin
+      label_da: Tenant-administrator
+      label_en: Tenant admin
+      goals: [Konfigurere workspace, medlemmer og betaling]
+      constraints: [Kun egen tenant data, Dansk admin-copy]
+    - role_id: member
+      label_da: Medlem
+      label_en: Member
+      goals: [Tilmelde sig, betale og udfylde profil]
+      constraints: [Offentlig /become-member uden login først]
+    - role_id: platform_owner
+      label_da: Platformsejer
+      label_en: Platform owner
+      goals: [Onboarde foreninger på landlord host]
+      constraints: [Super-admin adskilt fra tenant workspace]
+
+a-brain:
+  project_label: a-brain
+  source_type: extracted
+  brand_primary: "hsl(260 18% 8%)"
+  brand_secondary: "#fafafa"
+  font_stack: Instrument Sans
+  summary_da: a-brain bruger mørk primær (hsl 260 18% 8%), lys baggrund og Instrument Sans — udledt fra app CSS og shadcn-tema.
+  visual_statement_da: Primær knapper og sidebar bruger brand.primary; chat/workspace flader bruger neutral baggrund.
+  ai_context: Invite-only Fortify registration, multi-team switching, SSE chat streaming UX
+  default_standard_id: std-wcag-22-aa
+  roles:
+    - role_id: team_owner
+      label_da: Team-ejer
+      label_en: Team owner
+      goals: [Invitere medlemmer, konfigurere AI-udbydere og branding]
+      constraints: [Team-scoped data, Invite-only signup]
+    - role_id: team_member
+      label_da: Team-medlem
+      label_en: Team member
+      goals: [Chatte med company skill og bruge dashboard widgets]
+      constraints: [Rolle-baseret adgang til integrationer]
+    - role_id: guest_invitee
+      label_da: Inviteret gæst
+      label_en: Guest invitee
+      goals: [Oprette konto via invitation og lande i personligt team]
+      constraints: [Ingen åben offentlig signup]

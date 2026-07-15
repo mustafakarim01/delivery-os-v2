@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-refactor-technical-debt-review.schema.json",
+  "title": "Delivery Refactor and Technical Debt Review",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "phase_id",
+    "reviewed_at",
+    "touched_surfaces",
+    "technical_debt_items",
+    "quality_checks",
+    "approval_recommendation"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_role": { "type": "string", "enum": ["refactor_quality_review", "technical_debt_review"] },
+    "phase_id": { "type": "string", "const": "11_refactor_and_code_quality_review" },
+    "reviewed_at": { "type": "string", "format": "date-time" },
+    "touched_surfaces": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "refactors_completed": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["refactor_id", "description", "files"],
+        "additionalProperties": false,
+        "properties": {
+          "refactor_id": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "files": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "test_refs": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "technical_debt_items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "debt_id",
+          "severity",
+          "description",
+          "impact",
+          "owner",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "debt_id": { "type": "string", "minLength": 1 },
+          "severity": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+          "description": { "type": "string", "minLength": 1 },
+          "impact": { "type": "string", "minLength": 1 },
+          "owner": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "enum": ["accepted", "scheduled", "in_progress", "resolved"] },
+          "linked_issue_id": { "type": "string" },
+          "target_release": { "type": "string" }
+        }
+      }
+    },
+    "quality_checks": {
+      "type": "object",
+      "required": ["tests_passed", "lint_passed", "security_regressions"],
+      "additionalProperties": false,
+      "properties": {
+        "tests_passed": { "type": "boolean" },
+        "lint_passed": { "type": "boolean" },
+        "security_regressions": { "type": "boolean" },
+        "notes": { "type": "string" }
+      }
+    },
+    "approval_recommendation": { "type": "string", "enum": ["approve", "changes_required"] }
+  }
+}

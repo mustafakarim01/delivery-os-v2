@@ -1,0 +1,44 @@
+version: 2
+
+delivery_os:
+  version: "2.9.0"
+  source: "local"
+
+project:
+  name: "replace-me"
+  current_phase: "00_project_setup"
+  adapter_locked: false
+
+phases:
+  00_project_setup: { status: in_progress }
+  01_discovery_current_state: { status: blocked }
+  02_research_and_standards: { status: blocked }
+  03_future_state_journeys_features: { status: blocked }
+  04_workplace_journey_validation: { status: blocked }
+  05_prototype_planning: { status: blocked }
+  06_prototype_build: { status: blocked }
+  07_prototype_visual_ux_review: { status: blocked }
+  08_prototype_approval: { status: blocked }
+  09_implementation_planning: { status: blocked }
+  10_implementation: { status: blocked }
+  11_refactor_and_code_quality_review: { status: blocked }
+  12_production_visual_ux_review: { status: blocked }
+  13_client_handoff: { status: blocked }
+
+journeys: {}
+features: {}
+
+interview:
+  status: not_started
+  domains: []
+  questions: []
+
+artifacts: {}
+approvals: []
+evidence: []
+invalidations: []
+reviews: []
+issues: {}
+education: {}
+technical_debt: []
+policy_waivers: []

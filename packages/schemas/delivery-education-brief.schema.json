@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-education-brief.schema.json",
+  "title": "Delivery Education Brief",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "created_at",
+    "audience",
+    "journey_scope",
+    "change_summary",
+    "required_reading",
+    "checkpoints"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_role": { "type": "string", "const": "education_brief" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "phase_id": { "type": "string" },
+    "audience": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "journey_scope": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^Journey-[0-9]{3,}$" }
+    },
+    "feature_scope": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^Feature-[0-9]{3,}$" }
+    },
+    "change_summary": { "type": "string", "minLength": 1 },
+    "architecture_impact": { "type": "string", "minLength": 1 },
+    "workflow_changes": { "type": "string", "minLength": 1 },
+    "required_reading": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["title", "reference", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "reference": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "checkpoints": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["checkpoint_id", "owner", "evidence_ref", "status"],
+        "additionalProperties": false,
+        "properties": {
+          "checkpoint_id": { "type": "string", "minLength": 1 },
+          "owner": { "type": "string", "minLength": 1 },
+          "evidence_ref": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "enum": ["scheduled", "completed"] },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "acknowledgement": {
+      "type": "object",
+      "required": ["required", "obtained"],
+      "additionalProperties": false,
+      "properties": {
+        "required": { "type": "boolean" },
+        "obtained": { "type": "boolean" },
+        "evidence_ids": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^EVD-[0-9]{3,}$" }
+        }
+      }
+    }
+  }
+}

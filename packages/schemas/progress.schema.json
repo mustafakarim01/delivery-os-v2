@@ -1,0 +1,452 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/progress.schema.json",
+  "title": "Delivery OS Progress",
+  "type": "object",
+  "required": [
+    "version",
+    "delivery_os",
+    "project",
+    "phases",
+    "journeys",
+    "features",
+    "interview",
+    "artifacts",
+    "approvals",
+    "evidence",
+    "invalidations",
+    "reviews",
+    "issues"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "integer", "const": 2 },
+    "delivery_os": {
+      "type": "object",
+      "required": ["version", "source"],
+      "properties": {
+        "version": { "type": "string" },
+        "source": { "type": "string" }
+      }
+    },
+    "project": {
+      "type": "object",
+      "required": ["name", "current_phase", "adapter_locked"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "current_phase": { "type": "string" },
+        "adapter_locked": { "type": "boolean" },
+        "adapter_config_hash": { "type": "string", "pattern": "^sha256:" },
+        "last_validated_at": { "type": ["string", "null"] }
+      }
+    },
+    "phases": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["blocked", "in_progress", "approved", "not_applicable", "changes_required"]
+          },
+          "approved_at": { "type": "string" },
+          "approved_by": { "type": "string" },
+          "approval_id": { "type": "string" },
+          "exception_artifact": { "type": "string" },
+          "exception_approval_id": { "type": "string" }
+        }
+      }
+    },
+    "journeys": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/journey_state" }
+    },
+    "features": { "type": "object" },
+    "interview": { "$ref": "#/$defs/interview_state" },
+    "artifacts": { "type": "object" },
+    "approvals": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/approval_record" }
+    },
+    "evidence": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/evidence_record" }
+    },
+    "invalidations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/invalidation_record" }
+    },
+    "reviews": { "type": "array" },
+    "issues": { "type": "object" },
+    "education": { "type": "object" },
+    "technical_debt": { "type": "array" },
+    "policy_waivers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/policy_waiver" }
+    },
+    "app_surfaces": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "records": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/app_surface_record" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "app_surface_record": {
+      "type": "object",
+      "required": ["id", "type", "name", "source_ref", "disposition"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^SURF-[0-9]{3,}$" },
+        "type": {
+          "type": "string",
+          "enum": [
+            "route",
+            "page",
+            "form",
+            "controller_action",
+            "command",
+            "job",
+            "queue",
+            "scheduled_task",
+            "notification",
+            "email",
+            "admin_action",
+            "integration",
+            "background_sync",
+            "generated_doc",
+            "pdf",
+            "video",
+            "media",
+            "frameio_flow"
+          ]
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "source_ref": { "type": "string", "minLength": 1 },
+        "journey_id": { "type": "string" },
+        "feature_id": { "type": "string" },
+        "disposition": {
+          "type": "string",
+          "enum": ["journey", "non_applicable", "boundary_exception"]
+        },
+        "rationale": { "type": "string" },
+        "approved_by": { "type": "string" },
+        "approved_by_role": { "type": "string" },
+        "approval_id": { "type": "string" },
+        "exception_artifact": { "type": "string" }
+      }
+    },
+    "audit_trail_entry": {
+      "type": "object",
+      "required": ["at", "actor", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "at": { "type": "string" },
+        "actor": { "type": "string", "minLength": 1 },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    },
+    "boundary_exception_metadata": {
+      "type": "object",
+      "required": [
+        "exception_type",
+        "exception_kind",
+        "template_path",
+        "rationale",
+        "approved_by",
+        "approved_by_role",
+        "approved_at",
+        "expiry_or_revalidation_condition",
+        "audit_trail"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "exception_type": { "type": "string", "const": "boundary_journey" },
+        "exception_kind": { "type": "string", "enum": ["boundary_only", "out_of_scope"] },
+        "template_path": { "type": "string", "minLength": 1 },
+        "rationale": { "type": "string", "minLength": 1 },
+        "approved_by": { "type": "string", "minLength": 1 },
+        "approved_by_role": { "type": "string", "const": "product_owner" },
+        "approved_at": { "type": "string" },
+        "expiry_or_revalidation_condition": { "type": "string", "minLength": 1 },
+        "waive_required_artifact_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["journey_pdf", "walkthrough_video"]
+          }
+        },
+        "audit_trail": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/audit_trail_entry" }
+        }
+      }
+    },
+    "journey_state": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["blocked", "in_progress", "approved", "not_applicable", "changes_required"]
+        },
+        "approved_at": { "type": "string" },
+        "approved_by": { "type": "string" },
+        "approval_id": { "type": "string" },
+        "exception_metadata": { "$ref": "#/$defs/boundary_exception_metadata" }
+      }
+    },
+    "policy_waiver": {
+      "type": "object",
+      "required": [
+        "id",
+        "policy",
+        "journey_ids",
+        "artifact_types",
+        "reason",
+        "reviewer",
+        "reviewer_role",
+        "approved_at",
+        "expiry_or_revalidation_condition",
+        "audit_trail"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^WVR-[0-9]{3,}$" },
+        "policy": { "type": "string", "enum": ["duplicate_journey_media"] },
+        "journey_ids": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "type": "string", "pattern": "^Journey-[0-9]{3,}$" }
+        },
+        "artifact_types": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": ["journey_pdf", "walkthrough_video"]
+          }
+        },
+        "reason": { "type": "string", "minLength": 1 },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "reviewer_role": { "type": "string", "const": "product_owner" },
+        "approved_at": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "superseded", "expired"] },
+        "expiry_or_revalidation_condition": { "type": "string", "minLength": 1 },
+        "audit_trail": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/audit_trail_entry" }
+        }
+      }
+    },
+    "interview_state": {
+      "type": "object",
+      "required": ["status", "domains", "questions"],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["not_started", "in_progress", "blocked", "complete"]
+        },
+        "domains": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "questions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/interview_question" }
+        },
+        "phase_interview_status": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["not_started", "in_progress", "blocked", "complete", "not_applicable"]
+          }
+        }
+      }
+    },
+    "interview_question": {
+      "type": "object",
+      "required": ["id", "domain", "prompt", "answer_state"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^Q-[0-9]{3,}$" },
+        "domain": { "type": "string" },
+        "phase_id": { "type": "string" },
+        "prompt": { "type": "string", "minLength": 1 },
+        "answer_state": {
+          "type": "string",
+          "enum": ["unanswered", "confirmed", "disputed", "unknown", "not_applicable"]
+        },
+        "answer": { "type": "string" },
+        "confirmed_by": { "type": "string" },
+        "confirmed_at": { "type": "string" },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "journey_id": { "type": "string" },
+            "feature_id": { "type": "string" }
+          }
+        }
+      }
+    },
+    "approval_record": {
+      "type": "object",
+      "required": ["id", "scope", "decision", "actor", "actor_role", "approved_at", "artifacts"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^APR-[0-9]{3,}$" },
+        "scope": {
+          "type": "object",
+          "required": ["type", "ref"],
+          "properties": {
+            "type": { "type": "string" },
+            "ref": { "type": "string" }
+          }
+        },
+        "decision": {
+          "type": "string",
+          "enum": ["approved", "changes_required", "rejected"]
+        },
+        "actor": { "type": "string", "minLength": 1 },
+        "actor_role": { "type": "string" },
+        "approval_source": { "type": "string" },
+        "git_identity": {
+          "type": "object",
+          "properties": {
+            "name": { "type": ["string", "null"] },
+            "email": { "type": ["string", "null"] }
+          }
+        },
+        "stakeholder_prompt": {
+          "type": "object",
+          "properties": {
+            "required": { "type": "boolean" },
+            "requested": { "type": "boolean" },
+            "obtained": { "type": "boolean" },
+            "notes": { "type": "string" }
+          }
+        },
+        "approved_at": { "type": "string" },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "hash"],
+            "properties": {
+              "path": { "type": "string" },
+              "hash": { "type": "string", "pattern": "^sha256:" }
+            }
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "evidence_record": {
+      "type": "object",
+      "required": ["id", "type", "path", "hash", "captured_at"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^EVD-[0-9]{3,}$" },
+        "type": {
+          "type": "string",
+          "enum": [
+            "screenshot",
+            "recording",
+            "browser_snapshot",
+            "test_result",
+            "approval_file",
+            "github_check",
+            "external_feedback",
+            "accessibility_report",
+            "journey_markdown",
+            "journey_visual_flow",
+            "journey_pdf",
+            "walkthrough_video",
+            "feature_markdown",
+            "feature_official_doc_refs",
+            "feature_design_rationale",
+            "feature_review_summary",
+            "journey_design_rationale",
+            "visual_identity_spec",
+            "frameio_review",
+            "feedback_reconciliation",
+            "po_chat_audit",
+            "viability_audit_report"
+          ]
+        },
+        "path": { "type": "string" },
+        "hash": { "type": "string", "pattern": "^sha256:" },
+        "captured_at": { "type": "string" },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "journey_id": { "type": "string" },
+            "feature_id": { "type": "string" },
+            "phase": { "type": "string" },
+            "viewport": { "type": "string" },
+            "artifact_role": { "type": "string" },
+            "review_url": { "type": "string" },
+            "frameio_review_id": { "type": "string" },
+            "frameio_asset_id": { "type": "string" },
+            "frameio_version_id": { "type": "string" },
+            "comment_thread_ids": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "comment_count": { "type": "number" },
+            "frameio_live_verified_at": { "type": "string" },
+            "verification_source": { "type": "string" },
+            "reconciled": { "type": "boolean" },
+            "review_closed": { "type": "boolean" },
+            "reconciled_comment_thread_ids": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "unresolved_comment_ids": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "client_signoff_obtained": { "type": "boolean" },
+            "product_owner_signoff_obtained": { "type": "boolean" },
+            "storage_policy": { "type": "string", "enum": ["repo", "local_only"] },
+            "regeneration_instructions": { "type": "string" },
+            "binary_source_manifest_path": { "type": "string" },
+            "provider": { "type": "string" }
+          }
+        },
+        "adapter": { "type": "string" }
+      }
+    },
+    "invalidation_record": {
+      "type": "object",
+      "required": ["id", "upstream_artifact", "affected_scope", "reason", "created_at", "resolved"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^INV-[0-9]{3,}$" },
+        "upstream_artifact": { "type": "string" },
+        "affected_scope": {
+          "type": "object",
+          "required": ["type", "refs"],
+          "properties": {
+            "type": { "type": "string" },
+            "refs": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "reason": { "type": "string" },
+        "created_at": { "type": "string" },
+        "resolved": { "type": "boolean" },
+        "resolved_at": { "type": "string" },
+        "remediation_evidence_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "replacement_approval_ids": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

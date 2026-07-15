@@ -1,0 +1,34 @@
+artifact_role: feature_official_doc_refs
+feature_id: Feature-020
+journey_id: Journey-007
+contract_version: 3.0.0-draft.2
+revision: 2
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.1
+  previous_hash: sha256:2fd753c74ed3172534ce14645c0e716bab908372eb5eb641c978b315a15ab2e8
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
+    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
+    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+updated_at: 2026-07-15T12:40:29.525Z
+official_doc_refs:
+  - source_type: industry_standard
+    source_url: https://www.iso.org/standard/90219.html
+    standard_id: std-iso-12207-2026-public-scope
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-12207-2026-public-scope.md
+    retrieved_on: 2026-07-15
+    topic: Flexible software lifecycle process application
+    implementation_rule: Allow processes to operate concurrently, iteratively, recursively, and incrementally. Delivery OS gates evidence and decisions but must not claim ISO mandates its phase order. Do not cite or paraphrase inaccessible paid clauses.
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-versioned-snapshot-drift
+    retrieved_on: 2026-07-15
+    topic: Versioned authority snapshots and drift handling
+    implementation_rule: Run drift checks before implementation planning and client handoff across composer.json, composer.lock, PHP runtimes/extensions, frontend manifests/lockfiles, CI/hosting configuration, official-source versions/retrieval dates, jurisdictions, and client constraints. Retain unchanged snapshots with check evidence, refresh non-material changes with a recorded diff, invalidate affected downstream artifacts on material change, and block touched scope when authority is stale or unavailable.
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-evidence-privacy
+    retrieved_on: 2026-07-15
+    topic: Privacy-safe delivery evidence
+    implementation_rule: Minimize collected data; classify, redact, control access to, retain, and delete evidence throughout delivery. Detect and cite applicable legal/client authority per project instead of treating one jurisdiction's guidance as universal.

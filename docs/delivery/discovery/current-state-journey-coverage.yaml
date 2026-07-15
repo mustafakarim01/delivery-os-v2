@@ -1,0 +1,184 @@
+# Audience: internal (AI/machine)
+version: 1
+evidence_classification: supplementary_supporting_evidence
+phase_id: 01_discovery_current_state
+prepared_at: "2026-07-15T07:56:00.000Z"
+official_doc_refs:
+  - packages/official-docs/sources/iso/iso-29148-requirements.md
+  - packages/official-docs/sources/iso/iso-15288-current-system.md
+  - packages/official-docs/sources/iso/iso-9241-210-context-of-use.md
+  - packages/official-docs/sources/cursor/cursor-subagents.md
+registry_boundary:
+  registry_path: docs/delivery/registry.yaml
+  registry_journey_count: 0
+  current_state_identifier_authority: docs/delivery/discovery/critical-journeys.yaml
+  current_state_identifier_pattern: CJ-NNN
+  future_state_identifier_pattern: Journey-NNN
+  decision: >-
+    Use CJ-NNN records for phase 01 current-state journey coverage. Do not
+    create Journey-NNN registry entries until phase 03 defines future-state
+    journeys and feature mappings from confirmed later-phase answers.
+  rationale:
+    - The registry is the future-state journey and feature authority.
+    - Creating Journey-NNN records in phase 01 would prematurely define future-state scope.
+    - The discovery skill requires maps_to_journey_id before phase 03, not during phase 01.
+    - The user explicitly authorized formal boundary evidence instead of invented journey IDs.
+  deferred_gate: >-
+    Before phase 03 approval, every CJ-NNN record must map to a registered
+    Journey-NNN and the customer-flow audit must be rerun.
+current_state_journeys:
+  - id: CJ-001
+    title: Onboard or migrate a governed project
+    actor: Solo Laravel developer
+    source_surface_ids:
+      - TSURF-001
+      - TSURF-008
+      - TSURF-012
+    steps:
+      - Detect project and setup mode.
+      - Initialize or migrate governance files.
+      - Synchronize Cursor assets and classify legacy sources.
+      - Scaffold and lock adapter configuration.
+      - Seed phase-scoped interview questions.
+      - Install repository enforcement when selected.
+    failure_and_recovery:
+      - Resume from detected setup state.
+      - Refuse unmanaged file overwrites.
+      - Diagnose adapter and Frame.io configuration.
+  - id: CJ-002
+    title: Route and discover the next phase-scoped decision
+    actor: Solo Laravel developer with business owner
+    source_surface_ids:
+      - TSURF-002
+      - TSURF-004
+    steps:
+      - Read canonical progress and locked configuration.
+      - Resolve the active phase and phase interview.
+      - Present the next scoped action and blockers.
+      - Record confirmed answers through the CLI.
+    failure_and_recovery:
+      - Stop on unanswered, unknown, or disputed phase questions.
+      - Reconcile status, brief, and next output when they disagree.
+  - id: CJ-003
+    title: Execute specialist work and independently verify evidence
+    actor: Specialist agent and independent verifier
+    source_surface_ids:
+      - TSURF-002
+      - TSURF-003
+      - TSURF-004
+      - TSURF-005
+      - TSURF-006
+      - TSURF-007
+    steps:
+      - Router delegates a phase-scoped contract.
+      - Specialist reads phase skill and output contract.
+      - Specialist creates required artifacts and evidence.
+      - Independent verifier checks claims against files and validation.
+      - Product owner decides whether approval may be recorded.
+    failure_and_recovery:
+      - Return exact verifier gaps without approval.
+      - Rework artifacts and refresh evidence hashes.
+  - id: CJ-004
+    title: Enforce governance and quality contracts
+    actor: Solo Laravel developer and automated checks
+    source_surface_ids:
+      - TSURF-001
+      - TSURF-003
+      - TSURF-004
+      - TSURF-006
+      - TSURF-007
+      - TSURF-009
+      - TSURF-011
+    steps:
+      - Validate schema, evidence, traceability, and phase gates.
+      - Run focused and full test suites.
+      - Run iteration-close after meaningful changes.
+      - Execute local hook and CI checks when installed.
+    failure_and_recovery:
+      - Fail on stale evidence hashes or invalid contracts.
+      - Invalidate downstream approvals when upstream evidence changes.
+      - Refuse unsafe enforcement-file replacement.
+  - id: CJ-005
+    title: Generate and synchronize toolkit behavior
+    actor: Toolkit maintainer
+    source_surface_ids:
+      - TSURF-005
+      - TSURF-008
+      - TSURF-010
+    steps:
+      - Change source contracts, generators, or templates.
+      - Regenerate phase docs, skills, agents, and plugin assets.
+      - Synchronize installed Cursor files.
+      - Validate generated and distributed copies.
+    failure_and_recovery:
+      - Detect managed-file conflicts.
+      - Rerun generation and synchronization.
+      - Compare duplicated version and behavior markers.
+  - id: CJ-006
+    title: Evaluate regression and contract consistency
+    actor: Toolkit maintainer and automated test harness
+    source_surface_ids:
+      - TSURF-009
+      - TSURF-010
+      - TSURF-011
+    steps:
+      - Run unit and integration tests.
+      - Run router and specialist evaluations.
+      - Compare generated assets and official-doc caches.
+      - Record failures before release.
+    failure_and_recovery:
+      - Diagnose fixture assumptions and developer-local path coupling.
+      - Replace mutable repository-state assumptions with isolated fixtures in implementation.
+  - id: CJ-007
+    title: Release and migrate a toolkit major version
+    actor: Toolkit maintainer and governed-project developer
+    source_surface_ids:
+      - TSURF-001
+      - TSURF-008
+      - TSURF-011
+      - TSURF-012
+    steps:
+      - Run tests, lint, fixture validation, and prepublish checks.
+      - Package and publish the toolkit.
+      - Apply explicit version and layout migrations.
+      - Verify governed projects after migration.
+    failure_and_recovery:
+      - Stop release on failed checks.
+      - Retain 2.x as migration input and regression evidence.
+      - Use versioned migration commands rather than silent rewrites.
+  - id: CJ-008
+    title: Recover, operate, and improve governed delivery
+    actor: Solo Laravel developer with business owner
+    source_surface_ids:
+      - TSURF-003
+      - TSURF-007
+      - TSURF-009
+      - TSURF-012
+    steps:
+      - Detect a failed integration, validation conflict, incident, or improvement request.
+      - Preserve evidence and identify the affected scope.
+      - Apply approved recovery, rollback, invalidation, or adapter diagnostics.
+      - Revalidate and return status to canonical state.
+    failure_and_recovery:
+      - Keep production checks read-only without an approved mutation runbook.
+      - Escalate credentials and external-system failures to the authorized owner.
+coverage:
+  catalog_ids:
+    - CJ-001
+    - CJ-002
+    - CJ-003
+    - CJ-004
+    - CJ-005
+    - CJ-006
+    - CJ-007
+    - CJ-008
+  covered_ids:
+    - CJ-001
+    - CJ-002
+    - CJ-003
+    - CJ-004
+    - CJ-005
+    - CJ-006
+    - CJ-007
+    - CJ-008
+  uncovered_ids: []

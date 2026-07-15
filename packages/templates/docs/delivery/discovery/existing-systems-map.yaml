@@ -1,0 +1,11 @@
+version: 1
+artifact_role: existing_systems_map
+phase_id: 01_discovery_current_state
+prepared_at: "2026-01-01T12:00:00.000Z"
+systems:
+  - id: SYS-001
+    name: Replace with system name
+    role: source_of_truth
+    description: What this system owns today
+    critical_journey_refs:
+      - CJ-001

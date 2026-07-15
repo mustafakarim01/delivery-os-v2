@@ -1,0 +1,15 @@
+{
+  "skill_name": "delivery-journey-artifacts",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "structural-pdf-validator",
+      "assertions": [
+        "SKILL.md lists all four journey artifact types",
+        "scripts/validate_pdf_semantics.mjs exists",
+        "SKILL.md forbids raw pipe-table markdown in PDFs",
+        "SKILL.md references walkthrough_video screencast standard"
+      ]
+    }
+  ]
+}

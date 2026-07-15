@@ -1,0 +1,31 @@
+version: 1
+phase_id: 03_future_state_journeys_features
+domains:
+  - id: data
+    label: Data and persistence
+    required: true
+    seed_questions:
+      - What data is created, read, updated, or deleted?
+      - What must be retained, archived, or deleted?
+      - What are the source-of-truth systems?
+  - id: permissions
+    label: Permissions and access control
+    required: true
+    seed_questions:
+      - What must be restricted by role, tenant, or ownership?
+      - What actions require elevated approval?
+      - What audit trail is required?
+  - id: validation
+    label: Validation and business rules
+    required: true
+    seed_questions:
+      - What inputs are required and optional?
+      - What validation rules must always hold?
+      - What business rules override defaults?
+  - id: edge_cases
+    label: Edge cases and failure handling
+    required: true
+    seed_questions:
+      - What happens when required data is missing?
+      - What happens when external systems fail?
+      - What manual workarounds exist today?

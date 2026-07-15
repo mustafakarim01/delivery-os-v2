@@ -1,0 +1,27 @@
+artifact_role: prototype_state_matrix
+phase_id: 05_prototype_planning
+updated_at: "2026-07-10T00:00:00.000Z"
+
+states:
+  - state_id: checkout-ready-desktop
+    journey_id: Journey-001
+    feature_id: Feature-001
+    viewport: desktop
+    entry_condition: Customer reaches checkout with valid cart.
+    user_action: Review summary and click "Place order".
+    expected_visual_result: Loading state appears on submit button.
+    expected_system_result: Order request is posted once.
+    error_state: Payment decline banner on failed authorization.
+    recovery_path: Customer updates card details and retries submit.
+    evidence_capture_hint: Capture desktop screenshot and browser snapshot.
+  - state_id: checkout-ready-mobile
+    journey_id: Journey-001
+    feature_id: Feature-001
+    viewport: mobile
+    entry_condition: Customer reaches checkout on a narrow viewport.
+    user_action: Expand order summary and submit order.
+    expected_visual_result: Summary drawer preserves spacing and contrast.
+    expected_system_result: Same request payload as desktop flow.
+    error_state: Network timeout toast with retry CTA.
+    recovery_path: Retry action restores loading state and resubmits.
+    evidence_capture_hint: Capture mobile screenshot and accessibility report.

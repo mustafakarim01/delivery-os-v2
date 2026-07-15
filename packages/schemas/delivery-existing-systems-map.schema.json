@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-existing-systems-map.schema.json",
+  "title": "Delivery Existing Systems Map",
+  "type": "object",
+  "required": ["version", "artifact_role", "phase_id", "systems"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "artifact_role": { "type": "string", "const": "existing_systems_map" },
+    "phase_id": { "type": "string", "const": "01_discovery_current_state" },
+    "prepared_at": { "type": "string", "format": "date-time" },
+    "systems": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "role"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^SYS-[0-9]{3,}$" },
+          "name": { "type": "string", "minLength": 1 },
+          "role": {
+            "type": "string",
+            "enum": ["source_of_truth", "integration", "manual", "legacy"]
+          },
+          "description": { "type": "string" },
+          "critical_journey_refs": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^CJ-[0-9]{3,}$" }
+          }
+        }
+      }
+    }
+  }
+}

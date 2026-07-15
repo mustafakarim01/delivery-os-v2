@@ -1,0 +1,25 @@
+{
+  "skill_name": "delivery-ui-ux-review",
+  "queries": [
+    { "query": "run prototype visual ux review with desktop and mobile screenshots", "should_trigger": true },
+    { "query": "complete wcag accessibility review for phase 06", "should_trigger": true },
+    { "query": "fill visual-review-rubric.yaml for checkout journey", "should_trigger": true },
+    { "query": "capture browser evidence at herd .test domain", "should_trigger": true },
+    { "query": "production visual ux review before client handoff", "should_trigger": true },
+    { "query": "validate_wcag_aa for accessibility-report evidence", "should_trigger": true },
+    { "query": "review responsive layout at 320px mobile width", "should_trigger": true },
+    { "query": "register prototype_visual_review screenshot evidence", "should_trigger": true },
+    { "query": "optimize database indexes for orders table", "should_trigger": false },
+    { "query": "implement stripe webhook handler", "should_trigger": false },
+    { "query": "write kubernetes helm chart", "should_trigger": false },
+    { "query": "configure sentry error monitoring", "should_trigger": false },
+    { "query": "create laravel queue worker supervisor config", "should_trigger": false },
+    { "query": "parse csv and upload to s3", "should_trigger": false },
+    { "query": "generate random uuid in javascript", "should_trigger": false },
+    { "query": "fix typescript generic constraint error", "should_trigger": false },
+    { "query": "add redis cache layer", "should_trigger": false },
+    { "query": "write git pre-commit hook for lint", "should_trigger": false },
+    { "query": "calculate tax rate from address", "should_trigger": false },
+    { "query": "create admin user seeder", "should_trigger": false }
+  ]
+}

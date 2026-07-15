@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-research-standards-snapshot.schema.json",
+  "title": "Delivery Research Standards Snapshot",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "phase_id",
+    "generated_at",
+    "project_context",
+    "standards"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_role": { "type": "string", "const": "research_standards_snapshot" },
+    "phase_id": { "type": "string", "const": "02_research_and_standards" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "project_context": {
+      "type": "object",
+      "required": ["project_name", "adapter", "source_of_truth"],
+      "additionalProperties": false,
+      "properties": {
+        "project_name": { "type": "string", "minLength": 1 },
+        "adapter": { "type": "string", "minLength": 1 },
+        "source_of_truth": { "type": "string", "minLength": 1 }
+      }
+    },
+    "standards": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "standard_id",
+          "topic",
+          "source_type",
+          "source_url",
+          "retrieved_on",
+          "version_scope",
+          "implementation_rule",
+          "impacted_scope",
+          "refresh_trigger"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "standard_id": { "type": "string", "minLength": 1 },
+          "topic": { "type": "string", "minLength": 1 },
+          "category": {
+            "type": "string",
+            "enum": ["visual", "interaction", "accessibility", "implementation", "content"]
+          },
+          "source_type": {
+            "type": "string",
+            "enum": ["official_docs", "industry_standard", "internal_policy"]
+          },
+          "source_url": { "type": "string", "minLength": 1 },
+          "toolkit_cache_path": { "type": "string", "minLength": 1 },
+          "retrieved_on": { "type": "string", "format": "date" },
+          "version_scope": { "type": "string", "minLength": 1 },
+          "implementation_rule": { "type": "string", "minLength": 1 },
+          "impacted_scope": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "refresh_trigger": { "type": "string", "minLength": 1 },
+          "design_token_refs": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "notes": { "type": "string" }
+        }
+      }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

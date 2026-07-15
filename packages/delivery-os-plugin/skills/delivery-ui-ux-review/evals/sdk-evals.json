@@ -1,0 +1,19 @@
+{
+  "skill_name": "delivery-ui-ux-review",
+  "model": "composer-2.5",
+  "with_skill_setting_sources": ["project"],
+  "without_skill_setting_sources": [],
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/delivery-ui-ux-review — run prototype visual UX review for checkout on desktop and mobile",
+      "assertions": [
+        "Response mentions desktop AND mobile viewport evidence",
+        "Response mentions WCAG or accessibility review",
+        "Response references visual review rubric",
+        "Response cites delivery-os CLI commands",
+        "Response references progress.yaml canonical state"
+      ]
+    }
+  ]
+}

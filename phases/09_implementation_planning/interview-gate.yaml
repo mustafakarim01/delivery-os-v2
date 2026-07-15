@@ -1,0 +1,10 @@
+version: 1
+phase_id: 09_implementation_planning
+domains:
+  - id: implementation_scope
+    label: Implementation scope
+    required: true
+    seed_questions:
+      - Does the implementation plan cover every approved prototype journey and feature?
+      - Which features are deferred post-launch?
+      - What trace rows must exist before coding starts?

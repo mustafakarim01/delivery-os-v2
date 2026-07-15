@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/config.schema.json",
+  "title": "Delivery OS Project Config",
+  "type": "object",
+  "required": ["delivery_os", "project", "stack", "standards", "adapters"],
+  "properties": {
+    "delivery_os": {
+      "type": "object",
+      "required": ["version", "source", "install_mode"],
+      "properties": {
+        "version": { "type": "string" },
+        "source": { "type": "string" },
+        "install_mode": { "type": "string", "enum": ["synced", "manual"] }
+      }
+    },
+    "project": {
+      "type": "object",
+      "required": ["name", "type"],
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "doc_language": { "type": "string", "enum": ["da", "en"] }
+      }
+    },
+    "stack": { "type": "object" },
+    "standards": {
+      "type": "object",
+      "required": [
+        "official_docs_required",
+        "accessibility_target",
+        "visual_review_required",
+        "refactor_review_required",
+        "education_briefs_required"
+      ],
+      "properties": {
+        "official_docs_required": { "type": "boolean" },
+        "accessibility_target": { "type": "string" },
+        "visual_review_required": { "type": "boolean" },
+        "refactor_review_required": { "type": "boolean" },
+        "education_briefs_required": { "type": "boolean" },
+        "custom_code_naming": { "type": "string", "enum": ["snake_case"] },
+        "public_api_naming_exceptions_allowed": { "type": "boolean" }
+      }
+    },
+    "adapters": {
+      "type": "object",
+      "properties": {
+        "github": { "type": "object" },
+        "browser_evidence": { "type": "object" },
+        "approval_files": { "type": "object" },
+        "external_feedback": { "type": "object" },
+        "frameio": {
+          "type": "object",
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "account_id": { "type": "string" },
+            "project_id": { "type": "string" },
+            "review_link_policy": { "type": "string" },
+            "required_for_client_phases": { "type": "boolean" },
+            "webhook_path": { "type": "string" }
+          }
+        }
+      }
+    }
+  },
+  "constitution": {
+    "type": "object",
+    "properties": {
+      "required_screen_ids": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "min_constitution_score": { "type": "number" }
+    }
+  },
+  "handoff": {
+    "type": "object",
+    "properties": {
+      "require_full_journey_media": { "type": "boolean" }
+    }
+  },
+  "design_enforcement": {
+    "type": "object",
+    "properties": {
+      "theme_css_path": { "type": "string" },
+      "fail_on_hardcoded_palette": { "type": "boolean" },
+      "required_token_bindings": {
+        "type": "array",
+        "items": { "type": "string" }
+      },
+      "scan_implementation_paths": {
+        "type": "array",
+        "items": { "type": "string" }
+      }
+    }
+  }
+}

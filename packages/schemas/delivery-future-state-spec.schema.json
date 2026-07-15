@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-future-state-spec.schema.json",
+  "title": "Delivery Future State Spec",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "phase_id",
+    "updated_at",
+    "journey_specs",
+    "feature_specs"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "contract_lineage": {
+      "type": "object",
+      "required": ["status", "compatibility"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "type": "string", "enum": ["initial_version", "supersedes"] },
+        "initial_version_marker": { "type": "boolean" },
+        "previous_contract_version": { "type": "string", "minLength": 1 },
+        "previous_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "compatibility": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "initial_version" } }, "required": ["status"] },
+          "then": {
+            "required": ["initial_version_marker"],
+            "properties": { "initial_version_marker": { "const": true } }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "supersedes" } }, "required": ["status"] },
+          "then": { "required": ["previous_contract_version", "previous_hash"] }
+        }
+      ]
+    },
+    "official_doc_ref": {
+      "type": "object",
+      "required": [
+        "source_type",
+        "source_url",
+        "standard_id",
+        "implementation_rule"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_type": {
+          "type": "string",
+          "enum": ["official_docs", "industry_standard", "internal_policy"]
+        },
+        "source_url": { "type": "string", "minLength": 1 },
+        "standard_id": { "type": "string", "minLength": 1 },
+        "toolkit_cache_path": { "type": "string", "minLength": 1 },
+        "retrieved_on": { "type": "string", "format": "date" },
+        "topic": { "type": "string", "minLength": 1 },
+        "implementation_rule": { "type": "string", "minLength": 1 }
+      }
+    },
+    "journey_step": {
+      "type": "object",
+      "required": ["step_id", "description", "feature_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "step_id": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "feature_ids": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^Feature-[0-9]{3,}$" }
+        }
+      }
+    }
+  },
+  "properties": {
+    "artifact_role": { "type": "string", "const": "future_state_spec" },
+    "phase_id": { "type": "string", "const": "03_future_state_journeys_features" },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "revision": { "type": "integer", "minimum": 1 },
+    "lineage": { "$ref": "#/$defs/contract_lineage" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "journey_specs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "journey_id",
+          "title",
+          "actor",
+          "goal",
+          "trigger",
+          "happy_path",
+          "alternate_paths",
+          "validation_rules",
+          "permission_rules",
+          "failure_and_recovery_states",
+          "acceptance_criteria",
+          "feature_ids",
+          "official_doc_refs"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "journey_id": { "type": "string", "pattern": "^Journey-[0-9]{3,}$" },
+          "contract_version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+          },
+          "revision": { "type": "integer", "minimum": 1 },
+          "lineage": { "$ref": "#/$defs/contract_lineage" },
+          "title": { "type": "string", "minLength": 1 },
+          "actor": { "type": "string", "minLength": 1 },
+          "actor_role_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "goal": { "type": "string", "minLength": 1 },
+          "trigger": { "type": "string", "minLength": 1 },
+          "preconditions": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "happy_path": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/journey_step" }
+          },
+          "alternate_paths": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["path_id", "condition", "steps"],
+              "additionalProperties": false,
+              "properties": {
+                "path_id": { "type": "string", "minLength": 1 },
+                "condition": { "type": "string", "minLength": 1 },
+                "steps": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "$ref": "#/$defs/journey_step" }
+                }
+              }
+            }
+          },
+          "validation_rules": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "permission_rules": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "failure_and_recovery_states": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "ui_states": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "feature_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^Feature-[0-9]{3,}$" }
+          },
+          "official_doc_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/official_doc_ref" }
+          }
+        }
+      }
+    },
+    "feature_specs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "feature_id",
+          "journey_id",
+          "title",
+          "business_rules",
+          "acceptance_criteria",
+          "evidence_refs",
+          "official_doc_refs"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "feature_id": { "type": "string", "pattern": "^Feature-[0-9]{3,}$" },
+          "journey_id": { "type": "string", "pattern": "^Journey-[0-9]{3,}$" },
+          "contract_version": {
+            "type": "string",
+            "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+          },
+          "revision": { "type": "integer", "minimum": 1 },
+          "lineage": { "$ref": "#/$defs/contract_lineage" },
+          "title": { "type": "string", "minLength": 1 },
+          "business_rules": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "acceptance_criteria": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "evidence_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "official_doc_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/official_doc_ref" }
+          }
+        }
+      }
+    }
+  }
+}

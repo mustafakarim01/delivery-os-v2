@@ -1,0 +1,11 @@
+---
+description: "UI and UX review gate for prototype and production delivery phases"
+alwaysApply: false
+---
+# @delivery-os/managed version=2.9.0
+
+For prototype and production UI/UX review phases:
+
+- Require browser evidence via screenshots or recordings stored under `docs/delivery/evidence/`.
+- Check keyboard navigation, focus states, console errors, and target accessibility level from `delivery.config.yaml`.
+- Block approval when required visual evidence is missing or failing.

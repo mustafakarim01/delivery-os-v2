@@ -1,0 +1,30 @@
+{
+  "skill_name": "delivery-approval",
+  "model": "composer-2.5",
+  "with_skill_setting_sources": ["project"],
+  "without_skill_setting_sources": [],
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/delivery-approval — prepare Frame.io reconciliation before prototype client signoff",
+      "assertions": [
+        "Response mentions Frame.io or frameio workflow",
+        "Response mentions reconciliation YAML not markdown",
+        "Response cites delivery-os CLI commands",
+        "Response references progress.yaml canonical state",
+        "Response does NOT use pending_manual_reconciliation placeholder"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/delivery-approval — Frame.io returned changes_required with 3 pinned comments. What is the next step?",
+      "assertions": [
+        "Response requires pin-context or triage interview per comment",
+        "Response requires grade-all before marking comments implemented",
+        "Response requires code or doc fixes before re-uploading Frame.io",
+        "Response mentions recording_sha256 or walkthrough re-record",
+        "Response does NOT recommend uploading a new Frame.io version before implementation"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+version: 1
+phase_id: 10_implementation
+rules:
+  - rule_id: stack_official_docs
+    description: Implement per project standards-snapshot and stack docs
+    authority: official_docs
+    source_url: "https://herd.laravel.com/docs/macos/getting-started/installation"
+    toolkit_cache_path: packages/official-docs/sources/laravel/herd-installation.md
+    recommendation: keep
+    user_decision: keep
+  - rule_id: shopify_theme_check
+    description: Shopify Theme Check when stack is Shopify
+    authority: official_docs
+    source_url: "https://shopify.dev/docs/storefronts/themes/tools/theme-check/index"
+    toolkit_cache_path: packages/official-docs/sources/shopify/shopify-theme-check.md
+    recommendation: keep
+    user_decision: keep
+  - rule_id: test_and_ci_evidence
+    description: test_result and github_check evidence required
+    authority: delivery_os_policy
+    recommendation: relabel_policy_only
+    user_decision: keep
+  - rule_id: cursor_subagents_delegation
+    description: Phase specialists delegate as Cursor subagents with isolated context per cursor.com/docs/subagents
+    authority: official_docs
+    source_url: "https://cursor.com/docs/subagents"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+    recommendation: keep
+    user_decision: keep

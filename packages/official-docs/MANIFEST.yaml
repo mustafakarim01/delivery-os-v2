@@ -1,0 +1,322 @@
+version: 1
+description: Official documentation sources for Delivery OS validation. Priority
+  tier first; expand per stack later.
+fetch_policy:
+  user_agent: delivery-os-official-docs/1.0
+  delay_ms: 300
+  timeout_ms: 30000
+  max_retries: 2
+tiers:
+  priority:
+    description: Fetch first — directly validates Delivery OS architecture decisions
+    sources:
+      - id: agentskills-spec
+        category: agentskills
+        url: https://agentskills.io/specification.md
+        relevance: Skill file format, scripts/references/assets directories
+      - id: agentskills-best-practices
+        category: agentskills
+        url: https://agentskills.io/skill-creation/best-practices.md
+        relevance: Templates, checklists, validation loops, bundled scripts
+      - id: agentskills-evaluating
+        category: agentskills
+        url: https://agentskills.io/skill-creation/evaluating-skills.md
+        relevance: Eval-driven skill iteration with assertions
+      - id: agentskills-optimizing-descriptions
+        category: agentskills
+        url: https://agentskills.io/skill-creation/optimizing-descriptions.md
+        relevance: Skill trigger reliability for /delivery-router
+      - id: agentskills-using-scripts
+        category: agentskills
+        url: https://agentskills.io/skill-creation/using-scripts.md
+        relevance: When to bundle scripts vs inline instructions
+      - id: agentskills-index
+        category: agentskills
+        url: https://agentskills.io/llms.txt
+        relevance: Full Agent Skills open standard index
+        index: true
+      - id: cursor-skills
+        category: cursor
+        url: https://cursor.com/docs/skills
+        relevance: Cursor skill discovery, paths, disable-model-invocation
+      - id: cursor-hooks
+        category: cursor
+        url: https://cursor.com/docs/hooks
+        relevance: sessionStart hooks for briefing injection
+      - id: cursor-mcp
+        category: cursor
+        url: https://cursor.com/docs/mcp
+        relevance: .cursor/mcp.json project MCP configuration
+      - id: cursor-customize
+        category: cursor
+        url: https://cursor.com/docs/customize-cursor
+        relevance: Plugins bundle rules+skills+MCP+hooks
+      - id: mcp-intro
+        category: mcp
+        url: https://modelcontextprotocol.io/docs/getting-started/intro.md
+        relevance: MCP architecture overview
+      - id: mcp-build-server
+        category: mcp
+        url: https://modelcontextprotocol.io/docs/develop/build-server.md
+        relevance: Building Frame.io/browser MCP adapters
+      - id: mcp-client-best-practices
+        category: mcp
+        url: https://modelcontextprotocol.io/docs/develop/clients/client-best-practices.md
+        relevance: Scaling MCP servers in Cursor projects
+      - id: mcp-security
+        category: mcp
+        url: https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices.md
+        relevance: Safe local MCP server installation
+      - id: mcp-index
+        category: mcp
+        url: https://modelcontextprotocol.io/llms.txt
+        relevance: Full MCP specification index
+        index: true
+        index_limit: 25
+      - id: herd-services
+        category: laravel
+        url: https://herd.laravel.com/docs/macos/herd-pro-services/services
+        relevance: herd.yml per-project service config
+      - id: herd-index
+        category: laravel
+        url: https://herd.laravel.com/docs/llms.txt
+        relevance: Full Herd documentation index
+        index: true
+        index_limit: 20
+      - id: frameio-overview
+        category: frameio
+        url: https://developer.adobe.com/frameio
+        relevance: Frame.io V4 API requirements
+      - id: frameio-comments-create
+        category: frameio
+        url: https://next.developer.frame.io/platform/api-reference/comments/create.mdx
+        relevance: Comment thread contract
+      - id: frameio-index
+        category: frameio
+        url: https://next.developer.frame.io/llms.txt
+        relevance: Full Frame.io V4 API index
+        index: true
+        index_limit: 20
+      - id: wcag-overview
+        category: wcag
+        url: https://www.w3.org/WAI/standards-guidelines/wcag/
+        relevance: WCAG conformance levels A/AA/AAA
+      - id: wcag-new-in-22
+        category: wcag
+        url: https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/
+        relevance: 9 new success criteria for prototype review
+      - id: shopify-theme-check-commands
+        category: shopify
+        url: https://shopify.dev/docs/storefronts/themes/tools/theme-check/commands
+        relevance: CI integration with --fail-level
+      - id: shopify-theme-check-config
+        category: shopify
+        url: https://shopify.dev/docs/storefronts/themes/tools/theme-check/configuration
+        relevance: .theme-check.yml per project
+      - id: tailwind-utility-first
+        category: tailwind
+        url: https://tailwindcss.com/docs/utility-first
+        relevance: Utility-first styling foundation for prototype and production UI
+      - id: shadcn-introduction
+        category: shadcn
+        url: https://ui.shadcn.com/docs
+        relevance: Accessible component primitives and composition patterns
+      - id: inertia-forms
+        category: inertia
+        url: https://inertiajs.com/forms
+        relevance: Form loading, validation, and error state patterns for Vue/React stacks
+      - id: cursor-plugins-ref
+        category: cursor
+        url: https://cursor.com/docs/reference/plugins
+        relevance: Install Cursor plugin via delivery-os install-plugin
+        cache_path: packages/official-docs/sources/cursor/cursor-plugins-ref.md
+      - id: cursor-rules
+        category: cursor
+        url: https://cursor.com/docs/rules
+        relevance: Managed .mdc rules guide agent behavior
+        cache_path: packages/official-docs/sources/cursor/cursor-rules.md
+      - id: iso-29148-requirements
+        category: iso
+        url: https://www.iso.org/standard/72089.html
+        relevance: ISO/IEC/IEEE 29148:2018 — fetched public abstract + SEVOCAB;
+          stakeholder needs source evaluation; clause refs verified via EVS
+          preview TOC at validate time.
+        cache_path: packages/official-docs/sources/iso/iso-29148-requirements.md
+      - id: iso-15288-current-system
+        category: iso
+        url: https://www.iso.org/standard/81702.html
+        relevance: ISO/IEC/IEEE 15288:2023 — fetched public abstract + SEVOCAB; clause
+          refs 6.4.1–6.4.2 verified via EVS preview TOC at validate time.
+        cache_path: packages/official-docs/sources/iso/iso-15288-current-system.md
+      - id: iso-9241-210-context-of-use
+        category: iso
+        url: https://www.iso.org/standard/77520.html
+        relevance: ISO 9241-210:2019 + ISO 9241-11:2018 context of use — fetched public
+          abstracts + SEVOCAB.
+        cache_path: packages/official-docs/sources/iso/iso-9241-210-context-of-use.md
+      - id: herd-installation
+        category: laravel
+        url: https://herd.laravel.com/docs/macos/getting-started/installation
+        relevance: Laravel/Herd, Tailwind theme, and Shopify Theme Check are example
+          toolkit mirrors; each project cites its locked adapter vendor docs.
+        cache_path: packages/official-docs/sources/laravel/herd-installation.md
+      - id: wcag-22-spec
+        category: wcag
+        url: https://www.w3.org/TR/WCAG22/
+        relevance: WCAG 2.2 AA as accessibility standard option
+        cache_path: packages/official-docs/sources/wcag/wcag-22-spec.md
+      - id: w3c-dtcg-format-2025.10
+        category: design_tokens
+        url: https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/
+        relevance: W3C Design Tokens Format for visual identity specs
+        cache_path: packages/official-docs/sources/design_tokens/w3c-dtcg-format-2025.10.md
+      - id: wai-aria-apg
+        category: wai
+        url: https://www.w3.org/WAI/ARIA/apg/
+        relevance: WAI-ARIA APG for interaction standards in the snapshot
+        cache_path: packages/official-docs/sources/wai/wai-aria-apg.md
+      - id: laravel-13-releases
+        category: laravel
+        url: https://laravel.com/docs/13.x/releases
+        relevance: Laravel 13 released 2026-03-17 and requires PHP >=8.3; Laravel 12
+          security support ends 2027-02-24. Re-check the live table before
+          implementation and handoff.
+        cache_path: packages/official-docs/sources/laravel/laravel-13-releases.md
+      - id: php-supported-versions
+        category: php
+        url: https://www.php.net/supported-versions.php
+        relevance: The PHP project distinguishes active support, security-fixes-only,
+          and end-of-life branches.
+        cache_path: packages/official-docs/sources/php/php-supported-versions.md
+      - id: composer-basic-usage
+        category: composer
+        url: https://getcomposer.org/doc/01-basic-usage.md
+        relevance: Composer documents that install uses exact composer.lock versions
+          when the lock exists.
+        cache_path: packages/official-docs/sources/composer/composer-basic-usage.md
+      - id: composer-platform-dependencies
+        category: composer
+        url: https://getcomposer.org/doc/articles/composer-platform-dependencies.md
+        relevance: Use platform package data and composer check-platform-reqs; do not
+          infer production compatibility from the developer runtime alone.
+        cache_path: packages/official-docs/sources/composer/composer-platform-dependencies.md
+      - id: npm-package-lock
+        category: npm
+        url: https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/
+        relevance: npm documents package-lock.json as the exact generated dependency
+          tree. Other detected package managers require their own first-party
+          lockfile documentation.
+        cache_path: packages/official-docs/sources/npm/npm-package-lock.md
+      - id: laravel-13-testing
+        category: laravel
+        url: https://laravel.com/docs/13.x/testing
+        relevance: Laravel's testing guide distinguishes Unit and Feature suites and
+          points to HTTP, console, browser, database, mocking, and related test
+          facilities.
+        cache_path: packages/official-docs/sources/laravel/laravel-13-testing.md
+      - id: laravel-13-http-tests
+        category: laravel
+        url: https://laravel.com/docs/13.x/http-tests
+        relevance: Verify Laravel request and response behavior with first-party HTTP
+          test APIs
+        cache_path: packages/official-docs/sources/laravel/laravel-13-http-tests.md
+      - id: laravel-13-database-testing
+        category: laravel
+        url: https://laravel.com/docs/13.x/database-testing
+        relevance: RefreshDatabase uses transactions when possible; DatabaseMigrations
+          and DatabaseTruncation provide fuller resets at greater cost.
+        cache_path: packages/official-docs/sources/laravel/laravel-13-database-testing.md
+      - id: laravel-13-dusk
+        category: laravel
+        url: https://laravel.com/docs/13.x/dusk
+        relevance: Dusk cannot rely on RefreshDatabase transactions across browser HTTP
+          requests.
+        cache_path: packages/official-docs/sources/laravel/laravel-13-dusk.md
+      - id: laravel-13-deployment
+        category: laravel
+        url: https://laravel.com/docs/13.x/deployment
+        relevance: Laravel documents optimize, the built-in health route, and reload for
+          long-running services. Hosting commands remain platform-specific.
+        cache_path: packages/official-docs/sources/laravel/laravel-13-deployment.md
+      - id: laravel-13-migrations
+        category: laravel
+        url: https://laravel.com/docs/13.x/migrations
+        relevance: Laravel's --isolated option uses an atomic cache lock and therefore
+          requires a compatible shared cache driver.
+        cache_path: packages/official-docs/sources/laravel/laravel-13-migrations.md
+      - id: laravel-13-queues
+        category: laravel
+        url: https://laravel.com/docs/13.x/queues
+        relevance: Use the queue connection after_commit option or scoped afterCommit
+          behavior when queued work depends on committed records.
+        cache_path: packages/official-docs/sources/laravel/laravel-13-queues.md
+      - id: html-living-standard
+        category: whatwg
+        url: https://html.spec.whatwg.org/multipage/
+        relevance: WHATWG and W3C collaborate on one continuously maintained HTML
+          standard; capture retrieval date because it is a living standard.
+        cache_path: packages/official-docs/sources/whatwg/html-living-standard.md
+      - id: rfc-9110-http-semantics
+        category: ietf
+        url: https://www.rfc-editor.org/rfc/rfc9110.html
+        relevance: RFC 9110 is an Internet Standard and defines semantics shared by HTTP
+          versions.
+        cache_path: packages/official-docs/sources/ietf/rfc-9110-http-semantics.md
+      - id: wai-involving-users
+        category: wai
+        url: https://www.w3.org/WAI/planning/involving-users/
+        relevance: W3C advises addressing accessibility from the earliest stage and
+          involving users throughout design and development; this does not
+          require a sequential phase model.
+        cache_path: packages/official-docs/sources/wai/wai-involving-users.md
+      - id: owasp-samm-about
+        category: owasp
+        url: https://owaspsamm.org/about/
+        relevance: OWASP SAMM is technology- and process-agnostic, evolutive, and
+          risk-driven; it does not prescribe one lifecycle sequence.
+        cache_path: packages/official-docs/sources/owasp/owasp-samm-about.md
+      - id: iso-12207-2026-public-scope
+        category: iso
+        url: https://www.iso.org/standard/90219.html
+        relevance: The public ISO/IEC/IEEE 12207:2026 scope says processes may be
+          concurrent, iterative, recursive, and incremental. No paid clauses
+          were accessed or reproduced.
+        cache_path: packages/official-docs/sources/iso/iso-12207-2026-public-scope.md
+      - id: tailwind-responsive-design
+        category: tailwind
+        url: https://tailwindcss.com/docs/responsive-design
+        relevance: Responsive layout per Tailwind docs when stack uses Tailwind
+        cache_path: packages/official-docs/sources/tailwind/tailwind-responsive-design.md
+      - id: frameio-comments-list
+        category: frameio
+        url: https://next.developer.frame.io/platform/api-reference/comments/index.mdx
+        relevance: Frame.io comment reconciliation when enabled
+        cache_path: packages/official-docs/sources/frameio/frameio-comments-list.mdx
+      - id: shopify-theme-check
+        category: shopify
+        url: https://shopify.dev/docs/storefronts/themes/tools/theme-check/index
+        relevance: Shopify Theme Check when stack is Shopify
+        cache_path: packages/official-docs/sources/shopify/shopify-theme-check.md
+  expand_later:
+    description: Fetch when implementing stack-specific phases
+    sources:
+      - id: laravel-index
+        category: laravel
+        url: https://laravel.com/docs/llms.txt
+        relevance: Laravel conventions, Pint, Pest, testing
+        index: true
+        index_limit: 30
+      - id: shopify-os2
+        category: shopify
+        url: https://www.shopify.com/partners/blog/shopify-online-store
+        relevance: Online Store 2.0 architecture patterns
+  curated:
+    description: Hand-maintained summaries — validated on disk, not HTTP-fetched
+    sources:
+      - id: cursor-subagents
+        category: cursor
+        url: https://cursor.com/docs/subagents
+        relevance: Phase specialists delegate as Cursor subagents with isolated context
+          per cursor.com/docs/subagents
+        cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+        curated: true

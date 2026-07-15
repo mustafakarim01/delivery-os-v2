@@ -1,0 +1,1093 @@
+{
+  "version": "2.9.0",
+  "generated_at": "2026-07-15T11:57:03.421Z",
+  "plugin_name": "delivery-os",
+  "files": [
+    {
+      "kind": "skill",
+      "relative": "delivery-app-surface-inventory/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-app-surface-inventory/SKILL.md",
+      "hash": "434349812ed274adcc822f44914112790e7151d1ab31f983fca24327ff67260e"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-app-surface-inventory/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-app-surface-inventory/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-app-surface-inventory/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-app-surface-inventory/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-approval/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-approval/SKILL.md",
+      "hash": "abfce3b1828d372d606863248e40a74f7deb01c8eda867f1635fde46a3d25aee"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-approval/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-approval/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-approval/evals/evals.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-approval/evals/evals.json",
+      "hash": "aa8e5cecff3167e1e2a190cdcccc862291c2e99d9d1983a23217f2710ce3bbf6"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-approval/evals/report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-approval/evals/report.json",
+      "hash": "ef1c92abe1f96856d9cfa086b5b1edef3d5c2de7adbbc07d94d4154a7b4fee1b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-approval/evals/sdk/progress.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-approval/evals/sdk/progress.json",
+      "hash": "5c38e5068d85054d7b69dc004e2c06c3751e5935bb9ba78f609309a15661c073"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-approval/evals/sdk/report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-approval/evals/sdk/report.json",
+      "hash": "b802f842301121d5cda53ca6b322ff8785a534a342c2bfc4c3c07e34142fc613"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-approval/evals/sdk/with_skill/case-1.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-approval/evals/sdk/with_skill/case-1.json",
+      "hash": "6a46cc2fe51fd7220147f5fd937b79a96dcddd8816f50fc550fc29585a26b467"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-approval/evals/sdk/without_skill/case-1.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-approval/evals/sdk/without_skill/case-1.json",
+      "hash": "7bfe287b7508b278e5c22d407eb3ab2ca9f87e82e683ade81ab5f313784a5367"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-approval/evals/sdk-evals.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-approval/evals/sdk-evals.json",
+      "hash": "74d2828a35788158114aca13479e83dd242f02f5e24d78f31faca74f7ac20765"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-approval/evals/trigger-queries.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-approval/evals/trigger-queries.json",
+      "hash": "1adcf1fffc97c78379cb3e56e8bab75f365e308cc41658be34ffe4ccfba5f0b1"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-approval/evals/trigger-report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-approval/evals/trigger-report.json",
+      "hash": "0a3fac4f193ff43abff57b757296bf69aa15d03f6f6f034afa43638c073ded13"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-approval/references/frameio-workflow.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-approval/references/frameio-workflow.md",
+      "hash": "ad5d5c9ed352bb8306d00dd080a7fd939eb9591df3a737afe1a18b02ddd37435"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-approval/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-approval/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-approval/scripts/fetch_frameio_comments.mjs",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-approval/scripts/fetch_frameio_comments.mjs",
+      "hash": "fc447b0f3d487a90aab92319cc80e080b48c8030efe441c445ab633bca2ad6b3"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-approval/scripts/push_frameio_package.mjs",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-approval/scripts/push_frameio_package.mjs",
+      "hash": "773ef5d953b9d11fd7600cfe4cfc774bc60135c3a23321d4c8262ae6c8c8f9e1"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-code/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-code/SKILL.md",
+      "hash": "8951f5baba2bf15b718234b2b92e3f5f6b7d7883747c8ebd425b65f1f9506d79"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-code/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-code/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-code/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-code/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-customer-flow-auditor/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-customer-flow-auditor/SKILL.md",
+      "hash": "b6c2b068975b7af51c9e021ecfd54f180eae53cf6eeabaa0054f7da0a571d726"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-customer-flow-auditor/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-customer-flow-auditor/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-customer-flow-auditor/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-customer-flow-auditor/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-design-constitution/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-design-constitution/SKILL.md",
+      "hash": "2dcfbfb8b2429075f10adebf7ee5e253fcba9fac7ef643206e48ebb2afe95ab0"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-design-constitution/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-design-constitution/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-design-constitution/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-design-constitution/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-design-constitution/references/product-design-constitution.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-design-constitution/references/product-design-constitution.md",
+      "hash": "eb7159312655769b643a633992b6e9b4d6b06a120a9f75886411548639a80e05"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-discovery/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-discovery/SKILL.md",
+      "hash": "451093418ee5d17230642d58c691498ab87fd606aecdf8465af942c94e152bc0"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-discovery/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-discovery/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-discovery/assets/stakeholder-narrative-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-discovery/assets/stakeholder-narrative-template.md",
+      "hash": "deff4e9321e6397c7fcce2e6693ee0344e13f698f716df462f3811d9a13547dc"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-discovery/evals/sdk/progress.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-discovery/evals/sdk/progress.json",
+      "hash": "f483fc07dae13ee529e2146a16b6a23cfe86f8bc9a5bc3e86e9e358eec1017ec"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-discovery/evals/sdk/report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-discovery/evals/sdk/report.json",
+      "hash": "863cc2b100406e2428d3a3bd1888d88f18dcb612d7b261ff62bf0aa538def48f"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-discovery/evals/sdk/with_skill/case-1.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-discovery/evals/sdk/with_skill/case-1.json",
+      "hash": "90df9d2a5d75271653d5d32e50964143e81a4bb35bca011b1a512b62654e6fb3"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-discovery/evals/sdk/without_skill/case-1.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-discovery/evals/sdk/without_skill/case-1.json",
+      "hash": "7e008895b8ebf68ad1efd7bfc3ee22bc53154bb5c7c31843cd6a7b8cb8013659"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-discovery/evals/sdk-evals.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-discovery/evals/sdk-evals.json",
+      "hash": "410d06799e3da9a2954b9bf6a924feac2d514b2c106f89ef8285220b8824dadf"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-discovery/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-discovery/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-education/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-education/SKILL.md",
+      "hash": "a8f8cb886caf435da73535b6a134f1abfea5359037436b2c70e813f719b38bd6"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-education/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-education/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-education/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-education/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-feature-artifacts/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-feature-artifacts/SKILL.md",
+      "hash": "f1ca358fc5fa3002947a91bfa7df5bec179c781109e499780837e4c9faf95e08"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-feature-artifacts/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-feature-artifacts/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-feature-artifacts/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-feature-artifacts/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-future-state/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-future-state/SKILL.md",
+      "hash": "e43b0c1036e5d188af6a8abfb6581167d34c285c816d42454b55312c483369c8"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-future-state/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-future-state/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-future-state/assets/stakeholder-narrative-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-future-state/assets/stakeholder-narrative-template.md",
+      "hash": "1fbbcfe26bc46f5b0c8966959d7440248ef95bacb2e6db03e59f4a1f347b79bb"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-future-state/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-future-state/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-handoff/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-handoff/SKILL.md",
+      "hash": "8104d05d1ec1bd2cc5db2338e07add801d4d7d70af263dba2af2d2a848d3c214"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-handoff/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-handoff/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-handoff/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-handoff/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-implementation/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-implementation/SKILL.md",
+      "hash": "6e2abfe2de82c8ed7cdb387fbfb73878f667df177b4dcfcaa7d791c3f42ff974"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-implementation/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-implementation/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-implementation/evals/evals.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-implementation/evals/evals.json",
+      "hash": "b52b10e499716946dd11beb8f58e57a41b23059773e006f3725a19b7ded462ea"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-implementation/evals/report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-implementation/evals/report.json",
+      "hash": "40432467c648f803b95fa82a98e3c5d74259430c39d0e427d5d18ba5c7bfbb98"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-implementation/evals/sdk/progress.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-implementation/evals/sdk/progress.json",
+      "hash": "6e564729f1f3b360ad37bbfe0cf883e97f9f38b56a27c209d9eebb9691cb23ce"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-implementation/evals/sdk/report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-implementation/evals/sdk/report.json",
+      "hash": "ef597db207a73d55a851fbe1ff225c98250e5c0fd4950d68f4b01d1852b49e65"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-implementation/evals/sdk/with_skill/case-1.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-implementation/evals/sdk/with_skill/case-1.json",
+      "hash": "c6c7f08b3cfa40b47f56d0674795eb7f5b1674674b17e99e426b65ff335acbdd"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-implementation/evals/sdk/without_skill/case-1.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-implementation/evals/sdk/without_skill/case-1.json",
+      "hash": "d534f71c1a3496321fcb2ea3c8873b8677671cddacf27db34914e295a9765796"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-implementation/evals/sdk-evals.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-implementation/evals/sdk-evals.json",
+      "hash": "e0ba61f8b050f2039f89b2c8bce6a23b15ace610ef24394690c16042333e039f"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-implementation/evals/trigger-queries.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-implementation/evals/trigger-queries.json",
+      "hash": "764e5a8b2ea4ac0ce5dea8e481314c11b432e89da54bda12ec7ae9b2fd14abcb"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-implementation/evals/trigger-report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-implementation/evals/trigger-report.json",
+      "hash": "7b59d8a4b546e33ab89b2e5e3ea869758f03b32568b92b68c0749d4c3dcd17a0"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-implementation/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-implementation/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-implementation/scripts/run_theme_check.mjs",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-implementation/scripts/run_theme_check.mjs",
+      "hash": "87580c2149419f522c51563daa4eaf417858858c42af51bfa0f8491cd1973963"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-interview/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-interview/SKILL.md",
+      "hash": "9d8b8087f30feabd58007fac1697dc5edd00ed359360982dba691fb783af4a2b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-interview/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-interview/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-interview/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-interview/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-journey-artifacts/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-journey-artifacts/SKILL.md",
+      "hash": "eeffe0e12f519d9c6ccd1b67900cbf57179248df96c87f80dc688d1156f6ef90"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-journey-artifacts/assets/journey-client-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-journey-artifacts/assets/journey-client-template.md",
+      "hash": "a1aff7fc6362c61b0e3954c33841b5a40e20251a3f806af498ab2c1a98740dc1"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-journey-artifacts/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-journey-artifacts/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-journey-artifacts/evals/evals.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-journey-artifacts/evals/evals.json",
+      "hash": "a3e1ecf1f3dd6ec28babdcc3a30f8e4d1f682201473f21b35ddbb08c9e9f8645"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-journey-artifacts/evals/report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-journey-artifacts/evals/report.json",
+      "hash": "7e8b3bc701115fc4e248e9c74d57f1e867def8bbfa585dd2497d4915764f6116"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-journey-artifacts/evals/sdk/progress.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-journey-artifacts/evals/sdk/progress.json",
+      "hash": "63f27768fe6920d131b2dc7aa07722487709acfa206b8c42bbdfe89b2250c0df"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-journey-artifacts/evals/sdk/report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-journey-artifacts/evals/sdk/report.json",
+      "hash": "1f2e5b297c77c60ed1c6164c28b68d2c38fd5fee7f99a2eaf0a5c21da60d63ea"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-journey-artifacts/evals/sdk/with_skill/case-1.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-journey-artifacts/evals/sdk/with_skill/case-1.json",
+      "hash": "ff486361849d30fe0171c4e82e1a0aa62d8344b12443bc75888b49ddeaaae727"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-journey-artifacts/evals/sdk/without_skill/case-1.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-journey-artifacts/evals/sdk/without_skill/case-1.json",
+      "hash": "5da264a4cf54a86299bd3422daa5f63cd630f87adebf8cd931209c525156fb21"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-journey-artifacts/evals/sdk-evals.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-journey-artifacts/evals/sdk-evals.json",
+      "hash": "0fb94dc54ea380585abe424a8895d4e8b658e5a685e12805a74969f9310e117f"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-journey-artifacts/evals/trigger-queries.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-journey-artifacts/evals/trigger-queries.json",
+      "hash": "3a1afe5658c6b95c0bb5ae97b7dc744d0027e21af4b9b067475c0e2f8f45187e"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-journey-artifacts/evals/trigger-report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-journey-artifacts/evals/trigger-report.json",
+      "hash": "2b1dc90e25edbcbdd0cab8be980b15269e39d848e639f8ecbb27512cd0ffca30"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-journey-artifacts/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-journey-artifacts/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-journey-artifacts/scripts/validate_pdf_semantics.mjs",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-journey-artifacts/scripts/validate_pdf_semantics.mjs",
+      "hash": "211ecddd00f06453930ef136a023e43f7c82105ae3d302ef6a9583146d1e312d"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-orchestrator/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-orchestrator/SKILL.md",
+      "hash": "a98d0f27a1c8fa63ae0a74c801b3162d749563681f1544c4489057f60c7f0481"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-orchestrator/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-orchestrator/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-orchestrator/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-orchestrator/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-prototype/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-prototype/SKILL.md",
+      "hash": "b565bb7fb5364d7069faf3764c9e37458716020335b6261d76157d5f6d2114c2"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-prototype/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-prototype/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-prototype/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-prototype/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-refactor-quality/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-refactor-quality/SKILL.md",
+      "hash": "1b3a0bed2093f0af81639502ab978d4698b424fc6cb110b7e37ec1dae8ed7981"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-refactor-quality/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-refactor-quality/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-refactor-quality/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-refactor-quality/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-research-standards/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-research-standards/SKILL.md",
+      "hash": "f735c0076b51b4e78de2f31284b1bcbef84c03469d078216e5098008b09de920"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-research-standards/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-research-standards/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-research-standards/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-research-standards/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/SKILL.md",
+      "hash": "2066108f124e9f948b9bca869caa2e5d288c59f9be62f1d7319ef8a716166f89"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/assets/golden-phase-06-example.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/assets/golden-phase-06-example.md",
+      "hash": "4089fcbbe5e10afe85d90ab16fd490d86593a866d307d33466187c60705b2140"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/README.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/README.md",
+      "hash": "1cdf08b1b73516ca4775fd653c0725496a6f257500c2cdf9ace1bd06338f245f"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/evals.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/evals.json",
+      "hash": "42e863dfb35fe1a8eba45bfae79656456b03a609483c4a6d895fa65f8fcd64c1"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/phase-packs/01_discovery_current_state.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/phase-packs/01_discovery_current_state.json",
+      "hash": "b7e1a3ccf813e2a9ce2cf1679a4cdcae059a0a35e97a93fffeb13c498e67e59a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/phase-packs/04_workplace_journey_validation.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/phase-packs/04_workplace_journey_validation.json",
+      "hash": "f3b72cdcf4a6400f3ba54bea761ceed885a94d8bad083e726a973e89f5365c79"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/phase-packs/06_prototype_visual_ux_review.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/phase-packs/06_prototype_visual_ux_review.json",
+      "hash": "c10f2c25afc18eb7310fbedc81a98bfdefa73944cc8a1e9bc7d597e7bee8321c"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/report.json",
+      "hash": "f6eb759dba839e4dc7530cf625d7c96b431318d59938781fd39663d646e76df1"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/sdk/progress.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/sdk/progress.json",
+      "hash": "a41e53c58885fc2a755d9dbf653029b08a5f543364328e704f5f2fcba4daec80"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/sdk/report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/sdk/report.json",
+      "hash": "9119d458940c02a0a30a54fefbe41152914c5b43acd0548860c91c840b0baf0a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/sdk/with_skill/case-1.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/sdk/with_skill/case-1.json",
+      "hash": "425c9d65dae08f66be71ae293b36f576f6ef5083ca72a9aad2b3231590c51884"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/sdk/with_skill/case-2.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/sdk/with_skill/case-2.json",
+      "hash": "c61ff91c2acc0d80ecc3f4537ac596c101144beac99b75e0f2c262bbe8fa8190"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/sdk/with_skill/case-3.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/sdk/with_skill/case-3.json",
+      "hash": "48a62a32bd701663d1374e5c725242f165a0c1f2008c3ac6703e63e885ad1ba6"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/sdk/with_skill/case-4.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/sdk/with_skill/case-4.json",
+      "hash": "f10bbe08a842344eba2b48bbb1eef456b12471b99e005d443576b442392619b1"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/sdk/without_skill/case-1.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/sdk/without_skill/case-1.json",
+      "hash": "25f71bbe8a65f95bb62b6958ad8aa847e9a3b9b09f23eed1d0c111cad27a2782"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/sdk/without_skill/case-2.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/sdk/without_skill/case-2.json",
+      "hash": "ac1447153808c33e2dbd6209249557e78faf8a31532e3ac7f6d602dcd433e28d"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/sdk/without_skill/case-3.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/sdk/without_skill/case-3.json",
+      "hash": "8a5b5934266a6c43dc771618ae80098098341a265c2925b6d53e4411424ac9ff"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/sdk/without_skill/case-4.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/sdk/without_skill/case-4.json",
+      "hash": "d059985170560a654348111b6591ddb46ea2fe1c70479db5a8171b0d157514d4"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/sdk-config.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/sdk-config.json",
+      "hash": "d98e24a7098b04c8cf9fa41967c7dad95243b2b3923f7bedfdeca51d34181e80"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/trigger-queries.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/trigger-queries.json",
+      "hash": "c880c21ad936b57b85b8a7a1a81b359c2fcbdd0f77b9828ebc844507a97aea31"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/trigger-report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/trigger-report.json",
+      "hash": "e2b8c7683a17901b2d5e936c78b863681c4191e5387433fb5f004847c1eaca94"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/with_skill/output.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/with_skill/output.json",
+      "hash": "8f2d126528d640b0d501cd50b043c28e8966859a7fe296773e8136fea76991ad"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/evals/without_skill/output.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/without_skill/output.json",
+      "hash": "04496847be687ac182a22271146414da9b7c190ae1ba4d5226e947f5f816de36"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/references/official-doc-index.md",
+      "hash": "61f5949b35a61a36f9bfaf87c28a408c786dd5d86a2dbb28bb92a1b255f29d52"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/references/phase-output-contracts/00_project_setup.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/references/phase-output-contracts/00_project_setup.md",
+      "hash": "f9f5cf84f2311f507f568bebcdb7afcb4c13b97dc77e0378516f5c0c7ef9a86f"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/references/phase-output-contracts/01_discovery_current_state.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/references/phase-output-contracts/01_discovery_current_state.md",
+      "hash": "54fffdc9f68ad10e32ff2f14afb5d0564ee4a69eebd0d1b6914e5d728a3c0eb0"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/references/phase-output-contracts/02_research_and_standards.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/references/phase-output-contracts/02_research_and_standards.md",
+      "hash": "9bd1e59d6d16b2bd3d5ce6ac5985887d156b281423a7db92428d3ffcbe16bb7c"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/references/phase-output-contracts/03_future_state_journeys_features.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/references/phase-output-contracts/03_future_state_journeys_features.md",
+      "hash": "b293861aa025aa1d8a449f20bb2300eeffeae7b0ea1744b54ae24489082ea9ed"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/references/phase-output-contracts/04_workplace_journey_validation.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/references/phase-output-contracts/04_workplace_journey_validation.md",
+      "hash": "7d870a2622f9d43f8e224e24e5fd8efead5de4cf037f7e44eaf81ff480298203"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/references/phase-output-contracts/05_prototype_planning.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/references/phase-output-contracts/05_prototype_planning.md",
+      "hash": "3c4ac8525867d7cc83fa002b19f6b72dc97e2f2fc48fae6aadbaf32391fe207f"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/references/phase-output-contracts/06_prototype_build.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/references/phase-output-contracts/06_prototype_build.md",
+      "hash": "56f6fafd788827ac482d86aff18f8362a0a1710ad74b9dc00f0ac094497b0591"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/references/phase-output-contracts/07_prototype_visual_ux_review.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/references/phase-output-contracts/07_prototype_visual_ux_review.md",
+      "hash": "fae05f8c4fcc78db5bd03429287b0029e1c9041b1a5c8351ab7d97ab14263688"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/references/phase-output-contracts/08_prototype_approval.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/references/phase-output-contracts/08_prototype_approval.md",
+      "hash": "e39fe3a9a095200a95bb9ce765a8fefa019530d04fdfc855e6b0331f028607ec"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/references/phase-output-contracts/09_implementation_planning.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/references/phase-output-contracts/09_implementation_planning.md",
+      "hash": "404c17a5479ae6e6cc7099a6a45c99ab2bba416f6131cfa10a5660cdd4876856"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/references/phase-output-contracts/10_implementation.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/references/phase-output-contracts/10_implementation.md",
+      "hash": "764e148c4e68947984898baaff91e3d61a712de14ef57029b2380fe6cd3cf1ea"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/references/phase-output-contracts/11_refactor_and_code_quality_review.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/references/phase-output-contracts/11_refactor_and_code_quality_review.md",
+      "hash": "5b95074b6eae8c8dfa9e38c9d07367b6ff147e8bc417e41498ff7775943aa354"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/references/phase-output-contracts/12_production_visual_ux_review.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/references/phase-output-contracts/12_production_visual_ux_review.md",
+      "hash": "e985eb2a75e277a6609e5d20b97489bbfcccbb26867a3afaf2055b2afda25b7d"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/references/phase-output-contracts/13_client_handoff.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/references/phase-output-contracts/13_client_handoff.md",
+      "hash": "98a247ee409a5274a9c74e79f8921d19d90f56b925fb18f7506cc098422088e3"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/scripts/run_brief.mjs",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/scripts/run_brief.mjs",
+      "hash": "e9f0207c1f8d715d22ead4833927c6917bc3bdec070888fb2d3be4ce48606a98"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-router/scripts/run_brief_all.mjs",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/scripts/run_brief_all.mjs",
+      "hash": "705d49e1bf2d64f76ec77627c9b15af6ca3645e3187e25a466c132215ae367aa"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-ui-ux-review/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-ui-ux-review/SKILL.md",
+      "hash": "487351be8d095f91e76246d72003882dc35787d7fdb238322cffe2cd4e5fd2f7"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-ui-ux-review/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-ui-ux-review/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-ui-ux-review/evals/evals.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-ui-ux-review/evals/evals.json",
+      "hash": "c650ea62dd96be3a5fad90c4c379db171e6ab7892bc41b1397db69832bc7cf50"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-ui-ux-review/evals/report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-ui-ux-review/evals/report.json",
+      "hash": "a1c1c6dfbcfee435825a8da835092f66093fd91f9a4166a8fdb2a5a49c3f739d"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-ui-ux-review/evals/sdk/progress.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-ui-ux-review/evals/sdk/progress.json",
+      "hash": "8e7d5793e407f61d0f429a3f5af49995d3f464aa3cb2a6cebddaf56ee4d2219f"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-ui-ux-review/evals/sdk/report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-ui-ux-review/evals/sdk/report.json",
+      "hash": "0f1e96783a36efa4889eb4f7ab020431d63a9227782d20d8fafb3ad5e34f143b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-ui-ux-review/evals/sdk/with_skill/case-1.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-ui-ux-review/evals/sdk/with_skill/case-1.json",
+      "hash": "5a170cabe32ec1cca6a135b67c161ee24ba3d9bdc65b8723fdc3394fae141d14"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-ui-ux-review/evals/sdk/without_skill/case-1.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-ui-ux-review/evals/sdk/without_skill/case-1.json",
+      "hash": "7f0ac4d114ae617ba1c92e58719ce48d960fecef5bbd4a9bdcf60559ff05108c"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-ui-ux-review/evals/sdk-evals.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-ui-ux-review/evals/sdk-evals.json",
+      "hash": "8c27065afa4f3b3c85c177721013fcb683cc120a82074a3b5b3d0fe5d047955f"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-ui-ux-review/evals/trigger-queries.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-ui-ux-review/evals/trigger-queries.json",
+      "hash": "73916080f643aa9b6efdd154e3e9db139ab432786ad78213d0441ba0d5993175"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-ui-ux-review/evals/trigger-report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-ui-ux-review/evals/trigger-report.json",
+      "hash": "e98aa41e6b5c97ab72e88553b1874c433e88b67560b9d2b7650aff867ea14f75"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-ui-ux-review/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-ui-ux-review/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-ui-ux-review/references/wcag-aa-checklist.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-ui-ux-review/references/wcag-aa-checklist.md",
+      "hash": "6ecc42216e6a4747953158a7d868278a1382c7bc29058ec1b65bd8c7d06cab2d"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-ui-ux-review/scripts/capture_browser_evidence.sh",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-ui-ux-review/scripts/capture_browser_evidence.sh",
+      "hash": "645f93a3055a7a525f0a128731ae16693b31f5a3e186b34885b9c319e4d7da5f"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-ui-ux-review/scripts/validate_wcag_aa.mjs",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-ui-ux-review/scripts/validate_wcag_aa.mjs",
+      "hash": "a6a4eec5044fc89e3df9ca9b60dded74b296a1554f06841758106937a087b8a8"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-viability-audit/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-viability-audit/SKILL.md",
+      "hash": "007ab250ad6b8d14a031e73d4b5ba2eaa42cc981c559eb639e16c5b640db0a4c"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-viability-audit/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-viability-audit/assets/output-template.md",
+      "hash": "27c299b0a91afa0ba5f34b0e03413d13aa1e93970ee685d26e78d4f512bd5f4a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-viability-audit/assets/paste-prompt.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-viability-audit/assets/paste-prompt.md",
+      "hash": "674d1225e84e2a30a1c1cdc28cccb3991e8f4dacf37e5d777359abedde06943c"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-viability-audit/evals/evals.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-viability-audit/evals/evals.json",
+      "hash": "b21453dfa243468f7a82edd1279339ea23c6ab1881dfd0574f6c6a1a0fc2b115"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-viability-audit/evals/report.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-viability-audit/evals/report.json",
+      "hash": "06417a6b872379ab6406ff7c9c1a6b0ad06ddab3344df21e934f3c6596150072"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-viability-audit/references/audit-dimensions.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-viability-audit/references/audit-dimensions.md",
+      "hash": "1409e4a764e5f36bc3ceaa41dfaabba96c8688ff3d662441fa338b5c55172a35"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-viability-audit/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-viability-audit/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-viability-audit/references/remediation-interview.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-viability-audit/references/remediation-interview.md",
+      "hash": "188fc333c888a4298bfe0f462324669ec8661bcf0b29549b13f9ba703a9c4e04"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-workplace-validation/SKILL.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-workplace-validation/SKILL.md",
+      "hash": "88bcdd1b24745dd9d0b298dc4d6ec25a6a4b8f8dc196506d9446a5ef5141af58"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-workplace-validation/assets/output-template.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-workplace-validation/assets/output-template.md",
+      "hash": "530a5649a83f764c7a56d2fb8ecfcd7961f4e4ec9391a0865e7fb82815cf036b"
+    },
+    {
+      "kind": "skill",
+      "relative": "delivery-workplace-validation/references/official-doc-index.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-workplace-validation/references/official-doc-index.md",
+      "hash": "25ded722b05d1667c02cb2bb5da2849035d2d13157fcb099d90a3897b1e5932a"
+    },
+    {
+      "kind": "agent",
+      "relative": "delivery-approval.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/agents/delivery-approval.md",
+      "hash": "a5e8813168a99049eb1db87ad52963791ea503b3a9eceaa921c8dce91bdbe5e6"
+    },
+    {
+      "kind": "agent",
+      "relative": "delivery-discovery.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/agents/delivery-discovery.md",
+      "hash": "100a8ecfdfb93ea4bbae986fbfa5ef9a22490330577ec375523533f30ebc202d"
+    },
+    {
+      "kind": "agent",
+      "relative": "delivery-future-state.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/agents/delivery-future-state.md",
+      "hash": "9d137e9494643bf3e156e0a44832c199091c05388ea9ff582b807eba3865a8e7"
+    },
+    {
+      "kind": "agent",
+      "relative": "delivery-handoff.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/agents/delivery-handoff.md",
+      "hash": "1b8d2dccd6a8cae9e46447c591e458f0be2610923da01ed9a5f0f4b1a84e2d13"
+    },
+    {
+      "kind": "agent",
+      "relative": "delivery-implementation.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/agents/delivery-implementation.md",
+      "hash": "437e9adb616bea7a5c66927ad491255c3c4566d807752761745aecc9e0cc6a0f"
+    },
+    {
+      "kind": "agent",
+      "relative": "delivery-orchestrator.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/agents/delivery-orchestrator.md",
+      "hash": "6dcadb15c65c76dc1ad7847147aad545c1cf3e777f92d90284a18fa893c13d8d"
+    },
+    {
+      "kind": "agent",
+      "relative": "delivery-prototype.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/agents/delivery-prototype.md",
+      "hash": "c3d7424518a69eb817ebbc75d4f4c52c17968266fa0c6552afc022159511b783"
+    },
+    {
+      "kind": "agent",
+      "relative": "delivery-refactor-quality.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/agents/delivery-refactor-quality.md",
+      "hash": "9bed231f8a7fb842296f44a67f67e6f6b97d7c99e7096d9e3aa912bcf8ad20df"
+    },
+    {
+      "kind": "agent",
+      "relative": "delivery-research-standards.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/agents/delivery-research-standards.md",
+      "hash": "6c9b05ce219ec218530754ebe7ef2d0a2dbe7303c1b5f4f8628139c90d8e4b4f"
+    },
+    {
+      "kind": "agent",
+      "relative": "delivery-ui-ux-review.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/agents/delivery-ui-ux-review.md",
+      "hash": "bc3c2541a754d36173ef6260a0b29831b8b8885bc2724f2f44d15c482ab36fe1"
+    },
+    {
+      "kind": "agent",
+      "relative": "delivery-verifier.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/agents/delivery-verifier.md",
+      "hash": "2590b626d28be9dd0518aaa375fbcc198817783ddaaf9bc21d44816a425d50f4"
+    },
+    {
+      "kind": "agent",
+      "relative": "delivery-workplace-validation.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/agents/delivery-workplace-validation.md",
+      "hash": "c0b81bd47f80545192ef075fefb201acf9bf10e9709f22d524938c17fe3e9407"
+    },
+    {
+      "kind": "rule",
+      "relative": "delivery-docs.mdc",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/rules/delivery-docs.mdc",
+      "hash": "5ca5f70321a740fc7e31ec61c940bd253d403056ada6374fa64abb57ac5aad96"
+    },
+    {
+      "kind": "rule",
+      "relative": "delivery-documentation-first.mdc",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/rules/delivery-documentation-first.mdc",
+      "hash": "b51ac5bafeee5140ba4f1ea5879c409467a8d162403c056eedaa4b8aecf84a60"
+    },
+    {
+      "kind": "rule",
+      "relative": "delivery-evidence-first.mdc",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/rules/delivery-evidence-first.mdc",
+      "hash": "b908f59f6f38349adaa91f7db92bbef33db9859e1f820435cd2fd9add828fd06"
+    },
+    {
+      "kind": "rule",
+      "relative": "delivery-governance-gate.mdc",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/rules/delivery-governance-gate.mdc",
+      "hash": "7321dd0e2585a1228d776445c96a1e85f6c988f85c6824154e6050a9fa6a42dd"
+    },
+    {
+      "kind": "rule",
+      "relative": "implementation-quality.mdc",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/rules/implementation-quality.mdc",
+      "hash": "a1df6dc3c3b31c5f8699330ace6c2d7eb2309f7e8c3bc6f69895242a29139bff"
+    },
+    {
+      "kind": "rule",
+      "relative": "ui-review.mdc",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/rules/ui-review.mdc",
+      "hash": "83e7e2b14b1f1e5d632264d3c8f1ba460a5b4e6333411280c2b83bcb97fc5498"
+    },
+    {
+      "kind": "hook",
+      "relative": "hooks.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/hooks/hooks.json",
+      "hash": "7e76553ad43d96da71d0e22b32c1d5d2d7f15f0f2fb4e06cb4a8fb79c9424770"
+    },
+    {
+      "kind": "hook",
+      "relative": "session-brief.mjs",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/hooks/session-brief.mjs",
+      "hash": "7e5eef7dbfacdba07d4e64db2876cc6d9f4205f88eb59253c015810d5469f73d"
+    },
+    {
+      "kind": "prompt_card",
+      "relative": "delivery-router-plan-mode.md",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/templates/prompt-cards/delivery-router-plan-mode.md",
+      "hash": "c4605734cd35a871aa6b26c7dc9e4af05044563a2f0b4d6cadccbcaa514cc553"
+    },
+    {
+      "kind": "plugin_manifest",
+      "relative": ".cursor-plugin/plugin.json",
+      "absolute": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/.cursor-plugin/plugin.json",
+      "hash": "be63d72b5e02f1be1bb68f29db50fa1042dcde77c0b6bb8e6e7f3cbe9bf24ea7"
+    }
+  ]
+}

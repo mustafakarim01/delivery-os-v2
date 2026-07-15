@@ -1,0 +1,14 @@
+version: 1
+phase_id: 02_research_and_standards
+domains:
+  - id: design_standards
+    label: Design standards and visual authority
+    required: true
+    seed_questions:
+      - Is WCAG 2.2 AA the non-negotiable accessibility floor for all projects?
+      - Should visual system authority come from detected stack docs (Tailwind + component library in delivery.config.yaml)?
+      - Will clients supply Figma files as a mandatory gate, or only as optional reference?
+      - Do you want a Delivery OS house default for projects without a client brand guide?
+      - Which UI stacks must the official-docs mirror support (Laravel + Tailwind + Inertia/Vue, Shopify, other)?
+      - Which standards are toolkit-global vs project-specific (brand colors, component library)?
+      - Who approves the design standards snapshot — product owner only, or PO plus designer?

@@ -1,0 +1,11 @@
+artifact_role: feature_official_doc_refs
+feature_id: Feature-001
+journey_id: Journey-001
+updated_at: "2026-07-10T00:00:00.000Z"
+
+official_doc_refs:
+  - source_type: official_docs
+    source_url: https://nextjs.org/docs/app/building-your-application/data-fetching
+    standard_id: std-next-routing
+    retrieved_on: "2026-07-10"
+    implementation_rule: Use server data fetching for checkout read paths; keep submit mutation server-side and transactional.

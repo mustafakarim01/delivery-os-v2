@@ -1,0 +1,30 @@
+artifact_role: visual_identity_spec
+phase_id: 02_research_and_standards
+generated_at: "2026-07-12T10:00:00.000Z"
+
+source_type: interview_generated
+design_tokens_path: docs/delivery/machine/research/design-tokens.json
+
+summary_da: "Erstat med projektets visuelle identitet — farver, typografi og tone godkendt af product owner."
+summary_en: "Replace with project visual identity — colors, typography, and tone approved by product owner."
+tone: neutral
+approved_by_role: product_owner
+approved_at: "2026-07-12T10:00:00.000Z"
+interview_refs:
+  - interview:design_standards:Q-013
+
+brand_standards:
+  - standard_id: std-brand-colors
+    topic: Brand color tokens
+    implementation_rule: "Use brand.primary and brand.secondary from design-tokens.json for CTAs and accents."
+    design_token_refs:
+      - brand.primary
+      - brand.secondary
+  - standard_id: std-brand-typography
+    topic: Brand typography tokens
+    implementation_rule: "Use font.family.sans and font.size.base for body and headings."
+    design_token_refs:
+      - font.family.sans
+      - font.size.base
+
+notes: "Generated from interview when no client brand guide exists. Format follows W3C Design Tokens 2025.10."

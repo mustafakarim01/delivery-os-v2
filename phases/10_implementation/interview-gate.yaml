@@ -1,0 +1,10 @@
+version: 1
+phase_id: 10_implementation
+domains:
+  - id: implementation_assumptions
+    label: Implementation assumptions
+    required: true
+    seed_questions:
+      - Which integrations must be live vs stubbed in the first implementation slice?
+      - What test coverage is required before phase approval?
+      - Are there environment or deployment constraints for this implementation slice?

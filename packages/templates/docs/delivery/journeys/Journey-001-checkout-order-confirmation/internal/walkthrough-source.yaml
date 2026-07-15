@@ -1,0 +1,29 @@
+artifact_role: walkthrough_video_source_manifest
+journey_id: Journey-001
+output_path: docs/delivery/evidence/Journey-001-checkout-order-confirmation/walkthrough.mp4
+capture_method: playwright_screencast
+recording_script: scripts/delivery/record-walkthrough.mjs
+sync_script: scripts/delivery/sync-walkthroughs.mjs
+generated_at: "2026-01-01T00:00:00.000Z"
+reviewed_by: product_owner
+source_refs:
+  - docs/delivery/journeys/Journey-001-checkout-order-confirmation/internal/journey-spec.md
+  - docs/delivery/journeys/Journey-001-checkout-order-confirmation/internal/walkthrough-script.md
+source_recordings:
+  - docs/delivery/evidence/prototype-recordings/Journey-001.webm
+shot_list:
+  - shot_id: journey_intro
+    viewport: desktop
+    expected_state: The stakeholder can identify the journey, actor, and intended outcome.
+  - shot_id: happy_path
+    viewport: desktop
+    expected_state: The primary user action path is completed with visible cursor movement and action annotations.
+  - shot_id: edge_case
+    viewport: desktop
+    expected_state: The meaningful alternate or validation state is demonstrated without abrupt cuts.
+  - shot_id: approval_summary
+    viewport: desktop
+    expected_state: The final state remains visible long enough for stakeholder review.
+caption_path: docs/delivery/journeys/Journey-001-checkout-order-confirmation/internal/walkthrough-captions.vtt
+transcript_path: docs/delivery/journeys/Journey-001-checkout-order-confirmation/internal/walkthrough-transcript.md
+regeneration_instructions: npm run delivery:record-walkthrough -- --journey=Journey-001 && npm run delivery:sync-walkthroughs -- --journeys=Journey-001

@@ -1,0 +1,21 @@
+version: 1
+phase_id: 05_prototype_planning
+domains:
+  - id: design_constitution
+    label: Product design constitution
+    required: true
+    seed_questions:
+      - "For the primary record-detail screen: what is the single primary action in the early workflow state versus the ready-for-next-step state?"
+      - What is the most dangerous user action in the app (e.g. destructive overwrite, wrong record match, bulk status change)?
+      - What must a field or mobile role user see above the fold on the primary task-detail screen?
+      - Name three visual qualities the design must embody (e.g. calm, precise, capable).
+      - Name three visual qualities the design must avoid (e.g. playful, dashboard-y, card-heavy).
+      - Which platform convention is the primary UI reference for this product (existing design system, shadcn, Fluent, other)?
+      - Who confirms design constitution decisions — product owner only, or product owner plus designer?
+  - id: prototype_scope
+    label: Prototype scope
+    required: true
+    seed_questions:
+      - Which journeys must the prototype cover for stakeholder review?
+      - Which screens can be stubbed vs must be fully interactive?
+      - What data may use fixtures vs must connect to real systems?

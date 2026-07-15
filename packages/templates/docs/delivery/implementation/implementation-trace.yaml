@@ -1,0 +1,38 @@
+artifact_role: implementation_execution
+phase_id: 10_implementation
+generated_at: "2026-07-10T00:00:00.000Z"
+
+trace_rows:
+  - journey_id: Journey-001
+    feature_id: Feature-001
+    acceptance_criteria_refs:
+      - AC-001
+      - AC-002
+    changed_files:
+      - src/app/checkout/page.tsx
+      - src/lib/orders/create_order.ts
+      - tests/integration/checkout-submit.test.mjs
+    test_refs:
+      - name: checkout submit success
+        kind: integration
+        status: pass
+        path: tests/integration/checkout-submit.test.mjs
+      - name: checkout submit payment failure
+        kind: integration
+        status: pass
+        path: tests/integration/checkout-submit.test.mjs
+    evidence_ids:
+      - EVD-301
+      - EVD-302
+    official_doc_refs:
+      - source_type: official_docs
+        source_url: https://nextjs.org/docs/app/building-your-application/data-fetching
+        standard_id: std-next-routing
+        retrieved_on: "2026-07-10"
+        implementation_rule: Use server data fetching for checkout read paths; keep submit mutation server-side and transactional.
+    linked_issue_ids:
+      - ISSUE-201
+    notes: "Implementation follows future-state path alt-payment-declined."
+
+unresolved_risks:
+  - "Gateway timeout retry still relies on provider sandbox behavior."

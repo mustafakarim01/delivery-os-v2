@@ -1,0 +1,26 @@
+artifact_role: screen_spec
+screen_id: technician_task_detail
+journey_ids:
+  - Journey-001
+  - Journey-002
+implementation_path: resources/js/pages/technician/TaskShow.vue
+primary_role_id: technician
+primary_purpose: Execute today visit with address, timing, and office
+  instructions visible immediately.
+primary_action: Send på vej or Registrer besøgsudfald depending on visit state.
+secondary_actions:
+  - Ring customer
+  - Gem feltnoter
+dangerous_action: Register incorrect field outcome without review.
+progressive_disclosure:
+  - Ordrestyring case badge secondary to operational fields
+hidden_by_default:
+  - Integration health
+  - Activity log
+responsive_notes: Address and instructions above action buttons on mobile.
+decisions:
+  - decision: "Above-fold order: customer, time, address, instructions"
+    reason: PO confirmed technician needs location and scheduling notes before actions.
+    evidence_class: requirement
+    constitution_section: §12
+updated_at: 2026-07-12T12:00:00.000Z

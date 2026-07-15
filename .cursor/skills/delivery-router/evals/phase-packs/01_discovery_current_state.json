@@ -1,0 +1,31 @@
+{
+  "phase_id": "01_discovery_current_state",
+  "specialist_skills": ["delivery-discovery"],
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/delivery-router",
+      "expected_output": "A scoped work plan for phase 02 that names delivery-discovery, references interview blocking questions, and describes current-state evidence capture — not generic phase continuation.",
+      "assertions": [
+        "Response names phase 01_discovery_current_state explicitly",
+        "Response references delivery-discovery specialist skill",
+        "Response mentions interview or blocking questions",
+        "Response mentions current-state or current state evidence",
+        "Response includes a concrete next action beyond 'inspect artifacts'",
+        "Response does NOT only repeat delivery-os next generic output verbatim"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "/delivery-router — what's blocking me from phase 03?",
+      "expected_output": "Router identifies phase 02 not approved, unanswered interview questions, and lists delivery-os CLI remediation steps.",
+      "assertions": [
+        "Response identifies phase 02 as not yet approved",
+        "Response mentions interview or unanswered questions",
+        "Response includes at least one delivery-os CLI command",
+        "Response references progress.yaml canonical state",
+        "Response does NOT propose skipping to prototype planning"
+      ]
+    }
+  ]
+}

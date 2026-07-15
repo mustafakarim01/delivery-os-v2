@@ -1,0 +1,97 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import YAML from 'yaml';
+
+export const WCAG_CHECKLIST_ITEMS = [
+  { key: 'text_alternatives', label: 'Text alternatives for non-text content' },
+  { key: 'color_contrast', label: 'Color contrast minimum 4.5:1 for normal text' },
+  { key: 'keyboard_accessible', label: 'Keyboard accessible controls' },
+  { key: 'focus_visible', label: 'Focus visible' },
+  { key: 'responsive_reflow', label: 'Responsive reflow without horizontal scroll at 320px' },
+  { key: 'form_labels', label: 'Form labels and error identification' },
+];
+
+export function parse_checklist_markdown(content) {
+  const completed = {};
+  for (const item of WCAG_CHECKLIST_ITEMS) {
+    const pattern = new RegExp(`- \\[x\\] ${item.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'i');
+    completed[item.key] = pattern.test(content);
+  }
+  return completed;
+}
+
+export function validate_checklist_completion(checklist) {
+  const missing = WCAG_CHECKLIST_ITEMS
+    .filter((item) => !checklist[item.key])
+    .map((item) => item.key);
+  return { ok: missing.length === 0, missing };
+}
+
+export function load_accessibility_review_yaml(file_path) {
+  const doc = YAML.parse(fs.readFileSync(file_path, 'utf8')) || {};
+  const checklist = doc.checklist || doc.criteria || {};
+  return {
+    phase: doc.phase || doc.phase_id || null,
+    checklist: Object.fromEntries(
+      WCAG_CHECKLIST_ITEMS.map((item) => [item.key, Boolean(checklist[item.key])]),
+    ),
+  };
+}
+
+export function find_accessibility_evidence(progress_doc, phase_id) {
+  const evidence = Array.isArray(progress_doc?.evidence) ? progress_doc.evidence : [];
+  return evidence.filter((item) => item.type === 'accessibility_report'
+    && (!phase_id || item.scope?.phase === phase_id));
+}
+
+export function validate_wcag_aa({
+  project_root,
+  review_path = null,
+  checklist_path = null,
+  phase_id = '07_prototype_visual_ux_review',
+  require_progress_evidence = true,
+  progress_doc = null,
+  progress_path = null,
+}) {
+  const errors = [];
+  const review_file = review_path || path.join(project_root, 'docs/delivery/evidence/accessibility-review.yaml');
+  const checklist_file = checklist_path || path.join(project_root, '.cursor/skills/delivery-ui-ux-review/references/wcag-aa-checklist.md');
+  const resolved_progress_path = progress_path || path.join(project_root, 'docs/delivery/progress.yaml');
+
+  let checklist = null;
+  if (review_path || fs.existsSync(review_file)) {
+    const loaded = load_accessibility_review_yaml(review_path || review_file);
+    checklist = loaded.checklist;
+    if (loaded.phase && loaded.phase !== phase_id) {
+      errors.push(`accessibility review phase mismatch: expected ${phase_id}, got ${loaded.phase}`);
+    }
+  } else if (checklist_path || fs.existsSync(checklist_file)) {
+    checklist = parse_checklist_markdown(fs.readFileSync(checklist_file, 'utf8'));
+  } else {
+    errors.push(`missing accessibility review at ${review_file} and checklist at ${checklist_file}`);
+  }
+
+  if (checklist) {
+    const result = validate_checklist_completion(checklist);
+    if (!result.ok) {
+      errors.push(`incomplete WCAG checklist items: ${result.missing.join(', ')}`);
+    }
+  }
+
+  if (require_progress_evidence) {
+    const progress_source = progress_doc
+      || (fs.existsSync(resolved_progress_path)
+        ? YAML.parse(fs.readFileSync(resolved_progress_path, 'utf8'))
+        : null);
+    if (!progress_source) {
+      errors.push(`missing progress.yaml at ${resolved_progress_path}`);
+    } else {
+      const matches = find_accessibility_evidence(progress_source, phase_id);
+      if (matches.length === 0) {
+        errors.push(`no accessibility_report evidence registered in progress.yaml for phase ${phase_id}`);
+      }
+    }
+  }
+
+  return { ok: errors.length === 0, errors, checklist };
+}

@@ -1,0 +1,19 @@
+{
+  "skill_name": "delivery-discovery",
+  "model": "composer-2.5",
+  "with_skill_setting_sources": ["project"],
+  "without_skill_setting_sources": [],
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/delivery-discovery — document current state for the primary checkout workflow",
+      "assertions": [
+        "Response mentions interview or blocking questions before discovery docs",
+        "Response references progress.yaml canonical state",
+        "Response mentions current-state journey docs or current state capture",
+        "Response cites delivery-os CLI commands",
+        "Response mentions delivery-os validate after changes"
+      ]
+    }
+  ]
+}

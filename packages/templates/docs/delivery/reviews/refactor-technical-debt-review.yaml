@@ -1,0 +1,35 @@
+artifact_role: refactor_quality_review
+phase_id: 11_refactor_and_code_quality_review
+reviewed_at: "2026-07-10T00:00:00.000Z"
+
+touched_surfaces:
+  - src/lib/orders
+  - src/app/checkout
+  - tests/integration/checkout-submit.test.mjs
+
+refactors_completed:
+  - refactor_id: RFR-001
+    description: Extracted payment error normalization into shared utility.
+    files:
+      - src/lib/orders/payment_errors.ts
+      - src/lib/orders/create_order.ts
+    test_refs:
+      - tests/unit/payment_errors.test.mjs
+
+technical_debt_items:
+  - debt_id: TD-001
+    severity: medium
+    description: Checkout submit toast copy is still duplicated in two components.
+    impact: Higher maintenance cost for localization updates.
+    owner: frontend_team
+    status: scheduled
+    linked_issue_id: ISSUE-241
+    target_release: sprint-34
+
+quality_checks:
+  tests_passed: true
+  lint_passed: true
+  security_regressions: false
+  notes: "No performance regressions observed on touched surfaces."
+
+approval_recommendation: approve

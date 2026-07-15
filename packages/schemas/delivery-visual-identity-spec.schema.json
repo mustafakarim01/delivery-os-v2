@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-visual-identity-spec.schema.json",
+  "title": "Delivery Visual Identity Spec",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "phase_id",
+    "generated_at",
+    "source_type",
+    "design_tokens_path",
+    "summary_da",
+    "brand_standards"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_role": { "type": "string", "const": "visual_identity_spec" },
+    "phase_id": { "type": "string", "const": "02_research_and_standards" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "source_type": {
+      "type": "string",
+      "enum": ["client_guide", "extracted", "interview_generated"]
+    },
+    "source_url": { "type": "string", "minLength": 1 },
+    "design_tokens_path": { "type": "string", "minLength": 1 },
+    "summary_da": { "type": "string", "minLength": 1 },
+    "summary_en": { "type": "string", "minLength": 1 },
+    "tone": {
+      "type": "string",
+      "enum": ["formal", "neutral", "casual"]
+    },
+    "approved_by_role": { "type": "string", "minLength": 1 },
+    "approved_at": { "type": "string", "format": "date-time" },
+    "interview_refs": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "brand_standards": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["standard_id", "topic", "implementation_rule"],
+        "additionalProperties": false,
+        "properties": {
+          "standard_id": { "type": "string", "minLength": 1 },
+          "topic": { "type": "string", "minLength": 1 },
+          "implementation_rule": { "type": "string", "minLength": 1 },
+          "design_token_refs": {
+            "type": "array",
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}

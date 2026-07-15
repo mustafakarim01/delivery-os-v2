@@ -1,0 +1,52 @@
+artifact_role: design_standards_decision
+phase_id: 02_research_and_standards
+decided_at: "2026-07-12T10:00:00.000Z"
+
+design_authority: official_standards_and_stack_docs
+
+enforcement:
+  accessibility_floor: wcag_2_2_aa
+  figma_mandatory: false
+  house_default_without_brand: true
+  rubric_min_score_prototype: 90
+  rubric_min_score_production: 92
+  fail_on_gate_changes_required: true
+  wcag_checklist_in_validate: true
+  require_standard_id_on_major_findings: true
+  layout_capture_in_validate: true
+  require_state_matrix_rubric_coverage: true
+
+stack_scope:
+  primary_stacks:
+    - laravel_inertia_vue
+    - tailwindcss
+    - shopify_themes
+  danish_content_standards_in_snapshot: true
+  approver_roles:
+    - product_owner
+
+toolkit_global_standards:
+  - std-wcag-22-aa
+  - std-wai-aria-apg
+  - std-tailwind-responsive
+
+project_specific_standards:
+  - std-brand-colors
+  - std-component-library
+  - std-danish-copy
+
+interview_answers:
+  Q-001: "WCAG 2.2 AA is the non-negotiable accessibility floor for all projects."
+  Q-002: "Visual system authority comes from detected stack docs (Tailwind + project component library in delivery.config.yaml)."
+  Q-003: "Figma is optional reference only; never a mandatory gate unless explicitly added per project."
+  Q-004: "Delivery OS provides a light house default (Tailwind utility patterns + WCAG) when no client brand guide exists."
+  Q-005: "Official-docs mirror prioritizes Laravel + Tailwind + Inertia/Vue; Shopify theme docs supported as secondary stack."
+  Q-006: "Danish stakeholder copy rules belong in standards-snapshot as internal_policy or project-specific standards."
+  Q-007: "Prototype and production share rubric dimensions; production requires a higher minimum score."
+  Q-008: "delivery-os validate fails when rubric gate_decision is changes_required or score is below threshold."
+  Q-009: "WCAG 6-item checklist runs inside validate during phases 06 and 11 when accessibility evidence exists."
+  Q-010: "Major and critical rubric findings must cite standard_id and evidence_ref."
+  Q-011: "Toolkit owns WCAG, WAI-ARIA APG, and Cursor/Agent Skills references; projects own brand, density, and component library choice."
+  Q-012: "Product owner approves design standards snapshot; designer input is advisory via interview notes."
+
+notes: "Option A confirmed — official standards + stack docs with per-project snapshot extensions. No Figma-first pipeline in v1."

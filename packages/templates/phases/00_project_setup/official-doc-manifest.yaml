@@ -1,0 +1,34 @@
+version: 1
+phase_id: 00_project_setup
+rules:
+  - rule_id: cursor_plugin_install
+    description: Install Cursor plugin via delivery-os install-plugin
+    authority: official_docs
+    source_url: "https://cursor.com/docs/reference/plugins"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-plugins-ref.md
+    recommendation: keep
+    user_decision: keep
+  - rule_id: cursor_rules_governance
+    description: Managed .mdc rules guide agent behavior
+    authority: official_docs
+    source_url: "https://cursor.com/docs/rules"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-rules.md
+    recommendation: keep
+    user_decision: keep
+  - rule_id: setup_wizard
+    description: delivery-os setup orchestrates init, config, adapter lock
+    authority: delivery_os_policy
+    recommendation: relabel_policy_only
+    user_decision: keep
+  - rule_id: cursor_subagents_delegation
+    description: Phase specialists delegate as Cursor subagents with isolated context per cursor.com/docs/subagents
+    authority: official_docs
+    source_url: "https://cursor.com/docs/subagents"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+    recommendation: keep
+    user_decision: keep
+  - rule_id: progress_yaml_canonical
+    description: progress.yaml is canonical machine state
+    authority: delivery_os_policy
+    recommendation: relabel_policy_only
+    user_decision: keep

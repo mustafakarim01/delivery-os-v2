@@ -1,0 +1,17 @@
+{
+  "data": [
+    {
+      "id": "comment-parent-1",
+      "text": "Parent comment",
+      "timestamp": 400,
+      "replies": [
+        {
+          "id": "comment-reply-1",
+          "text": "Nested reply",
+          "timestamp": 401
+        }
+      ]
+    }
+  ],
+  "total_count": 2
+}

@@ -1,0 +1,48 @@
+artifact_role: visual_identity_spec
+phase_id: 02_research_and_standards
+generated_at: "2026-07-15T14:30:00.000Z"
+source_type: interview_generated
+design_tokens_path: docs/delivery/research/design-tokens.json
+summary_da: >-
+  Beslutningsmateriale skal være roligt, præcist, tilgængeligt og projektneutralt:
+  resultat, beslutning, risiko, evidens og næste handling før tekniske detaljer.
+  Et kundebrand eller projektspecifikt designsystem erstatter dette midlertidige
+  semantiske grundlag efter godkendelse.
+summary_en: >-
+  Decision material must be calm, precise, accessible, and project-neutral:
+  outcome, decision, risk, evidence, and next action before technical detail.
+  A client brand or project-specific design system supersedes this provisional
+  semantic foundation after approval.
+tone: neutral
+interview_refs:
+  - Q-005
+  - Q-006
+  - Q-007
+  - Q-009
+brand_standards:
+  - standard_id: std-design-authority-selection
+    topic: Project-specific visual authority
+    implementation_rule: >-
+      Use detected project and client visual authority when available; otherwise
+      use this restrained semantic foundation without presenting it as a fixed
+      Delivery OS brand.
+    design_token_refs:
+      - color.text
+      - color.surface
+      - color.action
+      - color.danger
+      - typography.body
+  - standard_id: std-wcag-22-aa
+    topic: Accessible visible states
+    implementation_rule: >-
+      Every applicable visible state must meet WCAG 2.2 Level A and AA criteria;
+      color is not the only carrier of status or error meaning.
+    design_token_refs:
+      - color.text
+      - color.surface
+      - color.action
+      - color.danger
+notes: >-
+  Proposed phase-03 review foundation only; no visual approval is claimed.
+  Figma remains a conditional adapter. Project locale and jurisdiction are
+  discovered during onboarding.

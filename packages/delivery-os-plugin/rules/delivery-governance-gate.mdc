@@ -1,0 +1,26 @@
+---
+description: "Hard governance gate for Delivery OS. Always interview before design or implementation when requirements are uncertain."
+alwaysApply: true
+---
+
+When Delivery OS is active in this project:
+
+- Treat `docs/delivery/progress.yaml` as canonical state.
+- Before proposing design, prototype, or implementation work, check interview status in `progress.yaml`.
+- If any interview question is `unanswered`, `unknown`, or `disputed`, stop and interview the user.
+- Ask domain-by-domain questions across users, roles, workflows, data, permissions, validation, edge cases, integrations, approvals, client constraints, and recovery.
+- Do not invent requirements. Do not proceed on assumptions.
+- Record answers only after user confirmation via `delivery-os question answer`.
+- Before journey or client-facing approval, verify all four journey artifacts exist: markdown, visual flow, PDF, and walkthrough video.
+- Before feature approval or implementation, verify each feature has `feature_markdown` and `feature_official_doc_refs` artifacts registered.
+- Every journey step must map to a documented feature; never approve thin journeys with orphan steps or features without official doc refs.
+- Follow `docs/delivery/documentation-first-policy.md`; human-review files live under `review/`, AI/machine files under `internal/`.
+- If Frame.io is enabled in `delivery.config.yaml`, require Frame.io review evidence, reconciled feedback evidence, and explicit `review_closed: true` for client-facing phases.
+- Duplicate journey PDFs/videos across journeys are disallowed unless an explicit product-owner waiver is recorded with journeys, reason, reviewer, expiry/revalidation condition, and audit trail.
+- For boundary-only or out-of-scope journeys, require boundary exception metadata plus a dedicated boundary template; do not allow fake screenshots/videos.
+- Education artifacts are advisory support and must not be treated as a standalone approval gate.
+- Use snake_case for custom methods and variables unless preserving framework or public API naming conventions.
+- Use `delivery-os next` to determine the single valid next action.
+- Never directly edit approval/status fields in `progress.yaml`; use `delivery-os approve` and `delivery-os invalidate`.
+- Before phase `13_client_handoff` approval, run `delivery-os qa walkthrough-content` and require `stakeholder-walkthrough-signoff.yaml` with `po_explicit_video_approval: true` per non-waived journey after explicit PO Frame.io review confirmation.
+- `client-handoff.yaml` `walkthrough_video_paths` must reference `docs/delivery/review/journeys/*/walkthrough.mp4`, never machine `.webm` sources.

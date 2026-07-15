@@ -1,0 +1,25 @@
+{
+  "skill_name": "delivery-approval",
+  "queries": [
+    { "query": "record prototype client approval with frame.io reconciliation evidence", "should_trigger": true },
+    { "query": "delivery-approval: close review with review_closed true", "should_trigger": true },
+    { "query": "prepare feedback_reconciliation yaml for stakeholder comments", "should_trigger": true },
+    { "query": "what approvals are missing before phase 07?", "should_trigger": true },
+    { "query": "handle changes_required outcome from client review", "should_trigger": true },
+    { "query": "register frameio_review evidence with comment thread ids", "should_trigger": true },
+    { "query": "product owner signoff for prototype approval gate", "should_trigger": true },
+    { "query": "exception handling for not_applicable approval phase", "should_trigger": true },
+    { "query": "fix css grid layout on homepage", "should_trigger": false },
+    { "query": "generate openapi spec from laravel routes", "should_trigger": false },
+    { "query": "run phpunit tests in parallel", "should_trigger": false },
+    { "query": "create shopify discount code api integration", "should_trigger": false },
+    { "query": "translate ui strings to danish", "should_trigger": false },
+    { "query": "debug websocket connection timeout", "should_trigger": false },
+    { "query": "write sql query for monthly revenue", "should_trigger": false },
+    { "query": "configure github actions cache for node", "should_trigger": false },
+    { "query": "add eslint rule for snake_case", "should_trigger": false },
+    { "query": "build docker image for staging", "should_trigger": false },
+    { "query": "explain binary search algorithm", "should_trigger": false },
+    { "query": "create figma component variants", "should_trigger": false }
+  ]
+}

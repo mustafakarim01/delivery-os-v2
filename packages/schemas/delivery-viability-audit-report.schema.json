@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-viability-audit-report.schema.json",
+  "title": "Delivery OS Viability Audit Report",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "verdict",
+    "audited_at",
+    "auditor",
+    "findings"
+  ],
+  "properties": {
+    "artifact_role": {
+      "type": "string",
+      "const": "viability_audit_report"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["pass", "fail", "conditionally_shippable"]
+    },
+    "audited_at": {
+      "type": "string",
+      "minLength": 1
+    },
+    "auditor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["finding_id", "severity", "label", "status"],
+        "properties": {
+          "finding_id": { "type": "string", "minLength": 1 },
+          "severity": {
+            "type": "string",
+            "enum": ["P0", "P1", "P2", "P3"]
+          },
+          "label": { "type": "string", "minLength": 1 },
+          "status": {
+            "type": "string",
+            "enum": ["open", "resolved", "accepted_debt"]
+          },
+          "false_pass_pattern_id": { "type": "string" },
+          "evidence": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": true
+      }
+    },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": true
+}

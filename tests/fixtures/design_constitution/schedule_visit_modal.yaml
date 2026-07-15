@@ -1,0 +1,23 @@
+artifact_role: screen_spec
+screen_id: schedule_visit_modal
+journey_ids:
+  - Journey-001
+  - Journey-006
+implementation_path: resources/js/components/leads/ScheduleLeadVisitModal.vue
+primary_role_id: office_staff
+primary_purpose: Book or rebook an Ordrestyring visit without data loss.
+primary_action: Confirm schedule with valid slot, technician, and required lead fields.
+secondary_actions:
+  - Select recommended slot
+  - Add scheduling notes
+dangerous_action: Overwrite existing Ordrestyring event without explicit confirm_overwrite.
+decisions:
+  - decision: Conflict overwrite requires confirm_overwrite flag
+    reason: Business rule from Q-014 validation interview.
+    evidence_class: requirement
+    constitution_section: §6
+  - decision: Multiple customer matches block submit until selection
+    reason: Prevents wrong customer handoff.
+    evidence_class: requirement
+    constitution_section: §12
+updated_at: 2026-07-12T12:00:00.000Z

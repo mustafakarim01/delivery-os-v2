@@ -1,0 +1,22 @@
+version: 1
+phase_id: 08_prototype_approval
+rules:
+  - rule_id: frameio_reconciliation
+    description: Frame.io comment reconciliation when enabled
+    authority: official_docs
+    source_url: "https://next.developer.frame.io/platform/api-reference/comments/index.mdx"
+    toolkit_cache_path: packages/official-docs/sources/frameio/frameio-comments-list.mdx
+    recommendation: keep
+    user_decision: keep
+  - rule_id: cli_only_approval
+    description: Approvals recorded via delivery-os approve only
+    authority: delivery_os_policy
+    recommendation: relabel_policy_only
+    user_decision: keep
+  - rule_id: cursor_subagents_delegation
+    description: Phase specialists delegate as Cursor subagents with isolated context per cursor.com/docs/subagents
+    authority: official_docs
+    source_url: "https://cursor.com/docs/subagents"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+    recommendation: keep
+    user_decision: keep

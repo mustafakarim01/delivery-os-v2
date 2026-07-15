@@ -1,0 +1,77 @@
+artifact_role: future_state_spec
+phase_id: 03_future_state_journeys_features
+updated_at: "2026-07-10T00:00:00.000Z"
+
+journey_specs:
+  - journey_id: Journey-001
+    title: Checkout order confirmation
+    actor: Authenticated customer
+    goal: Place an order and receive immediate confirmation.
+    trigger: Customer submits payment details from checkout.
+    preconditions:
+      - Cart contains at least one in-stock item.
+      - Customer is authenticated.
+    happy_path:
+      - step_id: step-001
+        description: Customer reviews summary and submits order.
+        feature_ids: [Feature-001]
+      - step_id: step-002
+        description: System validates payment and stock.
+        feature_ids: [Feature-001]
+      - step_id: step-003
+        description: Order is persisted and confirmation page is shown.
+        feature_ids: [Feature-001]
+    alternate_paths:
+      - path_id: alt-payment-declined
+        condition: Card authorization fails.
+        steps:
+          - step_id: alt-step-001
+            description: System keeps checkout state and shows actionable error.
+            feature_ids: [Feature-001]
+          - step_id: alt-step-002
+            description: Customer retries with corrected payment details.
+            feature_ids: [Feature-001]
+    validation_rules:
+      - Reject submit when delivery address is incomplete.
+      - Reject submit when cart contains expired promotions.
+    permission_rules:
+      - Only authenticated customers can submit checkout.
+      - Guest access cannot read historical order details.
+    failure_and_recovery_states:
+      - Payment provider timeout shows retry banner and preserves cart state.
+    acceptance_criteria:
+      - AC-001 Customer sees order number after successful submit.
+      - AC-002 Failed payment keeps user on checkout with field-level errors.
+    ui_states:
+      - checkout_form_ready
+      - checkout_submit_loading
+      - checkout_submit_error
+      - checkout_success
+    feature_ids:
+      - Feature-001
+    official_doc_refs:
+      - source_type: official_docs
+        source_url: https://nextjs.org/docs/app/building-your-application/data-fetching
+        standard_id: std-next-routing
+        retrieved_on: "2026-07-10"
+        implementation_rule: Use server data fetching for checkout read paths; keep submit mutation server-side.
+
+feature_specs:
+  - feature_id: Feature-001
+    journey_id: Journey-001
+    title: Checkout submit workflow
+    business_rules:
+      - Order write is transactional with stock decrement.
+      - Confirmation email enqueues only after successful commit.
+    acceptance_criteria:
+      - AC-001
+      - AC-002
+    evidence_refs:
+      - interview:Q-014
+      - legacy:docs/orders.md
+    official_doc_refs:
+      - source_type: official_docs
+        source_url: https://nextjs.org/docs/app/building-your-application/data-fetching
+        standard_id: std-next-routing
+        retrieved_on: "2026-07-10"
+        implementation_rule: Use server data fetching for checkout read paths; keep submit mutation server-side and transactional.

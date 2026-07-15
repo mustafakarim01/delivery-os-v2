@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-feature-official-doc-refs.schema.json",
+  "title": "Delivery Feature Official Doc Refs",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "feature_id",
+    "journey_id",
+    "updated_at",
+    "official_doc_refs"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "contract_lineage": {
+      "type": "object",
+      "required": ["status", "compatibility"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "type": "string", "enum": ["initial_version", "supersedes"] },
+        "initial_version_marker": { "type": "boolean" },
+        "previous_contract_version": { "type": "string", "minLength": 1 },
+        "previous_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "compatibility": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "initial_version" } }, "required": ["status"] },
+          "then": {
+            "required": ["initial_version_marker"],
+            "properties": { "initial_version_marker": { "const": true } }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "supersedes" } }, "required": ["status"] },
+          "then": { "required": ["previous_contract_version", "previous_hash"] }
+        }
+      ]
+    },
+    "official_doc_ref": {
+      "type": "object",
+      "required": [
+        "source_type",
+        "source_url",
+        "standard_id",
+        "implementation_rule"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "source_type": {
+          "type": "string",
+          "enum": ["official_docs", "industry_standard", "internal_policy"]
+        },
+        "source_url": { "type": "string", "minLength": 1 },
+        "standard_id": { "type": "string", "minLength": 1 },
+        "toolkit_cache_path": { "type": "string", "minLength": 1 },
+        "retrieved_on": { "type": "string", "format": "date" },
+        "topic": { "type": "string", "minLength": 1 },
+        "implementation_rule": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "properties": {
+    "artifact_role": { "type": "string", "const": "feature_official_doc_refs" },
+    "feature_id": { "type": "string", "pattern": "^Feature-[0-9]{3,}$" },
+    "journey_id": { "type": "string", "pattern": "^Journey-[0-9]{3,}$" },
+    "contract_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.-]+)?$"
+    },
+    "revision": { "type": "integer", "minimum": 1 },
+    "lineage": { "$ref": "#/$defs/contract_lineage" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "official_doc_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/official_doc_ref" }
+    }
+  }
+}

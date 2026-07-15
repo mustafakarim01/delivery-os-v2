@@ -1,0 +1,13 @@
+version: 1
+artifact_role: workplace_validation_meeting
+phase_id: 04_workplace_journey_validation
+prepared_at: "2026-01-01T12:00:00.000Z"
+meeting:
+  status: pending_scheduled
+  scheduled_date: null
+  location: Client workplace — replace with address
+  attendees: []
+journey_validations: []
+coverage_summary:
+  all_critical_journeys_mapped: false
+  unmapped_critical_journeys: []

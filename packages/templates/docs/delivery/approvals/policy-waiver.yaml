@@ -1,0 +1,23 @@
+artifact_role: policy_waiver
+waiver_id: WVR-001
+policy: duplicate_journey_media
+status: active
+
+journey_ids:
+  - Journey-001
+  - Journey-002
+
+artifact_types:
+  - journey_pdf
+  - walkthrough_video
+
+reason: "Shared legal disclaimer PDF is temporarily reused while journey-specific variants are in production."
+reviewer: product_owner
+reviewer_role: product_owner
+approved_at: "2026-07-10T00:00:00.000Z"
+expiry_or_revalidation_condition: "Expires on next client review cycle; revalidate once journey-specific media is generated."
+
+audit_trail:
+  - at: "2026-07-10T00:00:00.000Z"
+    actor: product_owner
+    note: "Approved duplicate media waiver for listed journeys."

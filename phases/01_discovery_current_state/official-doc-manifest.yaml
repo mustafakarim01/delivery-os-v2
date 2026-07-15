@@ -1,0 +1,37 @@
+version: 1
+phase_id: 01_discovery_current_state
+rules:
+  - rule_id: legacy_intake
+    description: Evaluate and trace legacy documentation sources before reuse per ISO/IEC/IEEE 29148 §6.3
+    authority: industry_standard
+    source_url: "https://www.iso.org/standard/72089.html"
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-29148-requirements.md
+    research_notes: "ISO/IEC/IEEE 29148:2018 — fetched public abstract + SEVOCAB; stakeholder needs source evaluation; clause refs verified via EVS preview TOC at validate time."
+    recommendation: keep
+    user_decision: keep
+  - rule_id: operational_concept
+    description: Document business context and operational concept for existing systems per ISO/IEC/IEEE 15288
+    authority: industry_standard
+    source_url: "https://www.iso.org/standard/81702.html"
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-15288-current-system.md
+    research_notes: "ISO/IEC/IEEE 15288:2023 — fetched public abstract + SEVOCAB; clause refs 6.4.1–6.4.2 verified via EVS preview TOC at validate time."
+    recommendation: keep
+    user_decision: keep
+  - rule_id: context_of_use
+    description: Document users, tasks, and environment per ISO 9241-210 context of use before specification
+    authority: industry_standard
+    source_url: "https://www.iso.org/standard/77520.html"
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-9241-210-context-of-use.md
+    toolkit_cache_paths:
+      - packages/official-docs/sources/iso/iso-9241-210-context-of-use.md
+      - packages/official-docs/sources/iso/iso-9241-11-context-of-use.md
+    research_notes: "ISO 9241-210:2019 + ISO 9241-11:2018 context of use — fetched public abstracts + SEVOCAB."
+    recommendation: keep
+    user_decision: keep
+  - rule_id: cursor_subagents_delegation
+    description: Phase specialists delegate as Cursor subagents with isolated context per cursor.com/docs/subagents
+    authority: official_docs
+    source_url: "https://cursor.com/docs/subagents"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+    recommendation: keep
+    user_decision: keep

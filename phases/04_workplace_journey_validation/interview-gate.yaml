@@ -1,0 +1,11 @@
+version: 1
+phase_id: 04_workplace_journey_validation
+domains:
+  - id: workplace_validation
+    label: Workplace journey validation
+    required: true
+    seed_questions:
+      - Who will attend the workplace validation meeting from the client side?
+      - Does each drafted journey match what happens at the client workplace in real operations?
+      - Which journeys need revision after workplace walkthrough?
+      - Are there boundary or out-of-scope journeys that need explicit waiver metadata?

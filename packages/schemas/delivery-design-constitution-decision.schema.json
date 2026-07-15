@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-design-constitution-decision.schema.json",
+  "title": "Delivery Design Constitution Decision",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "phase_id",
+    "decided_at",
+    "visual_direction",
+    "interview_answers",
+    "success_criteria"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_role": { "type": "string", "const": "design_constitution_decision" },
+    "phase_id": { "type": "string", "const": "07_prototype_visual_ux_review" },
+    "decided_at": { "type": "string", "format": "date-time" },
+    "approved_by_role": { "type": "string", "minLength": 1 },
+    "visual_direction": {
+      "type": "object",
+      "required": ["desired_qualities", "avoid_qualities", "information_density", "emotional_tone"],
+      "additionalProperties": false,
+      "properties": {
+        "desired_qualities": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "avoid_qualities": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "information_density": {
+          "type": "string",
+          "enum": ["dense_operational", "balanced", "airy_dashboard"]
+        },
+        "emotional_tone": { "type": "string", "minLength": 1 }
+      }
+    },
+    "platform_convention": { "type": "string", "minLength": 1 },
+    "interview_answers": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "success_criteria": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "usability_test_tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["task_id", "description", "target_user", "success_threshold"],
+        "additionalProperties": false,
+        "properties": {
+          "task_id": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "target_user": { "type": "string", "minLength": 1 },
+          "success_threshold": { "type": "string", "minLength": 1 },
+          "failure_signal": { "type": "string" }
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}

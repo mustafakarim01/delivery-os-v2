@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/brief.schema.json",
+  "title": "Delivery OS Brief",
+  "type": "object",
+  "required": [
+    "version",
+    "generated_at",
+    "project",
+    "next_step",
+    "scope",
+    "requirements",
+    "quality_bar",
+    "official_docs",
+    "mcp_actions",
+    "blockers",
+    "approval_gaps",
+    "work_plan",
+    "frameio",
+    "setup"
+  ],
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "project": {
+      "type": "object",
+      "required": ["name", "root", "doc_language", "stack", "herd_domain", "golden"],
+      "properties": {
+        "name": { "type": "string" },
+        "root": { "type": "string" },
+        "doc_language": { "type": "string", "enum": ["da", "en"] },
+        "stack": { "type": "string" },
+        "herd_domain": { "type": ["string", "null"] },
+        "golden": { "type": "boolean" }
+      }
+    },
+    "phase": {
+      "type": ["object", "null"],
+      "required": ["id", "label", "status", "specialist_skill"],
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "status": { "type": "string" },
+        "specialist_skill": { "type": "string" }
+      }
+    },
+    "next_step": {
+      "type": "object",
+      "required": ["title", "why", "action", "blocked_from"],
+      "properties": {
+        "title": { "type": "string" },
+        "why": { "type": "string" },
+        "action": { "type": "string" },
+        "blocked_from": { "type": "string" }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "required": ["journeys", "features", "journey_count", "feature_count"],
+      "properties": {
+        "journeys": { "type": "array", "items": { "type": "string" } },
+        "features": { "type": "array", "items": { "type": "string" } },
+        "boundary_journeys": { "type": "array", "items": { "type": "string" } },
+        "media_journeys": { "type": "array", "items": { "type": "string" } },
+        "journey_count": { "type": "integer", "minimum": 0 },
+        "feature_count": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "requirements": {
+      "type": "object",
+      "required": ["evidence", "journey_artifact_types"],
+      "properties": {
+        "evidence": { "type": "array" },
+        "journey_artifact_types": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "quality_bar": {
+      "type": "object",
+      "required": [
+        "accessibility_target",
+        "visual_review_required",
+        "refactor_review_required",
+        "official_docs_required",
+        "custom_code_naming",
+        "stack"
+      ],
+      "properties": {
+        "accessibility_target": { "type": "string" },
+        "visual_review_required": { "type": "boolean" },
+        "refactor_review_required": { "type": "boolean" },
+        "official_docs_required": { "type": "boolean" },
+        "custom_code_naming": { "type": "string" },
+        "stack": { "type": "string" }
+      }
+    },
+    "official_docs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["key", "path", "source"],
+        "properties": {
+          "key": { "type": "string" },
+          "path": { "type": "string" },
+          "source": { "type": "string" }
+        }
+      }
+    },
+    "mcp_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["server", "action", "reason"],
+        "properties": {
+          "server": { "type": "string" },
+          "action": { "type": "string" },
+          "url": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "message", "remediation"],
+        "properties": {
+          "kind": { "type": "string" },
+          "message": { "type": "string" },
+          "remediation": { "type": "string" }
+        }
+      }
+    },
+    "approval_gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "message", "remediation"],
+        "properties": {
+          "kind": { "type": "string" },
+          "message": { "type": "string" },
+          "remediation": { "type": "string" }
+        }
+      }
+    },
+    "work_plan": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1
+    },
+    "frameio": {
+      "type": "object",
+      "required": ["enabled", "workflow", "doctor"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "workflow": { "type": "array", "items": { "type": "string" } },
+        "doctor": { "type": ["object", "null"] }
+      }
+    },
+    "setup": { "type": ["object", "null"] },
+    "design_rationale": {
+      "type": "object",
+      "required": ["gate_active", "status", "valid", "blockers", "drift_files", "remediation_steps"],
+      "properties": {
+        "gate_active": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["ok", "needs_sync", "invalid"] },
+        "valid": { "type": "boolean" },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "message", "remediation"],
+            "properties": {
+              "kind": { "type": "string" },
+              "message": { "type": "string" },
+              "remediation": { "type": "string" }
+            }
+          }
+        },
+        "drift_files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "kind", "reason"],
+            "properties": {
+              "path": { "type": "string" },
+              "kind": { "type": "string" },
+              "reason": { "type": "string" }
+            }
+          }
+        },
+        "remediation_steps": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

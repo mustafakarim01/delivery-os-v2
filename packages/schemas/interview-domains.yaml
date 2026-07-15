@@ -1,0 +1,367 @@
+version: 2
+domains:
+  - id: frameio_location
+    label: Frame.io upload location
+    phase_id: 07_prototype_visual_ux_review
+    required: true
+    authority: delivery_os_policy
+    manifest_rule_id: frameio_location_interview
+    domain_why: Frame.io folder hierarchy must be confirmed before stakeholder media uploads so review evidence lands in the correct client project path.
+    questions:
+      - prompt: What is the client name folder in the shared a-round Frame.io project?
+        why: Upload scripts require the client folder name to target the correct Frame.io project branch.
+      - prompt: What is the application name under 5. Programmering?
+        why: Each application gets its own subfolder; wrong names break upload preflight and review reconciliation.
+      - prompt: Has delivery-os frameio interview been run and confirmed for this repo?
+        why: Confirms PO explicitly approved the upload location recorded in progress.yaml before any walkthrough upload.
+
+  - id: design_standards
+    label: Design standards and visual authority
+    phase_id: 02_research_and_standards
+    required: true
+    authority: industry_standard
+    manifest_rule_id: human_centred_design_authority
+    source_url: "https://www.iso.org/standard/77520.html"
+    toolkit_cache_paths:
+      - packages/official-docs/sources/iso/iso-9241-210-context-of-use.md
+      - packages/official-docs/sources/iso/iso-9241-11-context-of-use.md
+      - packages/official-docs/sources/wcag/wcag-22-spec.md
+      - packages/official-docs/sources/design_tokens/w3c-dtcg-format-2025.10.md
+    domain_why: ISO 9241-210 requires establishing design criteria after context-of-use discovery; phase 02 records accessibility floor, visual authority, and stack standards in standards-snapshot.yaml.
+    questions:
+      - prompt: Is WCAG 2.2 AA the non-negotiable accessibility floor for all projects?
+        why: WCAG 2.2 AA must be an explicit PO decision before UI design or review — recorded in standards-snapshot.yaml per wcag_accessibility_floor.
+      - prompt: Should visual system authority come from detected stack docs (Tailwind + component library in delivery.config.yaml)?
+        why: Locks whether stack vendor docs or client brand assets govern visual implementation — avoids mixed authority during prototype build.
+      - prompt: Will clients supply Figma files as a mandatory gate, or only as optional reference?
+        why: Determines whether design authority blocks journey approval or supplements documented stack standards.
+      - prompt: Do you want a Delivery OS house default for projects without a client brand guide?
+        why: ISO 9241-210 solution-criteria activities need a documented fallback when no client visual identity exists.
+      - prompt: Which UI stacks must the official-docs mirror support (Laravel + Tailwind + Inertia/Vue, Shopify, other)?
+        why: stack_standards_mirror records adapter-specific vendor documentation; PO confirms which stacks apply to this project.
+      - prompt: Which standards are toolkit-global vs project-specific (brand colors, component library)?
+        why: Separates reusable Delivery OS defaults from per-client standards-snapshot entries.
+      - prompt: Who approves the design standards snapshot — product owner only, or PO plus designer?
+        why: Establishes accountability before phase 02 approval and downstream journey/feature design.
+
+  - id: users_roles
+    label: Users and roles
+    phase_id: 01_discovery_current_state
+    required: true
+    authority: industry_standard
+    manifest_rule_id: context_of_use
+    source_url: "https://www.iso.org/standard/77520.html"
+    toolkit_cache_paths:
+      - packages/official-docs/sources/iso/iso-9241-210-context-of-use.md
+      - packages/official-docs/sources/iso/iso-9241-11-context-of-use.md
+    domain_why: ISO 9241-11 defines context of use as users, tasks, equipment, and environments — users and roles must be documented before specification.
+    questions:
+      - prompt: Who are the primary users and what roles exist?
+        why: Identifies the user component of context of use for existing-systems-map and role registry.
+      - prompt: Which roles can perform which actions?
+        why: Maps role boundaries needed for critical-journey steps and later permissions design in phase 03.
+      - prompt: Are there admin, client, or stakeholder-only views?
+        why: Surfaces permission and navigation boundaries that discovery journeys must reflect.
+      - prompt: What goals and constraints define each role in ISO 9241-210 context of use?
+        why: Captures goals and constraints per ISO 9241-210 human-centred design before future-state specification.
+
+  - id: workflows
+    label: Workflows and triggers
+    phase_id: 01_discovery_current_state
+    required: true
+    authority: industry_standard
+    manifest_rule_id: operational_concept
+    source_url: "https://www.iso.org/standard/81702.html"
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-15288-current-system.md
+    domain_why: ISO/IEC/IEEE 15288 operational concept documents how operations actually run — workflows feed critical-journeys.yaml.
+    questions:
+      - prompt: What starts each workflow?
+        why: Triggers define journey entry points for current-state catalog and workplace validation later.
+      - prompt: What are the ordered steps in the happy path?
+        why: Happy-path steps become critical-journey sequences per ISO 15288 business/mission analysis inputs.
+      - prompt: Where do handoffs occur between people or systems?
+        why: Handoffs expose integration points and ownership gaps in existing-systems-map.
+
+  - id: existing_systems
+    label: Existing systems and source of truth
+    phase_id: 01_discovery_current_state
+    required: true
+    authority: industry_standard
+    manifest_rule_id: legacy_intake
+    source_url: "https://www.iso.org/standard/72089.html"
+    toolkit_cache_paths:
+      - packages/official-docs/sources/iso/iso-29148-requirements.md
+      - packages/official-docs/sources/iso/iso-15288-current-system.md
+    domain_why: ISO/IEC/IEEE 29148 requires identifying and evaluating sources of needs; ISO 15288 business analysis needs the current information environment.
+    questions:
+      - prompt: Which systems are the source of truth for each major data domain today?
+        why: Documents business/information environment (29148 StRS) for existing-systems-map.yaml.
+      - prompt: Which systems are integrated vs manual spreadsheets or paper?
+        why: Separates automated vs manual workflows that discovery evidence must capture.
+      - prompt: Where do people re-enter the same data across systems?
+        why: Surfaces duplication pain points and integration requirements for future-state design.
+      - prompt: Which legacy systems must be replaced, retained, or bridged on day one?
+        why: Classifies legacy scope before reuse — aligns with legacy_intake source evaluation.
+
+  - id: integrations
+    label: Integrations and external systems
+    phase_id: 01_discovery_current_state
+    required: true
+    authority: industry_standard
+    manifest_rule_id: operational_concept
+    source_url: "https://www.iso.org/standard/81702.html"
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-15288-current-system.md
+    domain_why: ISO/IEC/IEEE 15288 covers systems of systems and external interfaces in the operational concept.
+    questions:
+      - prompt: Which external systems must be integrated?
+        why: Lists external dependencies for existing-systems-map and phase 03 integration features.
+      - prompt: What is synchronous vs asynchronous?
+        why: Interface timing affects journey alternate paths and implementation constraints.
+      - prompt: What credentials or approvals are required?
+        why: Captures access and governance blockers before integration design assumes open APIs.
+
+  - id: data
+    label: Data and persistence
+    phase_id: 03_future_state_journeys_features
+    required: true
+    authority: industry_standard
+    manifest_rule_id: requirements_traceability
+    source_url: "https://www.iso.org/standard/72089.html"
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-29148-requirements.md
+    domain_why: ISO/IEC/IEEE 29148 structured requirements must describe data created, retained, and traced through the life cycle.
+    questions:
+      - prompt: What data is created, read, updated, or deleted?
+        why: Defines CRUD scope for feature specs and acceptance criteria in future-state-spec.yaml.
+      - prompt: What must be retained, archived, or deleted?
+        why: Records retention rules as requirements — not implicit implementation assumptions.
+      - prompt: What are the source-of-truth systems?
+        why: Links data domains to systems confirmed in phase 01 for traceability.
+
+  - id: permissions
+    label: Permissions and access control
+    phase_id: 03_future_state_journeys_features
+    required: true
+    authority: industry_standard
+    manifest_rule_id: requirements_traceability
+    source_url: "https://www.iso.org/standard/72089.html"
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-29148-requirements.md
+    domain_why: ISO/IEC/IEEE 29148 requires security and access constraints as structured requirements traceable to stakeholder needs.
+    questions:
+      - prompt: What must be restricted by role, tenant, or ownership?
+        why: Converts phase 01 role boundaries into enforceable future-state permission rules.
+      - prompt: What actions require elevated approval?
+        why: Documents approval gates as requirements before prototype permissions are built.
+      - prompt: What audit trail is required?
+        why: Captures compliance and accountability requirements for implementation trace rows.
+
+  - id: validation
+    label: Validation and business rules
+    phase_id: 03_future_state_journeys_features
+    required: true
+    authority: industry_standard
+    manifest_rule_id: requirements_traceability
+    source_url: "https://www.iso.org/standard/72089.html"
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-29148-requirements.md
+    domain_why: ISO/IEC/IEEE 29148 defines attributes of good requirements including verifiable constraints and business rules.
+    questions:
+      - prompt: What inputs are required and optional?
+        why: Required fields become acceptance criteria and test expectations in feature specs.
+      - prompt: What validation rules must always hold?
+        why: Documents invariant business rules that journeys and features must enforce.
+      - prompt: What business rules override defaults?
+        why: Captures exceptions that alternate paths in journey specs must cover.
+
+  - id: edge_cases
+    label: Edge cases and failure handling
+    phase_id: 03_future_state_journeys_features
+    required: true
+    authority: industry_standard
+    manifest_rule_id: requirements_traceability
+    source_url: "https://www.iso.org/standard/72089.html"
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-29148-requirements.md
+    domain_why: ISO/IEC/IEEE 29148 requires complete requirements including failure, boundary, and exceptional conditions.
+    questions:
+      - prompt: What happens when required data is missing?
+        why: Missing-data paths must appear in alternate_paths before implementation.
+      - prompt: What happens when external systems fail?
+        why: Integration failure handling becomes documented recovery requirements.
+      - prompt: What manual workarounds exist today?
+        why: Preserves operational reality from discovery — future state must address or explicitly retain workarounds.
+
+  - id: workplace_validation
+    label: Workplace journey validation
+    phase_id: 04_workplace_journey_validation
+    required: true
+    authority: delivery_os_policy
+    manifest_rule_id: workplace_meeting
+    domain_why: On-site workplace validation confirms drafted journeys match real client operations before prototype investment.
+    questions:
+      - prompt: Who will attend the workplace validation meeting from the client side?
+        why: Identifies accountable client staff for live journey walkthrough signoff.
+      - prompt: Does each drafted journey match what happens at the client workplace in real operations?
+        why: Validates future-state journeys against physical workflow — mandatory before prototype approval.
+      - prompt: Which journeys need revision after workplace walkthrough?
+        why: Records explicit rework scope instead of silent journey drift.
+      - prompt: Are there boundary or out-of-scope journeys that need explicit waiver metadata?
+        why: Boundary journeys require waiver metadata — cannot pass approval with fake evidence.
+
+  - id: design_constitution
+    label: Product design constitution
+    phase_id: 05_prototype_planning
+    required: true
+    authority: delivery_os_policy
+    domain_why: Delivery OS design constitution locks screen-level hierarchy, danger actions, and visual qualities before prototype build.
+    questions:
+      - prompt: "For the primary record-detail screen: what is the single primary action in the early workflow state versus the ready-for-next-step state?"
+        why: Prevents ambiguous primary CTAs that fail prototype UX review and stakeholder walkthrough.
+      - prompt: What is the most dangerous user action in the app (e.g. destructive overwrite, wrong record match, bulk status change)?
+        why: Danger actions require explicit guardrails in screen specs and prototype tests.
+      - prompt: What must a field or mobile role user see above the fold on the primary task-detail screen?
+        why: ISO 9241-210 task focus applies to mobile/field roles — captured before screen-spec generation.
+      - prompt: Name three visual qualities the design must embody (e.g. calm, precise, capable).
+        why: Positive design constitution traits guide prototype visual review rubric scoring.
+      - prompt: Name three visual qualities the design must avoid (e.g. playful, dashboard-y, card-heavy).
+        why: Anti-patterns block generic UI defaults that fail brand and workflow fit review.
+      - prompt: Which platform convention is the primary UI reference for this product (existing design system, shadcn, Fluent, other)?
+        why: Locks visual authority source recorded in phase 02 standards-snapshot for prototype planning.
+      - prompt: Who confirms design constitution decisions — product owner only, or product owner plus designer?
+        why: Establishes signoff accountability before screen specs become build contracts.
+
+  - id: prototype_scope
+    label: Prototype scope
+    phase_id: 05_prototype_planning
+    required: true
+    authority: delivery_os_policy
+    domain_why: Prototype scope must be bounded before build so stakeholder review covers agreed journeys — not the entire product surface.
+    questions:
+      - prompt: Which journeys must the prototype cover for stakeholder review?
+        why: Maps registry journeys to prototype plan evidence required for phase 05 approval.
+      - prompt: Which screens can be stubbed vs must be fully interactive?
+        why: Prevents over-build and under-demo failures in phase 08 stakeholder review.
+      - prompt: What data may use fixtures vs must connect to real systems?
+        why: Documents integration assumptions before prototype build starts.
+
+  - id: prototype_build_assumptions
+    label: Prototype build assumptions
+    phase_id: 06_prototype_build
+    required: true
+    authority: delivery_os_policy
+    domain_why: Build-time shortcuts must be explicit so prototype review does not treat stubs as production-ready behavior.
+    questions:
+      - prompt: Are design constitution screen specs confirmed for every prototype surface?
+        why: Screen specs are the build contract — unconfirmed specs block visual UX review.
+      - prompt: Which prototype shortcuts are acceptable (mock data, hardcoded flows)?
+        why: Records intentional fakes so verifiers do not fail approved stubs.
+      - prompt: What must not be faked in the prototype (permissions, destructive actions)?
+        why: Safety-critical behavior must reflect real rules even in prototype phase.
+
+  - id: prototype_ux_review
+    label: Prototype UX review criteria
+    phase_id: 07_prototype_visual_ux_review
+    required: true
+    authority: industry_standard
+    manifest_rule_id: wcag_accessibility_floor
+    source_url: "https://www.w3.org/TR/WCAG22/"
+    toolkit_cache_path: packages/official-docs/sources/wcag/wcag-22-spec.md
+    domain_why: WCAG 2.2 and Delivery OS visual rubric thresholds must be confirmed before blocking prototype UX review runs.
+    questions:
+      - prompt: Is WCAG 2.2 AA the acceptance floor for prototype review?
+        why: Confirms accessibility floor matches standards-snapshot.yaml before WCAG checklist execution.
+      - prompt: Which viewports must be reviewed — desktop only, or desktop and mobile?
+        why: Viewport scope drives required screenshot evidence in visual-evidence QA.
+      - prompt: What visual rubric score threshold blocks prototype approval?
+        why: Makes rubric pass/fail criteria explicit for PO and Frame.io review cycles.
+
+  - id: approvals
+    label: Prototype approval and stakeholder sign-off
+    phase_id: 08_prototype_approval
+    required: true
+    authority: delivery_os_policy
+    domain_why: Prototype approval requires explicit PO decisions on who signs off and what evidence counts before implementation planning.
+    questions:
+      - prompt: Who must approve the prototype before implementation planning?
+        why: Identifies accountable approvers for delivery-os approve and Frame.io reconciliation gates.
+      - prompt: What evidence is required before prototype approval (screenshots, walkthrough, Frame.io)?
+        why: Locks evidence package requirements per journey before phase 08 approval.
+      - prompt: How are change requests recorded after prototype review?
+        why: Ensures post-review changes trace to reconciliation artifacts — not ad hoc scope creep.
+
+  - id: implementation_scope
+    label: Implementation scope
+    phase_id: 09_implementation_planning
+    required: true
+    authority: industry_standard
+    manifest_rule_id: requirements_traceability
+    source_url: "https://www.iso.org/standard/72089.html"
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-29148-requirements.md
+    domain_why: ISO/IEC/IEEE 29148 traceability requires implementation scope to map approved requirements before coding.
+    questions:
+      - prompt: Does the implementation plan cover every approved prototype journey and feature?
+        why: Verifies no approved surface is orphaned before trace rows and sprint planning.
+      - prompt: Which features are deferred post-launch?
+        why: Documents explicit deferrals as not-in-scope — not silent omissions.
+      - prompt: What trace rows must exist before coding starts?
+        why: documentation-first-policy requires journey_id, feature_id, and official_doc_refs before implementation.
+
+  - id: implementation_assumptions
+    label: Implementation assumptions
+    phase_id: 10_implementation
+    required: true
+    authority: delivery_os_policy
+    domain_why: Implementation slice assumptions must be confirmed so tests and integrations match PO expectations for phase 10 approval.
+    questions:
+      - prompt: Which integrations must be live vs stubbed in the first implementation slice?
+        why: Prevents shipping stubs when PO expects production integrations in the first slice.
+      - prompt: What test coverage is required before phase approval?
+        why: Sets the quality bar for github_check and test_result evidence registration.
+      - prompt: Are there environment or deployment constraints for this implementation slice?
+        why: Captures Herd/staging/production constraints before handoff to production UX review.
+
+  - id: refactor_scope
+    label: Refactor and code quality scope
+    phase_id: 11_refactor_and_code_quality_review
+    required: true
+    authority: delivery_os_policy
+    domain_why: Refactor review scope and quality bar must be explicit before production visual UX review.
+    questions:
+      - prompt: Which touched surfaces require refactor review?
+        why: Bounds refactor work to surfaces with evidence — not open-ended code churn.
+      - prompt: What quality bar blocks production UX review?
+        why: Documents blocking issues that must clear before phase 12 browser evidence capture.
+      - prompt: Are there known technical-debt items to resolve or explicitly waive?
+        why: Waivers require PO confirmation — debt cannot silently ship to production review.
+
+  - id: production_ux_review
+    label: Production UX review criteria
+    phase_id: 12_production_visual_ux_review
+    required: true
+    authority: industry_standard
+    manifest_rule_id: wcag_accessibility_floor
+    source_url: "https://www.w3.org/TR/WCAG22/"
+    toolkit_cache_path: packages/official-docs/sources/wcag/wcag-22-spec.md
+    domain_why: Production UX review applies WCAG 2.2 and visual rubric on live Herd URLs — criteria must match PO expectations.
+    questions:
+      - prompt: Are production visual rubric thresholds stricter than prototype?
+        why: Confirms whether production review uses tightened scoring vs phase 07 baseline.
+      - prompt: Who must sign off production UX before handoff?
+        why: Identifies accountable approvers for phase 12 and client handoff prerequisites.
+      - prompt: Which production surfaces require fresh screenshot evidence?
+        why: Scopes required desktop/mobile captures before qa visual-evidence passes.
+
+  - id: recovery
+    label: Recovery, support, and handoff
+    phase_id: 13_client_handoff
+    required: true
+    authority: delivery_os_policy
+    domain_why: Client handoff package must document recovery, support, monitoring, and signoff paths before launch.
+    questions:
+      - prompt: How should users recover from errors in production?
+        why: Recovery flows belong in client-handoff.yaml and walkthrough content for stakeholder signoff.
+      - prompt: What support or escalation path exists after launch?
+        why: Documents operational support expectations — not implied post-go-live behavior.
+      - prompt: What monitoring or alerting is required?
+        why: Captures launch readiness observability requirements for handoff evidence.
+      - prompt: What must be included in the client handoff package?
+        why: Confirms handoff artifact scope per client-handoff.yaml before phase 13 approval.
+      - prompt: Who provides final handoff signoff and walkthrough video approval?
+        why: po_explicit_video_approval requires named accountable approver before walkthrough upload.

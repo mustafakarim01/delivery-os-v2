@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-layout-capture-report.schema.json",
+  "title": "Delivery Layout Capture Report",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "journey_id",
+    "captures"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_role": { "type": "string", "const": "layout_capture_report" },
+    "journey_id": { "type": "string", "pattern": "^Journey-[0-9]{3,}$" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "captures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "state_id",
+          "viewport",
+          "screenshot_ref",
+          "issues",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "state_id": { "type": "string", "minLength": 1 },
+          "viewport": { "type": "string", "enum": ["desktop", "mobile", "tablet"] },
+          "screenshot_ref": { "type": "string", "minLength": 1 },
+          "captured_at": { "type": "string", "format": "date-time" },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["check_id", "severity", "message"],
+              "additionalProperties": false,
+              "properties": {
+                "check_id": {
+                  "type": "string",
+                  "enum": [
+                    "horizontal_overflow",
+                    "clipped_interactive",
+                    "offscreen_primary_action",
+                    "duplicate_table_rows",
+                    "form_field_width_imbalance"
+                  ]
+                },
+                "severity": { "type": "string", "enum": ["info", "minor", "major", "critical"] },
+                "message": { "type": "string", "minLength": 1 },
+                "selector": { "type": "string" },
+                "detail": { "type": "string" }
+              }
+            }
+          },
+          "status": { "type": "string", "enum": ["pass", "fail"] }
+        }
+      }
+    }
+  }
+}

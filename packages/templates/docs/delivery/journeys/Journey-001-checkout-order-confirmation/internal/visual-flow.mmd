@@ -1,0 +1,5 @@
+flowchart TD
+  startNode[Start] --> stepOne[Step 1]
+  stepOne --> decisionGate{Decision}
+  decisionGate -->|Yes| successEnd[Success]
+  decisionGate -->|No| failureEnd[Failure]

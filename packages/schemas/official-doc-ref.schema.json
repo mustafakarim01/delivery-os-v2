@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/official-doc-ref.schema.json",
+  "title": "Official Documentation Reference",
+  "type": "object",
+  "required": [
+    "source_type",
+    "source_url",
+    "standard_id",
+    "implementation_rule"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "source_type": {
+      "type": "string",
+      "enum": ["official_docs", "industry_standard", "internal_policy"]
+    },
+    "source_url": { "type": "string", "minLength": 1 },
+    "standard_id": { "type": "string", "minLength": 1 },
+    "toolkit_cache_path": { "type": "string", "minLength": 1 },
+    "retrieved_on": { "type": "string", "format": "date" },
+    "topic": { "type": "string", "minLength": 1 },
+    "implementation_rule": { "type": "string", "minLength": 1 }
+  }
+}

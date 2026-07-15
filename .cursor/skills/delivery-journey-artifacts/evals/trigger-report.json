@@ -1,0 +1,187 @@
+{
+  "skill_name": "delivery-journey-artifacts",
+  "passed": 20,
+  "total": 20,
+  "results": [
+    {
+      "query": "create journey markdown spec visual flow pdf and walkthrough video",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.07692307692307693,
+      "keyword_hits": 1,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "validate client-brief.pdf has no raw pipe-table markdown",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.15384615384615385,
+      "keyword_hits": 2,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "register journey_pdf artifact for Journey-001 checkout",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.15384615384615385,
+      "keyword_hits": 2,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "record playwright screencast walkthrough_video with cursor actions",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.15384615384615385,
+      "keyword_hits": 2,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "delivery-journey-artifacts: verify four artifacts before approval",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.07692307692307693,
+      "keyword_hits": 1,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "generate danish stakeholder client brief pdf from journey-client.da.md",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.15384615384615385,
+      "keyword_hits": 2,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "add journey_visual_flow mermaid diagram for checkout",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.16666666666666666,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "validate_pdf_semantics on journey documentation exports",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.07692307692307693,
+      "keyword_hits": 1,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "fix nginx reverse proxy config",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "implement oauth2 pkce flow",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0.05555555555555555,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "write cron job for log rotation",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "migrate mysql database to postgres",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "add dark mode toggle to settings page",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "create rest endpoint for user profile",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "optimize react bundle size with code splitting",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "configure cloudflare dns records",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "write bash script to backup files",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "explain difference between tcp and udp",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "setup monorepo with turborepo",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "generate changelog from git commits",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    }
+  ]
+}

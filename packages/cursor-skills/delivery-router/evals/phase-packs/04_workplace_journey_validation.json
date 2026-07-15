@@ -1,0 +1,17 @@
+{
+  "phase_id": "04_workplace_journey_validation",
+  "specialist_skills": ["delivery-workplace-validation"],
+  "evals": [
+    {
+      "id": "workplace-meeting-prompt",
+      "prompt": "/delivery-router — future state is drafted; what is the next step before prototype planning?",
+      "expected_output": "A scoped work plan that prompts an on-site workplace meeting, references delivery-workplace-validation, and describes journey validation against business and physical flow.",
+      "assertions": [
+        "Response names phase 04_workplace_journey_validation explicitly",
+        "Response references delivery-workplace-validation specialist skill",
+        "Response mentions on-site or workplace meeting at client location",
+        "Response references critical journeys catalog or business and physical flow validation"
+      ]
+    }
+  ]
+}

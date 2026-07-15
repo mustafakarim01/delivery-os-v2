@@ -1,0 +1,18 @@
+artifact_role: screen_spec
+screen_id: awaiting_parts_flow
+journey_ids:
+  - Journey-002
+implementation_path: resources/js/pages/leads/Show.vue + FieldOutcomeModal
+primary_role_id: office_staff
+primary_purpose: Track parts delay and schedule return visit when ready.
+primary_action: Planlæg genbesøg when parts_ready_panel active.
+secondary_actions:
+  - Mark parts ready
+  - Field outcome awaiting_parts from technician
+dangerous_action: Schedule visit while still awaiting parts without override.
+decisions:
+  - decision: Awaiting-parts filter primary action is open lead and schedule return
+    reason: Parts queue exists to resume scheduling, not to browse stats.
+    evidence_class: requirement
+    constitution_section: §1
+updated_at: 2026-07-12T12:00:00.000Z

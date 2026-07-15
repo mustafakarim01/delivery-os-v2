@@ -1,0 +1,30 @@
+{
+  "data": [
+    {
+      "id": "comment-001",
+      "type": "comment",
+      "attributes": {
+        "text": "Increase contrast on primary CTA",
+        "timestamp": "2026-07-01T10:00:00.000Z"
+      },
+      "relationships": {
+        "file": {
+          "data": { "id": "fixture-file", "type": "file" }
+        }
+      }
+    },
+    {
+      "id": "comment-002",
+      "type": "comment",
+      "attributes": {
+        "text": "Mobile nav overlap on checkout",
+        "timestamp": "2026-07-01T11:30:00.000Z"
+      },
+      "relationships": {
+        "file": {
+          "data": { "id": "fixture-file", "type": "file" }
+        }
+      }
+    }
+  ]
+}

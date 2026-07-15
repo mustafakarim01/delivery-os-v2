@@ -1,0 +1,11 @@
+version: 1
+phase: 07_prototype_visual_ux_review
+reviewed_at: 2026-07-10T12:00:00.000Z
+checklist:
+  text_alternatives: true
+  color_contrast: true
+  keyboard_accessible: true
+  focus_visible: true
+  responsive_reflow: true
+  form_labels: true
+notes: Golden example — complete scoped WCAG AA checklist for phase 06.

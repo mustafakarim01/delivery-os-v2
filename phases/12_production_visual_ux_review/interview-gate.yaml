@@ -1,0 +1,10 @@
+version: 1
+phase_id: 12_production_visual_ux_review
+domains:
+  - id: production_ux_review
+    label: Production UX review criteria
+    required: true
+    seed_questions:
+      - Are production visual rubric thresholds stricter than prototype?
+      - Who must sign off production UX before handoff?
+      - Which production surfaces require fresh screenshot evidence?

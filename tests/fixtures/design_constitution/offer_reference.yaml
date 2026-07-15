@@ -1,0 +1,21 @@
+artifact_role: screen_spec
+screen_id: offer_reference
+journey_ids:
+  - Journey-004
+  - Journey-005
+implementation_path: resources/js/components/leads/LeadOfferReferenceSection.vue
+primary_role_id: office_staff
+primary_purpose: Capture informal or partner offer reference during qualification.
+primary_action: Save offer reference fields when offer path is active.
+secondary_actions:
+  - Partner request
+  - In-app tilbud amount
+dangerous_action: Treat informal note as formal contract without follow-up.
+progressive_disclosure:
+  - Visible during kontaktet/planlagt qualification only
+decisions:
+  - decision: Offer section only in qualification statuses
+    reason: Offer path is not relevant for ny or completed leads.
+    evidence_class: requirement
+    constitution_section: §5
+updated_at: 2026-07-12T12:00:00.000Z

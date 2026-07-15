@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-prototype-state-matrix.schema.json",
+  "title": "Delivery Prototype State Matrix",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "phase_id",
+    "updated_at",
+    "states"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_role": { "type": "string", "const": "prototype_state_matrix" },
+    "phase_id": {
+      "type": "string",
+      "enum": ["05_prototype_planning", "06_prototype_build"]
+    },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "state_id",
+          "journey_id",
+          "viewport",
+          "entry_condition",
+          "user_action",
+          "expected_visual_result",
+          "expected_system_result"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "state_id": { "type": "string", "minLength": 1 },
+          "journey_id": { "type": "string", "pattern": "^Journey-[0-9]{3,}$" },
+          "feature_id": { "type": "string", "pattern": "^Feature-[0-9]{3,}$" },
+          "viewport": { "type": "string", "enum": ["desktop", "mobile", "tablet"] },
+          "entry_condition": { "type": "string", "minLength": 1 },
+          "user_action": { "type": "string", "minLength": 1 },
+          "expected_visual_result": { "type": "string", "minLength": 1 },
+          "expected_system_result": { "type": "string", "minLength": 1 },
+          "error_state": { "type": "string" },
+          "recovery_path": { "type": "string" },
+          "evidence_capture_hint": { "type": "string" }
+        }
+      }
+    }
+  }
+}

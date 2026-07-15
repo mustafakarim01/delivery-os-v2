@@ -1,0 +1,31 @@
+%% Audience: internal (AI/machine)
+%% Contract 3.0.0-draft.2, revision 2
+flowchart TD
+  A["The builder invokes next/brief for a new, changed, in-progress, or newly unblocked scope."]
+  H1["Router validates contract versions, hashes, registry links, current phase, and affected customer-flow IDs."]
+  H2["Router evaluates dependencies, risk, invalidations, evidence, and adapter capability for only that scope."]
+  H3["If a decision is needed, it asks the smallest applicable question with consequence and competent role."]
+  H4["Product owner confirms or disputes the answer through the CLI; history and impact are recorded."]
+  H5["Router recomputes and returns one action ID, rationale, delegated contract hash, blockers, and recovery path."]
+  V["Verified outcome: Return one deterministic action and block only the customer-flow scope that lacks authority or evidence."]
+  X11["Router classifies the unknown and names the exact dependent decision and flow."]
+  X12["Only affected scope remains blocked while research or competent-role confirmation proceeds."]
+  X21["Router delegates no work and reports the conflicting inputs."]
+  X22["Builder runs deterministic validation/repair, then reroutes from canonical state."]
+  X31["Router returns no_action with evidence of satisfied or not-applicable dependencies."]
+  X32["It does not invent a downstream task or ask irrelevant later-phase questions."]
+  A --> H1
+  H1 --> H2
+  H2 --> H3
+  H3 --> H4
+  H4 --> H5
+  H5 --> V
+  H1 -. "A required answer is unknown, disputed, or assigned to the wrong role." .-> X11
+  X11 --> X12
+  X12 --> H1
+  H2 -. "Progress, brief, and next calculations disagree or a hash/version is stale." .-> X21
+  X21 --> X22
+  X22 --> H2
+  H3 -. "No work is applicable to the current scope." .-> X31
+  X31 --> X32
+  X32 --> H3

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-screen-spec.schema.json",
+  "title": "Delivery Screen Spec",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "screen_id",
+    "journey_ids",
+    "implementation_path",
+    "primary_purpose",
+    "primary_action",
+    "dangerous_action",
+    "decisions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_role": { "type": "string", "const": "screen_spec" },
+    "screen_id": { "type": "string", "minLength": 1 },
+    "journey_ids": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^Journey-[0-9]{3,}$" }
+    },
+    "implementation_path": { "type": "string", "minLength": 1 },
+    "primary_role_id": { "type": "string", "minLength": 1 },
+    "primary_purpose": { "type": "string", "minLength": 1 },
+    "primary_action": { "type": "string", "minLength": 1 },
+    "secondary_actions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "dangerous_action": { "type": "string", "minLength": 1 },
+    "progressive_disclosure": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "hidden_by_default": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "responsive_notes": { "type": "string" },
+    "states": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "decisions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["decision", "reason", "evidence_class"],
+        "additionalProperties": false,
+        "properties": {
+          "decision": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 },
+          "evidence_class": {
+            "type": "string",
+            "enum": [
+              "requirement",
+              "standard",
+              "convention",
+              "research_finding",
+              "usability_principle",
+              "hypothesis",
+              "visual_preference"
+            ]
+          },
+          "constitution_section": { "type": "string" },
+          "tradeoff": { "type": "string" },
+          "risk": { "type": "string" },
+          "validation_plan": { "type": "string" }
+        }
+      }
+    },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

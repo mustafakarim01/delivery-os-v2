@@ -1,0 +1,22 @@
+version: 1
+phase_id: 06_prototype_build
+rules:
+  - rule_id: journey_visual_flow
+    description: Visual flow artifact per journey
+    authority: delivery_os_policy
+    recommendation: relabel_policy_only
+    user_decision: keep
+  - rule_id: tailwind_responsive
+    description: Responsive layout per Tailwind docs when stack uses Tailwind
+    authority: official_docs
+    source_url: "https://tailwindcss.com/docs/responsive-design"
+    toolkit_cache_path: packages/official-docs/sources/tailwind/tailwind-responsive-design.md
+    recommendation: keep
+    user_decision: keep
+  - rule_id: cursor_subagents_delegation
+    description: Phase specialists delegate as Cursor subagents with isolated context per cursor.com/docs/subagents
+    authority: official_docs
+    source_url: "https://cursor.com/docs/subagents"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+    recommendation: keep
+    user_decision: keep

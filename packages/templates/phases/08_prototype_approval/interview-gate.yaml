@@ -1,0 +1,10 @@
+version: 1
+phase_id: 08_prototype_approval
+domains:
+  - id: approvals
+    label: Prototype approval and stakeholder sign-off
+    required: true
+    seed_questions:
+      - Who must approve the prototype before implementation planning?
+      - What evidence is required before prototype approval (screenshots, walkthrough, Frame.io)?
+      - How are change requests recorded after prototype review?

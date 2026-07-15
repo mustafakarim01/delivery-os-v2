@@ -1,0 +1,22 @@
+version: 1
+phase_id: 12_production_visual_ux_review
+rules:
+  - rule_id: production_wcag
+    description: Production WCAG AA checklist
+    authority: industry_standard
+    source_url: "https://www.w3.org/TR/WCAG22/"
+    toolkit_cache_path: packages/official-docs/sources/wcag/wcag-22-spec.md
+    recommendation: keep
+    user_decision: keep
+  - rule_id: stricter_production_rubric
+    description: Stricter visual rubric thresholds than prototype
+    authority: delivery_os_policy
+    recommendation: relabel_policy_only
+    user_decision: keep
+  - rule_id: cursor_subagents_delegation
+    description: Phase specialists delegate as Cursor subagents with isolated context per cursor.com/docs/subagents
+    authority: official_docs
+    source_url: "https://cursor.com/docs/subagents"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+    recommendation: keep
+    user_decision: keep

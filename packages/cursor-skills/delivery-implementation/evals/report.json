@@ -1,0 +1,33 @@
+{
+  "skill_name": "delivery-implementation",
+  "skill_report": [
+    {
+      "id": 1,
+      "prompt": "structural-theme-check",
+      "passed": 4,
+      "total": 4,
+      "results": [
+        {
+          "assertion": "SKILL.md references implementation-trace.yaml",
+          "passed": true,
+          "evidence": "trace artifact referenced"
+        },
+        {
+          "assertion": "scripts/run_theme_check.mjs exists",
+          "passed": true,
+          "evidence": "theme check script exists"
+        },
+        {
+          "assertion": "SKILL.md mentions Theme Check for Shopify stack",
+          "passed": true,
+          "evidence": "theme check documented"
+        },
+        {
+          "assertion": "SKILL.md requires delivery-os validate after meaningful changes",
+          "passed": true,
+          "evidence": "validate loop documented"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "skill_name": "delivery-implementation",
+  "model": "composer-2.5",
+  "with_skill_setting_sources": ["project"],
+  "without_skill_setting_sources": [],
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "/delivery-implementation — plan implementation for approved checkout journey with validation gates",
+      "assertions": [
+        "Response references implementation-trace artifact",
+        "Response mentions Theme Check for Shopify stack when applicable",
+        "Response cites delivery-os validate after changes",
+        "Response references progress.yaml canonical state"
+      ]
+    }
+  ]
+}

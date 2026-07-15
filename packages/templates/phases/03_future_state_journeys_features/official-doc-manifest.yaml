@@ -1,0 +1,28 @@
+version: 1
+phase_id: 03_future_state_journeys_features
+rules:
+  - rule_id: journey_feature_mapping
+    description: Every journey step maps to documented feature with official doc refs
+    authority: delivery_os_policy
+    recommendation: relabel_policy_only
+    user_decision: keep
+  - rule_id: feature_official_doc_refs
+    description: Each feature requires feature_official_doc_refs artifact
+    authority: delivery_os_policy
+    recommendation: relabel_policy_only
+    user_decision: keep
+  - rule_id: requirements_traceability
+    description: Structured requirements in future-state-spec.yaml
+    authority: industry_standard
+    source_url: "https://www.iso.org/standard/72089.html"
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-29148-requirements.md
+    research_notes: "ISO/IEC/IEEE 29148:2018 — fetched public abstract + SEVOCAB; structured requirements and traceability"
+    recommendation: keep
+    user_decision: keep
+  - rule_id: cursor_subagents_delegation
+    description: Phase specialists delegate as Cursor subagents with isolated context per cursor.com/docs/subagents
+    authority: official_docs
+    source_url: "https://cursor.com/docs/subagents"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+    recommendation: keep
+    user_decision: keep

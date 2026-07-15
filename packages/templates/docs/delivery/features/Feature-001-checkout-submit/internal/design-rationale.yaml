@@ -1,0 +1,31 @@
+artifact_role: design_rationale
+scope_type: feature
+scope_id: Feature-001
+journey_id: Journey-001
+status: accepted
+primary_role_ids:
+  - primary_user
+interview_refs:
+  - interview:users_roles:Q-001
+visual_identity_standard_id: std-brand-colors
+because:
+  - pillar: official_documentation
+    standard_id: std-wcag-22-aa
+    statement_da: "Feltfejl og fokusstyring følger WCAG 2.2 AA og WAI-ARIA APG."
+    statement_en: "Field errors and focus management follow WCAG 2.2 AA and WAI-ARIA APG."
+  - pillar: user_role
+    role_id: primary_user
+    statement_da: "Brugeren skal se handlingsbare fejl uden at miste indtastet data."
+    statement_en: "User must see actionable errors without losing entered data."
+  - pillar: visual_identity
+    standard_id: std-brand-colors
+    statement_da: "Primær handling-knap bruger brand.primary."
+    statement_en: "Primary action button uses brand.primary."
+ai_guidance: "Keep user on the same screen with inline validation errors on failure."
+official_doc_refs:
+  - source_type: industry_standard
+    source_url: https://www.w3.org/TR/WCAG22/
+    standard_id: std-wcag-22-aa
+    retrieved_on: "2026-07-12"
+    implementation_rule: "Prototype and production UI must pass the Delivery OS scoped WCAG checklist."
+updated_at: "2026-07-12T10:00:00.000Z"

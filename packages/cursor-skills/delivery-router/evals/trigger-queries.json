@@ -1,0 +1,25 @@
+{
+  "skill_name": "delivery-router",
+  "queries": [
+    { "query": "/delivery-router", "should_trigger": true },
+    { "query": "what should I do next in delivery os phase 06?", "should_trigger": true },
+    { "query": "run delivery-os brief and give me a scoped work plan", "should_trigger": true },
+    { "query": "what is blocking prototype visual ux review?", "should_trigger": true },
+    { "query": "prepare frame.io review package for checkout journey", "should_trigger": true },
+    { "query": "which specialist skill handles phase 06?", "should_trigger": true },
+    { "query": "open herd url and list required evidence for this phase", "should_trigger": true },
+    { "query": "delivery router: scope work for journey-001 checkout", "should_trigger": true },
+    { "query": "convert this json file to yaml", "should_trigger": false },
+    { "query": "write a unit test for auth middleware", "should_trigger": false },
+    { "query": "refactor this react component styling", "should_trigger": false },
+    { "query": "deploy to production with docker compose", "should_trigger": false },
+    { "query": "summarize this pull request diff", "should_trigger": false },
+    { "query": "fix npm install peer dependency warnings", "should_trigger": false },
+    { "query": "generate a mermaid diagram for microservices", "should_trigger": false },
+    { "query": "what is the weather in copenhagen?", "should_trigger": false },
+    { "query": "create a postgres migration for users table", "should_trigger": false },
+    { "query": "optimize lighthouse performance score", "should_trigger": false },
+    { "query": "write commit message for latest changes", "should_trigger": false },
+    { "query": "explain how git rebase works", "should_trigger": false }
+  ]
+}

@@ -1,0 +1,10 @@
+version: 1
+phase_id: 11_refactor_and_code_quality_review
+domains:
+  - id: refactor_scope
+    label: Refactor and code quality scope
+    required: true
+    seed_questions:
+      - Which touched surfaces require refactor review?
+      - What quality bar blocks production UX review?
+      - Are there known technical-debt items to resolve or explicitly waive?

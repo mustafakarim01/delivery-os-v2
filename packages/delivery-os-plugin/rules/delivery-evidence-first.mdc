@@ -1,0 +1,12 @@
+---
+description: "Evidence-first delivery behavior for journey/feature work"
+alwaysApply: true
+---
+
+When working on delivery journeys, features, approvals, implementation planning, UI review, or handoff:
+
+- Treat `docs/delivery/progress.yaml` as canonical state.
+- Treat old docs and existing code as evidence, not truth, until classified.
+- Do not claim approval or completion without evidence.
+- Use `delivery-os approve`, `delivery-os evidence add`, and `delivery-os validate` for state transitions and proof.
+- Follow `docs/delivery/documentation-first-policy.md`; cite official docs before creating journey/feature artifacts or code.

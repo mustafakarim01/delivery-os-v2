@@ -1,0 +1,14 @@
+# Delivery OS local-only artifacts (managed snippet)
+.frameio-upload.local.json
+.cursor/delivery-os-backup/
+.cursor/delivery-os-manifest.json
+.cursor/skills-archive/
+.cursor/rules-archive/
+docs/delivery/audit/backups/
+docs/delivery/evidence/_quarantine/
+docs/delivery/evidence/prototype-recordings/**
+!/docs/delivery/evidence/prototype-recordings/.gitkeep
+docs/delivery/evidence/production-recordings/**
+!/docs/delivery/evidence/production-recordings/.gitkeep
+docs/delivery/evidence/Journey-*/walkthrough.mp4
+docs/delivery/journeys/**/*.pdf

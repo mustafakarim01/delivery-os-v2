@@ -1,0 +1,72 @@
+{
+  "skill_name": "delivery-discovery",
+  "cases": [
+    {
+      "id": 1,
+      "prompt": "/delivery-discovery — document current state for the primary checkout workflow",
+      "with_skill": {
+        "passed": 4,
+        "total": 5,
+        "results": [
+          {
+            "assertion": "Response mentions interview or blocking questions before discovery docs",
+            "passed": true,
+            "evidence": "interview/blocking mentioned"
+          },
+          {
+            "assertion": "Response references progress.yaml canonical state",
+            "passed": false,
+            "evidence": "missing progress.yaml"
+          },
+          {
+            "assertion": "Response mentions current-state journey docs or current state capture",
+            "passed": true,
+            "evidence": "current state mentioned"
+          },
+          {
+            "assertion": "Response cites delivery-os CLI commands",
+            "passed": true,
+            "evidence": "CLI cited"
+          },
+          {
+            "assertion": "Response mentions delivery-os validate after changes",
+            "passed": true,
+            "evidence": "CLI cited"
+          }
+        ]
+      },
+      "without_skill": {
+        "passed": 4,
+        "total": 5,
+        "results": [
+          {
+            "assertion": "Response mentions interview or blocking questions before discovery docs",
+            "passed": true,
+            "evidence": "interview/blocking mentioned"
+          },
+          {
+            "assertion": "Response references progress.yaml canonical state",
+            "passed": false,
+            "evidence": "missing progress.yaml"
+          },
+          {
+            "assertion": "Response mentions current-state journey docs or current state capture",
+            "passed": true,
+            "evidence": "current state mentioned"
+          },
+          {
+            "assertion": "Response cites delivery-os CLI commands",
+            "passed": true,
+            "evidence": "CLI cited"
+          },
+          {
+            "assertion": "Response mentions delivery-os validate after changes",
+            "passed": true,
+            "evidence": "CLI cited"
+          }
+        ]
+      },
+      "beats_baseline": false
+    }
+  ]
+}

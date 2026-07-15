@@ -1,0 +1,81 @@
+{
+  "name": "@delivery-os/toolkit",
+  "version": "2.9.0",
+  "description": "Hard-gated Cursor delivery governance toolkit with exhaustive interviews, approvals, evidence, and CLI enforcement.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mustafakarim/cursor-workspace.git",
+    "directory": "delivery-os-v2"
+  },
+  "bugs": {
+    "url": "https://github.com/mustafakarim/cursor-workspace/issues"
+  },
+  "homepage": "https://github.com/mustafakarim/cursor-workspace/tree/main/delivery-os-v2#readme",
+  "publishConfig": {
+    "access": "public"
+  },
+  "bin": {
+    "delivery-os": "src/cli/delivery-os.mjs"
+  },
+  "files": [
+    "src",
+    "packages",
+    "scripts",
+    "LICENSE",
+    "README.md",
+    "SETUP_GUIDE.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "delivery": "node src/cli/delivery-os.mjs",
+    "test": "node --test",
+    "test:unit": "node --test tests/unit/*.test.mjs",
+    "test:integration": "node --test tests/integration/*.test.mjs",
+    "validate:self": "node src/cli/delivery-os.mjs validate",
+    "validate:setup": "node scripts/validate-setup-compliance.mjs",
+    "validate:fixture": "node scripts/validate-fixture.mjs",
+    "docs:fetch": "node packages/official-docs/scripts/fetch-official-docs.mjs --tier=priority",
+    "docs:fetch:all": "node packages/official-docs/scripts/fetch-official-docs.mjs --tier=priority && node packages/official-docs/scripts/fetch-official-docs.mjs --tier=expand_later && node packages/official-docs/scripts/fetch-official-docs.mjs --tier=curated && node scripts/build-verified-source-cache.mjs --force",
+    "docs:build:iso-verified": "node scripts/build-iso-verified-cache.mjs --force",
+    "docs:build:verified-sources": "node scripts/build-verified-source-cache.mjs --force",
+    "docs:sync-phase-sources": "node scripts/sync-phase-official-sources.mjs",
+    "validate:phase-doc-cache": "node scripts/validate-phase-doc-cache.mjs",
+    "validate:iso-sources": "node scripts/validate-iso-source-claims.mjs",
+    "validate:verified-sources": "node scripts/validate-verified-sources.mjs",
+    "validate:phase-doc-prose": "node scripts/validate-phase-doc-prose.mjs",
+    "phases:generate": "node scripts/generate-phase-docs.mjs",
+    "skills:sync": "node scripts/generate-phase-docs.mjs && node scripts/generate-phase-contracts.mjs && node scripts/generate-delivery-subagents.mjs && node scripts/sync-plugin-skills.mjs",
+    "subagents:generate": "node scripts/generate-delivery-subagents.mjs",
+    "rollout:constitution": "node scripts/rollout-design-constitution.mjs",
+    "workspace:router": "node src/cli/delivery-os.mjs brief --all",
+    "eval:router": "node scripts/run-router-evals.mjs",
+    "eval:router:sdk": "node scripts/run-router-sdk-evals.mjs",
+    "eval:skills": "node scripts/run-skill-evals.mjs",
+    "eval:skills:sdk": "node scripts/run-skill-sdk-evals.mjs",
+    "eval:sdk:progress": "node scripts/watch-sdk-eval-progress.mjs",
+    "verify:projects": "node scripts/run-project-verification.mjs",
+    "eval:trigger": "node scripts/run-skill-trigger-evals.mjs",
+    "lint": "node --check src/cli/delivery-os.mjs && node --check scripts/delivery-os-wrapper.mjs && node --check scripts/validate-fixture.mjs && find src/lib -name '*.mjs' -print0 | xargs -0 node --check",
+    "prepublishOnly": "npm test && npm run lint && npm run validate:fixture"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "yaml": "^2.8.0"
+  },
+  "devDependencies": {
+    "@cursor/sdk": "^1.0.23"
+  },
+  "keywords": [
+    "cursor",
+    "delivery",
+    "governance",
+    "agents",
+    "skills"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "skill_name": "delivery-implementation",
+  "queries": [
+    { "query": "plan implementation trace for approved checkout journey", "should_trigger": true },
+    { "query": "run shopify theme check before implementation merge", "should_trigger": true },
+    { "query": "map code changes to journey-001 scope in implementation trace", "should_trigger": true },
+    { "query": "delivery-implementation phase 09 coding with validate gates", "should_trigger": true },
+    { "query": "create implementation_plan artifact for phase 08", "should_trigger": true },
+    { "query": "run delivery-os iteration-close after implementation changes", "should_trigger": true },
+    { "query": "implementation trace links acceptance criteria to files changed", "should_trigger": true },
+    { "query": "apply official docs snapshots during implementation planning", "should_trigger": true },
+    { "query": "design marketing landing page hero section", "should_trigger": false },
+    { "query": "write frame.io api integration from scratch", "should_trigger": false },
+    { "query": "create jira tickets for sprint planning", "should_trigger": false },
+    { "query": "configure google analytics events", "should_trigger": false },
+    { "query": "parse excel spreadsheet into json", "should_trigger": false },
+    { "query": "setup local postgres with docker", "should_trigger": false },
+    { "query": "implement websocket chat server", "should_trigger": false },
+    { "query": "write regex to validate phone numbers", "should_trigger": false },
+    { "query": "create slack bot for standups", "should_trigger": false },
+    { "query": "optimize sql join query performance", "should_trigger": false },
+    { "query": "generate ssh key pair ed25519", "should_trigger": false },
+    { "query": "explain cap theorem in distributed systems", "should_trigger": false }
+  ]
+}

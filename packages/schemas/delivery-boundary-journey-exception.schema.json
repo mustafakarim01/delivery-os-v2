@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-boundary-journey-exception.schema.json",
+  "title": "Delivery Boundary Journey Exception",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "journey_id",
+    "exception_kind",
+    "rationale",
+    "waive_required_artifact_types",
+    "media_policy",
+    "waiver_authority"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_role": { "type": "string", "const": "boundary_journey_exception" },
+    "journey_id": { "type": "string", "pattern": "^Journey-[0-9]{3,}$" },
+    "exception_kind": { "type": "string", "enum": ["boundary_only", "out_of_scope"] },
+    "rationale": { "type": "string", "minLength": 1 },
+    "waive_required_artifact_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "enum": ["journey_pdf", "walkthrough_video"] }
+    },
+    "media_policy": {
+      "type": "object",
+      "required": ["fake_media_allowed", "proof_strategy"],
+      "additionalProperties": false,
+      "properties": {
+        "fake_media_allowed": { "type": "boolean", "const": false },
+        "proof_strategy": { "type": "string", "minLength": 1 },
+        "notes": { "type": "string" }
+      }
+    },
+    "waiver_authority": {
+      "type": "object",
+      "required": [
+        "approved_by",
+        "approved_by_role",
+        "approved_at",
+        "expiry_or_revalidation_condition",
+        "audit_trail"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "approved_by": { "type": "string", "minLength": 1 },
+        "approved_by_role": { "type": "string", "const": "product_owner" },
+        "approved_at": { "type": "string", "format": "date-time" },
+        "expiry_or_revalidation_condition": { "type": "string", "minLength": 1 },
+        "audit_trail": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["at", "actor", "note"],
+            "additionalProperties": false,
+            "properties": {
+              "at": { "type": "string", "format": "date-time" },
+              "actor": { "type": "string", "minLength": 1 },
+              "note": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}

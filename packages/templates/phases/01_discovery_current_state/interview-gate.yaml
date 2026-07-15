@@ -1,0 +1,33 @@
+version: 1
+phase_id: 01_discovery_current_state
+domains:
+  - id: users_roles
+    label: Users and roles
+    required: true
+    seed_questions:
+      - Who are the primary users and what roles exist?
+      - Which roles can perform which actions?
+      - Are there admin, client, or stakeholder-only views?
+      - What goals and constraints define each role in ISO 9241-210 context of use?
+  - id: workflows
+    label: Workflows and triggers
+    required: true
+    seed_questions:
+      - What starts each workflow?
+      - What are the ordered steps in the happy path?
+      - Where do handoffs occur between people or systems?
+  - id: existing_systems
+    label: Existing systems and source of truth
+    required: true
+    seed_questions:
+      - Which systems are the source of truth for each major data domain today?
+      - Which systems are integrated vs manual spreadsheets or paper?
+      - Where do people re-enter the same data across systems?
+      - Which legacy systems must be replaced, retained, or bridged on day one?
+  - id: integrations
+    label: Integrations and external systems
+    required: true
+    seed_questions:
+      - Which external systems must be integrated?
+      - What is synchronous vs asynchronous?
+      - What credentials or approvals are required?

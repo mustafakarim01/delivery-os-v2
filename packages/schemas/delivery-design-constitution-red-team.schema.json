@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-design-constitution-red-team.schema.json",
+  "title": "Delivery Design Constitution Red Team",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "phase_id",
+    "reviewed_at",
+    "most_serious_weakness",
+    "findings",
+    "gate_decision"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_role": { "type": "string", "const": "design_constitution_red_team" },
+    "phase_id": { "type": "string", "enum": ["07_prototype_visual_ux_review", "08_prototype_approval"] },
+    "review_round": { "type": "integer", "minimum": 1 },
+    "reviewed_at": { "type": "string", "format": "date-time" },
+    "most_serious_weakness": { "type": "string", "minLength": 1 },
+    "findings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["finding_id", "issue", "severity", "evidence_class", "constitution_section"],
+        "additionalProperties": false,
+        "properties": {
+          "finding_id": { "type": "string", "minLength": 1 },
+          "screen_id": { "type": "string" },
+          "issue": { "type": "string", "minLength": 1 },
+          "severity": {
+            "type": "string",
+            "enum": ["blocking", "major", "minor", "info"]
+          },
+          "evidence_class": {
+            "type": "string",
+            "enum": [
+              "requirement",
+              "standard",
+              "convention",
+              "research_finding",
+              "usability_principle",
+              "hypothesis",
+              "visual_preference"
+            ]
+          },
+          "constitution_section": { "type": "string", "minLength": 1 },
+          "remediation": { "type": "string" },
+          "validation_plan": { "type": "string" },
+          "evidence_ref": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["open", "resolved", "accepted_debt"]
+          }
+        }
+      }
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "action_hierarchy": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "information_density": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "integration_noise": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "state_completeness": { "type": "integer", "minimum": 0, "maximum": 20 },
+        "total": { "type": "integer", "minimum": 0, "maximum": 80 }
+      }
+    },
+    "gate_decision": {
+      "type": "string",
+      "enum": ["pass", "changes_required", "blocked"]
+    },
+    "summary_notes": { "type": "string" }
+  }
+}

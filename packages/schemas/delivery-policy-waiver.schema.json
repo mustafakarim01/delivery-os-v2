@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-policy-waiver.schema.json",
+  "title": "Delivery Policy Waiver",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "waiver_id",
+    "policy",
+    "status",
+    "journey_ids",
+    "artifact_types",
+    "reason",
+    "reviewer",
+    "reviewer_role",
+    "approved_at",
+    "expiry_or_revalidation_condition",
+    "audit_trail"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_role": { "type": "string", "const": "policy_waiver" },
+    "waiver_id": { "type": "string", "pattern": "^WVR-[0-9]{3,}$" },
+    "policy": { "type": "string", "enum": ["duplicate_journey_media"] },
+    "status": { "type": "string", "enum": ["active", "superseded", "expired"] },
+    "journey_ids": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "pattern": "^Journey-[0-9]{3,}$" }
+    },
+    "artifact_types": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "enum": ["journey_pdf", "walkthrough_video"] }
+    },
+    "reason": { "type": "string", "minLength": 1 },
+    "reviewer": { "type": "string", "minLength": 1 },
+    "reviewer_role": { "type": "string", "const": "product_owner" },
+    "approved_at": { "type": "string", "format": "date-time" },
+    "expiry_or_revalidation_condition": { "type": "string", "minLength": 1 },
+    "audit_trail": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["at", "actor", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "at": { "type": "string", "format": "date-time" },
+          "actor": { "type": "string", "minLength": 1 },
+          "note": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "scope_notes": { "type": "string" }
+  }
+}

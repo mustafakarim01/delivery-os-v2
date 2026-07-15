@@ -1,0 +1,47 @@
+artifact_role: screen_spec
+screen_id: lead_detail
+journey_ids:
+  - Journey-001
+  - Journey-002
+  - Journey-004
+  - Journey-005
+  - Journey-006
+implementation_path: resources/js/pages/leads/Show.vue
+primary_role_id: office_staff
+primary_purpose: Advance one lead through contact, qualification, scheduling, and follow-up.
+primary_action: "Status-driven: Log kontakt when kontaktet; Planlæg besøg when
+  planlagt and eligible."
+secondary_actions:
+  - Status dropdown
+  - Note til opkald
+  - Comms panel
+dangerous_action: Schedule overwrite without confirm_overwrite or wrong
+  Ordrestyring customer match.
+progressive_disclosure:
+  - Integration health collapsed unless error
+  - Offer sections only in qualification
+hidden_by_default:
+  - Integration health when all connected
+responsive_notes: Single sticky primary action region in header; no duplicate
+  schedule entry points.
+states:
+  handoff_error: Rose panel with retry
+  scheduled: Planlagt besøg summary card
+decisions:
+  - decision: kontaktet primary is Log kontakt, not status jump to planlagt
+    reason: PO confirmed contact logging is the gate before scheduling.
+    evidence_class: requirement
+    constitution_section: §1
+  - decision: One schedule CTA in header; inline reschedule link removed when header
+      primary handles it
+    reason: Duplicate equal-weight schedule CTAs confused qualification review.
+    evidence_class: convention
+    constitution_section: §5
+  - decision: Integration health behind progressive disclosure
+    reason: Sync metadata helps troubleshooting but competes with next action when
+      healthy.
+    evidence_class: hypothesis
+    constitution_section: §12
+    validation_plan: Observe whether office staff expand integration panel during
+      happy-path scheduling.
+updated_at: 2026-07-12T12:00:00.000Z
