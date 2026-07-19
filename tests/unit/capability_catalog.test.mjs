@@ -23,6 +23,7 @@ test('capability catalog inventories active source, distribution, tests, and wor
     [...paths].some((relative_path) => relative_path.startsWith('.cursor/delivery-os-backup/')),
     false,
   );
+  assert.equal(paths.has('.cursor/delivery-os-manifest.json'), false);
 });
 
 test('lease implementation is quarantined instead of represented as supported 3.x authority', () => {

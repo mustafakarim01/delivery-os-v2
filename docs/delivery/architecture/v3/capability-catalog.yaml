@@ -1,5 +1,5 @@
 schema_version: 1
-generated_at: 2026-07-19T15:49:09.741Z
+generated_at: 2026-07-19T16:11:08.909Z
 catalog_id: delivery-os-v3
 surfaces:
   - surface_id: SURFACE-CURSOR_PLUGIN_PLUGIN_JSON
@@ -141,16 +141,6 @@ surfaces:
     lifecycle: active 3.x inventory; re-evaluate on source or support change
     claim_ids:
       - CLAIM-CURSOR_AGENTS_DELIVERY_WORKPLACE_VALIDATION_MD
-  - surface_id: SURFACE-CURSOR_DELIVERY_OS_MANIFEST_JSON
-    kind: source
-    source_path: .cursor/delivery-os-manifest.json
-    generated_from: packages/delivery-os-plugin/
-    disposition: rewrite
-    support_status: supported
-    owner: delivery_os_maintainer
-    lifecycle: active 3.x inventory; re-evaluate on source or support change
-    claim_ids:
-      - CLAIM-CURSOR_DELIVERY_OS_MANIFEST_JSON
   - surface_id: SURFACE-CURSOR_DELIVERY_OS_PLUGIN_MANIFEST_JSON
     kind: source
     source_path: .cursor/delivery-os-plugin-manifest.json

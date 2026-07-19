@@ -5,7 +5,7 @@
 This file is generated from the machine-readable capability catalog. It inventories implementation surfaces; it does not independently prove support.
 
 - Catalog ID: `delivery-os-v3`
-- Total surfaces: 1464
+- Total surfaces: 1463
 - cli: 1
 - distribution: 4
 - documentation: 126
@@ -16,7 +16,7 @@ This file is generated from the machine-readable capability catalog. It inventor
 - schema: 46
 - script: 58
 - skill: 323
-- source: 548
+- source: 547
 - subagent: 26
 - template: 178
 - test: 101
@@ -179,17 +179,6 @@ A surface is release-supported only when its linked claims pass accepted authori
 - Lifecycle: active 3.x inventory; re-evaluate on source or support change
 - Generated from: `packages/delivery-os-plugin/`
 - Claims: `CLAIM-CURSOR_AGENTS_DELIVERY_WORKPLACE_VALIDATION_MD`
-
-### SURFACE-CURSOR_DELIVERY_OS_MANIFEST_JSON
-
-- Kind: `source`
-- Source: `.cursor/delivery-os-manifest.json`
-- Disposition: `rewrite`
-- Support: `supported`
-- Owner: `delivery_os_maintainer`
-- Lifecycle: active 3.x inventory; re-evaluate on source or support change
-- Generated from: `packages/delivery-os-plugin/`
-- Claims: `CLAIM-CURSOR_DELIVERY_OS_MANIFEST_JSON`
 
 ### SURFACE-CURSOR_DELIVERY_OS_PLUGIN_MANIFEST_JSON
 

@@ -125,7 +125,10 @@ function surface_id(relative_path) {
 export function build_capability_catalog(root_path, options = {}) {
   const files = catalog_roots
     .flatMap((catalog_root) => walk_files(root_path, catalog_root))
-    .filter((relative_path) => !relative_path.startsWith('.cursor/delivery-os-backup/'))
+    .filter((relative_path) => (
+      !relative_path.startsWith('.cursor/delivery-os-backup/')
+      && relative_path !== '.cursor/delivery-os-manifest.json'
+    ))
     .sort();
   const surfaces = files.map((relative_path) => {
     const surface_disposition = disposition(relative_path);
