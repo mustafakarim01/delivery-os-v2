@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "command": "node --test tests/unit/capability_catalog.test.mjs tests/unit/proof_registry.test.mjs tests/unit/plugin_distribution_v3.test.mjs tests/unit/state_mutation.test.mjs tests/unit/migrate_v3.test.mjs",
+  "exit_code": 0,
+  "executed_at": "2026-07-19T12:19:30.000Z",
+  "tests": 11,
+  "passed": 11,
+  "failed": 0,
+  "environment": {
+    "node": "20.19.0",
+    "operating_system": "darwin 25.5.0"
+  },
+  "scope": "Local deterministic contracts only; does not satisfy live Cursor, Cloud, Automation, SDK, MCP, browser, native review, Canvas, statusline, or Frame.io acceptance."
+}

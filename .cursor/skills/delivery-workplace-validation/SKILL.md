@@ -2,7 +2,7 @@
 name: delivery-workplace-validation
 description: Conducts mandatory on-site workplace journey validation after future-state drafts exist. Schedule the client workplace meeting, walk business and physical flows, and confirm every future-state journey covers critical business journeys before prototype planning.
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 # Delivery Workplace Validation
 

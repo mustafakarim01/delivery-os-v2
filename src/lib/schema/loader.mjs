@@ -27,6 +27,12 @@ export function create_validator(schema_name) {
   const ajv = new Ajv2020({ allErrors: true, strict: false });
   addFormats(ajv);
   const schema = load_schema(schema_name);
+  const schemas_root = path.join(package_root, 'packages', 'schemas');
+  for (const candidate_name of fs.readdirSync(schemas_root)) {
+    if (!candidate_name.endsWith('.schema.json') || candidate_name === schema_name) continue;
+    const candidate = load_schema(candidate_name);
+    if (candidate.$id) ajv.addSchema(candidate, candidate_name);
+  }
   return ajv.compile(schema);
 }
 

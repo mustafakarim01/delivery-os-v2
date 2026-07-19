@@ -378,6 +378,7 @@ export function build_generic_frontmatter(spec, fetched_at) {
     `source_url: ${JSON.stringify(spec.source_url)}`,
     `fetched_at: ${fetched_at}`,
     'fetch_method: http',
+    'fidelity: bounded_excerpt',
     `relevance: ${JSON.stringify(spec.relevance)}`,
     '---',
     '',
@@ -416,7 +417,9 @@ export function read_fetched_excerpt(cache_path, root_path) {
   if (!fs.existsSync(abs)) return '';
 
   const raw = fs.readFileSync(abs, 'utf8');
-  const section_match = raw.match(/## Fetched public source(?: — [^\n]+)?\n\n([\s\S]*?)(?:\n## |\n---|\Z)/);
+  const section_match = raw.match(
+    /## Fetched public source(?: — [^\n]+)?\n\n([\s\S]*?)(?:\n## |\n---|(?![\s\S]))/,
+  );
   if (!section_match) return '';
 
   const section = section_match[1].trim();

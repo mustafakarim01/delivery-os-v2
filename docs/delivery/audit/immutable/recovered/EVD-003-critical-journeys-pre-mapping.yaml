@@ -1,0 +1,129 @@
+version: 1
+artifact_role: critical_journeys_catalog
+phase_id: 01_discovery_current_state
+prepared_at: "2026-07-15T07:45:00.000Z"
+critical_journeys:
+  - id: CJ-001
+    title: Onboard or migrate a governed project
+    actor: Solo Laravel developer
+    trigger: A new or existing Laravel project is selected for Delivery OS governance
+    business_criticality: critical
+    system_ids:
+      - SYS-001
+      - SYS-002
+      - SYS-004
+      - SYS-007
+      - SYS-008
+      - SYS-009
+      - SYS-013
+      - SYS-015
+    physical_touchpoints: []
+    has_onsite_steps: false
+  - id: CJ-002
+    title: Route and discover the next phase-scoped decision
+    actor: Solo Laravel developer with business owner
+    trigger: The router is invoked for an in-progress or newly unblocked phase
+    business_criticality: critical
+    system_ids:
+      - SYS-001
+      - SYS-002
+      - SYS-003
+      - SYS-004
+      - SYS-006
+      - SYS-008
+      - SYS-010
+      - SYS-015
+    physical_touchpoints: []
+    has_onsite_steps: false
+  - id: CJ-003
+    title: Execute specialist work and independently verify evidence
+    actor: Specialist agent and independent verifier
+    trigger: The router delegates a confirmed phase-scoped work plan
+    business_criticality: critical
+    system_ids:
+      - SYS-001
+      - SYS-002
+      - SYS-003
+      - SYS-006
+      - SYS-008
+      - SYS-010
+      - SYS-013
+      - SYS-015
+    physical_touchpoints: []
+    has_onsite_steps: false
+  - id: CJ-004
+    title: Enforce governance and quality contracts
+    actor: Solo Laravel developer and automated checks
+    trigger: A meaningful change, iteration close, commit, pull request, or approval is attempted
+    business_criticality: critical
+    system_ids:
+      - SYS-001
+      - SYS-002
+      - SYS-004
+      - SYS-005
+      - SYS-009
+      - SYS-010
+      - SYS-011
+      - SYS-013
+    physical_touchpoints: []
+    has_onsite_steps: false
+  - id: CJ-005
+    title: Generate and synchronize toolkit behavior
+    actor: Toolkit maintainer
+    trigger: A phase contract, rule, skill, agent, guide, schema, or plugin asset changes
+    business_criticality: critical
+    system_ids:
+      - SYS-002
+      - SYS-003
+      - SYS-005
+      - SYS-006
+      - SYS-007
+      - SYS-008
+      - SYS-010
+      - SYS-012
+      - SYS-014
+    physical_touchpoints: []
+    has_onsite_steps: false
+  - id: CJ-006
+    title: Evaluate regression and contract consistency
+    actor: Toolkit maintainer and automated test harness
+    trigger: Toolkit behavior changes or a release candidate is prepared
+    business_criticality: critical
+    system_ids:
+      - SYS-005
+      - SYS-006
+      - SYS-011
+      - SYS-012
+      - SYS-014
+    physical_touchpoints: []
+    has_onsite_steps: false
+  - id: CJ-007
+    title: Release and migrate a toolkit major version
+    actor: Toolkit maintainer and governed-project developer
+    trigger: A release is prepared or an existing project adopts a new major
+    business_criticality: critical
+    system_ids:
+      - SYS-001
+      - SYS-002
+      - SYS-003
+      - SYS-005
+      - SYS-007
+      - SYS-009
+      - SYS-011
+      - SYS-012
+      - SYS-014
+    physical_touchpoints: []
+    has_onsite_steps: false
+  - id: CJ-008
+    title: Recover, operate, and improve governed delivery
+    actor: Solo Laravel developer with business owner
+    trigger: A failed integration, validation conflict, release incident, or improvement cycle occurs
+    business_criticality: critical
+    system_ids:
+      - SYS-001
+      - SYS-002
+      - SYS-004
+      - SYS-013
+      - SYS-015
+    physical_touchpoints: []
+    has_onsite_steps: false

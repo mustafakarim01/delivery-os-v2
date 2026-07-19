@@ -1,0 +1,62 @@
+artifact_role: feature_official_doc_refs
+feature_id: Feature-002
+journey_id: Journey-001
+contract_version: 3.0.0-draft.2
+revision: 2
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.1
+  previous_hash: sha256:03b4f1057b4db8a3da59c922d15f540ef00d3b3c465e7370ecc7245e60462d7d
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
+    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
+    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+updated_at: 2026-07-15T12:40:29.525Z
+official_doc_refs:
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-project-authority-detection
+    retrieved_on: 2026-07-15
+    topic: Exact project and platform authority detection
+    implementation_rule: For every Laravel project, detect the exact Laravel framework version from composer.lock; CLI, test, and hosting PHP versions; Composer runtime, constraints, and locked packages; frontend manager, manifests, lockfiles, architecture, build tool, first- and third-party packages; and CI/hosting platforms. Do not assume Blade, Livewire, Inertia, Vite, Tailwind, a JavaScript framework, component library, package, or provider merely because Laravel can use it. Block unsupported Laravel majors and unresolved runtime/platform mismatches; require an explicit risk and upgrade decision for security-only majors.
+  - source_type: official_docs
+    source_url: https://laravel.com/docs/13.x/releases
+    standard_id: std-laravel-release-support
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-releases.md
+    retrieved_on: 2026-07-15
+    topic: Laravel release compatibility and support risk
+    implementation_rule: Detect the exact installed laravel/framework version from composer.lock. Laravel 13 released 2026-03-17 and requires PHP >=8.3; Laravel 12 receives security fixes until 2027-02-24. Block unsupported majors, and risk-gate security-only majors with an explicit upgrade decision.
+  - source_type: official_docs
+    source_url: https://www.php.net/supported-versions.php
+    standard_id: std-php-support-lifecycle
+    toolkit_cache_path: packages/official-docs/sources/php/php-supported-versions.md
+    retrieved_on: 2026-07-15
+    topic: PHP runtime support
+    implementation_rule: Detect CLI, test, and hosting PHP versions. Classify each as active, security-only, or end-of-life; block end-of-life production targets and surface runtime parity differences.
+  - source_type: official_docs
+    source_url: https://getcomposer.org/doc/01-basic-usage.md
+    standard_id: std-composer-lock
+    toolkit_cache_path: packages/official-docs/sources/composer/composer-basic-usage.md
+    retrieved_on: 2026-07-15
+    topic: Exact PHP dependency detection
+    implementation_rule: Treat composer.json as declared constraints and a valid composer.lock as exact installed dependency authority. Record the Composer runtime version separately.
+  - source_type: official_docs
+    source_url: https://getcomposer.org/doc/articles/composer-platform-dependencies.md
+    standard_id: std-composer-platform
+    toolkit_cache_path: packages/official-docs/sources/composer/composer-platform-dependencies.md
+    retrieved_on: 2026-07-15
+    topic: PHP and extension platform requirements
+    implementation_rule: Detect PHP and ext-*/lib-* requirements and run composer check-platform-reqs against deployment reality. Never infer hosting compatibility only from local dependency resolution or a configured fake platform.
+  - source_type: official_docs
+    source_url: https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/
+    standard_id: std-frontend-lockfile
+    toolkit_cache_path: packages/official-docs/sources/npm/npm-package-lock.md
+    retrieved_on: 2026-07-15
+    topic: Exact frontend dependency detection
+    implementation_rule: Detect the frontend package manager from committed lockfiles and package metadata. Use the matching lockfile for exact versions; do not assume npm, Vite, Tailwind, Inertia, React, Vue, Svelte, Livewire, or a component library unless detected.
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-evidence-privacy
+    retrieved_on: 2026-07-15
+    topic: Privacy-safe delivery evidence
+    implementation_rule: Minimize collected data; classify, redact, control access to, retain, and delete evidence throughout delivery. Detect and cite applicable legal/client authority per project instead of treating one jurisdiction's guidance as universal.

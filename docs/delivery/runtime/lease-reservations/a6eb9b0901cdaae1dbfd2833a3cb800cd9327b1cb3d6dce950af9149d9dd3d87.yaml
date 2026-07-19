@@ -1,0 +1,25 @@
+artifact_role: execution_lease
+lease_id: LEASE-1784461330942-dc509758
+status: reserved
+contract_hash: sha256:8523bd013bb17c9380a77607cd2eaa723a89f706f05243c862df2b3f5cd81efc
+specialist_id: delivery-interview
+phase_id: 03_future_state_journeys_features
+objective: Record the confirmed Q-060 implementation scope answer after Cursor hook reload
+task_execution_id: call_HU4i3NVKX6tw1j5P9ejKUgaF
+  fc_076ae24f39f022e7016a5cb80e89e481a2b4027a5c3e93f0fb
+parent_session_ref: 0c840ffd-6666-4d92-ad7b-d8bf235ba6aa
+allowed_commands:
+  - evidence_add
+  - question_answer
+allowed_path_globs:
+  - docs/delivery/**
+  - phases/**
+verifier_required: true
+reserved_at: 2026-07-19T11:42:10.941Z
+issued_at: 2026-07-19T11:42:10.941Z
+activated_at: null
+expires_at: 2026-07-19T15:42:10.942Z
+revoked_at: null
+nonce: dc5097588a863a660b78f8153dc5652a
+auth_kind: correlation_evidence
+digest: sha256:da90ebecfeb31d59eebca220c9d04bef02989c3024b54ce805edad8101aa1a0a

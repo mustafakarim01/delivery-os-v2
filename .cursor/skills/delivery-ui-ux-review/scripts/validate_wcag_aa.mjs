@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @delivery-os/managed version=2.9.0
+// @delivery-os/managed version=3.0.0
 /**
  * Validate scoped WCAG 2.2 AA checklist completion and accessibility evidence registration.
  *

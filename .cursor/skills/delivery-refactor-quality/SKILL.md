@@ -2,7 +2,7 @@
 name: delivery-refactor-quality
 description: Reviews touched-surface code quality, stale code, and refactor debt before downstream approval. Use during refactor and code quality review phases.
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 # Delivery Refactor Quality
 

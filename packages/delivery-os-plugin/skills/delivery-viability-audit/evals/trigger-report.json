@@ -1,0 +1,151 @@
+{
+  "skill_name": "delivery-viability-audit",
+  "passed": 16,
+  "total": 16,
+  "results": [
+    {
+      "query": "run a delivery os viability audit before handoff",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.14814814814814814,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "validate passes but the delivery project still feels wrong",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.18518518518518517,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "find false passes and governance gaps across all delivery phases",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.2222222222222222,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "audit migrated delivery os evidence before remediation",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.1111111111111111,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "run a read-only evidence-first delivery viability audit and produce a structured gap report",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.2222222222222222,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "run the delivery viability audit then interview me about every remediation blocker",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.14814814814814814,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "audit delivery handoff readiness because validate passes but the project feels wrong",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.25925925925925924,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "run an evidence-first delivery viability audit for false approval passes",
+      "should_trigger": true,
+      "predicted_trigger": true,
+      "trigger_score": 0.18518518518518517,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "implement a login form",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "review this pull request for code bugs",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "run a security penetration test",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "create a figma component library",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "optimize a database query",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "write unit tests for a parser",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "deploy the app to production",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    },
+    {
+      "query": "generate a project status line",
+      "should_trigger": false,
+      "predicted_trigger": false,
+      "trigger_score": 0.037037037037037035,
+      "keyword_hits": 0,
+      "passed": true,
+      "evidence": "trigger prediction matches label"
+    }
+  ]
+}

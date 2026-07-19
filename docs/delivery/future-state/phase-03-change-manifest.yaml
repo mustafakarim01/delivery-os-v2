@@ -1,229 +1,56 @@
 artifact_role: phase_change_manifest
 phase_id: 03_future_state_journeys_features
-generated_at: 2026-07-15T12:40:29.525Z
-contract_version: 3.0.0-draft.2
-revision: 2
+contract_version: 3.0.0-draft.3
+revision: 3
+generated_at: 2026-07-15T13:07:31.766Z
 repository_baseline:
-  preexisting_git_commit: false
+  pre_phase_git_commit_exists: false
   repository_diff_claimed: false
-  statement: There was no preexisting Git commit. This manifest records in-session artifact creation/remediation and previous registered/file hashes; it does not claim a Git repository diff.
-change_scope:
-  created_or_remediated_paths:
-    - docs/delivery/REVIEW-INDEX.md
-    - docs/delivery/discovery/critical-journeys.yaml
-    - docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/internal/feature-spec.md
-    - docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/review/feature-summary.md
-    - docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/review/official-doc-refs.md
-    - docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/internal/feature-spec.md
-    - docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/review/feature-summary.md
-    - docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/review/official-doc-refs.md
-    - docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/internal/feature-spec.md
-    - docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/review/feature-summary.md
-    - docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/review/official-doc-refs.md
-    - docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/internal/feature-spec.md
-    - docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/review/feature-summary.md
-    - docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/review/official-doc-refs.md
-    - docs/delivery/features/Feature-005-router-decision-engine/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-005-router-decision-engine/internal/feature-spec.md
-    - docs/delivery/features/Feature-005-router-decision-engine/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-005-router-decision-engine/review/feature-summary.md
-    - docs/delivery/features/Feature-005-router-decision-engine/review/official-doc-refs.md
-    - docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/internal/feature-spec.md
-    - docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/review/feature-summary.md
-    - docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/review/official-doc-refs.md
-    - docs/delivery/features/Feature-007-specialist-execution-contracts/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-007-specialist-execution-contracts/internal/feature-spec.md
-    - docs/delivery/features/Feature-007-specialist-execution-contracts/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-007-specialist-execution-contracts/review/feature-summary.md
-    - docs/delivery/features/Feature-007-specialist-execution-contracts/review/official-doc-refs.md
-    - docs/delivery/features/Feature-008-behavior-based-state-evidence/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-008-behavior-based-state-evidence/internal/feature-spec.md
-    - docs/delivery/features/Feature-008-behavior-based-state-evidence/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-008-behavior-based-state-evidence/review/feature-summary.md
-    - docs/delivery/features/Feature-008-behavior-based-state-evidence/review/official-doc-refs.md
-    - docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/internal/feature-spec.md
-    - docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/review/feature-summary.md
-    - docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/review/official-doc-refs.md
-    - docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/internal/feature-spec.md
-    - docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/review/feature-summary.md
-    - docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/review/official-doc-refs.md
-    - docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/internal/feature-spec.md
-    - docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/review/feature-summary.md
-    - docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/review/official-doc-refs.md
-    - docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/internal/feature-spec.md
-    - docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/review/feature-summary.md
-    - docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/review/official-doc-refs.md
-    - docs/delivery/features/Feature-013-canonical-generator-unification/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-013-canonical-generator-unification/internal/feature-spec.md
-    - docs/delivery/features/Feature-013-canonical-generator-unification/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-013-canonical-generator-unification/review/feature-summary.md
-    - docs/delivery/features/Feature-013-canonical-generator-unification/review/official-doc-refs.md
-    - docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/internal/feature-spec.md
-    - docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/review/feature-summary.md
-    - docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/review/official-doc-refs.md
-    - docs/delivery/features/Feature-015-central-version-and-managed-header-authority/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-015-central-version-and-managed-header-authority/internal/feature-spec.md
-    - docs/delivery/features/Feature-015-central-version-and-managed-header-authority/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-015-central-version-and-managed-header-authority/review/feature-summary.md
-    - docs/delivery/features/Feature-015-central-version-and-managed-header-authority/review/official-doc-refs.md
-    - docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/internal/feature-spec.md
-    - docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/review/feature-summary.md
-    - docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/review/official-doc-refs.md
-    - docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/internal/feature-spec.md
-    - docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/review/feature-summary.md
-    - docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/review/official-doc-refs.md
-    - docs/delivery/features/Feature-018-authority-and-source-drift-verification/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-018-authority-and-source-drift-verification/internal/feature-spec.md
-    - docs/delivery/features/Feature-018-authority-and-source-drift-verification/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-018-authority-and-source-drift-verification/review/feature-summary.md
-    - docs/delivery/features/Feature-018-authority-and-source-drift-verification/review/official-doc-refs.md
-    - docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/internal/feature-spec.md
-    - docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/review/feature-summary.md
-    - docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/review/official-doc-refs.md
-    - docs/delivery/features/Feature-020-new-major-migration-tooling/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-020-new-major-migration-tooling/internal/feature-spec.md
-    - docs/delivery/features/Feature-020-new-major-migration-tooling/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-020-new-major-migration-tooling/review/feature-summary.md
-    - docs/delivery/features/Feature-020-new-major-migration-tooling/review/official-doc-refs.md
-    - docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/internal/feature-spec.md
-    - docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/review/feature-summary.md
-    - docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/review/official-doc-refs.md
-    - docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/internal/feature-spec.md
-    - docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/review/feature-summary.md
-    - docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/review/official-doc-refs.md
-    - docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/internal/feature-spec.md
-    - docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/review/feature-summary.md
-    - docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/review/official-doc-refs.md
-    - docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/internal/design-rationale.yaml
-    - docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/internal/feature-spec.md
-    - docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/internal/official-doc-refs.yaml
-    - docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/review/feature-summary.md
-    - docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/review/official-doc-refs.md
-    - docs/delivery/future-state/future-state-spec.yaml
-    - docs/delivery/future-state/phase-review.md
-    - docs/delivery/future-state/trace-coverage.yaml
-    - docs/delivery/journeys/Journey-001-onboard-or-migrate-a-laravel-project/internal/design-rationale.yaml
-    - docs/delivery/journeys/Journey-001-onboard-or-migrate-a-laravel-project/internal/journey-spec.md
-    - docs/delivery/journeys/Journey-001-onboard-or-migrate-a-laravel-project/internal/visual-flow.mmd
-    - docs/delivery/journeys/Journey-001-onboard-or-migrate-a-laravel-project/review/journey-client.en.md
-    - docs/delivery/journeys/Journey-001-onboard-or-migrate-a-laravel-project/review/official-doc-refs.md
-    - docs/delivery/journeys/Journey-002-route-the-next-customer-flow-decision/internal/design-rationale.yaml
-    - docs/delivery/journeys/Journey-002-route-the-next-customer-flow-decision/internal/journey-spec.md
-    - docs/delivery/journeys/Journey-002-route-the-next-customer-flow-decision/internal/visual-flow.mmd
-    - docs/delivery/journeys/Journey-002-route-the-next-customer-flow-decision/review/journey-client.en.md
-    - docs/delivery/journeys/Journey-002-route-the-next-customer-flow-decision/review/official-doc-refs.md
-    - docs/delivery/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/internal/design-rationale.yaml
-    - docs/delivery/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/internal/journey-spec.md
-    - docs/delivery/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/internal/visual-flow.mmd
-    - docs/delivery/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/review/journey-client.en.md
-    - docs/delivery/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/review/official-doc-refs.md
-    - docs/delivery/journeys/Journey-004-enforce-one-quality-and-governance-floor/internal/design-rationale.yaml
-    - docs/delivery/journeys/Journey-004-enforce-one-quality-and-governance-floor/internal/journey-spec.md
-    - docs/delivery/journeys/Journey-004-enforce-one-quality-and-governance-floor/internal/visual-flow.mmd
-    - docs/delivery/journeys/Journey-004-enforce-one-quality-and-governance-floor/review/journey-client.en.md
-    - docs/delivery/journeys/Journey-004-enforce-one-quality-and-governance-floor/review/official-doc-refs.md
-    - docs/delivery/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/internal/design-rationale.yaml
-    - docs/delivery/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/internal/journey-spec.md
-    - docs/delivery/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/internal/visual-flow.mmd
-    - docs/delivery/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/review/journey-client.en.md
-    - docs/delivery/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/review/official-doc-refs.md
-    - docs/delivery/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/internal/design-rationale.yaml
-    - docs/delivery/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/internal/journey-spec.md
-    - docs/delivery/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/internal/visual-flow.mmd
-    - docs/delivery/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/review/journey-client.en.md
-    - docs/delivery/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/review/official-doc-refs.md
-    - docs/delivery/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/internal/design-rationale.yaml
-    - docs/delivery/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/internal/journey-spec.md
-    - docs/delivery/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/internal/visual-flow.mmd
-    - docs/delivery/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/review/journey-client.en.md
-    - docs/delivery/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/review/official-doc-refs.md
-    - docs/delivery/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/internal/design-rationale.yaml
-    - docs/delivery/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/internal/journey-spec.md
-    - docs/delivery/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/internal/visual-flow.mmd
-    - docs/delivery/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/review/journey-client.en.md
-    - docs/delivery/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/review/official-doc-refs.md
-    - docs/delivery/progress.yaml
-    - docs/delivery/registry.yaml
-    - docs/delivery/research/role-registry.yaml
-    - packages/schemas/delivery-design-rationale.schema.json
-    - packages/schemas/delivery-feature-official-doc-refs.schema.json
-    - packages/schemas/delivery-future-state-spec.schema.json
-    - packages/schemas/official-doc-ref.schema.json
-    - packages/schemas/registry.schema.json
-    - src/lib/governance/design_rationale_review.mjs
-    - tests/unit/phase03_contract_lineage.test.mjs
-  deleted_paths:
-    - docs/delivery/journeys/Journey-001-onboard-or-migrate-a-laravel-project/review/journey-client.da.md
-    - docs/delivery/journeys/Journey-002-route-the-next-customer-flow-decision/review/journey-client.da.md
-    - docs/delivery/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/review/journey-client.da.md
-    - docs/delivery/journeys/Journey-004-enforce-one-quality-and-governance-floor/review/journey-client.da.md
-    - docs/delivery/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/review/journey-client.da.md
-    - docs/delivery/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/review/journey-client.da.md
-    - docs/delivery/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/review/journey-client.da.md
-    - docs/delivery/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/review/journey-client.da.md
-  cli_managed_path: docs/delivery/progress.yaml
-  path_count: 175
-evidence_scope_corrections:
-  - evidence_id: EVD-135
-    path: docs/delivery/future-state/trace-coverage.yaml
-    correct_classification: supplementary phase-03 trace report without artifact_role; not the future_state_spec gate record
-  - evidence_id: EVD-136
-    path: docs/delivery/future-state/phase-review.md
-    correct_classification: supplementary English owner review aid without artifact_role; not the future_state_spec gate record
-  - evidence_id: EVD-137
-    path: docs/delivery/discovery/critical-journeys.yaml
-    correct_classification: phase-01 critical_journeys_catalog evidence refreshed for deferred CJ-to-Journey mappings; not phase-03 gate evidence
-  - evidence_id: EVD-138
-    path: docs/delivery/research/visual-identity-spec.yaml
-    correct_classification: phase-02 visual_identity_spec evidence; not phase-03 gate evidence
-  - evidence_id: EVD-139
-    path: docs/delivery/research/role-registry.yaml
-    correct_classification: phase-02 role_registry evidence; not phase-03 gate evidence
-  - evidence_id: EVD-140
-    path: docs/delivery/research/design-tokens.json
-    correct_classification: supplementary phase-02 design-token evidence without artifact_role; not phase-03 gate evidence
-phase_03_gate_evidence_contract:
-  primary: future_state_spec artifact role on docs/delivery/future-state/future-state-spec.yaml
-  journey_required:
-    - journey_markdown
-    - journey_design_rationale
-  feature_required:
-    - feature_markdown
-    - feature_official_doc_refs
-    - feature_design_rationale
-  supplementary_not_gate:
-    - trace-coverage.yaml
-    - phase-review.md
-    - phase-03-change-manifest.yaml
+  post_phase_initial_commit: c7d6713ef2bdc457c88f66115335ff04aeba9959
+  post_phase_commit_created_at: 2026-07-15T12:50:38Z
+  statement: There was no pre-phase Git commit. The later initial commit captures post-remediation draft.2 and is evidence for subsequent draft.3 edits, not a baseline for the original phase diff.
+change_classification:
+  contract_documents:
+    status: changed
+    scope:
+      - docs/delivery/future-state/
+      - docs/delivery/journeys/
+      - docs/delivery/features/
+      - docs/delivery/registry.yaml
+      - docs/delivery/research/standards-snapshot.yaml
+      - docs/delivery/research/role-registry.yaml
+  contract_schema_artifacts:
+    status: changed_before_implementation_planning
+    issue: ISSUE-CONTRACT-SCHEMA-001
+    paths:
+      - packages/schemas/delivery-future-state-spec.schema.json
+      - packages/schemas/delivery-feature-official-doc-refs.schema.json
+      - packages/schemas/delivery-design-rationale.schema.json
+      - packages/schemas/official-doc-ref.schema.json
+      - packages/schemas/registry.schema.json
+    rationale: Strict documentation schemas could not represent required phase-03 contract fields. These are classified as contract schemas, not runtime product implementation.
+  runtime_implementation:
+    delivered: false
+    reverted_path: src/lib/governance/design_rationale_review.mjs
+    note: The locale-sync runtime edit made during draft.2 was reverted to the objective prior behavior and deferred to traced implementation.
+  tests:
+    delivered_phase03_test: false
+    removed_deferred_test: tests/unit/phase03_contract_lineage.test.mjs
+    governed_debt_issue: ISSUE-TEST-001
+    note: The state-sensitive viability test debt is an issue, not feature evidence.
+  evidence_integrity:
+    issue: ISSUE-EVIDENCE-001
+    invalidation: INV-001
+    report: docs/delivery/future-state/evidence-integrity-reconciliation.yaml
+    immutable_current_root: docs/delivery/future-state/versions/3.0.0-draft.3
+    snapshot_index_incident: EVD-395
+    current_snapshot_index: docs/delivery/future-state/versions/3.0.0-draft.3/snapshot-index-v2.yaml
+authority_additions:
+  - std-npm-package-json-version
+  - std-npm-semantic-versioning
+  - std-npm-publish
+  - std-npm-unpublish
+  - std-cursor-plugin-distribution
+approval_claims:
+  phase_03_approved: false
+  phase_09_approved: false

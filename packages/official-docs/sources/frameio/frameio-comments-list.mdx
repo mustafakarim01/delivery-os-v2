@@ -1,17 +1,1214 @@
 ---
 source_id: frameio-comments-list
 source_url: "https://next.developer.frame.io/platform/api-reference/comments/index.mdx"
-fetched_at: 2026-07-15T12:05:09.945Z
-fetch_method: http
-relevance: "Live comment verification for reconciliation gates"
+fetched_at: 2026-07-19T12:25:48.116Z
+fidelity: full
+relevance: "Frame.io comment reconciliation when enabled"
+title: "frameio-comments-list"
 ---
-
 ## Fetched public source
+
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://next.developer.frame.io/llms.txt.
+> For AI client integration (Claude Code, Cursor, etc.), connect to the MCP server at https://next.developer.frame.io/_mcp/server.
 
 # List comments
 
-List comments on a given asset.
+GET https://api.frame.io/v4/accounts/{account_id}/files/{file_id}/comments
+
+List comments on a given asset. <br/>Rate Limits: 100 calls per 1.00 minute(s) per account_user
+
+Reference: https://next.developer.frame.io/platform/api-reference/comments/index
+
+## OpenAPI Specification
+
+```yaml
+openapi: 3.1.0
+info:
+  title: v4
+  version: 1.0.0
+paths:
+  /v4/accounts/{account_id}/files/{file_id}/comments:
+    get:
+      operationId: index
+      summary: List comments
+      description: >-
+        List comments on a given asset. <br/>Rate Limits: 100 calls per 1.00
+        minute(s) per account_user
+      tags:
+        - comments
+      parameters:
+        - name: account_id
+          in: path
+          description: ''
+          required: true
+          schema:
+            $ref: '#/components/schemas/FrameOrAdobeId'
+        - name: file_id
+          in: path
+          description: ''
+          required: true
+          schema:
+            $ref: '#/components/schemas/FrameOrAdobeId'
+        - name: timestamp_as_timecode
+          in: query
+          description: ''
+          required: false
+          schema:
+            type: boolean
+        - name: include
+          in: query
+          description: ''
+          required: false
+          schema:
+            $ref: >-
+              #/components/schemas/V4AccountsAccountIdFilesFileIdCommentsGetParametersInclude
+        - name: sort
+          in: query
+          description: Sort comments by query params
+          required: false
+          schema:
+            $ref: >-
+              #/components/schemas/V4AccountsAccountIdFilesFileIdCommentsGetParametersSort
+        - name: after
+          in: query
+          description: >
+            Opaque Cursor query param for requests returning paginated results.
+
+            <br/>
+
+            NOTE: this value is auto-generated and included as part of links
+            from a previous response. It is not intended to be human readable.
+          required: false
+          schema:
+            $ref: '#/components/schemas/RequestAfterOpaqueCursor'
+        - name: page_size
+          in: query
+          description: ''
+          required: false
+          schema:
+            $ref: '#/components/schemas/RequestPageSize'
+            default: 50
+        - name: include_total_count
+          in: query
+          description: ''
+          required: false
+          schema:
+            $ref: '#/components/schemas/IncludeTotalCount'
+            default: false
+        - name: Authorization
+          in: header
+          description: Bearer authentication
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommentsWithIncludesResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BadRequest'
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Unauthorized'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Forbidden'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotFound'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Conflict'
+        '422':
+          description: Unprocessable content
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UnprocessableContent'
+        '429':
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TooManyRequests'
+servers:
+  - url: https://api.frame.io
+    description: https://api.frame.io
+components:
+  schemas:
+    FrameOrAdobeId:
+      type: string
+      description: >-
+        A Frame.io or Adobe entity identifier. Typically a Frame.io UUID. But
+        for accounts, projects, folders, files, and version stacks that reside
+        in Adobe cloud storage, which is the case for Workfront-connected
+        accounts and projects, an Adobe-assigned id may also be used
+        interchangeably. These ids must be prefixed with `adobe:` (e.g.
+        `adobe:<adobe_org_id>` for an account, `adobe:<adobe_asset_id>` for a
+        project or folder, `adobe:`adobe:<adobe_asset_id>|<version>` for a file
+        asset).
+      title: FrameOrAdobeId
+    V4AccountsAccountIdFilesFileIdCommentsGetParametersInclude:
+      type: string
+      enum:
+        - owner
+        - replies
+      description: Include query parameter for comments
+      title: V4AccountsAccountIdFilesFileIdCommentsGetParametersInclude
+    V4AccountsAccountIdFilesFileIdCommentsGetParametersSort:
+      type: string
+      enum:
+        - owner_asc
+        - owner_desc
+        - completed_at_asc
+        - completed_at_desc
+        - created_at_asc
+        - created_at_desc
+      description: >-
+        Sort query parameter for comments. Include query params for owner is
+        required when sorting by owner.
+      title: V4AccountsAccountIdFilesFileIdCommentsGetParametersSort
+    RequestAfterOpaqueCursor:
+      type: string
+      description: >
+        Opaque Cursor query param for requests returning paginated results.
+
+        <br/>
+
+        NOTE: this value is auto-generated and included as part of links from a
+        previous response. It is not intended to be human readable.
+      title: RequestAfterOpaqueCursor
+    RequestPageSize:
+      type: integer
+      default: 50
+      description: Page size query param for requests
+      title: RequestPageSize
+    IncludeTotalCount:
+      type: boolean
+      default: false
+      description: Page query param to include the count of all entities
+      title: IncludeTotalCount
+    Anchor:
+      type: object
+      properties:
+        x:
+          type: string
+          title: float
+          description: Horizontal comment anchor location.
+        'y':
+          type: string
+          title: float
+          description: Vertical comment anchor location.
+      required:
+        - x
+        - 'y'
+      title: Anchor
+    CommentAttachment:
+      type: object
+      properties:
+        created_at:
+          type: string
+          format: date-time
+          description: Creation timestamp
+        file_size:
+          type: integer
+          description: Attachment file size in bytes (up to 5TB)
+        id:
+          type: string
+          format: uuid
+          description: Comment attachment ID
+        media_type:
+          type:
+            - string
+            - 'null'
+          description: File media type
+        name:
+          type: string
+          description: File name for the attachment
+        upload_urls:
+          type:
+            - array
+            - 'null'
+          items:
+            type: string
+          description: >-
+            Comment attachment upload URLs. Number of URLs returned will vary
+            depending on the file size.
+      required:
+        - created_at
+        - file_size
+        - id
+        - media_type
+        - name
+      title: CommentAttachment
+    Link:
+      type: object
+      properties:
+        end_index:
+          type: integer
+          description: End index of link text
+        start_index:
+          type: integer
+          description: Start index of link text
+        text:
+          type: string
+          description: Link text
+        url:
+          type: string
+          description: Link URL
+      required:
+        - end_index
+        - start_index
+        - text
+        - url
+      title: Link
+    Mention:
+      type: object
+      properties:
+        end_index:
+          type: integer
+          description: End index of mention text
+        start_index:
+          type: integer
+          description: Start index of mention text
+        text:
+          type: string
+          description: Mention text
+        user_id:
+          type: string
+          format: uuid
+          description: Mentioned user ID
+      required:
+        - end_index
+        - start_index
+        - text
+        - user_id
+      title: Mention
+    TextReviewAnnotationBounds:
+      type: object
+      properties:
+        height:
+          type: number
+          format: double
+          description: Height of the rectangle
+        width:
+          type: number
+          format: double
+          description: Width of the rectangle
+        x:
+          type: number
+          format: double
+          description: Left corner position.
+        'y':
+          type: number
+          format: double
+          description: Bottom corner position.
+      required:
+        - height
+        - width
+        - x
+        - 'y'
+      title: TextReviewAnnotationBounds
+    TextReviewAnnotationTextReviewAnnotationType:
+      type: string
+      enum:
+        - highlight
+        - insert
+        - remove
+        - replace
+      description: 'The type of text review annotation. '
+      title: TextReviewAnnotationTextReviewAnnotationType
+    TextReviewAnnotation:
+      type: object
+      properties:
+        bounds:
+          type: array
+          items:
+            $ref: '#/components/schemas/TextReviewAnnotationBounds'
+          description: >-
+            An array of bounds representing a multiline selection origin at the
+            lower-left corner.
+        selection_text:
+          type:
+            - string
+            - 'null'
+          description: Selected text from the document.
+        suggested_text:
+          type:
+            - string
+            - 'null'
+          description: Suggested replacement or insertion text.
+        text_review_annotation_type:
+          $ref: '#/components/schemas/TextReviewAnnotationTextReviewAnnotationType'
+          description: 'The type of text review annotation. '
+      required:
+        - bounds
+        - selection_text
+        - suggested_text
+        - text_review_annotation_type
+      title: TextReviewAnnotation
+    TimeStamp:
+      oneOf:
+        - type: string
+          format: HH:MM:SS:FF
+        - type: integer
+      title: TimeStamp
+    User:
+      type: object
+      properties:
+        active:
+          type:
+            - boolean
+            - 'null'
+          description: User active status
+        adobe_user_id:
+          type:
+            - string
+            - 'null'
+          description: Adobe user ID
+        avatar_url:
+          type:
+            - string
+            - 'null'
+          description: User avatar image url
+        email:
+          type: string
+          description: User email
+        id:
+          type:
+            - string
+            - 'null'
+          description: User ID - can be null for invited users with no frame account
+        name:
+          type:
+            - string
+            - 'null'
+          description: User name
+      required:
+        - active
+        - avatar_url
+        - email
+        - id
+        - name
+      description: User details
+      title: User
+    Comment:
+      type: object
+      properties:
+        anchor:
+          oneOf:
+            - $ref: '#/components/schemas/Anchor'
+            - type: 'null'
+          description: Comment anchor location. {(x, y) | 0 <= x <= 1, 0 <= y <= 1}.
+        annotation:
+          type:
+            - string
+            - 'null'
+        attachments:
+          type:
+            - array
+            - 'null'
+          items:
+            $ref: '#/components/schemas/CommentAttachment'
+          description: Attachments associated with this comment (0-6 attachments allowed)
+        completed_at:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: Completion timestamp
+        completer_id:
+          type:
+            - string
+            - 'null'
+          format: uuid
+          description: ID of user who marked the comment as completed
+        created_at:
+          type: string
+          format: date-time
+          description: Creation timestamp
+        duration:
+          type:
+            - integer
+            - 'null'
+          description: >-
+            Duration of comment in frames. Requires presence of timestamp
+            parameter
+        file_id:
+          type: string
+          format: uuid
+          description: File ID
+        id:
+          type: string
+          format: uuid
+          description: Comment ID
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+          description: Links
+        mentions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Mention'
+          description: Mentions
+        page:
+          type:
+            - integer
+            - 'null'
+          description: Document page
+        text:
+          type: string
+          description: Comment text
+        text_edited_at:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: Text edited timestamp
+        text_review_annotation:
+          oneOf:
+            - $ref: '#/components/schemas/TextReviewAnnotation'
+            - type: 'null'
+          description: Text review annotation details for comments left on text documents.
+        timestamp:
+          $ref: '#/components/schemas/TimeStamp'
+        updated_at:
+          type: string
+          format: date-time
+          description: Update timestamp
+      required:
+        - annotation
+        - attachments
+        - completed_at
+        - completer_id
+        - created_at
+        - duration
+        - file_id
+        - id
+        - links
+        - mentions
+        - page
+        - text
+        - text_edited_at
+        - text_review_annotation
+        - timestamp
+        - updated_at
+      title: Comment
+    CommentWithIncludes:
+      type: object
+      properties:
+        anchor:
+          oneOf:
+            - $ref: '#/components/schemas/Anchor'
+            - type: 'null'
+          description: Comment anchor location. {(x, y) | 0 <= x <= 1, 0 <= y <= 1}.
+        annotation:
+          type:
+            - string
+            - 'null'
+        attachments:
+          type:
+            - array
+            - 'null'
+          items:
+            $ref: '#/components/schemas/CommentAttachment'
+          description: Attachments associated with this comment (0-6 attachments allowed)
+        completed_at:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: Completion timestamp
+        completer_id:
+          type:
+            - string
+            - 'null'
+          format: uuid
+          description: ID of user who marked the comment as completed
+        created_at:
+          type: string
+          format: date-time
+          description: Creation timestamp
+        duration:
+          type:
+            - integer
+            - 'null'
+          description: >-
+            Duration of comment in frames. Requires presence of timestamp
+            parameter
+        file_id:
+          type: string
+          format: uuid
+          description: File ID
+        id:
+          type: string
+          format: uuid
+          description: Comment ID
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/Link'
+          description: Links
+        mentions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Mention'
+          description: Mentions
+        page:
+          type:
+            - integer
+            - 'null'
+          description: Document page
+        text:
+          type: string
+          description: Comment text
+        text_edited_at:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: Text edited timestamp
+        text_review_annotation:
+          oneOf:
+            - $ref: '#/components/schemas/TextReviewAnnotation'
+            - type: 'null'
+          description: Text review annotation details for comments left on text documents.
+        timestamp:
+          $ref: '#/components/schemas/TimeStamp'
+        updated_at:
+          type: string
+          format: date-time
+          description: Update timestamp
+        owner:
+          $ref: '#/components/schemas/User'
+        replies:
+          type: array
+          items:
+            $ref: '#/components/schemas/Comment'
+          description: Replies
+      required:
+        - annotation
+        - attachments
+        - completed_at
+        - completer_id
+        - created_at
+        - duration
+        - file_id
+        - id
+        - links
+        - mentions
+        - page
+        - text
+        - text_edited_at
+        - text_review_annotation
+        - timestamp
+        - updated_at
+      title: CommentWithIncludes
+    Links:
+      type: object
+      properties:
+        next:
+          type:
+            - string
+            - 'null'
+          description: >
+            "Link to next page of data.
+
+            <br/>
+
+            This link is the request path with the addition of the `after` query
+            parameter to fetch the next page of results.
+
+            Optional query parameters `page_size` and `include_total_count` are
+            supported when paginating data."
+      required:
+        - next
+      description: Links to paginated data
+      title: Links
+    CommentsWithIncludesResponse:
+      type: object
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/CommentWithIncludes'
+          description: Comments
+        links:
+          $ref: '#/components/schemas/Links'
+        total_count:
+          type:
+            - integer
+            - 'null'
+          description: Total count
+      required:
+        - data
+        - links
+      title: CommentsWithIncludesResponse
+    BadRequestErrorsItemsSource:
+      type: object
+      properties:
+        pointer:
+          type: string
+      title: BadRequestErrorsItemsSource
+    BadRequestErrorsItems:
+      type: object
+      properties:
+        detail:
+          type: string
+        source:
+          $ref: '#/components/schemas/BadRequestErrorsItemsSource'
+        title:
+          type: string
+      required:
+        - detail
+      title: BadRequestErrorsItems
+    BadRequest:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/BadRequestErrorsItems'
+      required:
+        - errors
+      title: BadRequest
+    UnauthorizedErrorsItemsSource:
+      type: object
+      properties:
+        pointer:
+          type: string
+      title: UnauthorizedErrorsItemsSource
+    UnauthorizedErrorsItems:
+      type: object
+      properties:
+        detail:
+          type: string
+        source:
+          $ref: '#/components/schemas/UnauthorizedErrorsItemsSource'
+        title:
+          type: string
+      required:
+        - detail
+      title: UnauthorizedErrorsItems
+    Unauthorized:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/UnauthorizedErrorsItems'
+      required:
+        - errors
+      title: Unauthorized
+    ForbiddenErrorsItemsSource:
+      type: object
+      properties:
+        pointer:
+          type: string
+      title: ForbiddenErrorsItemsSource
+    ForbiddenErrorsItems:
+      type: object
+      properties:
+        detail:
+          type: string
+        source:
+          $ref: '#/components/schemas/ForbiddenErrorsItemsSource'
+        title:
+          type: string
+      required:
+        - detail
+      title: ForbiddenErrorsItems
+    Forbidden:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/ForbiddenErrorsItems'
+      required:
+        - errors
+      title: Forbidden
+    NotFoundErrorsItemsSource:
+      type: object
+      properties:
+        pointer:
+          type: string
+      title: NotFoundErrorsItemsSource
+    NotFoundErrorsItems:
+      type: object
+      properties:
+        detail:
+          type: string
+        source:
+          $ref: '#/components/schemas/NotFoundErrorsItemsSource'
+        title:
+          type: string
+      required:
+        - detail
+      title: NotFoundErrorsItems
+    NotFound:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/NotFoundErrorsItems'
+      required:
+        - errors
+      title: NotFound
+    ConflictErrorsItemsSource:
+      type: object
+      properties:
+        pointer:
+          type: string
+      title: ConflictErrorsItemsSource
+    ConflictErrorsItems:
+      type: object
+      properties:
+        detail:
+          type: string
+        source:
+          $ref: '#/components/schemas/ConflictErrorsItemsSource'
+        title:
+          type: string
+      required:
+        - detail
+      title: ConflictErrorsItems
+    Conflict:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConflictErrorsItems'
+      required:
+        - errors
+      title: Conflict
+    UnprocessableContentErrorsItemsSource:
+      type: object
+      properties:
+        pointer:
+          type: string
+      title: UnprocessableContentErrorsItemsSource
+    UnprocessableContentErrorsItems:
+      type: object
+      properties:
+        detail:
+          type: string
+        source:
+          $ref: '#/components/schemas/UnprocessableContentErrorsItemsSource'
+        title:
+          type: string
+      required:
+        - detail
+      title: UnprocessableContentErrorsItems
+    UnprocessableContent:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/UnprocessableContentErrorsItems'
+      required:
+        - errors
+      title: UnprocessableContent
+    TooManyRequestsErrorsItemsSource:
+      type: object
+      properties:
+        pointer:
+          type: string
+      title: TooManyRequestsErrorsItemsSource
+    TooManyRequestsErrorsItems:
+      type: object
+      properties:
+        detail:
+          type: string
+        source:
+          $ref: '#/components/schemas/TooManyRequestsErrorsItemsSource'
+        title:
+          type: string
+      required:
+        - detail
+      title: TooManyRequestsErrorsItems
+    TooManyRequests:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/TooManyRequestsErrorsItems'
+      required:
+        - errors
+      title: TooManyRequests
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+
+```
+
+## Examples
+
+
+
+**Response**
+
+```json
+{
+  "data": [
+    {
+      "annotation": "annotation",
+      "attachments": [
+        {
+          "created_at": "2024-02-02T21:19:24.828948Z",
+          "file_size": 1024000,
+          "id": "325ce490-eeac-4b84-879d-57d2a939bfae",
+          "media_type": "image/png",
+          "name": "screenshot.png",
+          "upload_urls": [
+            "https://s3.amazonaws.com/bucket/part1?signature=..."
+          ]
+        }
+      ],
+      "completed_at": null,
+      "completer_id": null,
+      "created_at": "2024-02-02T21:19:24.828948Z",
+      "duration": 10,
+      "file_id": "4ae08df1-b419-4897-aba5-560198a18237",
+      "id": "701348ce-ee3e-4868-bf55-95e05b524b10",
+      "links": [
+        {
+          "end_index": 13,
+          "start_index": 5,
+          "text": "Test User",
+          "url": "https://www.example.com"
+        }
+      ],
+      "mentions": [
+        {
+          "end_index": 13,
+          "start_index": 5,
+          "text": "Test User",
+          "user_id": "10e693e3-f595-4c85-af61-a09b9cfb4f21"
+        }
+      ],
+      "page": 1,
+      "text": "This is great!",
+      "text_edited_at": "2024-02-02T21:19:24.828948Z",
+      "text_review_annotation": {
+        "bounds": [
+          {
+            "height": 42,
+            "width": 130,
+            "x": 12.5,
+            "y": 24
+          }
+        ],
+        "selection_text": "existing copy",
+        "suggested_text": "updated copy",
+        "text_review_annotation_type": "replace"
+      },
+      "timestamp": 123,
+      "updated_at": "2024-02-02T21:19:24.828948Z",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "owner": {
+        "active": true,
+        "avatar_url": "https://assets.frame.io/uploads/cd58cb8e-24b3-4448-8d0f-9532fcd04d11/original.png?response-content-disposition=attachment%3B+filename%3D%22foo.png&Expires=1729857600&Signature=L09h0pi82dCrMYjr9lMHBragByWYh1&Key-Pair-Id=KKI497NESTHMN",
+        "email": "user_email@example.com",
+        "id": "196C1A5666BF4EB00A49411B@176719f5667c82b4494214.e",
+        "name": "Jon Doe"
+      },
+      "replies": []
+    },
+    {
+      "annotation": "annotation",
+      "attachments": [
+        {
+          "created_at": "2024-02-02T21:19:24.828948Z",
+          "file_size": 1024000,
+          "id": "325ce490-eeac-4b84-879d-57d2a939bfae",
+          "media_type": "image/png",
+          "name": "screenshot.png",
+          "upload_urls": [
+            "https://s3.amazonaws.com/bucket/part1?signature=..."
+          ]
+        }
+      ],
+      "completed_at": null,
+      "completer_id": null,
+      "created_at": "2024-02-02T21:19:24.828948Z",
+      "duration": 10,
+      "file_id": "4ae08df1-b419-4897-aba5-560198a18237",
+      "id": "701348ce-ee3e-4868-bf55-95e05b524b10",
+      "links": [
+        {
+          "end_index": 13,
+          "start_index": 5,
+          "text": "Test User",
+          "url": "https://www.example.com"
+        }
+      ],
+      "mentions": [
+        {
+          "end_index": 13,
+          "start_index": 5,
+          "text": "Test User",
+          "user_id": "10e693e3-f595-4c85-af61-a09b9cfb4f21"
+        }
+      ],
+      "page": 1,
+      "text": "This is great!",
+      "text_edited_at": "2024-02-02T21:19:24.828948Z",
+      "text_review_annotation": {
+        "bounds": [
+          {
+            "height": 42,
+            "width": 130,
+            "x": 12.5,
+            "y": 24
+          }
+        ],
+        "selection_text": "existing copy",
+        "suggested_text": "updated copy",
+        "text_review_annotation_type": "replace"
+      },
+      "timestamp": 123,
+      "updated_at": "2024-02-02T21:19:24.828948Z",
+      "anchor": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "owner": {
+        "active": true,
+        "avatar_url": "https://assets.frame.io/uploads/cd58cb8e-24b3-4448-8d0f-9532fcd04d11/original.png?response-content-disposition=attachment%3B+filename%3D%22foo.png&Expires=1729857600&Signature=L09h0pi82dCrMYjr9lMHBragByWYh1&Key-Pair-Id=KKI497NESTHMN",
+        "email": "user_email@example.com",
+        "id": "196C1A5666BF4EB00A49411B@176719f5667c82b4494214.e",
+        "name": "Jon Doe"
+      },
+      "replies": [
+        {
+          "annotation": "annotation",
+          "attachments": [
+            {
+              "created_at": "2024-02-02T21:19:24.828948Z",
+              "file_size": 1024000,
+              "id": "325ce490-eeac-4b84-879d-57d2a939bfae",
+              "media_type": "image/png",
+              "name": "screenshot.png",
+              "upload_urls": [
+                "https://s3.amazonaws.com/bucket/part1?signature=..."
+              ]
+            }
+          ],
+          "completed_at": null,
+          "completer_id": null,
+          "created_at": "2024-02-02T21:19:24.828948Z",
+          "duration": 10,
+          "file_id": "4ae08df1-b419-4897-aba5-560198a18237",
+          "id": "701348ce-ee3e-4868-bf55-95e05b524b10",
+          "links": [
+            {
+              "end_index": 13,
+              "start_index": 5,
+              "text": "Test User",
+              "url": "https://www.example.com"
+            }
+          ],
+          "mentions": [
+            {
+              "end_index": 13,
+              "start_index": 5,
+              "text": "Test User",
+              "user_id": "10e693e3-f595-4c85-af61-a09b9cfb4f21"
+            }
+          ],
+          "page": 1,
+          "text": "This is great!",
+          "text_edited_at": "2024-02-02T21:19:24.828948Z",
+          "text_review_annotation": {
+            "bounds": [
+              {
+                "height": 42,
+                "width": 130,
+                "x": 12.5,
+                "y": 24
+              }
+            ],
+            "selection_text": "existing copy",
+            "suggested_text": "updated copy",
+            "text_review_annotation_type": "replace"
+          },
+          "timestamp": 123,
+          "updated_at": "2024-02-02T21:19:24.828948Z",
+          "anchor": {
+            "x": 0.5,
+            "y": 0.5
+          }
+        }
+      ]
+    }
+  ],
+  "links": {
+    "next": "/v4/accounts/123/files/123/comments"
+  },
+  "total_count": 10
+}
+```
+
+**SDK Code**
+
+```typescript
+import { FrameioClient } from "frameio";
+
+async function main() {
+    const client = new FrameioClient({
+        token: "YOUR_TOKEN_HERE",
+    });
+    await client.comments.index("67770e1c-8e94-4d98-92a7-9705e3b29ee9", "7dd8f654-3b7a-42a6-9cac-c265a9eaaf17", {});
+}
+main();
+
+```
+
+```python
+from frameio import Frameio
+
+client = Frameio(
+    token="YOUR_TOKEN_HERE",
+)
+
+client.comments.index(
+    account_id="67770e1c-8e94-4d98-92a7-9705e3b29ee9",
+    file_id="7dd8f654-3b7a-42a6-9cac-c265a9eaaf17",
+)
+
+```
+
+```go
+package main
+
+import (
+	"fmt"
+	"net/http"
+	"io"
+)
+
+func main() {
+
+	url := "https://api.frame.io/v4/accounts/67770e1c-8e94-4d98-92a7-9705e3b29ee9/files/7dd8f654-3b7a-42a6-9cac-c265a9eaaf17/comments"
+
+	req, _ := http.NewRequest("GET", url, nil)
+
+	req.Header.Add("Authorization", "Bearer <token>")
+
+	res, _ := http.DefaultClient.Do(req)
+
+	defer res.Body.Close()
+	body, _ := io.ReadAll(res.Body)
+
+	fmt.Println(res)
+	fmt.Println(string(body))
+
+}
+```
+
+```ruby
+require 'uri'
+require 'net/http'
+
+url = URI("https://api.frame.io/v4/accounts/67770e1c-8e94-4d98-92a7-9705e3b29ee9/files/7dd8f654-3b7a-42a6-9cac-c265a9eaaf17/comments")
+
+http = Net::HTTP.new(url.host, url.port)
+http.use_ssl = true
+
+request = Net::HTTP::Get.new(url)
+request["Authorization"] = 'Bearer <token>'
+
+response = http.request(request)
+puts response.read_body
+```
+
+```java
+import com.mashape.unirest.http.HttpResponse;
+import com.mashape.unirest.http.Unirest;
+
+HttpResponse<String> response = Unirest.get("https://api.frame.io/v4/accounts/67770e1c-8e94-4d98-92a7-9705e3b29ee9/files/7dd8f654-3b7a-42a6-9cac-c265a9eaaf17/comments")
+  .header("Authorization", "Bearer <token>")
+  .asString();
+```
+
+```php
+<?php
+require_once('vendor/autoload.php');
+
+$client = new \GuzzleHttp\Client();
+
+$response = $client->request('GET', 'https://api.frame.io/v4/accounts/67770e1c-8e94-4d98-92a7-9705e3b29ee9/files/7dd8f654-3b7a-42a6-9cac-c265a9eaaf17/comments', [
+  'headers' => [
+    'Authorization' => 'Bearer <token>',
+  ],
+]);
+
+echo $response->getBody();
+```
+
+```csharp
+using RestSharp;
+
+var client = new RestClient("https://api.frame.io/v4/accounts/67770e1c-8e94-4d98-92a7-9705e3b29ee9/files/7dd8f654-3b7a-42a6-9cac-c265a9eaaf17/comments");
+var request = new RestRequest(Method.GET);
+request.AddHeader("Authorization", "Bearer <token>");
+IRestResponse response = client.Execute(request);
+```
+
+```swift
+import Foundation
+
+let headers = ["Authorization": "Bearer <token>"]
+
+let request = NSMutableURLRequest(url: NSURL(string: "https://api.frame.io/v4/accounts/67770e1c-8e94-4d98-92a7-9705e3b29ee9/files/7dd8f654-3b7a-42a6-9cac-c265a9eaaf17/comments")! as URL,
+                                        cachePolicy: .useProtocolCachePolicy,
+                                    timeoutInterval: 10.0)
+request.httpMethod = "GET"
+request.allHTTPHeaderFields = headers
+
+let session = URLSession.shared
+let dataTask = session.dataTask(with: request as URLRequest, completionHandler: { (data, response, error) -> Void in
+  if (error != nil) {
+    print(error as Any)
+  } else {
+    let httpResponse = response as? HTTPURLResponse
+    print(httpResponse)
+  }
+})
+
+dataTask.resume()
+```
 
 ## Delivery OS interpretation
 
-Phase 08 `frameio_reconciliation` uses Frame.io V4 comments API when Frame.io is enabled.
+Frame.io comment reconciliation when enabled

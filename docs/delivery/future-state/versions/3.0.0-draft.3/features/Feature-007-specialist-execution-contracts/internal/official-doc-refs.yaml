@@ -1,0 +1,34 @@
+artifact_role: feature_official_doc_refs
+feature_id: Feature-007
+journey_id: Journey-003
+contract_version: 3.0.0-draft.3
+revision: 3
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:c422673daa312dd7bf947cc4de191d411b03dbfe45c50962023a29a22f7007a6
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
+updated_at: 2026-07-15T13:03:30.003Z
+official_doc_refs:
+  - source_type: industry_standard
+    source_url: https://www.iso.org/standard/90219.html
+    standard_id: std-iso-12207-2026-public-scope
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-12207-2026-public-scope.md
+    retrieved_on: 2026-07-15
+    topic: Flexible software lifecycle process application
+    implementation_rule: Allow processes to operate concurrently, iteratively, recursively, and incrementally. Delivery OS gates evidence and decisions but must not claim ISO mandates its phase order. Do not cite or paraphrase inaccessible paid clauses.
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-authority-separation
+    retrieved_on: 2026-07-15
+    topic: Business and technical authority boundaries
+    implementation_rule: Business owners authorize outcomes, business rules, constraints, risk acceptance, and approvals. Applicable standards and detected first-party project/platform docs authorize technical behavior. Record conflicts and engineering decisions; never silently substitute one authority for another.
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-evidence-privacy
+    retrieved_on: 2026-07-15
+    topic: Privacy-safe delivery evidence
+    implementation_rule: Minimize collected data; classify, redact, control access to, retain, and delete evidence throughout delivery. Detect and cite applicable legal/client authority per project instead of treating one jurisdiction's guidance as universal.

@@ -1,7 +1,8 @@
 ---
 source_id: inertia-forms
 source_url: "https://inertiajs.com/forms"
-fetched_at: 2026-07-15T12:04:44.919Z
+fetched_at: 2026-07-19T12:25:22.926Z
+fidelity: full
 relevance: "Form loading, validation, and error state patterns for Vue/React stacks"
 title: "inertia-forms"
 ---

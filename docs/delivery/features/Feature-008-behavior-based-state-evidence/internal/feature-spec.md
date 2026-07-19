@@ -4,10 +4,10 @@
 
 ## Contract lineage
 
-- Contract version: `3.0.0-draft.2`
-- Revision: 2
-- Supersedes: `3.0.0-draft.1`
-- Previous artifact hash: `sha256:0b9a1d59f9d583864372fc77ea139f4abb1f417d28e6d6e1280abef33f8ea033`
+- Contract version: `3.0.0-draft.3`
+- Revision: 3
+- Supersedes: `3.0.0-draft.2`
+- Previous artifact hash: `sha256:ff076b51a0034bff2e95a9abcc82e68b756cc67cf47f779f7083d772fc7b4308`
 - Compatibility: stable feature ID retained; generic draft criteria and padded citations are superseded.
 
 ## Outcome and authority
@@ -17,6 +17,32 @@
 - Outcome: Link every meaningful success, validation, permission, empty, loading, degraded, failure, and recovery state to reproducible behavior evidence.
 - Requirement authority: `role_product_owner` for business outcome/risk.
 - Technical authority: only the directly applicable refs below and detected first-party capability/project docs.
+
+## Structured actor roles and permissions
+
+- `role_builder`
+- `role_independent_verifier`
+- `role_product_owner`
+
+- Authorized actor roles: role_builder, role_independent_verifier, role_product_owner.
+- Given a documented role/state pair, when evidence is captured, then role_builder may run checks, role_independent_verifier may inspect/reproduce them, and role_product_owner may decide adequacy but cannot rewrite results.
+- Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+
+## Reproducible performance benchmark
+
+```yaml
+benchmark_id: BF-008
+fixture: meaningful-state-capture
+environment: BE-LARAVEL-001 plus Chromium stable and deterministic local HTTP fixture
+data_profile: 8 meaningful states, desktop and mobile viewport, synthetic data only
+state: cold_and_warm
+warm_up_runs: 3
+measured_runs: 30
+percentile_method: Nearest-rank p95 over measured runs; warm-up runs excluded; report raw durations and median.
+timeout_ms: 120000
+pass_threshold: nearest-rank p95; non-browser state <= 30,000 ms, browser capture <= 120,000 ms
+rationale: The fixture exercises the capability boundary at an interactive, CI, or provider-specific scale without substituting a broad universal provider claim.
+```
 
 ## Business-owner impact
 
@@ -33,7 +59,7 @@
 - Feature-008-AC-04 — [accessibility] Given browser evidence, when reviewed, then keyboard path, focus visibility/order, names/roles/states, announcements, errors, contrast, zoom/reflow, target size, motion, and all other applicable WCAG 2.2 A/AA criteria are evidenced—not a reduced checklist.
 - Feature-008-AC-05 — [privacy] Given fixtures or production-readonly evidence, when captured, then synthetic/minimized data is preferred, sensitive fields are redacted, access and retention are recorded, and deletion is verifiable at policy expiry.
 - Feature-008-AC-06 — [security] Given an attempt to submit secrets, executable payloads, cross-tenant data, or forged evidence metadata, when capture/register runs, then the value is blocked or sanitized and the abuse case result is retained.
-- Feature-008-AC-07 — [performance] Given one meaningful state capture, when the configured test environment is healthy, then local non-browser checks time out by 30 seconds and browser state capture by 120 seconds; longer provider budgets require documented capability rationale.
+- Feature-008-AC-07 — [performance] Given benchmark BF-008 (meaningful-state-capture) on BE-LARAVEL-001 plus Chromium stable and deterministic local HTTP fixture with 8 meaningful states, desktop and mobile viewport, synthetic data only, when 3 warm-up runs and 30 measured runs execute in cold_and_warm state using nearest-rank p95 with a 120000 ms hard timeout, then nearest-rank p95; non-browser state <= 30,000 ms, browser capture <= 120,000 ms; raw durations, median, p95, environment versions, and failures are retained.
 - Feature-008-AC-08 — [resilience] Given flaky external dependencies, when evidence runs, then deterministic local behavior is separated from provider availability and retries cannot convert a failed check into a pass without a new result.
 - Feature-008-AC-09 — [failure_recovery] Given evidence capture fails, when recovery occurs, then no success claim is registered, diagnostics are retained safely, and the exact rerun command is available.
 - Feature-008-AC-10 — [operations] Given source, criterion, environment, or authority changes, when drift is detected, then stale evidence is invalidated only for dependent states and fresh evidence is required.

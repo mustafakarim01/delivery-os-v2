@@ -1,25 +1,29 @@
 {
   "version": 1,
-  "generated_at": "2026-07-10T16:15:53.501Z",
+  "generated_at": "2026-07-19T14:32:44.264Z",
   "project": {
-    "name": "app.byenshvidevareservice",
-    "root": "/Users/mustafakarim/Documents/GitHub/app.byenshvidevareservice",
+    "name": "delivery-os-v2",
+    "root": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2",
     "doc_language": "en",
-    "stack": "laravel",
-    "herd_domain": "app.byenshvidevareservice.test",
-    "golden": true
+    "stack": "node_js",
+    "herd_domain": null,
+    "golden": false
   },
   "phase": {
-    "id": "07_prototype_visual_ux_review",
-    "label": "Prototype visual UX review",
-    "status": "in_progress",
-    "specialist_skill": "delivery-ui-ux-review"
+    "id": "03_future_state_journeys_features",
+    "label": "Future state journeys and features",
+    "status": "blocked",
+    "effective_status": "blocked",
+    "specialist_skill": "delivery-interview",
+    "doc_path": "phases/03_future_state_journeys_features/README.md",
+    "interview_gate_path": "phases/03_future_state_journeys_features/interview-gate.yaml",
+    "ai_commands_path": "phases/03_future_state_journeys_features/ai-commands.md"
   },
   "next_step": {
-    "title": "Continue current phase: 07_prototype_visual_ux_review.",
-    "why": "Prototype visual UX review is marked in_progress in progress.yaml.",
+    "title": "Resolve the highest upstream invalidation or blocking issue.",
+    "why": "Downstream progress cannot continue while invalidations or blocking issues are unresolved.",
     "action": "Inspect required artifacts/evidence for this phase and propose the next scoped task.",
-    "blocked_from": "Downstream phases until this phase is approved or explicitly marked not_applicable."
+    "blocked_from": "Any downstream phase depending on the invalidated artifact or blocked issue."
   },
   "scope": {
     "journeys": [],
@@ -36,6 +40,14 @@
   "mcp_actions": [],
   "blockers": [],
   "approval_gaps": [],
+  "design_rationale": {
+    "gate_active": false,
+    "status": "ok",
+    "valid": true,
+    "blockers": [],
+    "drift_files": [],
+    "remediation_steps": []
+  },
   "work_plan": [],
   "frameio": {
     "enabled": false,
@@ -48,6 +60,6 @@
     "progress_exists": true,
     "adapter_locked": true,
     "config_exists": true,
-    "frameio_enabled": true
+    "frameio_enabled": false
   }
 }

@@ -1,0 +1,9 @@
+packages/cursor-skills/**
+packages/delivery-os-plugin/skills/**/evals/report.json
+packages/delivery-os-plugin/skills/**/evals/progress.json
+packages/delivery-os-plugin/skills/**/evals/output.json
+packages/delivery-os-plugin/skills/**/evals/trigger-report.json
+packages/delivery-os-plugin/skills/**/evals/sdk/**
+packages/delivery-os-plugin/skills/**/evals/with_skill/**
+packages/delivery-os-plugin/skills/**/evals/without_skill/**
+packages/official-docs/fetch-report*.json

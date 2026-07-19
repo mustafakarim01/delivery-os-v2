@@ -24,6 +24,7 @@ import {
   validate_question_answer,
   validate_interview_state,
 } from '../lib/governance/interview.mjs';
+import { authorize_question_recording } from '../lib/governance/question_bridge.mjs';
 import {
   create_approval_record,
   approval_is_valid,
@@ -59,6 +60,45 @@ import {
 } from '../lib/governance/app_surface_scan.mjs';
 import { migrate_project_to_2_6_0 } from '../lib/governance/migrate_phase_renumber.mjs';
 import { migrate_project_to_2_9_0 } from '../lib/governance/migrate_phase_renumber_2_9.mjs';
+import { migrate_project_to_2_10_0 } from '../lib/governance/migrate_decision_authority_2_10.mjs';
+import {
+  apply_v3_migration,
+  inspect_v3_migration,
+  plan_v3_migration,
+  resume_v3_migration,
+  rollback_v3_migration,
+  verify_v3_migration,
+  verify_v3_migration_journal,
+} from '../lib/governance/migrate_v3.mjs';
+import {
+  accept_decision_record,
+  audit_decision_records,
+  create_decision_record,
+  load_decision_registry,
+  supersede_decision_record,
+} from '../lib/governance/decision_records.mjs';
+import {
+  authorize_state_mutation,
+  write_yaml_state_with_receipt,
+} from '../lib/governance/state_mutation.mjs';
+import {
+  load_active_lease,
+} from '../lib/governance/execution_lease.mjs';
+import {
+  assess_runtime_capability,
+  record_capability_probe,
+  RUNTIME_MODES,
+} from '../lib/governance/runtime_capability.mjs';
+import {
+  record_delegation_audit,
+  validate_delegation_audit_chain,
+  write_delegation_audit_yaml,
+} from '../lib/governance/delegation_audit.mjs';
+import { migrate_agent_mutation_enforcement } from '../lib/governance/migrate_agent_mutation_enforcement.mjs';
+import {
+  apply_full_rebaseline,
+  build_rebaseline_impact_manifest,
+} from '../lib/governance/rebaseline.mjs';
 import { migrate_phases_to_repo_root } from '../lib/governance/migrate_phases_root.mjs';
 import { read_yaml, write_yaml, validate_document } from '../lib/schema/loader.mjs';
 import {
@@ -129,6 +169,7 @@ import {
 } from '../lib/adapters/frameio_comment_eval.mjs';
 import { sync_cursor_assets } from '../lib/sync/sync_cursor.mjs';
 import { append_audit_event } from '../lib/governance/audit.mjs';
+import { cursor_audit_command } from '../lib/governance/cursor_audit_commands.mjs';
 import { install_plugin_assets } from '../lib/sync/install_plugin.mjs';
 import {
   ensure_default_registry,
@@ -251,10 +292,6 @@ function assert_scope_ref_exists(registry, scope_type, scope_ref) {
   die(`unsupported scope type ${scope_type}`);
 }
 
-function save_registry(registry) {
-  write_yaml(registry_path_for_layout(), registry);
-}
-
 function load_progress() {
   const layout = get_layout();
   const progress_path = progress_path_for_layout(layout);
@@ -262,8 +299,28 @@ function load_progress() {
   return read_yaml(progress_path);
 }
 
-function save_progress(progress) {
-  write_yaml(progress_path_for_layout(), progress);
+function save_progress(progress, mutation = null) {
+  if (!mutation?.command_name) die('save_progress requires an explicit deterministic mutation command');
+  const progress_relative_path = get_layout().progress_rel;
+  const system_commands = new Set(['interview_seed', 'validate_stamp']);
+  const authorization = authorize_state_mutation({
+    root_path: root,
+    command_name: mutation.command_name,
+    actor: mutation.actor
+      || get_flag(process.argv, '--actor')
+      || (system_commands.has(mutation.command_name) ? 'system' : 'builder'),
+    target_paths: mutation.target_paths || [progress_relative_path],
+    expected_before_hashes: mutation.expected_before_hashes || {},
+  });
+  if (!authorization.ok) {
+    die(`mutation denied (${mutation.command_name}): ${authorization.errors.join('; ')}`);
+  }
+  write_yaml_state_with_receipt({
+    root_path: root,
+    relative_path: progress_relative_path,
+    document: progress,
+    authorization,
+  });
 }
 
 function audit(action, payload) {
@@ -469,7 +526,7 @@ function validate_project(args) {
 
   if (stamp && progress) {
     progress.project.last_validated_at = now_iso();
-    save_progress(progress);
+    save_progress(progress, { command_name: 'validate_stamp' });
     audit('validate_stamp', { actor: 'system', ref: progress.project.current_phase });
   }
   console.log('delivery-os validation passed');
@@ -572,7 +629,7 @@ function interview_seed(args = []) {
     }
     const { added } = seed_domain_questions(progress.interview, domain_doc);
     update_interview_status(progress.interview, domains_doc);
-    save_progress(progress);
+    save_progress(progress, { command_name: 'interview_seed' });
     audit('interview_seed_domain', { actor: 'system', ref: domain_filter, count: added.length });
     console.log(`seeded ${added.length} question(s) for domain ${domain_filter}`);
     return;
@@ -591,7 +648,7 @@ function interview_seed(args = []) {
       added_count += added.length;
     }
     update_interview_status(progress.interview, domains_doc);
-    save_progress(progress);
+    save_progress(progress, { command_name: 'interview_seed' });
     audit('interview_seed_phase', { actor: 'system', ref: phase_filter, count: added_count });
     console.log(`seeded ${added_count} question(s) for phase ${phase_filter}`);
     return;
@@ -608,7 +665,7 @@ function interview_seed(args = []) {
     phase_interview_status: {},
   };
   update_interview_status(progress.interview, domains_doc);
-  save_progress(progress);
+  save_progress(progress, { command_name: 'interview_seed' });
   audit('interview_seed', { actor: 'system', ref: 'interview', count: progress.interview.questions.length });
   console.log(`seeded ${progress.interview.questions.length} interview questions across ${progress.interview.domains.length} domains`);
 }
@@ -651,7 +708,7 @@ function interview_start(args = []) {
   const previous_status = progress.interview.status;
   update_interview_status(progress.interview, domains_doc);
   if (previous_status !== progress.interview.status) {
-    save_progress(progress);
+    save_progress(progress, { command_name: 'interview_seed' });
   }
 
   const blocking = get_blocking_questions_for_phase(progress.interview, target_phase, domains_doc);
@@ -768,6 +825,33 @@ function workplace_validation_command(args) {
 function migrate_command(args) {
   const target = get_flag(args, '--to');
   const dry_run = args.includes('--dry-run');
+  if (target === '3.0.0') {
+    const stage = get_flag(args, '--stage') || (dry_run ? 'dry_run' : 'plan');
+    const allow_dirty = args.includes('--allow-dirty');
+    let result;
+    if (stage === 'inspect') result = inspect_v3_migration(root);
+    else if (stage === 'plan') result = plan_v3_migration(root);
+    else if (stage === 'dry_run') result = apply_v3_migration(root, { dry_run: true, allow_dirty });
+    else if (stage === 'apply') result = apply_v3_migration(root, { allow_dirty });
+    else if (stage === 'verify') result = verify_v3_migration(root);
+    else if (stage === 'resume') result = resume_v3_migration(root, { allow_dirty });
+    else if (stage === 'rollback') result = rollback_v3_migration(root);
+    else die('3.0.0 migration stage must be inspect|plan|dry_run|apply|verify|resume|rollback');
+    console.log(JSON.stringify(result, null, 2));
+    if (result.ok === false || result.valid === false) process.exitCode = 1;
+    return;
+  }
+  if (target === '2.11.0') {
+    const result = migrate_agent_mutation_enforcement(root, { dry_run });
+    console.log(JSON.stringify(result, null, 2));
+    if (!result.ok) die(result.error || result.message);
+    return;
+  }
+  if (target === '2.10.0') {
+    const result = migrate_project_to_2_10_0(root, { dry_run });
+    console.log(JSON.stringify(result, null, 2));
+    return;
+  }
   if (target === '2.9.0') {
     const result = migrate_project_to_2_9_0(root, { dry_run });
     console.log(JSON.stringify(result, null, 2));
@@ -784,7 +868,153 @@ function migrate_command(args) {
     if (!result.ok) die(result.message);
     return;
   }
-  die('usage: delivery-os migrate --to 2.6.0|2.9.0|phases-root [--dry-run]');
+  die('usage: delivery-os migrate --to 2.6.0|2.9.0|2.10.0|2.11.0|3.0.0|phases-root [--stage inspect|plan|dry_run|apply|verify|resume|rollback] [--dry-run] [--allow-dirty]');
+}
+
+function decision_command(subcommand, args) {
+  const progress = load_progress();
+  const config = load_config();
+  const layout = get_layout();
+
+  if (subcommand === 'create') {
+    const category = get_flag(args, '--category');
+    const scope_type = get_flag(args, '--scope-type');
+    const scope_refs = get_repeated_flag(args, '--scope-ref');
+    const decision = get_flag(args, '--decision');
+    const context_text = get_flag(args, '--context');
+    const rationale = get_flag(args, '--rationale');
+    const consequences = get_flag(args, '--consequences');
+    const owner = get_flag(args, '--owner') || 'product_owner';
+    const slug = get_flag(args, '--slug');
+    const authority_ref_path = get_flag(args, '--authority-ref');
+    const alternative_labels = get_repeated_flag(args, '--alternative');
+    const alternative_reasons = get_repeated_flag(args, '--alternative-rejected-because');
+    if (!category || !scope_type || !scope_refs.length || !decision || !context_text || !rationale || !consequences || !authority_ref_path) {
+      die('usage: delivery-os decision create --category <category> --scope-type <type> --scope-ref <ref> --decision "..." --context "..." --rationale "..." --consequences "..." --authority-ref <yaml-path> [--alternative <label> --alternative-rejected-because "..."] [--owner product_owner] [--slug dec-slug]');
+    }
+    if (!alternative_labels.length) die('decision create requires at least one --alternative and --alternative-rejected-because');
+    const authority_doc = read_yaml(resolve_repo_path(root, authority_ref_path));
+    const authority_refs = Array.isArray(authority_doc) ? authority_doc : [authority_doc];
+    const alternatives = alternative_labels.map((label, index) => ({
+      label,
+      rejected_because: alternative_reasons[index] || 'Rejected during decision review.',
+    }));
+    const result = create_decision_record({
+      root_path: root,
+      category,
+      scope_type,
+      scope_refs,
+      decision,
+      context: context_text,
+      alternatives,
+      rationale,
+      consequences,
+      authority_refs,
+      owner,
+      slug,
+      options: { layout, config },
+    });
+    audit('decision_create', { actor: owner, ref: result.decision_id, path: result.record_path });
+    console.log(JSON.stringify(result, null, 2));
+    return;
+  }
+
+  if (subcommand === 'accept') {
+    const decision_id = args[0];
+    const approver = get_flag(args, '--approver') || 'product_owner';
+    if (!decision_id) die('usage: delivery-os decision accept <DEC-XXX> [--approver product_owner]');
+    const result = accept_decision_record({
+      root_path: root,
+      decision_id,
+      approver,
+      options: { layout, config, progress },
+    });
+    if (!result.ok) die(result.error);
+    audit('decision_accept', { actor: approver, ref: decision_id });
+    console.log(JSON.stringify(result, null, 2));
+    return;
+  }
+
+  if (subcommand === 'supersede') {
+    const previous_decision_id = args[0];
+    if (!previous_decision_id) die('usage: delivery-os decision supersede <DEC-XXX> --category ... (same flags as create)');
+    const category = get_flag(args, '--category');
+    const scope_type = get_flag(args, '--scope-type');
+    const scope_refs = get_repeated_flag(args, '--scope-ref');
+    const decision = get_flag(args, '--decision');
+    const context_text = get_flag(args, '--context');
+    const rationale = get_flag(args, '--rationale');
+    const consequences = get_flag(args, '--consequences');
+    const owner = get_flag(args, '--owner') || 'product_owner';
+    const slug = get_flag(args, '--slug');
+    const authority_ref_path = get_flag(args, '--authority-ref');
+    const alternative_labels = get_repeated_flag(args, '--alternative');
+    const alternative_reasons = get_repeated_flag(args, '--alternative-rejected-because');
+    if (!category || !scope_type || !scope_refs.length || !decision || !context_text || !rationale || !consequences || !authority_ref_path) {
+      die('usage: delivery-os decision supersede <DEC-XXX> --category <category> --scope-type <type> --scope-ref <ref> --decision "..." --context "..." --rationale "..." --consequences "..." --authority-ref <yaml-path> [--alternative <label> --alternative-rejected-because "..."]');
+    }
+    const authority_doc = read_yaml(resolve_repo_path(root, authority_ref_path));
+    const authority_refs = Array.isArray(authority_doc) ? authority_doc : [authority_doc];
+    const alternatives = alternative_labels.map((label, index) => ({
+      label,
+      rejected_because: alternative_reasons[index] || 'Rejected during decision review.',
+    }));
+    const result = supersede_decision_record({
+      root_path: root,
+      previous_decision_id,
+      next_record_input: {
+        category,
+        scope_type,
+        scope_refs,
+        decision,
+        context: context_text,
+        alternatives,
+        rationale,
+        consequences,
+        authority_refs,
+        owner,
+        slug,
+      },
+      options: { layout, config },
+    });
+    if (!result.ok) die(result.error);
+    audit('decision_supersede', { actor: owner, ref: previous_decision_id, next_ref: result.next_decision_id });
+    console.log(JSON.stringify(result, null, 2));
+    return;
+  }
+
+  if (subcommand === 'audit') {
+    const result = audit_decision_records(root, { layout, config, progress });
+    console.log(JSON.stringify(result, null, 2));
+    if (!result.ok) process.exit(1);
+    return;
+  }
+
+  if (subcommand === 'list') {
+    const registry = load_decision_registry(root, { layout, config });
+    console.log(JSON.stringify(registry.document, null, 2));
+    return;
+  }
+
+  die('usage: delivery-os decision create|accept|supersede|audit|list');
+}
+
+function rebaseline_command(args) {
+  const dry_run = args.includes('--dry-run');
+  const actor = get_flag(args, '--actor') || 'product_owner';
+  const reason = get_flag(args, '--reason') || 'Product owner requested full re-baseline; prior approvals are untrusted evidence.';
+  const impact_only = args.includes('--impact-only');
+  const config = load_config();
+
+  if (impact_only) {
+    const impact = build_rebaseline_impact_manifest(root, { config });
+    console.log(JSON.stringify(impact, null, 2));
+    return;
+  }
+
+  const result = apply_full_rebaseline(root, { actor, reason, dry_run, config });
+  if (!result.ok) die(result.error);
+  console.log(JSON.stringify(result, null, 2));
 }
 
 function question_add(args) {
@@ -803,9 +1033,90 @@ function question_add(args) {
   };
   progress.interview.questions.push(question);
   update_interview_status(progress.interview, domains_doc);
-  save_progress(progress);
+  save_progress(progress, { command_name: 'question_add' });
   audit('question_add', { actor: get_flag(args, '--actor') || 'product_owner', ref: question.id });
   console.log(`added ${question.id}`);
+}
+
+function load_question_bridge_input(file_path, schema_name, flag_name) {
+  if (!file_path) {
+    die(`confirmed structured bridge recording requires ${flag_name} <repo-relative-path>`);
+  }
+  const absolute_path = resolve_repo_path(root, file_path);
+  if (!exists(absolute_path)) {
+    die(`${flag_name} file does not exist: ${file_path}`);
+  }
+  const document = read_yaml(absolute_path);
+  const schema_result = validate_document(schema_name, document);
+  if (!schema_result.valid) {
+    die(`${flag_name} failed schema validation: ${schema_result.errors.join('; ')}`);
+  }
+  return document;
+}
+
+function authorize_structured_question_answer({
+  args,
+  question,
+  requested_actor,
+}) {
+  const supplied_contract_hash = get_flag(args, '--contract-hash');
+  if (!supplied_contract_hash) {
+    die('confirmed structured bridge recording requires --contract-hash <sha256:...>');
+  }
+
+  const question_request = load_question_bridge_input(
+    get_flag(args, '--question-request'),
+    'question-request.schema.json',
+    '--question-request',
+  );
+  const resumed_answer = load_question_bridge_input(
+    get_flag(args, '--resumed-answer'),
+    'resumed-answer-envelope.schema.json',
+    '--resumed-answer',
+  );
+  const active_brief = load_project_brief({
+    project_root: root,
+    project_name: path.basename(root),
+    workspace_registry: load_workspace_registry(),
+  });
+  const active_contract_hash = active_brief.delegation?.contract_hash;
+  if (!active_contract_hash || supplied_contract_hash !== active_contract_hash) {
+    die('supplied contract hash does not match the active delegation contract');
+  }
+  if (question_request.question_id !== question.id
+    || question_request.domain_id !== question.domain) {
+    die('question_request does not match the target progress question');
+  }
+  if (resumed_answer.question_id !== question.id
+    || resumed_answer.domain_id !== question.domain) {
+    die('resumed_answer does not match the target progress question');
+  }
+
+  const authorization = authorize_question_recording({
+    question_request,
+    resumed_answer,
+    expected_contract_hash: active_contract_hash,
+  });
+  if (!authorization.ok) {
+    die(`question bridge authorization failed: ${authorization.errors.join('; ')}`);
+  }
+  if (requested_actor && requested_actor !== authorization.answer.user_actor) {
+    die('--actor must match resumed_answer user_actor');
+  }
+  const supplied_answer = get_flag(args, '--answer');
+  if (supplied_answer
+    && supplied_answer.trim() !== authorization.answer.recording_value) {
+    die('--answer must match the answer authorized by the resumed-answer envelope');
+  }
+
+  return {
+    active_contract_hash,
+    answer: authorization.answer.recording_value,
+    actor: authorization.answer.user_actor,
+    recording_owner: authorization.recording_owner,
+    interaction_mode: authorization.interaction_mode,
+    structured_ui_status: authorization.structured_ui_status,
+  };
 }
 
 function question_answer(args) {
@@ -813,16 +1124,87 @@ function question_answer(args) {
   const domains_doc = load_interview_domains();
   const question_id = args[0];
   const answer_state = normalize_answer_state(get_flag(args, '--state'));
-  const answer = get_flag(args, '--answer') || '';
-  const actor = get_flag(args, '--actor') || 'product_owner';
+  const recording_mode = get_flag(args, '--recording-mode')
+    || (answer_state === 'confirmed' ? 'structured_bridge' : 'direct_non_confirmed');
+  const requested_actor = get_flag(args, '--actor');
+  let answer = get_flag(args, '--answer') || '';
+  let actor = requested_actor || 'product_owner';
+  let bridge_audit = null;
   const question = progress.interview.questions.find((item) => item.id === question_id);
   if (!question) die(`unknown question ${question_id}`);
+
+  if (answer_state === 'confirmed' && recording_mode === 'structured_bridge') {
+    const authorization = authorize_structured_question_answer({
+      args,
+      question,
+      requested_actor,
+    });
+    answer = authorization.answer;
+    actor = authorization.actor;
+    bridge_audit = {
+      recording_mode,
+      recording_owner: authorization.recording_owner,
+      contract_hash: authorization.active_contract_hash,
+      interaction_mode: authorization.interaction_mode,
+      structured_ui_status: authorization.structured_ui_status,
+    };
+  } else if (answer_state === 'confirmed' && recording_mode === 'legacy_non_bridge') {
+    const legacy_source = get_flag(args, '--legacy-source');
+    const legacy_reason = get_flag(args, '--legacy-reason');
+    const migration_journal = get_flag(args, '--migration-journal');
+    if (!['legacy_import', 'migration'].includes(legacy_source)) {
+      die('legacy_non_bridge recording requires --legacy-source legacy_import|migration');
+    }
+    if (requested_actor !== 'migration_operator') {
+      die('legacy_non_bridge recording requires --actor migration_operator');
+    }
+    if (!legacy_reason || legacy_reason.trim().length < 8) {
+      die('legacy_non_bridge recording requires a substantive --legacy-reason');
+    }
+    if (!migration_journal || !migration_journal.startsWith('.delivery-os/migrations/')) {
+      die('legacy_non_bridge recording requires --migration-journal .delivery-os/migrations/<id>/journal.jsonl');
+    }
+    const migration_journal_path = resolve_repo_path(root, migration_journal);
+    const migration_journal_result = verify_v3_migration_journal(migration_journal_path);
+    if (!migration_journal_result.valid) {
+      die(`legacy_non_bridge migration journal is invalid: ${migration_journal_result.errors.join('; ')}`);
+    }
+    bridge_audit = {
+      recording_mode,
+      legacy_source,
+      legacy_reason: legacy_reason.trim(),
+      migration_journal,
+      compatibility_expires_no_earlier_than: '2026-10-17',
+    };
+  } else if (answer_state === 'confirmed') {
+    die('confirmed answers require --recording-mode structured_bridge or legacy_non_bridge');
+  }
+
   const question_errors = validate_question_answer(question, { answer_state, answer });
   if (question_errors.length) die(question_errors[0]);
   apply_question_answer(question, { answer_state, answer, actor });
   update_interview_status(progress.interview, domains_doc);
-  save_progress(progress);
-  audit('question_answer', { actor, ref: question_id, answer_state });
+  save_progress(progress, {
+    command_name: 'question_answer',
+    contract_hash: bridge_audit?.contract_hash || null,
+    specialist_id: answer_state === 'confirmed' && recording_mode === 'structured_bridge'
+      ? 'delivery-interview'
+      : null,
+  });
+  audit('question_answer', {
+    actor,
+    ref: question_id,
+    answer_state,
+    ...(bridge_audit || { recording_mode }),
+  });
+  if (recording_mode === 'legacy_non_bridge') {
+    audit('question_answer_legacy_non_bridge', {
+      actor,
+      ref: question_id,
+      answer_state,
+      ...bridge_audit,
+    });
+  }
   console.log(`updated ${question_id} -> ${answer_state}`);
 }
 
@@ -926,7 +1308,7 @@ function approve_phase(args) {
       stakeholder_obtained,
     });
     if (!transaction.ok) die(transaction.error);
-    save_progress(transaction.progress);
+    save_progress(transaction.progress, { command_name: 'approve' });
     audit('approve', {
       actor,
       ref: transaction.approval.id,
@@ -1003,7 +1385,7 @@ function approve_phase(args) {
       approval_id: approval.id,
     }
   }
-  save_progress(progress);
+  save_progress(progress, { command_name: 'approve' });
   audit('approve', { actor, ref: approval.id, scope_type, scope_ref, decision });
   console.log(`recorded approval ${approval.id} for ${scope_type} ${scope_ref}`);
 }
@@ -1024,7 +1406,7 @@ function adapter_lock(args) {
   }
   progress.project.adapter_locked = true;
   progress.project.adapter_config_hash = config_file_hash(config_path);
-  save_progress(progress);
+  save_progress(progress, { command_name: 'adapter_lock' });
   audit('adapter_lock', { actor, ref: 'delivery.config.yaml' });
   console.log('adapter locked');
 }
@@ -1076,7 +1458,7 @@ function phase_not_applicable(args) {
       break;
     }
   }
-  save_progress(progress);
+  save_progress(progress, { command_name: 'phase_not_applicable' });
   audit('phase_not_applicable', { actor, ref: phase_id, reason, exception_artifact, exception_approval_id });
   console.log(`marked ${phase_id} as not_applicable`);
 }
@@ -1129,7 +1511,7 @@ function invalidate_scope(args) {
       progress.features[scope_ref] = { ...(progress.features[scope_ref] || {}), status: 'blocked' };
     }
   }
-  save_progress(progress);
+  save_progress(progress, { command_name: 'invalidate' });
   audit('invalidate', { actor, ref: invalidation.id, reason, scope_type, scope_refs });
   console.log(`created invalidation ${invalidation.id}`);
 }
@@ -1175,7 +1557,7 @@ function invalidate_from_phase(args) {
     }
   }
   progress.project.current_phase = from_phase;
-  save_progress(progress);
+  save_progress(progress, { command_name: 'invalidate_from_phase' });
   audit('invalidate_from_phase', { actor, ref: invalidation.id, from_phase, reason, scope_refs });
   console.log(`invalidated phases from ${from_phase}; current_phase set to ${from_phase}`);
 }
@@ -1192,7 +1574,7 @@ function resolve_invalidation_cmd(args) {
     root_path: root,
   });
   if (!result.ok) die(result.error);
-  save_progress(progress);
+  save_progress(progress, { command_name: 'invalidate_resolve' });
   audit('invalidate_resolve', { actor, ref: invalidation_id, remediation_evidence_ids, replacement_approval_ids });
   console.log(`resolved ${invalidation_id}`);
 }
@@ -1251,7 +1633,7 @@ function journey_artifact_add(args) {
       binary_source_manifest_path: binary_source_manifest_path || null,
     },
   });
-  save_progress(progress);
+  save_progress(progress, { command_name: 'journey_artifact_add' });
   audit('journey_artifact_add', { actor, ref: record.id, journey_id, artifact_type });
   console.log(`registered journey artifact ${record.id} for ${journey_id}`);
 }
@@ -1290,7 +1672,7 @@ function feature_artifact_add(args) {
     phase,
     metadata: { storage_policy },
   });
-  save_progress(progress);
+  save_progress(progress, { command_name: 'feature_artifact_add' });
   audit('feature_artifact_add', { actor, ref: record.id, feature_id, artifact_type });
   console.log(`registered feature artifact ${record.id} for ${feature_id}`);
 }
@@ -1412,6 +1794,47 @@ function sync_journey_review_package_cmd(args) {
       if (!report.ok || report.errors.length) process.exit(1);
     })
     .catch((error) => die(error.message));
+}
+
+function docs_fetch_cmd(args) {
+  const usage = 'usage: delivery-os docs fetch [--cursor|--tier=priority|cursor|expand_later|curated|all] [--force]';
+  if (args.includes('--help') || args.includes('-h')) {
+    console.log(usage);
+    console.log('  --cursor   shorthand for --tier=cursor --force (Cursor llms.txt corpus)');
+    console.log('  npm alias  npm run docs:fetch:cursor');
+    return;
+  }
+  let tier = null;
+  for (const arg of args) {
+    if (arg.startsWith('--tier=')) tier = arg.slice('--tier='.length);
+  }
+  if (!tier) tier = get_flag(args, '--tier');
+  if (args.includes('--cursor')) tier = 'cursor';
+  if (!tier) tier = 'priority';
+  const allowed_tiers = new Set(['priority', 'cursor', 'expand_later', 'curated', 'all']);
+  if (!allowed_tiers.has(tier)) die(usage);
+  const force = args.includes('--force') || args.includes('--cursor') || tier === 'cursor';
+  const fetch_script = path.join(package_root, 'packages/official-docs/scripts/fetch-official-docs.mjs');
+  if (!fs.existsSync(fetch_script)) {
+    die(`official docs fetch script missing: ${fetch_script}`);
+  }
+  const script_args = [fetch_script, `--tier=${tier}`];
+  if (force) script_args.push('--force');
+  const result = spawnSync(process.execPath, script_args, {
+    cwd: package_root,
+    encoding: 'utf8',
+    stdio: 'inherit',
+  });
+  if (result.status !== 0) {
+    process.exit(result.status || 1);
+  }
+  const report_name = tier === 'priority' || tier === 'all'
+    ? 'fetch-report.json'
+    : `fetch-report-${tier}.json`;
+  const report_path = path.join(package_root, 'packages/official-docs', report_name);
+  if (fs.existsSync(report_path)) {
+    console.log(`fetch report: ${path.relative(package_root, report_path)}`);
+  }
 }
 
 function sync_review_official_docs_cmd(args) {
@@ -1662,7 +2085,7 @@ function evidence_add(args) {
   } else {
     die(`unsupported evidence type ${type}`);
   }
-  save_progress(progress);
+  save_progress(progress, { command_name: 'evidence_add' });
   audit('evidence_add', { actor, ref: record.id, type: record.type, phase });
   console.log(`registered evidence ${record.id}`);
 }
@@ -1755,6 +2178,159 @@ function audit_viability_cmd(args) {
   if (enforce && viability_audit_enforce_fails(result)) {
     process.exit(1);
   }
+}
+
+function delegation_command(subcommand, args) {
+  const config = load_config();
+  const layout = get_layout();
+
+  if (subcommand === 'audit') {
+    const contract_hash = get_flag(args, '--contract-hash');
+    const specialist_invoked = args.includes('--specialist-invoked');
+    const verifier_invoked = args.includes('--verifier-invoked');
+    const parent_mutated_before_delegation = args.includes('--parent-mutated-before-delegation');
+    const completion_claimed = args.includes('--completion-claimed');
+    const specialist_id = get_flag(args, '--specialist') || get_flag(args, '--specialist-id');
+    const verifier_id = get_flag(args, '--verifier') || 'delivery-verifier';
+    const actor = get_flag(args, '--actor') || 'delivery-router';
+    const notes = get_flag(args, '--notes');
+    const task_execution_id = get_flag(args, '--runtime-evidence-id')
+      || get_flag(args, '--task-execution-id')
+      || null;
+    if (!contract_hash || !specialist_id) {
+      die('usage: delivery-os delegation audit --contract-hash <sha256:...> --specialist <id> [--runtime-evidence-id ...] [--verifier delivery-verifier] [--specialist-invoked] [--verifier-invoked]');
+    }
+    if (specialist_invoked && !task_execution_id) {
+      die('delegation audit cannot self-attest --specialist-invoked without an observed --runtime-evidence-id');
+    }
+    const result = record_delegation_audit({
+      root_path: root,
+      actor,
+      contract_hash,
+      specialist_id,
+      verifier_id,
+      specialist_invoked,
+      verifier_invoked,
+      parent_mutated_before_delegation,
+      completion_claimed,
+      task_execution_id,
+      notes,
+      options: { layout, config },
+    });
+    write_delegation_audit_yaml(root, result.record, { layout, config });
+    audit('delegation_audit', {
+      actor,
+      ref: contract_hash,
+      specialist_id,
+      verifier_id,
+      specialist_invoked: result.record.specialist_invoked,
+      verifier_invoked,
+      specialist_run_ref: task_execution_id,
+      contract_hash,
+    });
+    console.log(JSON.stringify(result, null, 2));
+    return;
+  }
+
+  if (subcommand === 'validate') {
+    const contract_hash = get_flag(args, '--contract-hash');
+    if (!contract_hash) die('usage: delivery-os delegation validate --contract-hash <sha256:...>');
+    const result = validate_delegation_audit_chain({
+      root_path: root,
+      contract_hash,
+      options: { layout, config },
+    });
+    const errors = [...(result.errors || [])];
+    const valid = errors.length === 0;
+    console.log(JSON.stringify({
+      valid,
+      errors,
+      latest: result.latest,
+    }, null, 2));
+    if (!valid) process.exit(1);
+    return;
+  }
+
+  if (subcommand === 'lease') {
+    const action = args[0];
+    if (action === 'issue') {
+      die('execution lease issuance was removed in 3.0.0; compatibility readers remain through at least 3.2.0 and 2026-10-17');
+    }
+    if (action === 'status') {
+      const active = load_active_lease(root, { layout, config });
+      console.log(JSON.stringify(active, null, 2));
+      return;
+    }
+    if (action === 'revoke') {
+      die('execution lease mutation was removed in 3.0.0; the compatibility surface is read-only');
+    }
+    die('usage: delivery-os delegation lease status (deprecated read-only compatibility reader; removal no earlier than 3.2.0 and 2026-10-17)');
+  }
+
+  die('usage: delivery-os delegation audit|validate|lease');
+}
+
+function runtime_command(subcommand, args) {
+  if (subcommand === 'probe') {
+    const runtime_mode = get_flag(args, '--runtime') || 'unknown';
+    if (!RUNTIME_MODES.includes(runtime_mode)) {
+      die(`unsupported runtime: ${RUNTIME_MODES.join('|')}`);
+    }
+    const evidence_source = args.includes('--session-attested')
+      ? 'session_attested'
+      : (get_flag(args, '--evidence-source') || 'declared');
+    if (evidence_source === 'observed') {
+      die('observed custom-subagent evidence requires a returned runtime execution ID; HITL is never CLI-certified (DEC-011) — record an observed parent AskQuestion / ACP UI outcome separately; interview_ready is not a gate');
+    }
+    const probe = {
+      task_tool_available: args.includes('--task-available'),
+      pre_tool_use_hooks: args.includes('--pre-tool-use'),
+      subagent_start_hooks: args.includes('--subagent-start'),
+      fail_closed_hooks: args.includes('--fail-closed'),
+      ask_question_available: args.includes('--ask-question'),
+      execution_correlation_stable: args.includes('--correlation-stable'),
+      notes: get_flag(args, '--notes') || null,
+      session_ref: get_flag(args, '--session-ref') || null,
+    };
+    const result = record_capability_probe({
+      root_path: root,
+      runtime_mode,
+      probe,
+      evidence_source,
+      options: { config: load_config(), layout: get_layout() },
+    });
+    audit('runtime_probe', {
+      actor: get_flag(args, '--actor') || 'product_owner',
+      ref: runtime_mode,
+      evidence_source,
+      ...probe,
+      agent_execution_allowed: result.entry?.agent_execution_allowed,
+      interview_ready: false,
+      hitl_status: result.entry?.hitl_status,
+      session_attested_ask_question_diagnostic:
+        result.entry?.session_attested_ask_question_diagnostic,
+      ask_question_authority: 'parent_asks_first_diagnostic_only',
+    });
+    console.log(JSON.stringify({
+      ...result,
+      diagnostic_note: evidence_source === 'session_attested' && probe.ask_question_available
+        ? 'session_attested --ask-question is diagnostic only (DEC-011); interview_ready is always false and never a gate; parent AskQuestion is attempt-in-flow'
+        : (probe.ask_question_available
+          ? 'declared --ask-question is inventory only; does not certify HITL or set interview_ready'
+          : null),
+    }, null, 2));
+    return;
+  }
+  if (subcommand === 'status') {
+    const runtime_mode = get_flag(args, '--runtime') || process.env.DELIVERY_OS_RUNTIME_MODE || 'unknown';
+    const result = assess_runtime_capability(root, runtime_mode, {
+      config: load_config(),
+      layout: get_layout(),
+    });
+    console.log(JSON.stringify(result, null, 2));
+    return;
+  }
+  die('usage: delivery-os runtime probe|status [--runtime desktop_agent|desktop_plan|cli_acp|cloud|unknown] [--session-attested] [--task-available] [--pre-tool-use] [--subagent-start] [--fail-closed] [--ask-question] [--correlation-stable]');
 }
 
 function audit_command(subcommand, args) {
@@ -2238,7 +2814,9 @@ usage:
   delivery-os legacy-intake [--force]
   delivery-os interview seed [--force] [--phase <phase_id>] [--domain <domain_id>]|start [--phase <phase_id>]
   delivery-os question add --domain <domain> --prompt "..."
-  delivery-os question answer <id> --state confirmed|unknown|disputed|not_applicable --answer "..." --actor product_owner
+  delivery-os question answer <id> --state confirmed --recording-mode structured_bridge --question-request <path> --resumed-answer <path> --contract-hash <sha256:...> [--actor <user_actor>] [--answer "<exact authorized value>"]
+  delivery-os question answer <id> --state confirmed --recording-mode legacy_non_bridge --legacy-source legacy_import|migration --legacy-reason "..." --answer "..." --actor <actor>
+  delivery-os question answer <id> --state unknown|disputed|not_applicable --answer "..." --actor <actor>
   delivery-os approve (--phase <phase_id> | --scope-type <phase|journey|feature> --scope-ref <id>) --actor <actor> --artifact <path> [--decision approved|changes_required|rejected] [--replacement-for <invalidation_id> --evidence <evidence_id>] [--stakeholder-requested] [--stakeholder-obtained]
   delivery-os adapter lock --actor <product_owner>
   delivery-os phase not-applicable --phase <phase_id> --actor <actor> --reason "..." --exception-artifact <path> --approval <approval_id>
@@ -2247,7 +2825,14 @@ usage:
   delivery-os invalidate resolve <id> --evidence <evidence_id> --approval <approval_id>
   delivery-os journey artifact add --journey <journey_id> --type journey_markdown|journey_visual_flow|journey_pdf|walkthrough_video --path <file> [--storage-policy repo|local_only] [--regeneration-instructions "..."] [--binary-source-manifest-path <path>]
   delivery-os feature artifact add --feature <feature_id> --type feature_markdown|feature_official_doc_refs|feature_review_summary --path <file> [--phase <phase>]
-  delivery-os migrate --to 2.6.0|2.9.0|phases-root [--dry-run]
+  delivery-os migrate --to 2.6.0|2.9.0|2.10.0|2.11.0|3.0.0|phases-root [--stage inspect|plan|dry_run|apply|verify|resume|rollback] [--dry-run] [--allow-dirty]
+  delivery-os decision create|accept|supersede|audit|list
+  delivery-os delegation audit --contract-hash <sha256:...> --specialist <id> [--runtime-evidence-id ...] [--verifier delivery-verifier] [--specialist-invoked] [--verifier-invoked]
+  delivery-os delegation validate --contract-hash <sha256:...>
+  delivery-os delegation lease status (deprecated 2.x compatibility reader)
+  delivery-os runtime probe --runtime desktop_agent|desktop_plan|cli_acp|cloud [--session-attested] [--task-available] [--pre-tool-use] [--subagent-start] [--fail-closed] [--ask-question] [--correlation-stable]
+  delivery-os runtime status [--runtime desktop_agent]
+  delivery-os rebaseline [--dry-run] [--impact-only] [--actor product_owner] [--reason "..."]
   delivery-os migrate review-layout [--dry-run]
   delivery-os migrate split-layout [--dry-run]
   delivery-os workplace-validation status
@@ -2255,6 +2840,7 @@ usage:
   delivery-os workplace-validation meeting complete
   delivery-os workplace-validation journey confirm --journey Journey-001 --business-flow confirmed|rejected --physical-flow confirmed|rejected [--critical-journey-ref CJ-001] [--notes "..."]
   delivery-os app-surface scan|validate
+  delivery-os docs fetch [--cursor|--tier=priority|cursor|expand_later|curated|all] [--force]
   delivery-os sync review-official-docs [--dry-run]
   delivery-os sync journey-review-package [--dry-run] [--journey Journey-XXX] [--skip-pdf]
   delivery-os generate journey-yaml-from-spec [--dry-run]
@@ -2296,6 +2882,11 @@ usage:
   delivery-os install-enforcement [--dry-run] [--pre-commit] [--no-ci] [--no-managed-gitignore]
   delivery-os iteration-close
   delivery-os audit viability [--json] [--run-baseline]
+  delivery-os cursor-audit status [--json]
+  delivery-os cursor-audit timeline --session <id> [--json]
+  delivery-os cursor-audit verify [--json]
+  delivery-os cursor-audit workspace [--json]
+  delivery-os cursor-audit purge --before <date>
   delivery-os next`);
 }
 
@@ -2323,11 +2914,12 @@ else if (command === 'invalidate' && subcommand === 'resolve') resolve_invalidat
 else if (command === 'invalidate') invalidate_scope(argv.slice(1));
 else if (command === 'journey' && subcommand === 'artifact' && argv[2] === 'add') journey_artifact_add(argv.slice(3));
 else if (command === 'feature' && subcommand === 'artifact' && argv[2] === 'add') feature_artifact_add(argv.slice(3));
-else if (command === 'migrate' && ['2.6.0', '2.9.0', 'phases-root'].includes(get_flag(argv.slice(1), '--to'))) migrate_command(argv.slice(1));
+else if (command === 'migrate' && ['2.6.0', '2.9.0', '2.10.0', '2.11.0', '3.0.0', 'phases-root'].includes(get_flag(argv.slice(1), '--to'))) migrate_command(argv.slice(1));
 else if (command === 'migrate' && subcommand === 'review-layout') migrate_review_layout_cmd(argv.slice(2));
 else if (command === 'migrate' && subcommand === 'split-layout') migrate_split_layout_cmd(argv.slice(2));
 else if (command === 'workplace-validation') workplace_validation_command(argv.slice(1));
 else if (command === 'app-surface') app_surface_command(argv.slice(1));
+else if (command === 'docs' && subcommand === 'fetch') docs_fetch_cmd(argv.slice(2));
 else if (command === 'sync' && subcommand === 'review-official-docs') sync_review_official_docs_cmd(argv.slice(2));
 else if (command === 'sync' && subcommand === 'journey-review-package') sync_journey_review_package_cmd(argv.slice(2));
 else if (command === 'generate' && subcommand === 'journey-yaml-from-spec') generate_journey_yaml_from_spec_cmd(argv.slice(2));
@@ -2356,10 +2948,21 @@ else if (command === 'frameio' && subcommand === 'fetch-comments') frameio_fetch
 else if (command === 'frameio' && subcommand === 'pre-upload-check') frameio_pre_upload_check_cmd(argv.slice(2));
 else if (command === 'frameio' && subcommand === 'capture') frameio_capture_cmd(argv.slice(2));
 else if (command === 'frameio' && subcommand === 'triage-confirm') frameio_triage_confirm_cmd(argv.slice(2));
+else if (command === 'decision') decision_command(subcommand, argv.slice(2));
+else if (command === 'delegation') delegation_command(subcommand, argv.slice(2));
+else if (command === 'runtime') runtime_command(subcommand, argv.slice(2));
+else if (command === 'rebaseline') rebaseline_command(argv.slice(1));
 else if (command === 'workspace') workspace_command(argv[1], argv.slice(2));
 else if (command === 'setup') setup_project(argv.slice(1)).catch((error) => die(error.message));
 else if (command === 'install-enforcement') install_enforcement_cmd(argv.slice(1));
 else if (command === 'iteration-close') iteration_close();
 else if (command === 'audit') audit_command(subcommand, argv.slice(2));
+else if (command === 'cursor-audit') {
+  try {
+    cursor_audit_command(root, subcommand, argv.slice(2));
+  } catch (error) {
+    die(error.message);
+  }
+}
 else if (command === 'next' || command === 'plan') next_step();
 else print_help();

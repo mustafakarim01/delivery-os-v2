@@ -21,7 +21,7 @@ Collect project locale, jurisdiction, users, constraints, data sensitivity, bran
 - **Feature-003-AC-04:** [accessibility] Given keyboard-only and assistive-technology use, when the owner answers or reviews context, then focus order, labels, error association, status announcements, target size, contrast, reflow, and non-color meaning satisfy all applicable WCAG 2.2 A/AA criteria.
 - **Feature-003-AC-05:** [privacy] Given owner or client context, when data is collected, then only decision-relevant data is requested, sensitive values are classified/redacted, access and retention are stated, and deletion occurs when authority expires.
 - **Feature-003-AC-06:** [security] Given a prompt contains secrets, malicious links, HTML/script, or instructions to bypass authority, when recorded, then active content is not executed, secrets are rejected/redacted, and the attempted bypass is surfaced.
-- **Feature-003-AC-07:** [performance] Given an already loaded interview, when the owner saves one answer locally, then acknowledgement appears within 1 second P95; external research remains asynchronous with visible status because it may depend on providers.
+- **Feature-003-AC-07:** [performance] Given benchmark BF-003 (owner-context-200-answers) on BE-REVIEW-001: Chromium stable, 1440x900, local loopback server, network disabled with 200 confirmed context answers with 20 validation errors, when 5 warm-up runs and 50 measured runs execute in warm state using nearest-rank p95 with a 3000 ms hard timeout, then nearest-rank p95; save acknowledgement <= 1,000 ms and no run > 3,000 ms; raw durations, median, p95, environment versions, and failures are retained.
 - **Feature-003-AC-08:** [resilience] Given external jurisdiction or brand sources are unavailable, when the interview completes, then confirmed context is retained and only dependent authority selection is marked research-blocked.
 - **Feature-003-AC-09:** [failure_recovery] Given an answer is disputed or later corrected, when the owner updates it, then the previous value remains in audit history, affected scope is identified, and unrelated answers remain valid.
 - **Feature-003-AC-10:** [operations] Given project locale, jurisdiction, brand, role, or client constraints change, when drift is detected, then authority research and only dependent artifacts are reopened.
@@ -37,7 +37,7 @@ No provider-specific adapter is implied unless detection enables it and records 
 
 ## Contract lineage
 
-`3.0.0-draft.2`, revision 2, supersedes `3.0.0-draft.1` at `sha256:019334b936f61417ae740fd4065d464c6e07dcf033b1c34cf3c138320a40e03c`. Stable feature ID retained; prior generic criteria are superseded.
+`3.0.0-draft.3`, revision 3, supersedes `3.0.0-draft.2` at `sha256:507cbc7a4e58e1d83344958ed617fa88529c083810811480a43b52af6fcac8d8`. Stable feature ID retained; prior generic criteria are superseded.
 
 ## Why this design makes sense
 

@@ -1,0 +1,919 @@
+artifact_role: evidence_integrity_reconciliation
+phase_id: 03_future_state_journeys_features
+contract_version: 3.0.0-draft.3
+generated_at: 2026-07-15T13:07:31.758Z
+incident_id: ISSUE-EVIDENCE-001
+audit_conclusion: Historical hashes were mutated in place. This report restores only objectively recoverable hash/timestamp facts, freezes current registration bytes, and does not claim unrecoverable bytes exist.
+cause:
+  helper: scripts/fix-stale-hashes.mjs
+  behavior:
+    - Recomputed every evidence hash against mutable current paths.
+    - Recomputed approved artifact hashes.
+    - Deduplicated future_state_spec path records.
+    - Emitted no append-only audit event for those mutations.
+counts:
+  recovered_hashes_and_timestamps: 122
+  restored_records_with_immutable_bytes: 6
+  recovered_hash_only_records: 116
+  unrecoverable_records_or_reused_event_identities: 12
+  evidence_records_invalidated_via_cli: 0
+  phase_scopes_invalidated_via_cli: 1
+  mutable_path_records_relocated_and_superseded: 257
+  newly_captured_immutable_records_before_this_report: 129
+  final_report_manifest_and_index_v2_records_pending: 3
+  newly_captured_records_total_after_final_registration: 133
+  valid_new_immutable_records_after_final_registration: 132
+  superseded_new_records: 1
+cli_support_boundary:
+  evidence_record_invalidation_supported: false
+  phase_invalidation_id: INV-001
+  phase_invalidation_status: null
+  reason: The CLI supports phase/journey/feature invalidation, not evidence-record status or supersession. No phase-09 runtime change was made.
+recovered_records:
+  - evidence_id: EVD-003
+    original_hash: sha256:92884ba3c6268c0847e6f48bf5eb28e2503e98edf8b89748e0933eeb253a42ca
+    original_timestamp: 2026-07-15T07:46:38.204Z
+    recovery_source: deterministic reconstruction from committed critical-journeys bytes with only the eight documented maps_to_journey_id additions removed
+    restoration_state: restored_to_immutable_bytes
+  - evidence_id: EVD-014
+    original_hash: sha256:c4bc8e6f6d94665255cbde3563c76a57d0e2ee12d43ae14d8aae16d13d2e2a8a
+    original_timestamp: 2026-07-15T12:16:32.675Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/journeys/Journey-001-onboard-or-migrate-a-laravel-project/internal/journey-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-015
+    original_hash: sha256:6ef3e0812a0c0d147ef442b952b4341acf712384a64c616e38b90e6e78963e0c
+    original_timestamp: 2026-07-15T12:16:32.796Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/journeys/Journey-001-onboard-or-migrate-a-laravel-project/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-017
+    original_hash: sha256:846584ff59298d62ae415947691bcea714b1089ce200724edd7866f0e633a281
+    original_timestamp: 2026-07-15T12:16:33.126Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/journeys/Journey-002-route-the-next-customer-flow-decision/internal/journey-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-018
+    original_hash: sha256:78a5164d3d9d11e806729fe823703c2040bb62a8c23b045c8045323a8eeccf96
+    original_timestamp: 2026-07-15T12:16:33.255Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/journeys/Journey-002-route-the-next-customer-flow-decision/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-020
+    original_hash: sha256:af7f7accc5e42fa27838fb7edc02b48710158adf79e96765984b8bc9e86ba3ee
+    original_timestamp: 2026-07-15T12:16:33.499Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/internal/journey-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-021
+    original_hash: sha256:ed028448830060090e70d8c6f0552917d23b8c1eb79395ffed41cfa371d472dc
+    original_timestamp: 2026-07-15T12:16:33.620Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-023
+    original_hash: sha256:441ca16b655f6fff86bd9cf100eb450f1cfa7c8a123519d12de1ddd9b519e930
+    original_timestamp: 2026-07-15T12:16:33.866Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/journeys/Journey-004-enforce-one-quality-and-governance-floor/internal/journey-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-024
+    original_hash: sha256:b6b0eafe7d185a86bbff22aa4761f372128234676d43f0bc2eff4dae898c030c
+    original_timestamp: 2026-07-15T12:16:33.990Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/journeys/Journey-004-enforce-one-quality-and-governance-floor/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-026
+    original_hash: sha256:e169a1ad78a05d9f017293a4bd04aa65e6a6984fb4c1d2cf0fb6f60671ca6b2a
+    original_timestamp: 2026-07-15T12:16:34.237Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/internal/journey-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-027
+    original_hash: sha256:418f0889afc055375c70d92494a8338d6888add668fbca33d0005ae7e9599bc8
+    original_timestamp: 2026-07-15T12:16:34.362Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-029
+    original_hash: sha256:a8d38a37205304c5651af82f5c5c167224c57aee01eabd0af62727dbe315ccd7
+    original_timestamp: 2026-07-15T12:16:34.609Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/internal/journey-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-030
+    original_hash: sha256:5b37a4786df9e2a1574ef8334e10eafa5c691292485feab5d4f4dad9598e4575
+    original_timestamp: 2026-07-15T12:16:34.735Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-032
+    original_hash: sha256:18080423912d92782b057c3f7147e0065f267b42571a2b203733177b92a909e2
+    original_timestamp: 2026-07-15T12:16:34.987Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/internal/journey-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-033
+    original_hash: sha256:3d370b3991701e937c8ff2268db83b5348f3e55c4ff085a2e5d7319c2aa362eb
+    original_timestamp: 2026-07-15T12:16:35.112Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-035
+    original_hash: sha256:90aceba2c0c04b2df637a3d6e6b933419fc240f330f107e6933959558a9bf174
+    original_timestamp: 2026-07-15T12:16:35.364Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/internal/journey-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-036
+    original_hash: sha256:0fee96e4021b49a78a11eedefcf39606d391dc0f7a7b4ff45b78d278af6371fa
+    original_timestamp: 2026-07-15T12:16:35.490Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-038
+    original_hash: sha256:f2cda5bc63b47411606259e32df544ccfce069c48cdea76bd54b50f0592d7f55
+    original_timestamp: 2026-07-15T12:16:35.745Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-039
+    original_hash: sha256:7aa2b1af966e60c3f5936faedf98fee4d80e5147c04cc9c6356a3c0cf8398f70
+    original_timestamp: 2026-07-15T12:16:35.871Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-040
+    original_hash: sha256:c29c24eb4e77938109f12a68eaaf7e3660adeaa7455e51ec02b5fb624df8a583
+    original_timestamp: 2026-07-15T12:16:35.999Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-041
+    original_hash: sha256:f2cda5bc63b47411606259e32df544ccfce069c48cdea76bd54b50f0592d7f55
+    original_timestamp: 2026-07-15T12:16:36.124Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-042
+    original_hash: sha256:45401d551a4b88a4fdf4b121425ed6ee3f57f8f4c2a3c95416758b674dbf1e6c
+    original_timestamp: 2026-07-15T12:16:36.252Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-043
+    original_hash: sha256:03b4f1057b4db8a3da59c922d15f540ef00d3b3c465e7370ecc7245e60462d7d
+    original_timestamp: 2026-07-15T12:16:36.383Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-044
+    original_hash: sha256:0c59fc5094dfab3cc9fe005dfb959edfdb82c73089e59f42ea0b2af652ddbf5d
+    original_timestamp: 2026-07-15T12:16:36.513Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-045
+    original_hash: sha256:45401d551a4b88a4fdf4b121425ed6ee3f57f8f4c2a3c95416758b674dbf1e6c
+    original_timestamp: 2026-07-15T12:16:36.646Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-046
+    original_hash: sha256:019334b936f61417ae740fd4065d464c6e07dcf033b1c34cf3c138320a40e03c
+    original_timestamp: 2026-07-15T12:16:36.776Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-047
+    original_hash: sha256:98f6b724340f5bd1bab55bea6914a1b6fc11e209dee0dbd717d018b5e7e1d2c0
+    original_timestamp: 2026-07-15T12:16:36.913Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-048
+    original_hash: sha256:a963066a1c80faa59bde08d4e96e60731fc8bbb00be7b3eea004c6fa2c4ba954
+    original_timestamp: 2026-07-15T12:16:37.051Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-049
+    original_hash: sha256:019334b936f61417ae740fd4065d464c6e07dcf033b1c34cf3c138320a40e03c
+    original_timestamp: 2026-07-15T12:16:37.189Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-050
+    original_hash: sha256:f2dc2da90fdd969a593d1dcdf98b373954e7b702d5295b02cdc73b6c65eaabe5
+    original_timestamp: 2026-07-15T12:16:37.329Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-051
+    original_hash: sha256:935997a009ad2ecb81c2ba8af025c4cef3710727d037c778bf69313a8aba79a9
+    original_timestamp: 2026-07-15T12:16:37.463Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-052
+    original_hash: sha256:7bd4cf7a9a3c6e58bacdc721ded661f62bec7b30ced2b404af04c6c8a1b5b9bd
+    original_timestamp: 2026-07-15T12:16:37.603Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-053
+    original_hash: sha256:f2dc2da90fdd969a593d1dcdf98b373954e7b702d5295b02cdc73b6c65eaabe5
+    original_timestamp: 2026-07-15T12:16:37.739Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-054
+    original_hash: sha256:a1e8a18849d7d75b29bb028c6416eb90ac4ce4d8508a6cc376c5aab7827dbd36
+    original_timestamp: 2026-07-15T12:16:37.877Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-005-router-decision-engine/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-055
+    original_hash: sha256:8c7c6fbe08e5661ed9f468fe19bddcb939bbeffd49168cfe66fb9a055e2913f3
+    original_timestamp: 2026-07-15T12:16:38.079Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-005-router-decision-engine/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-056
+    original_hash: sha256:9b527241da9379ff14c13ee49564411c7be8f7fe506bd06efc5497be2bbcab22
+    original_timestamp: 2026-07-15T12:16:38.227Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-005-router-decision-engine/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-057
+    original_hash: sha256:a1e8a18849d7d75b29bb028c6416eb90ac4ce4d8508a6cc376c5aab7827dbd36
+    original_timestamp: 2026-07-15T12:16:38.364Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-005-router-decision-engine/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-058
+    original_hash: sha256:4e010d573544ad0d346fc9b52d7a1ded4c99023b5595a98568bf6b7919193a0c
+    original_timestamp: 2026-07-15T12:16:38.497Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-059
+    original_hash: sha256:a4574a482b64b68e45584bc157fa8e8bd0b6b463b20cbcf6ffa4201aa2d1db97
+    original_timestamp: 2026-07-15T12:16:38.632Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-060
+    original_hash: sha256:ecb922c41fe67f3120b0282ef21f828ee83b67d876ae5212ba59c3363567e12f
+    original_timestamp: 2026-07-15T12:16:38.765Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-061
+    original_hash: sha256:4e010d573544ad0d346fc9b52d7a1ded4c99023b5595a98568bf6b7919193a0c
+    original_timestamp: 2026-07-15T12:16:38.904Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-062
+    original_hash: sha256:8e82b12ce27eeb0ec4282841ae64f8ccbc9f247a9f3b0d615e4cda073ecab7f6
+    original_timestamp: 2026-07-15T12:16:39.063Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-007-specialist-execution-contracts/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-063
+    original_hash: sha256:5748c7dece4a84f9b5796f03bbaeddb8358b1c8d27ce39af9fe311c515369349
+    original_timestamp: 2026-07-15T12:16:39.205Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-007-specialist-execution-contracts/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-064
+    original_hash: sha256:c3417fd7f50ccbeff321b9c89ad5d393abf12238cd0fc0cc1d39f4aea0c41672
+    original_timestamp: 2026-07-15T12:16:39.342Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-007-specialist-execution-contracts/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-065
+    original_hash: sha256:8e82b12ce27eeb0ec4282841ae64f8ccbc9f247a9f3b0d615e4cda073ecab7f6
+    original_timestamp: 2026-07-15T12:16:39.478Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-007-specialist-execution-contracts/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-066
+    original_hash: sha256:0b9a1d59f9d583864372fc77ea139f4abb1f417d28e6d6e1280abef33f8ea033
+    original_timestamp: 2026-07-15T12:16:39.613Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-008-behavior-based-state-evidence/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-067
+    original_hash: sha256:12a286f10af71dfcd912cbbd702bf70a0c4cbe74ce8fdc1027ee7d44b4cde254
+    original_timestamp: 2026-07-15T12:16:39.746Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-008-behavior-based-state-evidence/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-068
+    original_hash: sha256:f4c7f88aed110eb9914cf88460f3bceafec427a2e73661b2b6ab0f870ced8f42
+    original_timestamp: 2026-07-15T12:16:39.879Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-008-behavior-based-state-evidence/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-069
+    original_hash: sha256:0b9a1d59f9d583864372fc77ea139f4abb1f417d28e6d6e1280abef33f8ea033
+    original_timestamp: 2026-07-15T12:16:40.015Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-008-behavior-based-state-evidence/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-070
+    original_hash: sha256:558169e470654e838afaf674b7a653db732d2541a57b37c68c5264dfa7505a3a
+    original_timestamp: 2026-07-15T12:16:40.151Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-071
+    original_hash: sha256:f5a313da0108206bbecd86a8bcfb1841306e9ffa0589add4f4a004a736f190c0
+    original_timestamp: 2026-07-15T12:16:40.289Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-072
+    original_hash: sha256:2a035c8f212f20638c5bdb95e35c825ba21a31ba48ae71d8f06ca5becc273d80
+    original_timestamp: 2026-07-15T12:16:40.424Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-073
+    original_hash: sha256:558169e470654e838afaf674b7a653db732d2541a57b37c68c5264dfa7505a3a
+    original_timestamp: 2026-07-15T12:16:40.561Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-074
+    original_hash: sha256:c1067674043608fc6f647cf759ddeb94586d28e39ab215d971e2290328f5113d
+    original_timestamp: 2026-07-15T12:16:40.705Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-075
+    original_hash: sha256:c827059df399616f40c9cad94e29000907e5ceed1dda9df1c0cbcd824075a1a3
+    original_timestamp: 2026-07-15T12:16:40.969Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-076
+    original_hash: sha256:11f67b4edcef5df571a2606f5b5aae0f201a4ae42874f706e3cd124eb391dccc
+    original_timestamp: 2026-07-15T12:16:41.114Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-077
+    original_hash: sha256:c1067674043608fc6f647cf759ddeb94586d28e39ab215d971e2290328f5113d
+    original_timestamp: 2026-07-15T12:16:41.284Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-078
+    original_hash: sha256:0fe80393058e328cd818364ccb44432ee3e77b3f01b76243482806e3ac224b1c
+    original_timestamp: 2026-07-15T12:16:41.512Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-079
+    original_hash: sha256:c57b9c488c1b3ef710a19f195f4d14db2c94b776f7c5e8ae413a43e50e04ac60
+    original_timestamp: 2026-07-15T12:16:41.699Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-080
+    original_hash: sha256:d05b98e5a600f7cb04e0245f45f59d15b2a44f9b882c12f64fdcb6ea36ffb2d9
+    original_timestamp: 2026-07-15T12:16:41.848Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-081
+    original_hash: sha256:0fe80393058e328cd818364ccb44432ee3e77b3f01b76243482806e3ac224b1c
+    original_timestamp: 2026-07-15T12:16:42.024Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-082
+    original_hash: sha256:946a907431037c119614d95f3da8f77bb84f72b752d311b8e39eef1324d364fd
+    original_timestamp: 2026-07-15T12:16:42.199Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-083
+    original_hash: sha256:243bd68fd13a26026edcbd5dbddb5a940074db5330376e5fd86fc3a0bc4a1257
+    original_timestamp: 2026-07-15T12:16:42.362Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-084
+    original_hash: sha256:cf0eebbdd05f4d8e8575c7c2899fa2c3685c2d4c6802033972c707ffa83fc2a0
+    original_timestamp: 2026-07-15T12:16:42.520Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-085
+    original_hash: sha256:946a907431037c119614d95f3da8f77bb84f72b752d311b8e39eef1324d364fd
+    original_timestamp: 2026-07-15T12:16:42.668Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-086
+    original_hash: sha256:0bdbd5d2d5891ae06162746284a1a93fc4abb95f21117221ecd49c82fdb6a2d7
+    original_timestamp: 2026-07-15T12:16:42.956Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-013-canonical-generator-unification/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-087
+    original_hash: sha256:52b3f8dfc054469a62e13eb666f1d9eaf1d4093a19e0c66e5f3e52f8369d50fe
+    original_timestamp: 2026-07-15T12:16:43.113Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-013-canonical-generator-unification/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-088
+    original_hash: sha256:4241f4187c889cf055cd7aa1bc44da5345597c3facd66eb2794825d8573bfbb2
+    original_timestamp: 2026-07-15T12:16:43.279Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-013-canonical-generator-unification/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-089
+    original_hash: sha256:0bdbd5d2d5891ae06162746284a1a93fc4abb95f21117221ecd49c82fdb6a2d7
+    original_timestamp: 2026-07-15T12:16:43.427Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-013-canonical-generator-unification/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-090
+    original_hash: sha256:0fbe8e83983872238c699189771f0c26eb018f05dca6ab3fd6ed84dd1655845b
+    original_timestamp: 2026-07-15T12:16:43.574Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-091
+    original_hash: sha256:0353f2aabe24978e4b4b312b2231640e8e7395744cf4301f72f23188cc7434e3
+    original_timestamp: 2026-07-15T12:16:43.722Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-092
+    original_hash: sha256:63d7b63f096f88ba6ba613839cab6a30710ad1633643a3d69310200225371258
+    original_timestamp: 2026-07-15T12:16:43.874Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-093
+    original_hash: sha256:0fbe8e83983872238c699189771f0c26eb018f05dca6ab3fd6ed84dd1655845b
+    original_timestamp: 2026-07-15T12:16:44.022Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-094
+    original_hash: sha256:210c381f774655fb23d392e07172ae31347d361a1d7f05943519e1b9591e754e
+    original_timestamp: 2026-07-15T12:16:44.169Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-015-central-version-and-managed-header-authority/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-095
+    original_hash: sha256:602e8e284ca16cfc7ab532cc81106fa31e78ae7d235e06f575e7d2b0641331be
+    original_timestamp: 2026-07-15T12:16:44.317Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-015-central-version-and-managed-header-authority/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-096
+    original_hash: sha256:7542a9c4098a54e4ab048ff8936a73fef9197e33d3b7e66a506f236b0ae2f0fd
+    original_timestamp: 2026-07-15T12:16:44.463Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-015-central-version-and-managed-header-authority/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-097
+    original_hash: sha256:210c381f774655fb23d392e07172ae31347d361a1d7f05943519e1b9591e754e
+    original_timestamp: 2026-07-15T12:16:44.623Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-015-central-version-and-managed-header-authority/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-098
+    original_hash: sha256:d210d3aa33e31cbd2ee33349b8ae522680aae787ea1ab5740d6a5b04e36bbaba
+    original_timestamp: 2026-07-15T12:16:44.776Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-099
+    original_hash: sha256:29aa6b4fa3c466e05eeebbc98246d57585df0a4737f56b64a64988004a9e2893
+    original_timestamp: 2026-07-15T12:16:44.921Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-100
+    original_hash: sha256:db05a51df26c10bc8c106c21c6cb36ffd2f61211b84deaa0fbb3fc4a039cd46d
+    original_timestamp: 2026-07-15T12:16:45.064Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-101
+    original_hash: sha256:d210d3aa33e31cbd2ee33349b8ae522680aae787ea1ab5740d6a5b04e36bbaba
+    original_timestamp: 2026-07-15T12:16:45.212Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-102
+    original_hash: sha256:d3c08e6518008cdf50c09bdc166f81a145ba3fa906d87521d1e28f29196e7578
+    original_timestamp: 2026-07-15T12:16:45.353Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-103
+    original_hash: sha256:d86e6ee750c348a9f57add3c8be3bfbb4876578660ce9ce47d6a9342e975db2d
+    original_timestamp: 2026-07-15T12:16:45.495Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-104
+    original_hash: sha256:00f77f30c1265c0ce7a48736c2351691a3d4174e8b274592eba92f0406932ee0
+    original_timestamp: 2026-07-15T12:16:45.644Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-105
+    original_hash: sha256:d3c08e6518008cdf50c09bdc166f81a145ba3fa906d87521d1e28f29196e7578
+    original_timestamp: 2026-07-15T12:16:45.791Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-106
+    original_hash: sha256:cbfbd205c26c0810f843e118fa897d1db823156154104d61866bbcd20e35f41d
+    original_timestamp: 2026-07-15T12:16:45.936Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-018-authority-and-source-drift-verification/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-107
+    original_hash: sha256:b6edadcbc24e1ac3bdac4b85f24ff0a09d7921235fa9fc4ca531c765c7dc5e54
+    original_timestamp: 2026-07-15T12:16:46.086Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-018-authority-and-source-drift-verification/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-108
+    original_hash: sha256:89aac14ea2f19eeb5f8913b045e4a8894301ee9b49d65024723e48d7d00eaa9e
+    original_timestamp: 2026-07-15T12:16:46.231Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-018-authority-and-source-drift-verification/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-109
+    original_hash: sha256:cbfbd205c26c0810f843e118fa897d1db823156154104d61866bbcd20e35f41d
+    original_timestamp: 2026-07-15T12:16:46.387Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-018-authority-and-source-drift-verification/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-110
+    original_hash: sha256:ce48c07495348b4198031aaeda79d3b55bf023cacc4fb2198580795a23426f74
+    original_timestamp: 2026-07-15T12:16:46.538Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-111
+    original_hash: sha256:92e7db66d6e6eb2ba36b55d9c3aa8aaba60a5fa94a610199d01b15f64296c5a2
+    original_timestamp: 2026-07-15T12:16:46.687Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-112
+    original_hash: sha256:16e9b79a496d233fe873a385d75e1b2982c4cc72de927c4a84b53a233808ea63
+    original_timestamp: 2026-07-15T12:16:46.835Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-113
+    original_hash: sha256:ce48c07495348b4198031aaeda79d3b55bf023cacc4fb2198580795a23426f74
+    original_timestamp: 2026-07-15T12:16:46.979Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-114
+    original_hash: sha256:90a0c3376135a467c6b4d95603ab807664f1255ae6673580b8aa5c85c423d7d1
+    original_timestamp: 2026-07-15T12:16:47.125Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-020-new-major-migration-tooling/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-115
+    original_hash: sha256:2fd753c74ed3172534ce14645c0e716bab908372eb5eb641c978b315a15ab2e8
+    original_timestamp: 2026-07-15T12:16:47.270Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-020-new-major-migration-tooling/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-116
+    original_hash: sha256:d22e4631823d30a521261fa18eda0e0b7ae2c82d9f17d88d0dc652519f2011bd
+    original_timestamp: 2026-07-15T12:16:47.416Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-020-new-major-migration-tooling/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-117
+    original_hash: sha256:90a0c3376135a467c6b4d95603ab807664f1255ae6673580b8aa5c85c423d7d1
+    original_timestamp: 2026-07-15T12:16:47.562Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-020-new-major-migration-tooling/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-118
+    original_hash: sha256:d7b5c3c92b04a3718454c93a3a1a0b4e5c3467c2a49d28065807c0bf76274fcf
+    original_timestamp: 2026-07-15T12:16:47.710Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-119
+    original_hash: sha256:89dc82d747d06531f3cc3118bc069dd3f2b784499ce7604bc1c60bcbe20989c8
+    original_timestamp: 2026-07-15T12:16:47.870Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-120
+    original_hash: sha256:2686208d239f408cf8a1699261cb6afddea80925e388251212b4392de27ea38c
+    original_timestamp: 2026-07-15T12:16:48.019Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-121
+    original_hash: sha256:d7b5c3c92b04a3718454c93a3a1a0b4e5c3467c2a49d28065807c0bf76274fcf
+    original_timestamp: 2026-07-15T12:16:48.175Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-122
+    original_hash: sha256:276732e2cd59b0e68d7b3977a494d22fb44ce4ceaf6cd60a4c0d63e711d73146
+    original_timestamp: 2026-07-15T12:16:48.329Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-123
+    original_hash: sha256:8d4430ccafa434bd737301a646b966e561de353196bf2968e0fa4433e2e72e2a
+    original_timestamp: 2026-07-15T12:16:48.478Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-124
+    original_hash: sha256:d2f226b213c5034323f81ef9ed283fe80af5b1f137c1a91a56c27b6a733a2f19
+    original_timestamp: 2026-07-15T12:16:48.630Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-125
+    original_hash: sha256:276732e2cd59b0e68d7b3977a494d22fb44ce4ceaf6cd60a4c0d63e711d73146
+    original_timestamp: 2026-07-15T12:16:48.777Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-126
+    original_hash: sha256:bcdc65c90f84ac8698d996a5435a5faaa273dcde96fa1c5f8e2531de418ac1cd
+    original_timestamp: 2026-07-15T12:16:48.924Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-127
+    original_hash: sha256:4f6546e40195d08b7e78a2ea62a0244df2351a46c5674a42f16d05a79348d316
+    original_timestamp: 2026-07-15T12:16:49.070Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-128
+    original_hash: sha256:f3e59732523a34060ba2f0435469b9ded50814ddf1f45b2d6b88e180aa0008e0
+    original_timestamp: 2026-07-15T12:16:49.310Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-129
+    original_hash: sha256:bcdc65c90f84ac8698d996a5435a5faaa273dcde96fa1c5f8e2531de418ac1cd
+    original_timestamp: 2026-07-15T12:16:49.458Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-130
+    original_hash: sha256:2f392944d3330367f5bb6212c37abb53ccbb0634c303992eaf0db234021a14be
+    original_timestamp: 2026-07-15T12:16:49.604Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/internal/feature-spec.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-131
+    original_hash: sha256:644179bd55dd24457dfd9193d93f0de73ce4fa97b9b5424b0974869453149517
+    original_timestamp: 2026-07-15T12:16:49.751Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/internal/official-doc-refs.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-132
+    original_hash: sha256:0eaba0c53d711df4609c3ed35ca6431f354af64926f4fc8c141c2988fb6a227b
+    original_timestamp: 2026-07-15T12:16:49.899Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/internal/design-rationale.yaml
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-133
+    original_hash: sha256:2f392944d3330367f5bb6212c37abb53ccbb0634c303992eaf0db234021a14be
+    original_timestamp: 2026-07-15T12:16:50.045Z
+    recovery_source: draft.2 immutable copy retained draft.1 previous_hash lineage
+    original_path: docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/review/feature-summary.md
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-134
+    original_hash: sha256:8423d93b362d11fead3d37341d87026c128c8c6ef138a6f7e25c370fc6be3024
+    original_timestamp: 2026-07-15T12:16:50.231Z
+    recovery_source: draft.2 immutable copy retained draft.1 lineage
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-135
+    original_hash: sha256:0859aa5e8cad94cccd1571dc47a79d47778db3ffaa03714ba888ae5c879a1704
+    original_timestamp: 2026-07-15T12:16:50.340Z
+    recovery_source: pre-refresh parent transcript progress excerpt
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-136
+    original_hash: sha256:08bc24798a850d4844741275f7b40e798b3d8b5b17f072fb928a7cb8d1833a43
+    original_timestamp: 2026-07-15T12:16:50.465Z
+    recovery_source: pre-refresh parent transcript progress excerpt
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-139
+    original_hash: sha256:c1560f770ef26fba5e4fa7a11450280bbbcc9a7104a554a34dcb4380df214372
+    original_timestamp: 2026-07-15T12:18:42.355Z
+    recovery_source: pre-refresh parent transcript progress excerpt
+    restoration_state: hash_and_timestamp_recovered_bytes_unavailable
+  - evidence_id: EVD-153
+    original_hash: sha256:51060fc959e452792c8a450507af09caa0df09605921d06a6eb19f7b3a202406
+    original_timestamp: 2026-07-15T12:41:13.749Z
+    recovery_source: deterministic reconstruction from committed post-phase snapshot and the exact single documented edit
+    restoration_state: restored_to_immutable_bytes
+  - evidence_id: EVD-185
+    original_hash: sha256:39a582824704136dbc373eff91de0ae2e98d76370c42a4f32a3abfe0c21cdcf9
+    original_timestamp: 2026-07-15T12:41:19.136Z
+    recovery_source: deterministic reconstruction from committed post-phase snapshot and the exact single documented edit
+    restoration_state: restored_to_immutable_bytes
+  - evidence_id: EVD-188
+    original_hash: sha256:148edc4c0ab45913860ea7a72d933d775c2b4430f7fbd2b08625b027818c9e10
+    original_timestamp: 2026-07-15T12:41:19.638Z
+    recovery_source: deterministic reconstruction from committed post-phase snapshot and the exact single documented edit
+    restoration_state: restored_to_immutable_bytes
+  - evidence_id: EVD-261
+    original_hash: sha256:ce73e95002d8dd982baff28d52f9cf89cb3102946e5567a0e342b2847791d6bd
+    original_timestamp: 2026-07-15T12:41:33.731Z
+    recovery_source: deterministic reconstruction from committed post-phase snapshot and the exact single documented edit
+    restoration_state: restored_to_immutable_bytes
+  - evidence_id: EVD-264
+    original_hash: sha256:5382e73ccdb2d94f578adad0d648c4236beb716a0d7a1dc964628fbbe84f58de
+    original_timestamp: 2026-07-15T12:41:34.155Z
+    recovery_source: deterministic reconstruction from committed post-phase snapshot and the exact single documented edit
+    restoration_state: restored_to_immutable_bytes
+unrecoverable:
+  - evidence_id: EVD-016
+    reason: Original draft.1 visual-flow bytes and hash were not retained in lineage, audit payload, backup, or immutable copy; no hash is fabricated.
+  - evidence_id: EVD-019
+    reason: Original draft.1 visual-flow bytes and hash were not retained in lineage, audit payload, backup, or immutable copy; no hash is fabricated.
+  - evidence_id: EVD-022
+    reason: Original draft.1 visual-flow bytes and hash were not retained in lineage, audit payload, backup, or immutable copy; no hash is fabricated.
+  - evidence_id: EVD-025
+    reason: Original draft.1 visual-flow bytes and hash were not retained in lineage, audit payload, backup, or immutable copy; no hash is fabricated.
+  - evidence_id: EVD-028
+    reason: Original draft.1 visual-flow bytes and hash were not retained in lineage, audit payload, backup, or immutable copy; no hash is fabricated.
+  - evidence_id: EVD-031
+    reason: Original draft.1 visual-flow bytes and hash were not retained in lineage, audit payload, backup, or immutable copy; no hash is fabricated.
+  - evidence_id: EVD-034
+    reason: Original draft.1 visual-flow bytes and hash were not retained in lineage, audit payload, backup, or immutable copy; no hash is fabricated.
+  - evidence_id: EVD-037
+    reason: Original draft.1 visual-flow bytes and hash were not retained in lineage, audit payload, backup, or immutable copy; no hash is fabricated.
+  - event_identity: EVD-005@2026-07-15T07:54:26.256Z
+    reason: Append-only audit events reused EVD-005..EVD-007 before the later canonical records; event payload omitted path/hash, so the earlier record identity cannot be reconstructed.
+  - event_identity: EVD-006@2026-07-15T07:54:26.352Z
+    reason: Append-only audit events reused EVD-005..EVD-007 before the later canonical records; event payload omitted path/hash, so the earlier record identity cannot be reconstructed.
+  - event_identity: EVD-007@2026-07-15T07:54:26.447Z
+    reason: Append-only audit events reused EVD-005..EVD-007 before the later canonical records; event payload omitted path/hash, so the earlier record identity cannot be reconstructed.
+  - evidence_id: EVD-395
+    reason: The draft.3 snapshot index was appended after EVD-395 registration. Original registered bytes were not retained. Current bytes are contained and EVD-395 is explicitly superseded by snapshot-index-v2.yaml; no original hash is fabricated.
+immutable_snapshots:
+  corrupted_registration_containment_root: docs/delivery/audit/immutable/phase03-draft2-registration
+  current_contract_root: docs/delivery/future-state/versions/3.0.0-draft.3
+  current_snapshot_index: docs/delivery/future-state/versions/3.0.0-draft.3/snapshot-index-v2.yaml
+new_immutable_evidence_ids_before_report:
+  - EVD-271
+  - EVD-272
+  - EVD-273
+  - EVD-274
+  - EVD-275
+  - EVD-276
+  - EVD-277
+  - EVD-278
+  - EVD-279
+  - EVD-280
+  - EVD-281
+  - EVD-282
+  - EVD-283
+  - EVD-284
+  - EVD-285
+  - EVD-286
+  - EVD-287
+  - EVD-288
+  - EVD-289
+  - EVD-290
+  - EVD-291
+  - EVD-292
+  - EVD-293
+  - EVD-294
+  - EVD-295
+  - EVD-296
+  - EVD-297
+  - EVD-298
+  - EVD-299
+  - EVD-300
+  - EVD-301
+  - EVD-302
+  - EVD-303
+  - EVD-304
+  - EVD-305
+  - EVD-306
+  - EVD-307
+  - EVD-308
+  - EVD-309
+  - EVD-310
+  - EVD-311
+  - EVD-312
+  - EVD-313
+  - EVD-314
+  - EVD-315
+  - EVD-316
+  - EVD-317
+  - EVD-318
+  - EVD-319
+  - EVD-320
+  - EVD-321
+  - EVD-322
+  - EVD-323
+  - EVD-324
+  - EVD-325
+  - EVD-326
+  - EVD-327
+  - EVD-328
+  - EVD-329
+  - EVD-330
+  - EVD-331
+  - EVD-332
+  - EVD-333
+  - EVD-334
+  - EVD-335
+  - EVD-336
+  - EVD-337
+  - EVD-338
+  - EVD-339
+  - EVD-340
+  - EVD-341
+  - EVD-342
+  - EVD-343
+  - EVD-344
+  - EVD-345
+  - EVD-346
+  - EVD-347
+  - EVD-348
+  - EVD-349
+  - EVD-350
+  - EVD-351
+  - EVD-352
+  - EVD-353
+  - EVD-354
+  - EVD-355
+  - EVD-356
+  - EVD-357
+  - EVD-358
+  - EVD-359
+  - EVD-360
+  - EVD-361
+  - EVD-362
+  - EVD-363
+  - EVD-364
+  - EVD-365
+  - EVD-366
+  - EVD-367
+  - EVD-368
+  - EVD-369
+  - EVD-370
+  - EVD-371
+  - EVD-372
+  - EVD-373
+  - EVD-374
+  - EVD-375
+  - EVD-376
+  - EVD-377
+  - EVD-378
+  - EVD-379
+  - EVD-380
+  - EVD-381
+  - EVD-382
+  - EVD-383
+  - EVD-384
+  - EVD-385
+  - EVD-386
+  - EVD-387
+  - EVD-388
+  - EVD-389
+  - EVD-390
+  - EVD-391
+  - EVD-392
+  - EVD-393
+  - EVD-394
+  - EVD-396
+  - EVD-397
+  - EVD-398
+  - EVD-399
+  - EVD-400
+remaining_blockers:
+  - ISSUE-EVIDENCE-001 remains open until traced implementation adds append-only evidence supersession/invalidation semantics.
+  - INV-001 remains unresolved; phase 03 must not be approved.
+  - Eleven historical record/event identities are unrecoverable and explicitly listed.
+  - ISSUE-TEST-001 remains test debt and is not feature evidence.
+  - EVD-395 is a contained post-registration mutation and remains an explicit integrity incident.

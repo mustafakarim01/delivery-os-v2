@@ -4,10 +4,10 @@
 
 ## Contract lineage
 
-- Contract version: `3.0.0-draft.2`
-- Revision: 2
-- Supersedes: `3.0.0-draft.1`
-- Previous artifact hash: `sha256:d7b5c3c92b04a3718454c93a3a1a0b4e5c3467c2a49d28065807c0bf76274fcf`
+- Contract version: `3.0.0-draft.3`
+- Revision: 3
+- Supersedes: `3.0.0-draft.2`
+- Previous artifact hash: `sha256:7185b9d09f3a24f569c61c83e3ede345b54a321b84805dd08e4891a5f86fe9de`
 - Compatibility: stable feature ID retained; generic draft criteria and padded citations are superseded.
 
 ## Outcome and authority
@@ -17,6 +17,33 @@
 - Outcome: Require detected-provider build/deploy/process/health/migration/rollback runbooks and keep production verification read-only unless a separately approved mutation plan exists.
 - Requirement authority: `role_product_owner` for business outcome/risk.
 - Technical authority: only the directly applicable refs below and detected first-party capability/project docs.
+
+## Structured actor roles and permissions
+
+- `role_builder`
+- `role_product_owner`
+- `role_independent_verifier`
+- `role_capability_adapter`
+
+- Authorized actor roles: role_builder, role_product_owner, role_independent_verifier, role_capability_adapter.
+- Given a deployment candidate, when execution begins, then role_builder may run the approved provider runbook, role_product_owner authorizes release/rollback decisions, role_independent_verifier performs read-only checks, and role_capability_adapter has least privilege.
+- Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+
+## Reproducible performance benchmark
+
+```yaml
+benchmark_id: BF-021
+fixture: provider-staging-deployment
+environment: "BE-PROVIDER-001: detected provider staging clone matching production topology and first-party runbook"
+data_profile: one immutable release, representative database, workers, health checks, and rollback rehearsal
+state: provider_bound
+warm_up_runs: 1
+measured_runs: 10
+percentile_method: Nearest-rank p95 over measured runs; warm-up runs excluded; report raw durations and median.
+timeout_ms: 1800000
+pass_threshold: nearest-rank p95; each measured stage must meet the approved provider-specific budget and hard timeout; no universal provider latency is asserted
+rationale: The fixture exercises the capability boundary at an interactive, CI, or provider-specific scale without substituting a broad universal provider claim.
+```
 
 ## Business-owner impact
 
@@ -33,7 +60,7 @@
 - Feature-021-AC-04 — [accessibility] Given production smoke covers browser-visible flows, when verified, then critical states and all applicable WCAG 2.2 A/AA behaviors remain evidenced after deployment.
 - Feature-021-AC-05 — [privacy] Given production-readonly checks, when executed/captured, then minimum data is read, personal/sensitive fields are redacted, access is audited, and evidence retention/deletion is enforced.
 - Feature-021-AC-06 — [security] Given a request for unauthorized production mutation, secret output, destructive command, privilege escalation, or unapproved migration, when the gate evaluates, then execution stops and escalation is recorded.
-- Feature-021-AC-07 — [performance] N/A for one universal deployment duration — hosting topology controls it; before approval, the detected provider runbook must define measured build/deploy/health timeouts and rollback trigger budgets from first-party docs or an explicit engineering decision.
+- Feature-021-AC-07 — [performance] Given benchmark BF-021 (provider-staging-deployment) on BE-PROVIDER-001: detected provider staging clone matching production topology and first-party runbook with one immutable release, representative database, workers, health checks, and rollback rehearsal, when 1 warm-up runs and 10 measured runs execute in provider_bound state using nearest-rank p95 with a 1800000 ms hard timeout, then nearest-rank p95; each measured stage must meet the approved provider-specific budget and hard timeout; no universal provider latency is asserted; raw durations, median, p95, environment versions, and failures are retained.
 - Feature-021-AC-08 — [resilience] Given multi-node migration or process topology, when deploying, then isolation/lock support, backward compatibility, health thresholds, and rollback/forward-fix boundaries are rehearsed in a representative environment.
 - Feature-021-AC-09 — [failure_recovery] Given health, migration, or process reload failure, when a rollback threshold is crossed, then the authorized rollback executes, health is rechecked, incident evidence is opened, and no success claim remains.
 - Feature-021-AC-10 — [operations] Given deployment completes, when handoff occurs, then release digest, deployed version, migration result, process reload, health evidence, read-only smoke results, rollback readiness, and owner acceptance are linked.

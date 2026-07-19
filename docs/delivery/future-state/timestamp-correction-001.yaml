@@ -1,0 +1,32 @@
+artifact_role: timestamp_correction
+phase_id: 03_future_state_journeys_features
+contract_version: 3.0.0-draft.3
+correction_id: timestamp-correction-001
+generated_at: 2026-07-15T13:15:25Z
+issue_id: ISSUE-TIME-001
+authority: docs/delivery/progress.yaml evidence captured_at fields written by the CLI
+corrections:
+  - evidence_id: EVD-406
+    invalid_embedded_timestamp: 2026-07-15T13:13:00Z
+    authoritative_timestamp: 2026-07-15T13:12:10.366Z
+    field: detected_at
+  - evidence_id: EVD-407
+    invalid_embedded_timestamp: 2026-07-15T13:13:00Z
+    authoritative_timestamp: 2026-07-15T13:12:10.521Z
+    field: generated_at
+  - evidence_id: EVD-408
+    invalid_embedded_timestamp: 2026-07-15T13:16:00Z
+    authoritative_timestamp: 2026-07-15T13:12:41.733Z
+    field: generated_at
+  - evidence_id: EVD-410
+    invalid_embedded_timestamp: 2026-07-15T13:19:00Z
+    authoritative_timestamp: 2026-07-15T13:14:08.361Z
+    field: generated_at
+  - evidence_id: EVD-411
+    invalid_embedded_timestamp: 2026-07-15T13:20:00Z
+    authoritative_timestamp: 2026-07-15T13:14:34.373Z
+    field: generated_at
+supersession_rule: >-
+  The authoritative_timestamp supersedes only the named metadata field. The
+  registered artifact bytes and evidence captured_at values remain unchanged.
+phase_03_approved: false

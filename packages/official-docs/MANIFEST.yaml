@@ -35,22 +35,26 @@ tiers:
         url: https://agentskills.io/llms.txt
         relevance: Full Agent Skills open standard index
         index: true
-      - id: cursor-skills
-        category: cursor
-        url: https://cursor.com/docs/skills
-        relevance: Cursor skill discovery, paths, disable-model-invocation
       - id: cursor-hooks
         category: cursor
         url: https://cursor.com/docs/hooks
-        relevance: sessionStart hooks for briefing injection
+        relevance: Agent loop hooks; preToolUse matchers for Task/Shell/MCP — not AskQuestion
+        cache_path: packages/official-docs/sources/cursor/cursor-hooks.md
       - id: cursor-mcp
         category: cursor
         url: https://cursor.com/docs/mcp
         relevance: .cursor/mcp.json project MCP configuration
+        cache_path: packages/official-docs/sources/cursor/cursor-mcp.md
       - id: cursor-customize
         category: cursor
         url: https://cursor.com/docs/customize-cursor
         relevance: Plugins bundle rules+skills+MCP+hooks
+        cache_path: packages/official-docs/sources/cursor/cursor-customize.md
+      - id: cursor-skills
+        category: cursor
+        url: https://cursor.com/docs/skills
+        relevance: Cursor skill discovery, paths, disable-model-invocation
+        cache_path: packages/official-docs/sources/cursor/cursor-skills.md
       - id: mcp-intro
         category: mcp
         url: https://modelcontextprotocol.io/docs/getting-started/intro.md
@@ -297,26 +301,134 @@ tiers:
         url: https://shopify.dev/docs/storefronts/themes/tools/theme-check/index
         relevance: Shopify Theme Check when stack is Shopify
         cache_path: packages/official-docs/sources/shopify/shopify-theme-check.md
+  cursor:
+    description: >
+      Full Cursor product-docs corpus for Delivery OS runtime authority
+      (hooks vs HITL vs ACP vs models). Refresh with
+      node packages/official-docs/scripts/fetch-official-docs.mjs --tier=cursor --force
+    sources:
+      - id: cursor-index
+        category: cursor
+        url: https://cursor.com/llms.txt
+        relevance: Canonical Cursor documentation sitemap for timestamped toolkit cache
+        index: true
+        index_url_include:
+          - https://cursor.com/docs/
+          - https://cursor.com/help/ai-features/
+          - https://cursor.com/help/customization/
+          - https://cursor.com/help/models-and-usage/
+          - https://cursor.com/help/troubleshooting/
+      - id: cursor-agent-overview
+        category: cursor
+        url: https://cursor.com/docs/agent/overview
+        relevance: Ask questions listed as Agent tool; model-tuned tools; no Grok denylist
+        cache_path: packages/official-docs/sources/cursor/cursor-agent-overview.md
+      - id: cursor-plan-mode
+        category: cursor
+        url: https://cursor.com/docs/agent/plan-mode
+        relevance: Plan mode clarifying questions behavior
+        cache_path: packages/official-docs/sources/cursor/cursor-plan-mode.md
+      - id: cursor-acp
+        category: cursor
+        url: https://cursor.com/docs/cli/acp
+        relevance: Blocking cursor/ask_question JSON-RPC for durable HITL clients
+        cache_path: packages/official-docs/sources/cursor/cursor-acp.md
+      - id: cursor-subagents
+        category: cursor
+        url: https://cursor.com/docs/subagents
+        relevance: Task/subagent lifecycle for DEC-008 specialist delegation
+        cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+      - id: cursor-hooks-refresh
+        category: cursor
+        url: https://cursor.com/docs/hooks
+        relevance: Refresh hooks matcher contract (Task/Shell/MCP; not AskQuestion)
+        cache_path: packages/official-docs/sources/cursor/cursor-hooks.md
+      - id: cursor-model-grok-4-5
+        category: cursor
+        url: https://cursor.com/docs/models/grok-4-3
+        relevance: Official Grok 4.5 model page — tool access claims
+        cache_path: packages/official-docs/sources/cursor/cursor-model-grok-4-5.md
+      - id: cursor-model-composer-2-5
+        category: cursor
+        url: https://cursor.com/docs/models/cursor-composer-2-5
+        relevance: Official Composer 2.5 model page — all agent tools claim
+        cache_path: packages/official-docs/sources/cursor/cursor-model-composer-2-5.md
+      - id: cursor-model-gpt-5-6-sol
+        category: cursor
+        url: https://cursor.com/docs/models/gpt-5-6-sol
+        relevance: Official GPT-5.6 Sol model page — tool access claims
+        cache_path: packages/official-docs/sources/cursor/cursor-model-gpt-5-6-sol.md
+      - id: cursor-models-and-pricing
+        category: cursor
+        url: https://cursor.com/docs/models-and-pricing
+        relevance: Models and pricing index for Delivery OS operator guidance
+        cache_path: packages/official-docs/sources/cursor/cursor-models-and-pricing.md
+      - id: cursor-skills-refresh
+        category: cursor
+        url: https://cursor.com/docs/skills
+        relevance: Cursor skills paths and disable-model-invocation
+        cache_path: packages/official-docs/sources/cursor/cursor-skills.md
+      - id: cursor-rules-refresh
+        category: cursor
+        url: https://cursor.com/docs/rules
+        relevance: Project and user rules for agent behavior
+        cache_path: packages/official-docs/sources/cursor/cursor-rules.md
+      - id: cursor-mcp-refresh
+        category: cursor
+        url: https://cursor.com/docs/mcp
+        relevance: MCP configuration in Cursor projects
+        cache_path: packages/official-docs/sources/cursor/cursor-mcp.md
+      - id: nist-sp-800-53-r5-public-scope
+        category: nist
+        url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+        relevance: Separation of duties, least privilege, and audit-record protection
+        cache_path: packages/official-docs/sources/nist/nist-sp-800-53-r5-public-scope.md
+      - id: owasp-authorization-cheat-sheet
+        category: owasp
+        url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+        relevance: Deny-by-default authorization controls
+        cache_path: packages/official-docs/sources/owasp/owasp-authorization-cheat-sheet.md
+      - id: nist-fips-180-4-sha2
+        category: nist
+        url: https://csrc.nist.gov/pubs/fips/180-4/upd1/final
+        relevance: SHA-256 integrity digests
+        cache_path: packages/official-docs/sources/nist/nist-fips-180-4-sha2.md
+      - id: json-schema-2020-12-validation
+        category: json-schema
+        url: https://json-schema.org/draft/2020-12/json-schema-validation
+        relevance: JSON Schema 2020-12 validation semantics
+        cache_path: packages/official-docs/sources/json-schema/json-schema-2020-12-validation.md
+      - id: npm-package-json
+        category: npm
+        url: https://docs.npmjs.com/cli/v11/configuring-npm/package-json
+        relevance: npm package version and metadata contract
+        cache_path: packages/official-docs/sources/npm/npm-package-json.md
+      - id: npm-semantic-versioning
+        category: npm
+        url: https://docs.npmjs.com/about-semantic-versioning
+        relevance: npm semantic-versioning guidance
+        cache_path: packages/official-docs/sources/npm/npm-semantic-versioning.md
+      - id: npm-publish
+        category: npm
+        url: https://docs.npmjs.com/cli/v11/commands/npm-publish
+        relevance: npm package publication behavior
+        cache_path: packages/official-docs/sources/npm/npm-publish.md
+      - id: npm-unpublish
+        category: npm
+        url: https://docs.npmjs.com/cli/v11/commands/npm-unpublish
+        relevance: npm package unpublish constraints and recovery
+        cache_path: packages/official-docs/sources/npm/npm-unpublish.md
   expand_later:
     description: Fetch when implementing stack-specific phases
     sources:
-      - id: laravel-index
+      - id: laravel-13-documentation-index
         category: laravel
-        url: https://laravel.com/docs/llms.txt
-        relevance: Laravel conventions, Pint, Pest, testing
-        index: true
-        index_limit: 30
+        url: https://laravel.com/docs/13.x/documentation
+        relevance: Canonical Laravel 13 documentation topic index; project adapters must fetch the detected version and exact topic pages.
       - id: shopify-os2
         category: shopify
         url: https://www.shopify.com/partners/blog/shopify-online-store
         relevance: Online Store 2.0 architecture patterns
   curated:
     description: Hand-maintained summaries — validated on disk, not HTTP-fetched
-    sources:
-      - id: cursor-subagents
-        category: cursor
-        url: https://cursor.com/docs/subagents
-        relevance: Phase specialists delegate as Cursor subagents with isolated context
-          per cursor.com/docs/subagents
-        cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
-        curated: true
+    sources: []

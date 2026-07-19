@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/authority-ref.schema.json",
+  "title": "Authority Reference",
+  "type": "object",
+  "required": [
+    "authority_type",
+    "source_url",
+    "authority_id",
+    "supported_claim",
+    "retrieved_on"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "authority_type": {
+      "type": "string",
+      "enum": [
+        "vendor_documentation",
+        "industry_standard",
+        "confirmed_stakeholder",
+        "user_research",
+        "brand_authority",
+        "product_owner_judgment",
+        "internal_policy"
+      ]
+    },
+    "authority_id": { "type": "string", "minLength": 1 },
+    "source_url": { "type": "string", "minLength": 1 },
+    "toolkit_cache_path": { "type": "string", "minLength": 1 },
+    "version_scope": { "type": "string", "minLength": 1 },
+    "retrieved_on": { "type": "string", "format": "date" },
+    "topic": { "type": "string", "minLength": 1 },
+    "supported_claim": { "type": "string", "minLength": 1 },
+    "refresh_trigger": { "type": "string", "minLength": 1 },
+    "interview_ref": { "type": "string", "minLength": 1 },
+    "evidence_id": { "type": "string", "pattern": "^EVD-[0-9]{3,}$" }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "authority_type": { "const": "confirmed_stakeholder" } },
+        "required": ["authority_type"]
+      },
+      "then": { "required": ["interview_ref"] }
+    },
+    {
+      "if": {
+        "properties": { "authority_type": { "const": "product_owner_judgment" } },
+        "required": ["authority_type"]
+      },
+      "then": { "required": ["interview_ref"] }
+    }
+  ]
+}

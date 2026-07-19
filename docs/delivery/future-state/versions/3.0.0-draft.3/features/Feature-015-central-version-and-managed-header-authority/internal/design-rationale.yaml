@@ -1,0 +1,51 @@
+artifact_role: design_rationale
+scope_type: feature
+scope_id: Feature-015
+journey_id: Journey-005
+contract_version: 3.0.0-draft.3
+revision: 3
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:83cdc7ce491355fa03c9be638e2181ee73dbf792bbecd1c402f6cc796c5b6d64
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
+status: proposed
+primary_role_ids:
+  - role_toolkit_maintainer
+  - role_independent_verifier
+interview_refs:
+  - Q-014
+  - Q-025
+  - Q-028
+  - Q-031
+  - Q-032
+  - Q-034
+  - Q-035
+  - Q-036
+visual_identity_standard_id: std-design-authority-selection
+because:
+  - pillar: official_documentation
+    standard_id: std-npm-package-json-version
+    statement_da: "English-project rationale: npm package metadata, version, and packaged-file authority directly governs this distribution behavior."
+    statement_en: npm package metadata, version, and packaged-file authority directly governs this distribution behavior.
+  - pillar: user_role
+    role_id: role_toolkit_maintainer
+    statement_da: "English-project rationale: Version drift becomes a release-blocking fact instead of a manual search exercise."
+    statement_en: Version drift becomes a release-blocking fact instead of a manual search exercise.
+  - pillar: visual_identity
+    standard_id: std-design-authority-selection
+    statement_da: "English-project rationale: any visible state uses the approved project design authority and complete applicable accessibility behavior."
+    statement_en: Any visible state uses the approved project design authority and complete applicable accessibility behavior.
+ai_guidance: English owner materials only. Show decision, consequence, tradeoff, cost, example, and direct citation. Preserve N/A rationale exactly.
+official_doc_refs:
+  - source_type: official_docs
+    source_url: https://docs.npmjs.com/cli/v11/configuring-npm/package-json
+    standard_id: std-npm-package-json-version
+    toolkit_cache_path: packages/official-docs/sources/npm/npm-package-json.md
+    retrieved_on: 2026-07-15
+    topic: npm package metadata, version, and packaged-file authority
+    implementation_rule: Use package.json as the direct authority for npm package version and declared package contents. Require a node-semver-parseable version and verify actual packed contents with npm pack --dry-run; do not substitute a generic lifecycle source for npm package semantics.
+updated_at: 2026-07-15T13:03:30.003Z

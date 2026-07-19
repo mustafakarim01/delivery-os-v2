@@ -1,7 +1,8 @@
 ---
 source_id: shopify-theme-check-config
 source_url: "https://shopify.dev/docs/storefronts/themes/tools/theme-check/configuration"
-fetched_at: 2026-07-15T12:04:43.016Z
+fetched_at: 2026-07-19T12:25:20.161Z
+fidelity: full
 relevance: ".theme-check.yml per project"
 title: "shopify-theme-check-config"
 ---

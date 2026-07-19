@@ -1,0 +1,224 @@
+artifact_role: future_state_trace_coverage
+phase_id: 03_future_state_journeys_features
+contract_version: 3.0.0-draft.2
+revision: 2
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.1
+  previous_hash: sha256:d4f0646bba9f9d4e7806b180f35fda6c3eacb3a1d83a191e147908b56baf9dfc
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
+    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
+    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+updated_at: 2026-07-15T12:40:29.525Z
+current_to_future:
+  - current_journey_id: CJ-001
+    future_journey_ids:
+      - Journey-001
+    feature_ids:
+      - Feature-001
+      - Feature-002
+      - Feature-003
+    mapped_happy_step_ids:
+      - Journey-001-S01
+      - Journey-001-S02
+      - Journey-001-S03
+      - Journey-001-S04
+      - Journey-001-S05
+    mapped_alternate_step_ids:
+      - Journey-001-A01-S01
+      - Journey-001-A01-S02
+      - Journey-001-A02-S01
+      - Journey-001-A02-S02
+      - Journey-001-A03-S01
+      - Journey-001-A03-S02
+    actor_role_ids:
+      - role_builder
+      - role_product_owner
+    coverage_status: complete
+  - current_journey_id: CJ-002
+    future_journey_ids:
+      - Journey-002
+    feature_ids:
+      - Feature-004
+      - Feature-005
+      - Feature-006
+    mapped_happy_step_ids:
+      - Journey-002-S01
+      - Journey-002-S02
+      - Journey-002-S03
+      - Journey-002-S04
+      - Journey-002-S05
+    mapped_alternate_step_ids:
+      - Journey-002-A01-S01
+      - Journey-002-A01-S02
+      - Journey-002-A02-S01
+      - Journey-002-A02-S02
+      - Journey-002-A03-S01
+      - Journey-002-A03-S02
+    actor_role_ids:
+      - role_builder
+      - role_product_owner
+    coverage_status: complete
+  - current_journey_id: CJ-003
+    future_journey_ids:
+      - Journey-003
+    feature_ids:
+      - Feature-007
+      - Feature-008
+      - Feature-009
+    mapped_happy_step_ids:
+      - Journey-003-S01
+      - Journey-003-S02
+      - Journey-003-S03
+      - Journey-003-S04
+      - Journey-003-S05
+    mapped_alternate_step_ids:
+      - Journey-003-A01-S01
+      - Journey-003-A01-S02
+      - Journey-003-A02-S01
+      - Journey-003-A02-S02
+      - Journey-003-A03-S01
+      - Journey-003-A03-S02
+    actor_role_ids:
+      - role_builder
+      - role_independent_verifier
+    coverage_status: complete
+  - current_journey_id: CJ-004
+    future_journey_ids:
+      - Journey-004
+    feature_ids:
+      - Feature-010
+      - Feature-011
+      - Feature-012
+    mapped_happy_step_ids:
+      - Journey-004-S01
+      - Journey-004-S02
+      - Journey-004-S03
+      - Journey-004-S04
+      - Journey-004-S05
+    mapped_alternate_step_ids:
+      - Journey-004-A01-S01
+      - Journey-004-A01-S02
+      - Journey-004-A02-S01
+      - Journey-004-A02-S02
+      - Journey-004-A03-S01
+      - Journey-004-A03-S02
+    actor_role_ids:
+      - role_builder
+      - role_automated_enforcement
+      - role_independent_verifier
+    coverage_status: complete
+  - current_journey_id: CJ-005
+    future_journey_ids:
+      - Journey-005
+    feature_ids:
+      - Feature-013
+      - Feature-014
+      - Feature-015
+    mapped_happy_step_ids:
+      - Journey-005-S01
+      - Journey-005-S02
+      - Journey-005-S03
+      - Journey-005-S04
+      - Journey-005-S05
+    mapped_alternate_step_ids:
+      - Journey-005-A01-S01
+      - Journey-005-A01-S02
+      - Journey-005-A02-S01
+      - Journey-005-A02-S02
+      - Journey-005-A03-S01
+      - Journey-005-A03-S02
+    actor_role_ids:
+      - role_toolkit_maintainer
+      - role_independent_verifier
+    coverage_status: complete
+  - current_journey_id: CJ-006
+    future_journey_ids:
+      - Journey-006
+    feature_ids:
+      - Feature-016
+      - Feature-017
+      - Feature-018
+    mapped_happy_step_ids:
+      - Journey-006-S01
+      - Journey-006-S02
+      - Journey-006-S03
+      - Journey-006-S04
+      - Journey-006-S05
+    mapped_alternate_step_ids:
+      - Journey-006-A01-S01
+      - Journey-006-A01-S02
+      - Journey-006-A02-S01
+      - Journey-006-A02-S02
+      - Journey-006-A03-S01
+      - Journey-006-A03-S02
+    actor_role_ids:
+      - role_toolkit_maintainer
+      - role_automated_enforcement
+      - role_independent_verifier
+    coverage_status: complete
+  - current_journey_id: CJ-007
+    future_journey_ids:
+      - Journey-007
+    feature_ids:
+      - Feature-019
+      - Feature-020
+      - Feature-021
+    mapped_happy_step_ids:
+      - Journey-007-S01
+      - Journey-007-S02
+      - Journey-007-S03
+      - Journey-007-S04
+      - Journey-007-S05
+    mapped_alternate_step_ids:
+      - Journey-007-A01-S01
+      - Journey-007-A01-S02
+      - Journey-007-A02-S01
+      - Journey-007-A02-S02
+      - Journey-007-A03-S01
+      - Journey-007-A03-S02
+    actor_role_ids:
+      - role_toolkit_maintainer
+      - role_builder
+      - role_product_owner
+      - role_capability_adapter
+      - role_independent_verifier
+    coverage_status: complete
+  - current_journey_id: CJ-008
+    future_journey_ids:
+      - Journey-008
+    feature_ids:
+      - Feature-022
+      - Feature-023
+      - Feature-024
+    mapped_happy_step_ids:
+      - Journey-008-S01
+      - Journey-008-S02
+      - Journey-008-S03
+      - Journey-008-S04
+      - Journey-008-S05
+    mapped_alternate_step_ids:
+      - Journey-008-A01-S01
+      - Journey-008-A01-S02
+      - Journey-008-A02-S01
+      - Journey-008-A02-S02
+      - Journey-008-A03-S01
+      - Journey-008-A03-S02
+    actor_role_ids:
+      - role_builder
+      - role_product_owner
+      - role_client_reviewer
+      - role_capability_adapter
+      - role_independent_verifier
+    coverage_status: complete
+totals:
+  current_journeys: 8
+  future_journeys: 8
+  features: 24
+  happy_steps: 40
+  alternate_steps: 48
+  steps_with_feature_ids: 88
+  acceptance_criteria: 240
+  feature_refs: 99
+  coverage_percent: 100

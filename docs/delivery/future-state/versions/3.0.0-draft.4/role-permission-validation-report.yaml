@@ -1,0 +1,678 @@
+artifact_role: feature_role_permission_cross_reference
+phase_id: 03_future_state_journeys_features
+contract_version: 3.0.0-draft.4
+generated_at: 2026-07-15T13:29:49.495Z
+validation_kind: documentation_cross_reference_only
+runtime_validator_exists: false
+runtime_implementation_status: future_phase_09_implementation
+runtime_acceptance_criterion: Feature-004-AC-11 — [future_runtime_semantic_validation] Given an approved phase-09 implementation trace and the canonical role registry, when the future runtime semantic validator evaluates feature actor_role_ids and permission_rules, then every role ID must resolve, duplicate/unknown roles and contradictory permissions must fail closed, machine-readable diagnostics must identify the feature and rule, and this phase-03 documentation cross-reference must not be represented as executable runtime behavior.
+source_paths:
+  future_state_spec: docs/delivery/future-state/versions/3.0.0-draft.4/future-state-spec.yaml
+  role_registry: docs/delivery/future-state/versions/3.0.0-draft.4/role-registry.yaml
+summary:
+  feature_count: 24
+  features_with_actor_role_ids: 24
+  features_with_permission_rules: 24
+  total_role_references: 82
+  unresolved_role_reference_count: 0
+  permission_rule_count: 72
+unresolved_role_ids: []
+result: documentation_cross_reference_pass
+features:
+  - feature_id: Feature-001
+    title: Versioned 2.x baseline and migration input
+    journey_id: Journey-001
+    actor_role_ids:
+      - role_builder
+      - role_product_owner
+      - role_client_reviewer
+      - role_capability_adapter
+    resolved_roles:
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: &a1
+          - Cannot self-approve or accept unsupported technical status.
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: &a2
+          - Cannot redefine technical conformance or let a builder action substitute for an owner decision.
+      - role_id: role_client_reviewer
+        resolved: true
+        label: Client reviewer
+        constraints: &a3
+          - Cannot access internal/sensitive evidence or mutate canonical requirements unless also separately recorded as product owner.
+      - role_id: role_capability_adapter
+        resolved: true
+        label: Capability adapter
+        constraints: &a4
+          - Cannot authorize business decisions, approvals, or fallback equivalence.
+    permission_rules:
+      - "Authorized actor roles: role_builder, role_product_owner, role_client_reviewer, role_capability_adapter."
+      - Given a repository selected by role_builder, when baseline capture starts, then role_builder may create the snapshot; role_product_owner may confirm retention decisions; role_client_reviewer and role_capability_adapter cannot mutate it.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-002
+    title: Adaptive Laravel and runtime detection
+    journey_id: Journey-001
+    actor_role_ids:
+      - role_builder
+      - role_product_owner
+      - role_client_reviewer
+      - role_capability_adapter
+    resolved_roles:
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+      - role_id: role_client_reviewer
+        resolved: true
+        label: Client reviewer
+        constraints: *a3
+      - role_id: role_capability_adapter
+        resolved: true
+        label: Capability adapter
+        constraints: *a4
+    permission_rules:
+      - "Authorized actor roles: role_builder, role_product_owner, role_client_reviewer, role_capability_adapter."
+      - Given role_builder invokes detection, when facts are collected, then role_builder may record observed facts; only role_product_owner may accept a security-only support risk; neither role_client_reviewer nor role_capability_adapter may approve it.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-003
+    title: Localized owner context and jurisdiction discovery
+    journey_id: Journey-001
+    actor_role_ids:
+      - role_product_owner
+      - role_builder
+      - role_client_reviewer
+    resolved_roles:
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_client_reviewer
+        resolved: true
+        label: Client reviewer
+        constraints: *a3
+    permission_rules:
+      - "Authorized actor roles: role_product_owner, role_builder, role_client_reviewer."
+      - Given role_product_owner and role_builder are identified, when context is confirmed, then role_product_owner authorizes business facts and role_builder records them; role_client_reviewer may comment only on scoped client facts.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-004
+    title: Canonical product and phase contract schemas
+    journey_id: Journey-002
+    actor_role_ids:
+      - role_toolkit_maintainer
+      - role_independent_verifier
+      - role_product_owner
+    resolved_roles:
+      - role_id: role_toolkit_maintainer
+        resolved: true
+        label: Toolkit maintainer
+        constraints: &a7
+          - Cannot bypass verifier or product-owner release authority.
+      - role_id: role_independent_verifier
+        resolved: true
+        label: Independent verifier
+        constraints: &a5
+          - Cannot mutate delivery artifacts or approve the work being verified.
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+    permission_rules:
+      - "Authorized actor roles: role_toolkit_maintainer, role_independent_verifier, role_product_owner."
+      - Given a proposed contract revision, when it is authored, then role_toolkit_maintainer may edit it; role_independent_verifier may inspect only; role_product_owner must authorize changed business outcomes but cannot redefine technical standards.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-005
+    title: Router decision engine
+    journey_id: Journey-002
+    actor_role_ids:
+      - role_builder
+      - role_product_owner
+    resolved_roles:
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+    permission_rules:
+      - "Authorized actor roles: role_builder, role_product_owner."
+      - Given role_builder invokes routing, when a decision is returned, then role_builder may execute the scoped action; only role_product_owner may answer owner questions or accept risk; no agent may self-approve.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-006
+    title: Adaptive interviews and risk-classified unknowns
+    journey_id: Journey-002
+    actor_role_ids:
+      - role_product_owner
+      - role_builder
+      - role_client_reviewer
+      - role_capability_adapter
+    resolved_roles:
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_client_reviewer
+        resolved: true
+        label: Client reviewer
+        constraints: *a3
+      - role_id: role_capability_adapter
+        resolved: true
+        label: Capability adapter
+        constraints: *a4
+    permission_rules:
+      - "Authorized actor roles: role_product_owner, role_builder, role_client_reviewer, role_capability_adapter."
+      - Given a question, when answered, then only its declared competent role may confirm it; role_builder may record observations, role_client_reviewer may answer scoped client questions, and role_capability_adapter cannot authorize business risk.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-007
+    title: Specialist execution contracts
+    journey_id: Journey-003
+    actor_role_ids:
+      - role_builder
+      - role_independent_verifier
+      - role_product_owner
+    resolved_roles:
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_independent_verifier
+        resolved: true
+        label: Independent verifier
+        constraints: *a5
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+    permission_rules:
+      - "Authorized actor roles: role_builder, role_independent_verifier, role_product_owner."
+      - Given a routed work item, when delegated, then role_builder/router selects scope, the named specialist receives only allowed mutations, role_independent_verifier remains read-only, and role_product_owner retains decision authority.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-008
+    title: Behavior-based state evidence
+    journey_id: Journey-003
+    actor_role_ids:
+      - role_builder
+      - role_independent_verifier
+      - role_product_owner
+    resolved_roles:
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_independent_verifier
+        resolved: true
+        label: Independent verifier
+        constraints: *a5
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+    permission_rules:
+      - "Authorized actor roles: role_builder, role_independent_verifier, role_product_owner."
+      - Given a documented role/state pair, when evidence is captured, then role_builder may run checks, role_independent_verifier may inspect/reproduce them, and role_product_owner may decide adequacy but cannot rewrite results.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-009
+    title: Independent verification and claim reconciliation
+    journey_id: Journey-003
+    actor_role_ids:
+      - role_independent_verifier
+      - role_builder
+      - role_product_owner
+    resolved_roles:
+      - role_id: role_independent_verifier
+        resolved: true
+        label: Independent verifier
+        constraints: *a5
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+    permission_rules:
+      - "Authorized actor roles: role_independent_verifier, role_builder, role_product_owner."
+      - Given specialist claims, when verification starts, then role_independent_verifier has read-only access, role_builder may remediate findings, and only role_product_owner may later approve; verifier and specialist cannot alter approval fields.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-010
+    title: Universal quality, accessibility, security, and evidence gates
+    journey_id: Journey-004
+    actor_role_ids:
+      - role_automated_enforcement
+      - role_builder
+      - role_independent_verifier
+      - role_product_owner
+    resolved_roles:
+      - role_id: role_automated_enforcement
+        resolved: true
+        label: Automated enforcement
+        constraints: &a6
+          - Cannot make approval or risk decisions and must fail closed on missing required checks.
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_independent_verifier
+        resolved: true
+        label: Independent verifier
+        constraints: *a5
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+    permission_rules:
+      - "Authorized actor roles: role_automated_enforcement, role_builder, role_independent_verifier, role_product_owner."
+      - Given a gate configuration, when evaluated, then role_automated_enforcement executes immutable universal checks, role_builder may fix failures, role_independent_verifier may inspect, and role_product_owner may add but not weaken applicable technical obligations.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-011
+    title: Mandatory CI and fail-closed pre-commit enforcement
+    journey_id: Journey-004
+    actor_role_ids:
+      - role_builder
+      - role_automated_enforcement
+      - role_product_owner
+    resolved_roles:
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_automated_enforcement
+        resolved: true
+        label: Automated enforcement
+        constraints: *a6
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+    permission_rules:
+      - "Authorized actor roles: role_builder, role_automated_enforcement, role_product_owner."
+      - Given enforcement installation, when files are generated, then role_builder may install from the canonical contract, role_automated_enforcement runs checks, and only role_product_owner may authorize a documented temporary policy exception.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-012
+    title: Impact-scoped invalidation and deterministic safe repair
+    journey_id: Journey-004
+    actor_role_ids:
+      - role_builder
+      - role_independent_verifier
+      - role_product_owner
+    resolved_roles:
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_independent_verifier
+        resolved: true
+        label: Independent verifier
+        constraints: *a5
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+    permission_rules:
+      - "Authorized actor roles: role_builder, role_independent_verifier, role_product_owner."
+      - Given a material change, when invalidation is proposed, then role_builder may compute impact, role_independent_verifier may check it, and role_product_owner authorizes required approval replacements; automated repair cannot approve.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-013
+    title: Canonical generator unification
+    journey_id: Journey-005
+    actor_role_ids:
+      - role_toolkit_maintainer
+      - role_builder
+      - role_independent_verifier
+    resolved_roles:
+      - role_id: role_toolkit_maintainer
+        resolved: true
+        label: Toolkit maintainer
+        constraints: *a7
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_independent_verifier
+        resolved: true
+        label: Independent verifier
+        constraints: *a5
+    permission_rules:
+      - "Authorized actor roles: role_toolkit_maintainer, role_builder, role_independent_verifier."
+      - Given canonical source changes, when generation runs, then role_toolkit_maintainer may modify source contracts and generated output; role_builder cannot hand-edit managed copies; role_independent_verifier inspects determinism.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-014
+    title: Distribution consolidation and managed asset boundaries
+    journey_id: Journey-005
+    actor_role_ids:
+      - role_toolkit_maintainer
+      - role_builder
+      - role_capability_adapter
+      - role_client_reviewer
+    resolved_roles:
+      - role_id: role_toolkit_maintainer
+        resolved: true
+        label: Toolkit maintainer
+        constraints: *a7
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_capability_adapter
+        resolved: true
+        label: Capability adapter
+        constraints: *a4
+      - role_id: role_client_reviewer
+        resolved: true
+        label: Client reviewer
+        constraints: *a3
+    permission_rules:
+      - "Authorized actor roles: role_toolkit_maintainer, role_builder, role_capability_adapter, role_client_reviewer."
+      - Given a distribution sync, when managed targets are written, then role_toolkit_maintainer publishes sources, role_builder installs declared copies, and neither role_capability_adapter nor role_client_reviewer may alter package authority.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-015
+    title: Central version and managed-header authority
+    journey_id: Journey-005
+    actor_role_ids:
+      - role_toolkit_maintainer
+      - role_independent_verifier
+      - role_product_owner
+    resolved_roles:
+      - role_id: role_toolkit_maintainer
+        resolved: true
+        label: Toolkit maintainer
+        constraints: *a7
+      - role_id: role_independent_verifier
+        resolved: true
+        label: Independent verifier
+        constraints: *a5
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+    permission_rules:
+      - "Authorized actor roles: role_toolkit_maintainer, role_independent_verifier, role_product_owner."
+      - Given a release version change, when proposed, then role_toolkit_maintainer may update the release manifest, role_independent_verifier checks propagation, and role_product_owner authorizes business-breaking release intent.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-016
+    title: Portable isolated evaluation fixtures
+    journey_id: Journey-006
+    actor_role_ids:
+      - role_toolkit_maintainer
+      - role_automated_enforcement
+      - role_independent_verifier
+    resolved_roles:
+      - role_id: role_toolkit_maintainer
+        resolved: true
+        label: Toolkit maintainer
+        constraints: *a7
+      - role_id: role_automated_enforcement
+        resolved: true
+        label: Automated enforcement
+        constraints: *a6
+      - role_id: role_independent_verifier
+        resolved: true
+        label: Independent verifier
+        constraints: *a5
+    permission_rules:
+      - "Authorized actor roles: role_toolkit_maintainer, role_automated_enforcement, role_independent_verifier."
+      - Given an evaluation manifest, when executed, then role_toolkit_maintainer may define fixtures, role_automated_enforcement runs them, and role_independent_verifier may reproduce them without access to production credentials.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-017
+    title: Contract, router, generator, and migration regression suite
+    journey_id: Journey-006
+    actor_role_ids:
+      - role_toolkit_maintainer
+      - role_independent_verifier
+      - role_automated_enforcement
+    resolved_roles:
+      - role_id: role_toolkit_maintainer
+        resolved: true
+        label: Toolkit maintainer
+        constraints: *a7
+      - role_id: role_independent_verifier
+        resolved: true
+        label: Independent verifier
+        constraints: *a5
+      - role_id: role_automated_enforcement
+        resolved: true
+        label: Automated enforcement
+        constraints: *a6
+    permission_rules:
+      - "Authorized actor roles: role_toolkit_maintainer, role_independent_verifier, role_automated_enforcement."
+      - Given expected-output fixtures, when changed, then role_toolkit_maintainer proposes the update, role_independent_verifier checks contract intent, and role_automated_enforcement runs the suite; tests cannot self-authorize changed requirements.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-018
+    title: Authority and source drift verification
+    journey_id: Journey-006
+    actor_role_ids:
+      - role_builder
+      - role_independent_verifier
+      - role_product_owner
+    resolved_roles:
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_independent_verifier
+        resolved: true
+        label: Independent verifier
+        constraints: *a5
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+    permission_rules:
+      - "Authorized actor roles: role_builder, role_independent_verifier, role_product_owner."
+      - Given detected drift, when classified, then role_builder records observed changes, role_independent_verifier checks evidence, and role_product_owner decides business impact/risk; technical support status is not owner-overridable.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-019
+    title: Release readiness and distribution gate
+    journey_id: Journey-007
+    actor_role_ids:
+      - role_toolkit_maintainer
+      - role_product_owner
+      - role_independent_verifier
+      - role_automated_enforcement
+    resolved_roles:
+      - role_id: role_toolkit_maintainer
+        resolved: true
+        label: Toolkit maintainer
+        constraints: *a7
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+      - role_id: role_independent_verifier
+        resolved: true
+        label: Independent verifier
+        constraints: *a5
+      - role_id: role_automated_enforcement
+        resolved: true
+        label: Automated enforcement
+        constraints: *a6
+    permission_rules:
+      - "Authorized actor roles: role_toolkit_maintainer, role_product_owner, role_independent_verifier, role_automated_enforcement."
+      - Given a release candidate, when readiness passes, then role_toolkit_maintainer may prepare/publish only after role_product_owner records release authorization and role_independent_verifier confirms evidence; role_automated_enforcement cannot approve.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-020
+    title: New-major migration tooling
+    journey_id: Journey-007
+    actor_role_ids:
+      - role_builder
+      - role_product_owner
+      - role_client_reviewer
+      - role_capability_adapter
+    resolved_roles:
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+      - role_id: role_client_reviewer
+        resolved: true
+        label: Client reviewer
+        constraints: *a3
+      - role_id: role_capability_adapter
+        resolved: true
+        label: Capability adapter
+        constraints: *a4
+    permission_rules:
+      - "Authorized actor roles: role_builder, role_product_owner, role_client_reviewer, role_capability_adapter."
+      - Given a migration, when inspect/plan/dry-run execute, then role_builder may run them; apply requires role_builder confirmation and business-impact decisions from role_product_owner; role_client_reviewer and role_capability_adapter cannot apply.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-021
+    title: Deployment, rollback, and production-readonly gates
+    journey_id: Journey-007
+    actor_role_ids:
+      - role_builder
+      - role_product_owner
+      - role_independent_verifier
+      - role_capability_adapter
+    resolved_roles:
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+      - role_id: role_independent_verifier
+        resolved: true
+        label: Independent verifier
+        constraints: *a5
+      - role_id: role_capability_adapter
+        resolved: true
+        label: Capability adapter
+        constraints: *a4
+    permission_rules:
+      - "Authorized actor roles: role_builder, role_product_owner, role_independent_verifier, role_capability_adapter."
+      - Given a deployment candidate, when execution begins, then role_builder may run the approved provider runbook, role_product_owner authorizes release/rollback decisions, role_independent_verifier performs read-only checks, and role_capability_adapter has least privilege.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-022
+    title: Operations, maintenance, incident, and recovery lifecycle
+    journey_id: Journey-008
+    actor_role_ids:
+      - role_builder
+      - role_product_owner
+      - role_capability_adapter
+      - role_client_reviewer
+    resolved_roles:
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+      - role_id: role_capability_adapter
+        resolved: true
+        label: Capability adapter
+        constraints: *a4
+      - role_id: role_client_reviewer
+        resolved: true
+        label: Client reviewer
+        constraints: *a3
+    permission_rules:
+      - "Authorized actor roles: role_builder, role_product_owner, role_capability_adapter, role_client_reviewer."
+      - Given an operational event, when handled, then role_builder may diagnose/execute approved runbooks, role_product_owner authorizes material service/risk decisions, role_capability_adapter performs scoped provider actions, and role_client_reviewer receives only approved communications.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-023
+    title: Capability adapter contracts and degraded states
+    journey_id: Journey-008
+    actor_role_ids:
+      - role_capability_adapter
+      - role_builder
+      - role_product_owner
+      - role_client_reviewer
+    resolved_roles:
+      - role_id: role_capability_adapter
+        resolved: true
+        label: Capability adapter
+        constraints: *a4
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+      - role_id: role_client_reviewer
+        resolved: true
+        label: Client reviewer
+        constraints: *a3
+    permission_rules:
+      - "Authorized actor roles: role_capability_adapter, role_builder, role_product_owner, role_client_reviewer."
+      - Given an enabled adapter, when called, then role_capability_adapter receives only scoped credentials/actions, role_builder may configure it, role_product_owner authorizes business fallback, and role_client_reviewer sees only scoped deliverables.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []
+  - feature_id: Feature-024
+    title: Audited improvement and lifecycle feedback
+    journey_id: Journey-008
+    actor_role_ids:
+      - role_builder
+      - role_client_reviewer
+      - role_independent_verifier
+      - role_product_owner
+    resolved_roles:
+      - role_id: role_builder
+        resolved: true
+        label: Solo Laravel builder
+        constraints: *a1
+      - role_id: role_client_reviewer
+        resolved: true
+        label: Client reviewer
+        constraints: *a3
+      - role_id: role_independent_verifier
+        resolved: true
+        label: Independent verifier
+        constraints: *a5
+      - role_id: role_product_owner
+        resolved: true
+        label: Business owner / product owner
+        constraints: *a2
+    permission_rules:
+      - "Authorized actor roles: role_builder, role_client_reviewer, role_independent_verifier, role_product_owner."
+      - Given improvement input, when accepted, then role_builder records evidence, role_client_reviewer may submit scoped feedback, role_independent_verifier checks claims, and role_product_owner prioritizes/authorizes business outcomes.
+      - Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+    unresolved_role_ids: []

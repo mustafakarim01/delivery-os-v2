@@ -1,9 +1,10 @@
 ---
-source_id: cursor-hooks
+source_id: cursor-hooks-refresh
 source_url: "https://cursor.com/docs/hooks"
-fetched_at: 2026-07-15T12:03:52.687Z
-relevance: "sessionStart hooks for briefing injection"
-title: "cursor-hooks"
+fetched_at: 2026-07-19T12:48:34.295Z
+fidelity: full
+relevance: "Refresh hooks matcher contract (Task/Shell/MCP; not AskQuestion)"
+title: "cursor-hooks-refresh"
 ---
 ## Fetched public source
 
@@ -1474,4 +1475,4 @@ Cloud distribution and team-wide hook management are available on Enterprise.
 
 ## Delivery OS interpretation
 
-sessionStart hooks for briefing injection
+Refresh hooks matcher contract (Task/Shell/MCP; not AskQuestion)

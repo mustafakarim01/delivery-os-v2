@@ -21,7 +21,7 @@ Require detected-provider build/deploy/process/health/migration/rollback runbook
 - **Feature-021-AC-04:** [accessibility] Given production smoke covers browser-visible flows, when verified, then critical states and all applicable WCAG 2.2 A/AA behaviors remain evidenced after deployment.
 - **Feature-021-AC-05:** [privacy] Given production-readonly checks, when executed/captured, then minimum data is read, personal/sensitive fields are redacted, access is audited, and evidence retention/deletion is enforced.
 - **Feature-021-AC-06:** [security] Given a request for unauthorized production mutation, secret output, destructive command, privilege escalation, or unapproved migration, when the gate evaluates, then execution stops and escalation is recorded.
-- **Feature-021-AC-07:** [performance] N/A for one universal deployment duration — hosting topology controls it; before approval, the detected provider runbook must define measured build/deploy/health timeouts and rollback trigger budgets from first-party docs or an explicit engineering decision.
+- **Feature-021-AC-07:** [performance] Given benchmark BF-021 (provider-staging-deployment) on BE-PROVIDER-001: detected provider staging clone matching production topology and first-party runbook with one immutable release, representative database, workers, health checks, and rollback rehearsal, when 1 warm-up runs and 10 measured runs execute in provider_bound state using nearest-rank p95 with a 1800000 ms hard timeout, then nearest-rank p95; each measured stage must meet the approved provider-specific budget and hard timeout; no universal provider latency is asserted; raw durations, median, p95, environment versions, and failures are retained.
 - **Feature-021-AC-08:** [resilience] Given multi-node migration or process topology, when deploying, then isolation/lock support, backward compatibility, health thresholds, and rollback/forward-fix boundaries are rehearsed in a representative environment.
 - **Feature-021-AC-09:** [failure_recovery] Given health, migration, or process reload failure, when a rollback threshold is crossed, then the authorized rollback executes, health is rechecked, incident evidence is opened, and no success claim remains.
 - **Feature-021-AC-10:** [operations] Given deployment completes, when handoff occurs, then release digest, deployed version, migration result, process reload, health evidence, read-only smoke results, rollback readiness, and owner acceptance are linked.
@@ -38,7 +38,7 @@ No provider-specific adapter is implied unless detection enables it and records 
 
 ## Contract lineage
 
-`3.0.0-draft.2`, revision 2, supersedes `3.0.0-draft.1` at `sha256:d7b5c3c92b04a3718454c93a3a1a0b4e5c3467c2a49d28065807c0bf76274fcf`. Stable feature ID retained; prior generic criteria are superseded.
+`3.0.0-draft.3`, revision 3, supersedes `3.0.0-draft.2` at `sha256:7185b9d09f3a24f569c61c83e3ede345b54a321b84805dd08e4891a5f86fe9de`. Stable feature ID retained; prior generic criteria are superseded.
 
 ## Why this design makes sense
 

@@ -1,0 +1,23 @@
+{
+  "contract_version": "3.0.0-draft.4",
+  "feature_id": "Feature-006",
+  "benchmark_id": "BF-006",
+  "fixture_hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+  "environment_hash": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+  "warm_up_runs": 2,
+  "measured_runs": 5,
+  "timeout_ms": 2000,
+  "threshold": "nearest-rank p95 <= 500 ms and no timeout",
+  "durations_ms": [
+    210,
+    220,
+    230,
+    240,
+    250
+  ],
+  "median_ms": 230,
+  "p95_ms": 250,
+  "timeout_count": 0,
+  "status": "pass",
+  "failure_reasons": []
+}

@@ -2,7 +2,7 @@
 name: delivery-implementation
 description: Plans and implements code from approved journeys/features while obeying project adapter, official docs snapshots, business logic traceability, validation rules, tests, and advisory education artifacts. Use for implementation planning and coding.
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 # Delivery Implementation
 

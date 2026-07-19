@@ -1,9 +1,112 @@
 {
   "version": 1,
   "hooks": {
+    "workspaceOpen": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs workspaceOpen"
+      }
+    ],
     "sessionStart": [
       {
         "command": "node .cursor/hooks/session-brief.mjs"
+      },
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs sessionStart"
+      }
+    ],
+    "sessionEnd": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs sessionEnd"
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs beforeSubmitPrompt"
+      }
+    ],
+    "afterAgentResponse": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs afterAgentResponse"
+      }
+    ],
+    "afterAgentThought": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs afterAgentThought"
+      }
+    ],
+    "preCompact": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs preCompact"
+      }
+    ],
+    "stop": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs stop"
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs preToolUse"
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs postToolUse"
+      }
+    ],
+    "postToolUseFailure": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs postToolUseFailure"
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs beforeShellExecution"
+      }
+    ],
+    "afterShellExecution": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs afterShellExecution"
+      }
+    ],
+    "beforeMCPExecution": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs beforeMCPExecution"
+      }
+    ],
+    "afterMCPExecution": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs afterMCPExecution"
+      }
+    ],
+    "beforeReadFile": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs beforeReadFile"
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs afterFileEdit"
+      }
+    ],
+    "beforeTabFileRead": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs beforeTabFileRead"
+      }
+    ],
+    "afterTabFileEdit": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs afterTabFileEdit"
+      }
+    ],
+    "subagentStart": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs subagentStart"
+      }
+    ],
+    "subagentStop": [
+      {
+        "command": "node .cursor/hooks/cursor-audit.mjs subagentStop"
       }
     ]
   }

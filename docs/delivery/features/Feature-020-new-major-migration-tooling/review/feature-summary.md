@@ -21,7 +21,7 @@ Provide inspect, plan, dry-run, apply, verify, and rollback-support stages from 
 - **Feature-020-AC-04:** [accessibility] Given owner-visible migration review, when navigated, then semantic change groups, keyboard access, focus, error summaries, status announcements, non-color conflict markers, contrast, and reflow meet WCAG 2.2 A/AA.
 - **Feature-020-AC-05:** [privacy] Given backups and legacy evidence, when migration stores them, then sensitive content is minimized/redacted, access/retention are declared, and secure deletion is verifiable when no longer authorized.
 - **Feature-020-AC-06:** [security] Given path escape, symlink conflict, malicious legacy managed file, secret in configuration, or forged approval, when migration runs, then apply stops before unsafe write.
-- **Feature-020-AC-07:** [performance] Given 10,000 managed/governance files excluding application dependencies, when inspect and dry-run execute locally, then each completes within 60 seconds P95; apply reports per-step duration.
+- **Feature-020-AC-07:** [performance] Given benchmark BF-020 (migration-10000-governance-files) on BE-LOCAL-001 with 10,000 governance/managed files, 500 evidence records, 50 conflicts, when 3 warm-up runs and 30 measured runs execute in cold_and_warm state using nearest-rank p95 with a 120000 ms hard timeout, then nearest-rank p95; inspect and dry-run each <= 60,000 ms and no run > 120,000 ms; raw durations, median, p95, environment versions, and failures are retained.
 - **Feature-020-AC-08:** [resilience] Given interruption during apply, when resumed, then a journal identifies committed steps and supports deterministic resume or restore from verified backup.
 - **Feature-020-AC-09:** [failure_recovery] Given post-migration verification fails, when recovery is chosen, then generated governance files restore from backup or a documented forward-fix path is executed; application source remains untouched unless explicitly in scope.
 - **Feature-020-AC-10:** [operations] Given migration completes, when audited, then before/after versions and hashes, archived records, changed paths, manual actions, verification results, and recovery status are retained.
@@ -36,7 +36,7 @@ No provider-specific adapter is implied unless detection enables it and records 
 
 ## Contract lineage
 
-`3.0.0-draft.2`, revision 2, supersedes `3.0.0-draft.1` at `sha256:90a0c3376135a467c6b4d95603ab807664f1255ae6673580b8aa5c85c423d7d1`. Stable feature ID retained; prior generic criteria are superseded.
+`3.0.0-draft.3`, revision 3, supersedes `3.0.0-draft.2` at `sha256:6df31a4acd5caf31a37926e2292be3b3e95929d2beb4d87858038c1caf026664`. Stable feature ID retained; prior generic criteria are superseded.
 
 ## Why this design makes sense
 

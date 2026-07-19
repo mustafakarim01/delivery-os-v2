@@ -4,10 +4,10 @@
 
 ## Contract lineage
 
-- Contract version: `3.0.0-draft.2`
-- Revision: 2
-- Supersedes: `3.0.0-draft.1`
-- Previous artifact hash: `sha256:f2dc2da90fdd969a593d1dcdf98b373954e7b702d5295b02cdc73b6c65eaabe5`
+- Contract version: `3.0.0-draft.3`
+- Revision: 3
+- Supersedes: `3.0.0-draft.2`
+- Previous artifact hash: `sha256:a14069003831fe3d1b70c825314433ade42ac785fa0c00e0b9624c5badb7dc66`
 - Compatibility: stable feature ID retained; generic draft criteria and padded citations are superseded.
 
 ## Outcome and authority
@@ -17,6 +17,32 @@
 - Outcome: Represent product and phase behavior in versioned structured contracts that generate guides, agent contracts, validators, and evaluation fixtures.
 - Requirement authority: `role_product_owner` for business outcome/risk.
 - Technical authority: only the directly applicable refs below and detected first-party capability/project docs.
+
+## Structured actor roles and permissions
+
+- `role_toolkit_maintainer`
+- `role_independent_verifier`
+- `role_product_owner`
+
+- Authorized actor roles: role_toolkit_maintainer, role_independent_verifier, role_product_owner.
+- Given a proposed contract revision, when it is authored, then role_toolkit_maintainer may edit it; role_independent_verifier may inspect only; role_product_owner must authorize changed business outcomes but cannot redefine technical standards.
+- Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+
+## Reproducible performance benchmark
+
+```yaml
+benchmark_id: BF-004
+fixture: contract-validation-14-phases
+environment: BE-LOCAL-001
+data_profile: 14 phase contracts, 8 journeys, 24 features, 240 criteria
+state: warm
+warm_up_runs: 5
+measured_runs: 50
+percentile_method: Nearest-rank p95 over measured runs; warm-up runs excluded; report raw durations and median.
+timeout_ms: 5000
+pass_threshold: nearest-rank p95; schema and reference validation <= 2,000 ms and no run > 5,000 ms
+rationale: The fixture exercises the capability boundary at an interactive, CI, or provider-specific scale without substituting a broad universal provider claim.
+```
 
 ## Business-owner impact
 
@@ -33,7 +59,7 @@
 - Feature-004-AC-04 — [accessibility] N/A — schema data has no direct UI; generated UI and documents remain subject to Feature-010.
 - Feature-004-AC-05 — [privacy] Given a contract model, when fields are defined, then it stores classifications and retention rules but contains no credentials or live personal data.
 - Feature-004-AC-06 — [security] Given untrusted contract input, when parsed or generated, then arbitrary code, external entity expansion, path escape, and template execution are rejected.
-- Feature-004-AC-07 — [performance] Given the complete 14-phase contract set, when schema validation runs locally, then P95 completes within 2 seconds to keep router and pre-commit feedback interactive.
+- Feature-004-AC-07 — [performance] Given benchmark BF-004 (contract-validation-14-phases) on BE-LOCAL-001 with 14 phase contracts, 8 journeys, 24 features, 240 criteria, when 5 warm-up runs and 50 measured runs execute in warm state using nearest-rank p95 with a 5000 ms hard timeout, then nearest-rank p95; schema and reference validation <= 2,000 ms and no run > 5,000 ms; raw durations, median, p95, environment versions, and failures are retained.
 - Feature-004-AC-08 — [resilience] Given an unknown future field or incompatible major, when a consumer loads the contract, then it rejects unsupported semantics with the supported version range rather than ignoring them.
 - Feature-004-AC-09 — [failure_recovery] Given generation fails after a valid contract change, when recovery runs, then no partial generated set is promoted and the prior complete generated revision remains usable.
 - Feature-004-AC-10 — [operations] Given a contract release, when distributed, then source hash, semantic version, compatibility range, generated-output manifest, and superseded revision remain auditable.

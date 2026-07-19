@@ -1,0 +1,31 @@
+artifact_role: execution_lease
+lease_id: LEASE-1784197344417-c3c5653d
+status: revoked
+contract_hash: sha256:5d2045ee8c974358f64ae3aa198b64dd383734c266fe1425fcf48b13ac60130d
+specialist_id: delivery-interview
+phase_id: 00_project_setup
+objective: Reconfirm interview answers domain-by-domain; record only PO-confirmed answers
+task_execution_id: call_rERlzl9uA2gtV1x4cKxdcoxX
+  fc_088726dfb6b4a082016a58b0d8b09881939d9379e6b844c71f
+parent_session_ref: b26e27c0-4985-4f1a-be45-fb5e1d790356
+allowed_commands:
+  - evidence_add
+  - feature_artifact_add
+  - interview_seed
+  - journey_artifact_add
+  - question_add
+  - question_answer
+  - sync_journey_review_package
+  - sync_review_official_docs
+allowed_path_globs:
+  - docs/delivery/**
+  - phases/**
+verifier_required: true
+reserved_at: 2026-07-16T10:22:24.417Z
+issued_at: 2026-07-16T10:22:24.417Z
+activated_at: null
+expires_at: 2026-07-16T14:22:24.417Z
+revoked_at: 2026-07-19T09:39:38.594Z
+nonce: c3c5653dac2fe4a8945f93b6e15be816
+auth_kind: correlation_evidence
+digest: sha256:796190ecca25477ae5f39355dde5ee09b493b7d18aefe6df2668caee7dff7967

@@ -16,26 +16,14 @@ import {
   meeting_is_completed,
 } from '../governance/workplace_validation.mjs';
 import { resolve_current_phase_readme } from '../governance/phase_docs.mjs';
-import { PHASE_DOC_RELATIVE } from '../governance/phase_registry.mjs';
+import { PHASE_DOC_RELATIVE, PHASE_SPECIALIST_SKILLS } from '../governance/phase_registry.mjs';
+import {
+  build_delegation_contract,
+  build_delegation_work_plan_steps,
+} from './build_delegation_contract.mjs';
+import { summarize_cursor_audit } from '../governance/cursor_audit_coverage.mjs';
 
 const package_root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../..');
-
-const PHASE_SPECIALIST_SKILLS = {
-  '00_project_setup': 'delivery-orchestrator',
-  '02_research_and_standards': 'delivery-research-standards',
-  '01_discovery_current_state': 'delivery-discovery',
-  '03_future_state_journeys_features': 'delivery-future-state',
-  '04_workplace_journey_validation': 'delivery-workplace-validation',
-  '05_prototype_planning': 'delivery-prototype',
-  '06_prototype_build': 'delivery-prototype',
-  '07_prototype_visual_ux_review': 'delivery-ui-ux-review',
-  '08_prototype_approval': 'delivery-approval',
-  '09_implementation_planning': 'delivery-implementation',
-  '10_implementation': 'delivery-implementation',
-  '11_refactor_and_code_quality_review': 'delivery-refactor-quality',
-  '12_production_visual_ux_review': 'delivery-ui-ux-review',
-  '13_client_handoff': 'delivery-handoff',
-};
 
 const OFFICIAL_DOC_PATHS = {
   agentskills_spec: 'packages/official-docs/sources/agentskills/agentskills-spec.md',
@@ -160,7 +148,7 @@ function build_official_doc_refs(stack, phase_id) {
   })).filter((entry) => fs.existsSync(entry.path));
 }
 
-function build_blockers({
+export function build_blockers({
   next_step,
   setup_status,
   blocking_questions,
@@ -180,7 +168,7 @@ function build_blockers({
     blockers.push({
       kind: 'interview_blocking',
       message: `${question.id}: ${question.prompt}`,
-      remediation: `delivery-os question answer ${question.id} --state confirmed --answer "..." --actor product_owner`,
+      remediation: `DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for ${question.id} using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority`,
     });
   }
 
@@ -222,19 +210,19 @@ function build_scoped_action({
     const media_note = media_journeys.length
       ? ` Capture desktop and mobile browser evidence for media journeys (${media_journeys.join(', ')}) at ${herd_url}.`
       : '';
-    return `Invoke ${specialist_skill} for all registry journeys (${journey_scope}):${media_note}${boundary_note} Apply docs/delivery/reviews/visual-review-rubric.yaml for every registry journey (media capture or boundary_review), complete WCAG 2.2 AA accessibility review, then request PO approval for phase 06.`;
+    return `Delegate via Task tool to subagent ${specialist_skill} for all registry journeys (${journey_scope}):${media_note}${boundary_note} Specialist applies docs/delivery/reviews/visual-review-rubric.yaml, completes WCAG 2.2 AA accessibility review, then parent delegates delivery-verifier before any approval claim.`;
   }
   if (phase_id === '08_prototype_approval') {
-    return `Invoke ${specialist_skill}: complete Frame.io review loop (push package, wait for stakeholder review, fetch comments, draft feedback_reconciliation with review_closed: true), then run delivery-os approve --phase 08_prototype_approval.`;
+    return `Delegate via Task tool to subagent ${specialist_skill}: complete Frame.io review loop (push package, wait for stakeholder review, fetch comments, draft feedback_reconciliation with review_closed: true), then parent delegates delivery-verifier before delivery-os approve --phase 08_prototype_approval.`;
   }
   if (phase_id === '12_production_visual_ux_review') {
     const journey_scope = journeys.length ? journeys.join(', ') : 'active registry journeys';
     const boundary_note = boundary_journeys.length
       ? ` Boundary journeys (${boundary_journeys.join(', ')}): boundary exception review only.`
       : '';
-    return `Invoke ${specialist_skill} for all registry journeys (${journey_scope}): capture production desktop and mobile evidence where applicable, apply visual-review-rubric.yaml for every registry journey, and complete accessibility review before approval.${boundary_note}`;
+    return `Delegate via Task tool to subagent ${specialist_skill} for all registry journeys (${journey_scope}): capture production desktop and mobile evidence where applicable, apply visual-review-rubric.yaml, complete accessibility review; parent delegates delivery-verifier before approval.${boundary_note}`;
   }
-  return `Invoke ${specialist_skill} for ${phase_id} and execute the numbered work plan below.`;
+  return `Delegate via Task tool to subagent ${specialist_skill} for ${phase_id}; specialist reads .cursor/skills/${specialist_skill}/SKILL.md before any mutation.`;
 }
 
 function build_approval_gaps({ progress, config, phase_id }) {
@@ -313,23 +301,27 @@ function build_work_plan({
   frameio_enabled,
   herd_domain,
   design_rationale,
+  delegation,
 }) {
   const steps = [];
+
+  if (delegation?.required) {
+    steps.push(...build_delegation_work_plan_steps(delegation));
+  }
 
   if (design_rationale?.status && design_rationale.status !== 'ok') {
     if (design_rationale.remediation_steps?.length) {
       for (const remediation_step of design_rationale.remediation_steps) {
-        steps.push(`Design rationale remediation: ${remediation_step}`);
+        steps.push(`Specialist-owned design rationale remediation: ${remediation_step}`);
       }
     } else if (design_rationale.blockers?.length) {
-      steps.push('Fix design rationale blockers before phase specialist work');
+      steps.push('Specialist resolves design rationale blockers before downstream phase work');
     }
   }
 
   steps.push(
     'Read docs/delivery/documentation-first-policy.md',
     'Review human-facing artifacts via docs/delivery/REVIEW-INDEX.md',
-    `Load specialist skill: ${specialist_skill}`,
   );
   if (phase_id) {
     steps.push(`Read phase guide: ${PHASE_DOC_RELATIVE(phase_id)}/README.md`);
@@ -461,6 +453,19 @@ export function compute_delivery_brief({
     blockers.push(...design_rationale.blockers);
   }
   const approval_gaps = build_approval_gaps({ progress, config, phase_id });
+  const delegation = build_delegation_contract({
+    project_root,
+    phase_id,
+    blockers,
+    progress,
+    journeys,
+    features,
+    design_rationale,
+    workspace_mode: false,
+  });
+  if (delegation.delegation_blockers?.length) {
+    blockers.push(...delegation.delegation_blockers);
+  }
   const future_state_approved = progress?.phases?.['03_future_state_journeys_features']?.status === 'approved';
   const workplace_phase_active = ['blocked', 'in_progress'].includes(
     progress?.phases?.['04_workplace_journey_validation']?.status,
@@ -474,7 +479,7 @@ export function compute_delivery_brief({
   const scoped_action = phase_id
     ? build_scoped_action({
         phase_id,
-        specialist_skill,
+        specialist_skill: delegation.specialist?.id || specialist_skill,
         journeys,
         boundary_journeys,
         media_journeys,
@@ -485,6 +490,8 @@ export function compute_delivery_brief({
   const phase_doc_path = phase_id && project_root
     ? resolve_current_phase_readme(project_root, phase_id)
     : null;
+  const cursor_audit_sessions = project_root ? summarize_cursor_audit(project_root) : [];
+  const latest_cursor_audit = cursor_audit_sessions[0] || null;
 
   return {
     version: 1,
@@ -503,7 +510,7 @@ export function compute_delivery_brief({
           label: PHASE_LABELS[phase_id] || phase_id,
           status: progress?.phases?.[phase_id]?.status || 'unknown',
           effective_status: blockers.length > 0 ? 'blocked' : (progress?.phases?.[phase_id]?.status || 'unknown'),
-          specialist_skill,
+          specialist_skill: delegation.specialist?.id || specialist_skill,
           doc_path: phase_doc_path ? path.relative(project_root, phase_doc_path) : `${PHASE_DOC_RELATIVE(phase_id)}/README.md`,
           interview_gate_path: `${PHASE_DOC_RELATIVE(phase_id)}/interview-gate.yaml`,
           ai_commands_path: `${PHASE_DOC_RELATIVE(phase_id)}/ai-commands.md`,
@@ -529,14 +536,31 @@ export function compute_delivery_brief({
       journey_artifact_types: phase_requirements?.required_journey_artifact_types || [],
     },
     quality_bar: build_quality_bar(config, stack),
+    cursor_audit: latest_cursor_audit
+      ? {
+          conversation_id: latest_cursor_audit.conversation_id,
+          observable_complete: latest_cursor_audit.observable_complete,
+          observable_coverage_percent: latest_cursor_audit.observable_coverage_percent,
+          transcript_status: latest_cursor_audit.transcript_status,
+          missing_events: latest_cursor_audit.missing_events,
+          known_blind_spots: latest_cursor_audit.known_blind_spots,
+          terminal_digest: latest_cursor_audit.terminal_digest,
+        }
+      : {
+          observable_complete: false,
+          observable_coverage_percent: 0,
+          missing_events: ['No Cursor audit session has been observed.'],
+          known_blind_spots: [],
+        },
     official_docs: build_official_doc_refs(stack, phase_id),
     mcp_actions,
     blockers,
     approval_gaps,
     design_rationale,
+    delegation,
     work_plan: build_work_plan({
       phase_id,
-      specialist_skill,
+      specialist_skill: delegation.specialist?.id || specialist_skill,
       journeys,
       boundary_journeys,
       media_journeys,
@@ -545,7 +569,9 @@ export function compute_delivery_brief({
       frameio_enabled,
       herd_domain: project_entry?.herd_domain || null,
       design_rationale,
+      delegation,
     }),
+    delegation,
     frameio: {
       enabled: frameio_enabled,
       workflow: frameio_enabled
@@ -593,8 +619,23 @@ export function format_brief_markdown(brief) {
     '## Phase',
     brief.phase ? `${brief.phase.id} — ${brief.phase.label} (${brief.phase.status})` : 'unknown',
     '',
-    '## Specialist skill',
-    brief.phase?.specialist_skill || 'delivery-router',
+    '## Specialist subagent',
+    brief.delegation?.specialist?.id || brief.phase?.specialist_skill || 'delivery-router',
+    '',
+    '## Verifier subagent',
+    brief.delegation?.verifier?.id || 'delivery-verifier',
+    '',
+    '## Delegation contract',
+    brief.delegation
+      ? `- Mode: ${brief.delegation.mode}\n- Required: ${brief.delegation.required}\n- Ready: ${brief.delegation.delegation_ready}\n- Contract hash: ${brief.delegation.contract_hash}`
+      : '- unavailable',
+    '',
+    '## Cursor audit health',
+    `- Observable coverage: ${brief.cursor_audit?.observable_coverage_percent ?? 0}%`,
+    `- Observable complete: ${brief.cursor_audit?.observable_complete === true}`,
+    `- Transcript: ${brief.cursor_audit?.transcript_status || 'unavailable'}`,
+    ...((brief.cursor_audit?.missing_events || []).map((gap) => `- Gap: ${gap}`)),
+    ...((brief.cursor_audit?.known_blind_spots || []).map((gap) => `- Platform blind spot: ${gap}`)),
     '',
     '## Why this is next',
     brief.next_step.why,

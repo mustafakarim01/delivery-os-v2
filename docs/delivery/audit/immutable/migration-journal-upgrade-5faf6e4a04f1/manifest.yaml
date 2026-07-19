@@ -1,0 +1,6 @@
+artifact_role: legacy_migration_journal_preservation
+original_path: .delivery-os/migrations/v3-evidence-reset/journal.jsonl
+archived_path: docs/delivery/audit/immutable/migration-journal-upgrade-5faf6e4a04f1/journal.jsonl
+original_sha256: sha256:5faf6e4a04f1a132db0ba040d359014ca215299c241c9c30000a1f2a453776c7
+upgraded_sha256: sha256:5ab8f0543af2955ad60a39a2f741055a4002cf673a9165d9848cb236cf0a6d2c
+upgraded_at: 2026-07-19T14:00:03.267Z

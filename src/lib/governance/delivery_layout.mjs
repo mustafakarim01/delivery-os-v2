@@ -107,6 +107,12 @@ export function resolve_delivery_layout(root_path, config = null) {
     audit_events_rel: is_split
       ? rel_under_machine('audit/events.jsonl')
       : normalize_posix('docs/delivery/audit/events.jsonl'),
+    decision_registry_rel: is_split
+      ? rel_under_machine('decisions/decision-registry.yaml')
+      : normalize_posix('docs/delivery/decisions/decision-registry.yaml'),
+    decisions_parent_rel: is_split
+      ? rel_under_machine('decisions')
+      : normalize_posix('docs/delivery/decisions'),
     policy_rel: is_split
       ? rel_under_machine('policy/documentation-first-policy.md')
       : normalize_posix('docs/delivery/documentation-first-policy.md'),
@@ -189,6 +195,14 @@ export function resolve_delivery_layout(root_path, config = null) {
     journey_design_rationale_rel(journey_id, title) {
       const dir = this.journey_machine_dir_rel(journey_id, title);
       return normalize_posix(path.posix.join(dir, 'design-rationale.yaml'));
+    },
+
+    decision_record_rel(decision_id, slug = null) {
+      const directory = slug || decision_id.toLowerCase();
+      if (is_split) {
+        return rel_under_machine(path.posix.join('decisions', directory, 'decision-record.yaml'));
+      }
+      return normalize_posix(path.posix.join('docs/delivery/decisions', directory, 'internal', 'decision-record.yaml'));
     },
 
     visual_identity_spec_rel() {

@@ -2,16 +2,16 @@ artifact_role: design_rationale
 scope_type: feature
 scope_id: Feature-012
 journey_id: Journey-004
-contract_version: 3.0.0-draft.2
-revision: 2
+contract_version: 3.0.0-draft.3
+revision: 3
 lineage:
   status: supersedes
-  previous_contract_version: 3.0.0-draft.1
-  previous_hash: sha256:cf0eebbdd05f4d8e8575c7c2899fa2c3685c2d4c6802033972c707ffa83fc2a0
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:8b071da3bbc302dfb707b00c3094a66a0b6427de4c2131720da33b7179955f0a
   compatibility:
-    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
 status: proposed
 primary_role_ids:
   - role_builder
@@ -48,4 +48,4 @@ official_doc_refs:
     retrieved_on: 2026-07-15
     topic: Versioned authority snapshots and drift handling
     implementation_rule: Run drift checks before implementation planning and client handoff across composer.json, composer.lock, PHP runtimes/extensions, frontend manifests/lockfiles, CI/hosting configuration, official-source versions/retrieval dates, jurisdictions, and client constraints. Retain unchanged snapshots with check evidence, refresh non-material changes with a recorded diff, invalidate affected downstream artifacts on material change, and block touched scope when authority is stale or unavailable.
-updated_at: 2026-07-15T12:40:29.525Z
+updated_at: 2026-07-15T13:03:30.003Z

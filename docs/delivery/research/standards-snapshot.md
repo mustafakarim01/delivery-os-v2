@@ -323,3 +323,13 @@ Project-wide official and industry standards approved in phase 01. Each feature 
 - **What we follow:** Base research claims on fetched cache content, recorded cache/evidence hashes, and documented direct source checks. Treat online availability, HEAD, or secondary verification warnings as fail-open diagnostics: they may trigger review but are not live validator proof of content, currency, or authority. Never report an online warning-only check as successful live verification.
 - **Used by:** research, validation, implementation_planning, handoff
 - **Refresh when:** On fetch, cache, verifier, network-check, source URL, or evidence-hash change
+
+## Cursor runtime authority (hooks ≠ HITL)
+
+- **Standard IDs:** `std-cursor-hooks-fail-closed`, `std-cursor-agent-ask-questions`, `std-cursor-plan-mode-questions`, `std-cursor-acp-ask-question`, `std-cursor-model-tool-claims`, `std-cursor-runtime-authority-map`
+- **Source:** [cursor-runtime-authority-map.yaml](cursor-runtime-authority-map.yaml); caches under `packages/official-docs/sources/cursor/`
+- **Type:** Official documentation + internal authority map
+- **Retrieved:** 2026-07-19
+- **What we follow:** Hooks provide optional observation and never establish identity or mutation authority. Interview answers require observed parent Desktop Ask questions or ACP `cursor/ask_question`, followed by a schema-valid deterministic CLI state transition. Never hook-certify HITL; never set `interview_ready` from `--session-attested --ask-question`; never claim docs ban Grok. Refresh with `delivery-os docs fetch --cursor` / `npm run docs:fetch:cursor`.
+- **Used by:** interview, router, hooks, validation, runtime_capability
+- **Refresh when:** After each Cursor docs corpus refresh or runtime policy change

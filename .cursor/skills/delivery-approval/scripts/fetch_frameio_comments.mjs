@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @delivery-os/managed version=2.9.0
+// @delivery-os/managed version=3.0.0
 /**
  * Fetch Frame.io V4 comments (paginated) and write JSON snapshot.
  * Usage: node scripts/fetch_frameio_comments.mjs --account-id <id> --file-id <id> [--out <path>] [--fixture <path>]

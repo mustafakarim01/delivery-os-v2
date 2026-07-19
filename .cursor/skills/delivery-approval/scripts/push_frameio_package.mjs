@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @delivery-os/managed version=2.9.0
+// @delivery-os/managed version=3.0.0
 /**
  * Wrapper around existing Frame.io upload scripts in the project.
  * Runs delivery-os frameio pre-upload-check before upload unless --skip-preflight.

@@ -2,7 +2,7 @@
 name: delivery-orchestrator
 description: Orchestrates the strict delivery operating system for journey/feature based Cursor projects. Use when starting, migrating, validating, resetting, approving, or coordinating delivery work across phases, progress.yaml, registry.yaml, legacy docs, or delivery gates.
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 # Delivery Orchestrator
 

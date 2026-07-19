@@ -2,16 +2,16 @@ artifact_role: design_rationale
 scope_type: feature
 scope_id: Feature-017
 journey_id: Journey-006
-contract_version: 3.0.0-draft.2
-revision: 2
+contract_version: 3.0.0-draft.3
+revision: 3
 lineage:
   status: supersedes
-  previous_contract_version: 3.0.0-draft.1
-  previous_hash: sha256:00f77f30c1265c0ce7a48736c2351691a3d4174e8b274592eba92f0406932ee0
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:d8540615acd8499296e653cac97bea5938b5801629f5b228ef13f7e88f6375ae
   compatibility:
-    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
 status: proposed
 primary_role_ids:
   - role_toolkit_maintainer
@@ -49,4 +49,4 @@ official_doc_refs:
     retrieved_on: 2026-07-15
     topic: Layered Laravel testing
     implementation_rule: Map each acceptance criterion to the least broad reliable test layer, while retaining HTTP, database, console, integration, and browser coverage where behavior crosses those boundaries.
-updated_at: 2026-07-15T12:40:29.525Z
+updated_at: 2026-07-15T13:03:30.003Z

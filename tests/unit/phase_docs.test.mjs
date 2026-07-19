@@ -2,15 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import YAML from 'yaml';
 import { PHASES } from '../../src/lib/governance/phases.mjs';
 import { PHASE_SPECIALIST_SKILLS } from '../../src/lib/governance/phase_registry.mjs';
 import { validate_phase_doc_cache } from '../../scripts/validate-phase-doc-cache.mjs';
-import { validate_verified_sources } from '../../scripts/validate-verified-sources.mjs';
 import { validate_phase_doc_prose } from '../../scripts/validate-phase-doc-prose.mjs';
 import { validate_interview_domain_catalog } from '../../scripts/lib/interview-domains.mjs';
-import { VERIFIED_SOURCE_SPECS } from '../../scripts/lib/verified-source-fetch.mjs';
 
 const package_root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const phases_root = path.join(package_root, 'phases');
@@ -92,34 +91,22 @@ test('phase 01 discovery manifest includes ISO-backed current-system rules', () 
   assert.doesNotMatch(content, /45171\.html/);
 });
 
-test('validate_verified_sources passes offline for all manifest-referenced caches', async () => {
-  const result = await validate_verified_sources({ skip_network: true });
-  assert.equal(result.valid, true, result.errors.join('\n'));
-  assert.equal(VERIFIED_SOURCE_SPECS.length, 15);
-});
-
-test('all verified external caches use fetched format without raw HTML dumps', () => {
-  for (const spec of VERIFIED_SOURCE_SPECS) {
-    const content = fs.readFileSync(path.join(package_root, spec.cache_path), 'utf8');
-    assert.match(content, /fetch_method: http/);
-    assert.match(content, /## Delivery OS interpretation/);
-    assert.doesNotMatch(content, /<!DOCTYPE html>/i, `${spec.source_id} contains raw HTML dump`);
-    if (spec.extractor === 'iso') {
-      assert.match(content, /## Fetched public source — ISO abstract/);
-    } else {
-      assert.match(content, /## Fetched public source/);
-    }
-  }
-});
-
-test('ISO verified caches include fetched abstract sections', () => {
-  const iso_dir = path.join(package_root, 'packages/official-docs/sources/iso');
-  for (const file of ['iso-29148-requirements.md', 'iso-15288-current-system.md', 'iso-9241-210-context-of-use.md', 'iso-9241-11-context-of-use.md']) {
-    const content = fs.readFileSync(path.join(iso_dir, file), 'utf8');
-    assert.match(content, /fetch_method: http/);
-    assert.match(content, /## Fetched public source — ISO abstract/);
-    assert.match(content, /## Delivery OS interpretation/);
-    assert.doesNotMatch(content, /45171\.html/);
+test('accepted authority registry uses full-fidelity hash-valid canonical sources', () => {
+  const registry = JSON.parse(fs.readFileSync(
+    path.join(package_root, 'docs/delivery/architecture/v3/authority-sources.json'),
+    'utf8',
+  ));
+  const canonical_urls = new Set();
+  const accepted_sources = registry.sources.filter((source) => source.status === 'accepted');
+  assert.ok(accepted_sources.length > 100);
+  for (const source of accepted_sources) {
+    assert.equal(source.fidelity, 'full');
+    assert.match(source.retrieval_method, /^(direct_http|indexed_http)$/);
+    assert.ok(!canonical_urls.has(source.canonical_url), `duplicate canonical URL ${source.canonical_url}`);
+    canonical_urls.add(source.canonical_url);
+    const content = fs.readFileSync(path.join(package_root, source.cache_path));
+    const digest = `sha256:${crypto.createHash('sha256').update(content).digest('hex')}`;
+    assert.equal(digest, source.content_sha256, `${source.source_id} hash mismatch`);
   }
 });
 
@@ -167,33 +154,29 @@ test('phase 02 research manifest includes expanded rules and subagent delegation
   assert.ok(official_or_industry >= 2, 'phase 02 research manifest should have at least 2 official_docs or industry_standard rules');
 });
 
-test('phase 02 manifest and README cover every external authority used by the standards snapshot', () => {
-  const phase_dir = path.join(phases_root, '02_research_and_standards');
-  const manifest = YAML.parse(fs.readFileSync(path.join(phase_dir, 'official-doc-manifest.yaml'), 'utf8'));
-  const readme = fs.readFileSync(path.join(phase_dir, 'README.md'), 'utf8');
+test('accepted authority registry covers every external standard cache', () => {
   const snapshot = YAML.parse(fs.readFileSync(
     path.join(package_root, 'docs/delivery/research/standards-snapshot.yaml'),
     'utf8',
   ));
-  const manifest_cache_paths = new Set(
-    (manifest.rules || []).flatMap((rule) => [
-      ...(rule.toolkit_cache_path ? [rule.toolkit_cache_path] : []),
-      ...(rule.toolkit_cache_paths || []),
-    ]),
+  const registry = JSON.parse(fs.readFileSync(
+    path.join(package_root, 'docs/delivery/architecture/v3/authority-sources.json'),
+    'utf8',
+  ));
+  const accepted_cache_paths = new Set(
+    registry.sources
+      .filter((source) => source.status === 'accepted')
+      .map((source) => source.cache_path),
   );
   const external_standards = (snapshot.standards || []).filter(
     (standard) => ['official_docs', 'industry_standard'].includes(standard.source_type),
   );
 
-  assert.equal(external_standards.length, 20);
+  assert.ok(external_standards.length >= 20);
   for (const standard of external_standards) {
     assert.ok(
-      manifest_cache_paths.has(standard.toolkit_cache_path),
-      `${standard.standard_id} cache is absent from the canonical phase 02 manifest`,
-    );
-    assert.ok(
-      readme.includes(standard.toolkit_cache_path),
-      `${standard.standard_id} cache is absent from the generated phase 02 README`,
+      accepted_cache_paths.has(standard.toolkit_cache_path),
+      `${standard.standard_id} cache is absent from the accepted authority registry`,
     );
   }
 });

@@ -1,0 +1,18 @@
+artifact_role: benchmark_fixture_generation_specification
+contract_version: 3.0.0-draft.4
+generated_at: 2026-07-15T13:29:49.495Z
+executable_generator_exists: false
+implementation_phase: 09_implementation_planning_or_later
+deterministic_algorithm:
+  - Read the fixture row by feature_id in benchmark/fixtures.yaml.
+  - For each integer i from 0 through record_count - 1, emit one record in ascending i order.
+  - Set id to <feature_id>-record-<i left-padded to 6 digits>.
+  - Set state to [success, empty, denied, invalid, timeout, retry, degraded, recovered][i modulo 8].
+  - Set payload_bytes to 64 + ((i modulo 16) * 64).
+  - Set contains_sensitive_data to true only when i modulo 10 equals 0; sensitive values are the literal [REDACTED].
+  - Set trace_key to SHA-256(seed_sha256 + ":" + decimal i).
+  - Serialize UTF-8 JSON Lines with lexicographically sorted object keys and LF line endings.
+  - The generated file hash and byte count must be recorded before any benchmark run.
+prohibited_behavior:
+  - No wall-clock time, random API, network response, machine hostname, or secret may influence fixture bytes.
+  - A runner must not silently reduce record_count or replace timeout/degraded records.

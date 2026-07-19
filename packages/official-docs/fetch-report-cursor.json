@@ -1,0 +1,37 @@
+{
+  "tier": "cursor",
+  "dry_run": false,
+  "fetched": 4,
+  "skipped": 0,
+  "failed": 0,
+  "results": [
+    {
+      "target_path": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/official-docs/sources/npm/npm-package-json.md",
+      "skipped": false,
+      "ok": true,
+      "source_id": "npm-package-json",
+      "fetch_url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-json"
+    },
+    {
+      "target_path": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/official-docs/sources/npm/npm-semantic-versioning.md",
+      "skipped": false,
+      "ok": true,
+      "source_id": "npm-semantic-versioning",
+      "fetch_url": "https://docs.npmjs.com/about-semantic-versioning"
+    },
+    {
+      "target_path": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/official-docs/sources/npm/npm-publish.md",
+      "skipped": false,
+      "ok": true,
+      "source_id": "npm-publish",
+      "fetch_url": "https://docs.npmjs.com/cli/v11/commands/npm-publish"
+    },
+    {
+      "target_path": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/official-docs/sources/npm/npm-unpublish.md",
+      "skipped": false,
+      "ok": true,
+      "source_id": "npm-unpublish",
+      "fetch_url": "https://docs.npmjs.com/cli/v11/commands/npm-unpublish"
+    }
+  ]
+}

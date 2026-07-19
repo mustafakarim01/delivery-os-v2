@@ -2,7 +2,7 @@
 description: "Documentation-first enforcement for journeys, features, and implementation. Never create delivery artifacts or code without official documentation."
 alwaysApply: true
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 Documentation-first delivery is mandatory:
 

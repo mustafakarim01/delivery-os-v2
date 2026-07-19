@@ -1,0 +1,23 @@
+artifact_role: benchmark_protocol
+contract_version: 3.0.0-draft.4
+generated_at: 2026-07-15T13:29:49.495Z
+runner_status: future_implementation_not_present
+planned_command_contract: node scripts/delivery-os.mjs benchmark run --protocol docs/delivery/future-state/versions/3.0.0-draft.4/benchmark/protocol.yaml --fixtures docs/delivery/future-state/versions/3.0.0-draft.4/benchmark/fixtures.yaml --environment <validated-environment.yaml> --results <new-output.json>
+command_must_fail_until_implemented: true
+inputs:
+  - benchmark/fixtures.yaml and generated JSONL fixture hash
+  - benchmark/environment.schema.json validated environment record and hash
+  - feature performance_benchmark from future-state-spec.yaml
+algorithm:
+  - Validate fixture and environment; reject missing versions, count drift, or hash drift.
+  - Run warm_up_runs serially and exclude those durations from statistics.
+  - Run measured_runs serially; apply timeout_ms to every run; retain every raw duration.
+  - Sort a copy of measured durations ascending. nearest-rank p95 uses one-based rank ceil(0.95 * measured_runs), then array index rank - 1.
+  - Median is the middle value for odd n and arithmetic mean of the two middle values for even n.
+  - Fail when timeout_count > 0, measured run count differs, fixture/environment hash drifts, or the declared pass_threshold is not met.
+  - Write a new result file conforming to benchmark/result.schema.json; never overwrite a prior result.
+percentile_method: nearest-rank p95; warmups excluded; no interpolation
+result_schema: docs/delivery/future-state/versions/3.0.0-draft.4/benchmark/result.schema.json
+examples:
+  pass: docs/delivery/future-state/versions/3.0.0-draft.4/benchmark/examples/pass.json
+  fail: docs/delivery/future-state/versions/3.0.0-draft.4/benchmark/examples/fail.json

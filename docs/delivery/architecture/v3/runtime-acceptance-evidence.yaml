@@ -1,0 +1,102 @@
+# Audience: internal (AI/machine)
+schema_version: 1
+generated_at: 2026-07-19T13:14:00.000Z
+owner: delivery_os_maintainer
+version: 3.0.0
+freshness_trigger: Any runtime, product-version, acceptance-procedure, or implementation change
+overall_status: blocked
+observations:
+  - environment_id: ENV-DESKTOP-AGENT
+    outcome: observed_with_blockers
+    procedure: Execute the reset in Cursor Desktop Agent mode, invoke native subagents, and retain returned findings.
+    observed_behavior: Agent tools and five independent native review subagents executed; reviewers found release blockers.
+    blocker: Exact Cursor Desktop product version was not exposed to the session and reviewer findings remain unresolved.
+  - environment_id: ENV-DESKTOP-PLAN
+    outcome: observed_with_blockers
+    procedure: Load the versioned reset plan in Cursor Plan mode, preserve its todo contract, and transition to Agent mode for implementation.
+    observed_behavior: The plan and todo contract were loaded and the session transitioned to Agent mode without editing the plan.
+    blocker: Exact Cursor Desktop product version and a separately retained Plan-mode acceptance receipt are unavailable.
+  - environment_id: ENV-CLI-ACP
+    outcome: unavailable
+    procedure: Record and resume an interview through a live ACP client using the structured question bridge.
+    observed_behavior: Deterministic CLI and ACP-response mapping contracts passed automated tests; no live ACP client was available.
+    blocker: A live ACP client observation is required.
+  - environment_id: ENV-HEADLESS-CI
+    outcome: unavailable
+    node_version: 22.14.0
+    procedure: Push the reset branch and run the release workflow on GitHub Actions.
+    artifact: docs/delivery/evidence/v3/full-test-node22.xml
+    observed_behavior: The complete local Node 22.14.0 suite passed 444 tests with a retained JUnit report; workflow syntax and local gate parity were repaired. No remote run was initiated because publication or push was not authorized.
+    blocker: An immutable remote provider run is required.
+  - environment_id: ENV-SDK-LOCAL
+    outcome: failed
+    product: "@cursor/sdk"
+    product_version: 1.0.23
+    node_version: 23.7.0
+    procedure: Run EVAL_REQUIRE_SDK=1 EVAL_FORCE=1 npm run eval:router:sdk against the current repository.
+    artifact: packages/delivery-os-plugin/skills/delivery-router/evals/sdk/report.json
+    observed_behavior: Four fresh with-skill and baseline pairs completed; the skill failed the baseline-comparison gate.
+    blocker: The router skill did not outperform the no-skill baseline.
+  - environment_id: ENV-SDK-CLOUD
+    outcome: unavailable
+    procedure: Run the router evaluation through an authenticated Cursor SDK cloud runtime.
+    observed_behavior: No authenticated cloud SDK runtime was available to this session.
+    blocker: Live authenticated cloud SDK execution is required.
+  - environment_id: ENV-CLOUD-AGENT
+    outcome: unavailable
+    procedure: Run the reset validation in a Cursor Cloud Agent branch and retain its result.
+    observed_behavior: No cloud branch was created because the current uncommitted reset state is not a valid remote base.
+    blocker: A pushed base branch and live Cloud Agent run are required.
+  - environment_id: ENV-AUTOMATION
+    outcome: unavailable
+    procedure: Install and complete a Cursor Automation that executes the release validation contract.
+    observed_behavior: No automation was installed or run.
+    blocker: Installed automation and completed-run evidence are required.
+  - environment_id: ENV-MCP
+    outcome: observed_with_blockers
+    procedure: Discover and call the cursor-ide-browser MCP server through the current Cursor session.
+    observed_behavior: Server discovery, tab listing, locking, navigation, snapshot capture, and unlock completed.
+    blocker: Project mcp.json intentionally has no configured adapter because Frame.io is disabled; no live project adapter contract was exercised.
+  - environment_id: ENV-BROWSER
+    outcome: observed_with_blockers
+    procedure: Navigate to the canonical Cursor Subagents documentation and capture an accessibility snapshot.
+    artifact: cursor_browser_log:snapshot-2026-07-19T13-13-33-311Z-7x14he.log
+    observed_behavior: Snapshot captured 391 accessibility references from the live page.
+    blocker: The target was vendor documentation, not a representative Delivery OS consumer application.
+  - environment_id: ENV-BUGBOT
+    outcome: observed_with_blockers
+    procedure: Run the native Bugbot reviewer against uncommitted reset changes.
+    observed_behavior: Review completed and reported five findings, including high-severity CI and stale lease-guidance issues.
+    blocker: Findings require remediation and re-review before release.
+  - environment_id: ENV-SECURITY-REVIEW
+    outcome: observed_with_blockers
+    procedure: Run the native Security Review against uncommitted reset changes.
+    observed_behavior: Review completed and reported three high and four medium findings.
+    blocker: Security findings require remediation and re-review before release.
+  - environment_id: ENV-CANVAS
+    outcome: observed
+    procedure: Generate and type-check a Cursor Canvas summarizing release audit findings.
+    artifact: cursor_canvas:delivery-os-3-release-audit.canvas.tsx
+    observed_behavior: Canvas TypeScript check completed with no errors.
+    blocker: Exact Cursor product version was not exposed for the observation.
+  - environment_id: ENV-STATUSLINE
+    outcome: observed
+    procedure: Configure ~/.cursor/cli-config.json statusLine and execute its jq command with a representative payload.
+    artifact: cursor_user_config:cli-config.json
+    observed_behavior: Command rendered "Delivery OS 3 | GPT-5.6 Sol | context 42%".
+    blocker: A new live Cursor CLI conversation has not yet visually confirmed rendering.
+  - environment_id: ENV-FRAMEIO
+    outcome: unavailable
+    procedure: Run the configured Frame.io MCP review workflow against a live fixture project.
+    observed_behavior: The Frame.io adapter is disabled in this repository, so no external review mutation was attempted.
+    blocker: A configured live fixture project and explicit external-write authorization are required.
+  - environment_id: ENV-RECOVERY
+    outcome: observed_with_blockers
+    procedure: Run inspect, plan, dry_run, apply, verify, resume, and rollback contracts against clean, conflicting, and interrupted fixtures; verify this repository after migration.
+    observed_behavior: Automated migration and rollback fixtures pass, and this repository reports target version 3.0.0 with valid verification.
+    blocker: A separate operator drill on a preserved consumer-repository copy is required.
+  - environment_id: ENV-OFFLINE
+    outcome: observed_with_blockers
+    procedure: Validate accepted authority hashes and local contracts without re-fetching remote documentation.
+    observed_behavior: Offline proof and authority validation completed against retained full-fidelity caches.
+    blocker: A versioned degraded-network drill covering all runtime-dependent commands is still required.

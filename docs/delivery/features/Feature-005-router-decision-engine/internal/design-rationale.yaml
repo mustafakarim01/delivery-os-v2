@@ -2,16 +2,16 @@ artifact_role: design_rationale
 scope_type: feature
 scope_id: Feature-005
 journey_id: Journey-002
-contract_version: 3.0.0-draft.2
-revision: 2
+contract_version: 3.0.0-draft.3
+revision: 3
 lineage:
   status: supersedes
-  previous_contract_version: 3.0.0-draft.1
-  previous_hash: sha256:9b527241da9379ff14c13ee49564411c7be8f7fe506bd06efc5497be2bbcab22
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:a0d93639124c7e16678b63fac3afcde0b0ddb853bd3767364f3e3bf71d08225a
   compatibility:
-    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
 status: proposed
 primary_role_ids:
   - role_builder
@@ -47,4 +47,4 @@ official_doc_refs:
     retrieved_on: 2026-07-15
     topic: Business and technical authority boundaries
     implementation_rule: Business owners authorize outcomes, business rules, constraints, risk acceptance, and approvals. Applicable standards and detected first-party project/platform docs authorize technical behavior. Record conflicts and engineering decisions; never silently substitute one authority for another.
-updated_at: 2026-07-15T12:40:29.525Z
+updated_at: 2026-07-15T13:03:30.003Z

@@ -2,16 +2,16 @@ artifact_role: design_rationale
 scope_type: feature
 scope_id: Feature-023
 journey_id: Journey-008
-contract_version: 3.0.0-draft.2
-revision: 2
+contract_version: 3.0.0-draft.3
+revision: 3
 lineage:
   status: supersedes
-  previous_contract_version: 3.0.0-draft.1
-  previous_hash: sha256:f3e59732523a34060ba2f0435469b9ded50814ddf1f45b2d6b88e180aa0008e0
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:d1734e07efe64ea4d452cfb94ecc6ca01ce8980f9382ac7c596bccf9247027db
   compatibility:
-    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
 status: proposed
 primary_role_ids:
   - role_builder
@@ -50,4 +50,4 @@ official_doc_refs:
     retrieved_on: 2026-07-15
     topic: Universal, toolkit-global, and project-specific authority selection
     implementation_rule: Use W3C, WHATWG, IETF, WCAG 2.2, and OWASP as universal web authorities; PHP, Composer, evidence privacy, traceability, and production safety as toolkit-global authorities; and exact Laravel/package/frontend/hosting/integration/brand/jurisdiction/client sources as project-specific authorities. GOV.UK is never universal and may be selected only when project context makes it applicable. Applicable public standards take precedence for their scope, then detected first-party project/platform docs, then a transparently labeled engineering decision.
-updated_at: 2026-07-15T12:40:29.525Z
+updated_at: 2026-07-15T13:03:30.003Z

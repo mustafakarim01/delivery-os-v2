@@ -175,7 +175,7 @@ test('replacement validation exempts only its target invalidation', () => {
   assert.equal(replacement_gate.allowed, true, replacement_gate.reason);
 });
 
-test('a second open invalidation still blocks replacement approval', () => {
+test('an independent downstream invalidation does not block target replacement approval', () => {
   const progress = gate_progress([
     invalidation('INV-001', '00_project_setup'),
     invalidation('INV-002', '02_research_and_standards'),
@@ -188,8 +188,7 @@ test('a second open invalidation still blocks replacement approval', () => {
     },
   });
 
-  assert.equal(gate.allowed, false);
-  assert.match(gate.reason, /unresolved invalidations/i);
+  assert.equal(gate.allowed, true, gate.reason);
 
   const fixture = transaction_fixture();
   fixture.progress.invalidations.push(invalidation('INV-002', '02_research_and_standards'));
@@ -203,10 +202,42 @@ test('a second open invalidation still blocks replacement approval', () => {
     artifact_paths: [fixture.artifact_path],
     root_path: fixture.root_path,
   });
-  assert.equal(result.ok, false);
-  assert.match(result.error, /unresolved invalidations remain: INV-002/i);
-  assert.equal(fixture.progress.approvals.length, 0);
+  assert.equal(result.ok, true, result.error);
+  assert.equal(result.invalidation.id, 'INV-001');
+  assert.equal(result.invalidation.resolved, true);
+  assert.equal(result.progress.invalidations.find((item) => item.id === 'INV-002').resolved, false);
   assert.equal(fixture.progress.invalidations[0].resolved, false);
+  assert.equal(fixture.progress.approvals.length, 0);
+});
+
+test('same-scope and upstream invalidations block replacement in deterministic order', () => {
+  const fixture = transaction_fixture({ phase_id: '02_research_and_standards' });
+  fixture.progress.invalidations.push(
+    invalidation('INV-009', '02_research_and_standards'),
+    invalidation('INV-003', '01_discovery_current_state'),
+    invalidation('INV-002', '01_discovery_current_state'),
+    invalidation('INV-010', '03_future_state_journeys_features'),
+  );
+
+  const result = build_replacement_approval_transaction({
+    progress: fixture.progress,
+    invalidation_id: 'INV-001',
+    remediation_evidence_ids: [fixture.evidence.id],
+    scope_type: 'phase',
+    scope_ref: '02_research_and_standards',
+    actor: 'product_owner',
+    artifact_paths: [fixture.artifact_path],
+    root_path: fixture.root_path,
+  });
+
+  assert.equal(result.ok, false);
+  assert.match(
+    result.error,
+    /unresolved invalidations remain: INV-002, INV-003, INV-009/i,
+  );
+  assert.doesNotMatch(result.error, /INV-010/);
+  assert.equal(fixture.progress.approvals.length, 0);
+  assert.ok(fixture.progress.invalidations.every((item) => item.resolved === false));
 });
 
 test('stale remediation evidence cannot create replacement approval state', () => {

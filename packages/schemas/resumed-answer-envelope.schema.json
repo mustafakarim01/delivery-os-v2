@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/resumed-answer-envelope.schema.json",
+  "title": "Delivery OS Resumed Interview Answer Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "question_id",
+    "domain_id",
+    "contract_hash",
+    "selected_option_ids",
+    "free_text",
+    "confirmation_state",
+    "user_actor",
+    "recording_owner",
+    "interaction_mode",
+    "structured_ui_status",
+    "fallback_reason"
+  ],
+  "properties": {
+    "question_id": { "type": "string", "minLength": 1 },
+    "domain_id": { "type": "string", "minLength": 1 },
+    "contract_hash": {
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "selected_option_ids": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "uniqueItems": true
+    },
+    "free_text": { "type": ["string", "null"] },
+    "confirmation_state": {
+      "type": "string",
+      "const": "confirmed"
+    },
+    "user_actor": { "type": "string", "minLength": 1 },
+    "recording_owner": {
+      "type": "string",
+      "const": "delivery-interview"
+    },
+    "interaction_mode": {
+      "type": "string",
+      "enum": [
+        "ask_question",
+        "acp_ask_question",
+        "desktop_interactive",
+        "prose_fallback"
+      ],
+      "description": "ask_question = Desktop AskQuestion tool when observed; acp_ask_question = ACP cursor/ask_question answered; desktop_interactive = other Cursor Desktop interactive multi-choice UI when observed; prose_fallback = blocked diagnostic only"
+    },
+    "structured_ui_status": {
+      "type": "string",
+      "enum": [
+        "available_representable",
+        "cursor_hitl_surface_unspecified",
+        "unrepresentable",
+        "unavailable"
+      ],
+      "description": "unavailable is a legacy alias for cursor_hitl_surface_unspecified"
+    },
+    "fallback_reason": { "type": ["string", "null"] },
+    "lease_id": {
+      "type": ["string", "null"],
+      "pattern": "^LEASE-[A-Za-z0-9._:-]+$",
+      "deprecated": true,
+      "description": "Ignored 2.x compatibility input. It never authorizes 3.x recording."
+    },
+    "task_execution_id": {
+      "type": ["string", "null"],
+      "minLength": 1,
+      "deprecated": true,
+      "description": "Ignored 2.x compatibility input. Cursor execution identity never authorizes 3.x recording."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "structured_ui_status": { "const": "available_representable" }
+        },
+        "required": ["structured_ui_status"]
+      },
+      "then": {
+        "properties": {
+          "interaction_mode": {
+            "enum": ["ask_question", "acp_ask_question", "desktop_interactive"]
+          },
+          "fallback_reason": { "type": "null" }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "structured_ui_status": {
+            "enum": [
+              "cursor_hitl_surface_unspecified",
+              "unrepresentable",
+              "unavailable"
+            ]
+          }
+        },
+        "required": ["structured_ui_status"]
+      },
+      "then": {
+        "properties": {
+          "interaction_mode": { "const": "prose_fallback" },
+          "fallback_reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  ]
+}

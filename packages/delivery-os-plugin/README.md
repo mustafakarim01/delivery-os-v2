@@ -4,9 +4,11 @@ Official Cursor plugin bundle for Delivery OS v3.
 
 ## Install
 
-From a Delivery OS project:
+For repository-local enforcement, install the toolkit dependency and flatten the
+plugin into the project:
 
 ```bash
+npm install --save-dev @delivery-os/toolkit
 delivery-os install-plugin
 ```
 
@@ -22,6 +24,13 @@ delivery-os workspace sync app.byenshvidevareservice
 - `rules/` — Cursor rules (`.mdc`)
 - `mcp.json` — Browser and Frame.io MCP servers
 - `hooks/hooks.json` — Optional session briefing hook
+
+The packaged `hooks/hooks.json` uses plugin-relative commands for native Cursor
+plugin loading. `delivery-os install-plugin` rewrites those commands to
+project-relative `.cursor/hooks/*` paths and writes a matching flattened
+`.cursor-plugin/plugin.json`. Hooks observe or block only documented Cursor
+events. Deterministic Delivery OS CLI contracts—not hook-inferred agent
+identity—authorize canonical state mutations.
 
 ## MCP
 

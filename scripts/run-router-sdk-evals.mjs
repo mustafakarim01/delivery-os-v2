@@ -29,7 +29,10 @@ const evals_output_dir = path.join(
 );
 
 const sdk_config = JSON.parse(fs.readFileSync(sdk_config_path, 'utf8'));
-const golden_project = process.env.DELIVERY_OS_GOLDEN_PROJECT || sdk_config.golden_project_path;
+const configured_golden_project = process.env.DELIVERY_OS_GOLDEN_PROJECT
+  || sdk_config.golden_project_path
+  || '.';
+const golden_project = path.resolve(package_root, configured_golden_project);
 
 function write_artifact(relative_dir, filename, payload) {
   const dir = path.join(evals_output_dir, relative_dir);

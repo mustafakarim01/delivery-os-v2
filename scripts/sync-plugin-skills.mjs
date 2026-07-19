@@ -110,15 +110,26 @@ function enrich_skill(skill_dir, skill_name) {
   }
 }
 
-function copy_dir(src, dest) {
+function is_distributable_skill_path(relative_path) {
+  if (!/(^|\/)evals\//.test(relative_path)) return true;
+  if (/(^|\/)evals\/(sdk|with_skill|without_skill)(\/|$)/.test(relative_path)) return false;
+  return !/(^|\/)(output|progress|report|trigger-report)\.json$/.test(relative_path);
+}
+
+function copy_dir(src, dest, relative_root = '') {
   ensure_dir(dest);
   for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const relative_path = relative_root ? `${relative_root}/${entry.name}` : entry.name;
+    if (!is_distributable_skill_path(relative_path)) continue;
     const src_path = path.join(src, entry.name);
     const dest_path = path.join(dest, entry.name);
-    if (entry.isDirectory()) copy_dir(src_path, dest_path);
+    if (entry.isDirectory()) copy_dir(src_path, dest_path, relative_path);
     else fs.copyFileSync(src_path, dest_path);
   }
 }
+
+fs.rmSync(cursor_skills_root, { recursive: true, force: true });
+ensure_dir(cursor_skills_root);
 
 for (const skill_name of fs.readdirSync(plugin_skills_root, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {
   const skill_dir = path.join(plugin_skills_root, skill_name);

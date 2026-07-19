@@ -1,31 +1,52 @@
 artifact_role: feature_official_doc_refs
 feature_id: Feature-019
 journey_id: Journey-007
-contract_version: 3.0.0-draft.2
-revision: 2
+contract_version: 3.0.0-draft.3
+revision: 3
 lineage:
   status: supersedes
-  previous_contract_version: 3.0.0-draft.1
-  previous_hash: sha256:92e7db66d6e6eb2ba36b55d9c3aa8aaba60a5fa94a610199d01b15f64296c5a2
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:c61709dc25ab88c4ded3d16ccbd03e55f428eb8528a8521f43fd32c4be6522a6
   compatibility:
-    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-    - No implementation compatibility is claimed before phase-09 planning and approved migration.
-updated_at: 2026-07-15T12:40:29.525Z
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
+updated_at: 2026-07-15T13:03:30.003Z
 official_doc_refs:
+  - source_type: official_docs
+    source_url: https://docs.npmjs.com/cli/v11/configuring-npm/package-json
+    standard_id: std-npm-package-json-version
+    toolkit_cache_path: packages/official-docs/sources/npm/npm-package-json.md
+    retrieved_on: 2026-07-15
+    topic: npm package metadata, version, and packaged-file authority
+    implementation_rule: Use package.json as the direct authority for npm package version and declared package contents. Require a node-semver-parseable version and verify actual packed contents with npm pack --dry-run; do not substitute a generic lifecycle source for npm package semantics.
+  - source_type: official_docs
+    source_url: https://docs.npmjs.com/cli/v11/commands/npm-publish
+    standard_id: std-npm-publish
+    toolkit_cache_path: packages/official-docs/sources/npm/npm-publish.md
+    retrieved_on: 2026-07-15
+    topic: npm registry publication and immutable name/version identity
+    implementation_rule: Inspect package contents with npm pack --dry-run, record registry/access/tag/provenance and tarball integrity, and treat a published package name/version as immutable and non-reusable.
+  - source_type: official_docs
+    source_url: https://docs.npmjs.com/cli/v11/commands/npm-unpublish
+    standard_id: std-npm-unpublish
+    toolkit_cache_path: packages/official-docs/sources/npm/npm-unpublish.md
+    retrieved_on: 2026-07-15
+    topic: npm registry unpublish and non-reuse behavior
+    implementation_rule: Do not describe unpublish as rollback or mutable replacement. Prefer deprecation for upgrade guidance, require explicit authorization for removal, respect the 24-hour whole-package restriction, and publish corrections under a new version.
+  - source_type: official_docs
+    source_url: https://cursor.com/docs/reference/plugins
+    standard_id: std-cursor-plugin-distribution
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-plugins-ref.md
+    retrieved_on: 2026-07-15
+    topic: Cursor plugin manifest and distribution structure
+    implementation_rule: Require .cursor-plugin/plugin.json for a plugin, validate documented manifest fields and relative component paths, use the documented plugin/marketplace structure, test locally, and treat marketplace submission as a distinct detected distribution action.
   - source_type: internal_policy
     source_url: phases/02_research_and_standards/official-doc-manifest.yaml
     standard_id: std-source-verification-evidence
     retrieved_on: 2026-07-15
     topic: Honest source-cache and online verification claims
     implementation_rule: "Base research claims on fetched cache content, recorded cache/evidence hashes, and documented direct source checks. Treat online availability, HEAD, or secondary verification warnings as fail-open diagnostics: they may trigger review but are not live validator proof of content, currency, or authority. Never report an online warning-only check as successful live verification."
-  - source_type: industry_standard
-    source_url: https://www.iso.org/standard/90219.html
-    standard_id: std-iso-12207-2026-public-scope
-    toolkit_cache_path: packages/official-docs/sources/iso/iso-12207-2026-public-scope.md
-    retrieved_on: 2026-07-15
-    topic: Flexible software lifecycle process application
-    implementation_rule: Allow processes to operate concurrently, iteratively, recursively, and incrementally. Delivery OS gates evidence and decisions but must not claim ISO mandates its phase order. Do not cite or paraphrase inaccessible paid clauses.
   - source_type: internal_policy
     source_url: docs/delivery/research/standards-snapshot.yaml
     standard_id: std-evidence-privacy

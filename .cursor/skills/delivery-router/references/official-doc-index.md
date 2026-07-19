@@ -1,4 +1,4 @@
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 # Official documentation index for Delivery Router
 
 Load these toolkit references when the brief cites them:

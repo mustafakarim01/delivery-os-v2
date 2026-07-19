@@ -1,0 +1,329 @@
+artifact_role: implementation_execution
+lifecycle: superseded_historical_evidence
+support_status: historical
+superseded_by: docs/delivery/architecture/v3/capability-catalog.yaml
+warning: DEC-007 through DEC-009 lease and delegation rows below are preserved as pre-reset implementation history and are not active Delivery OS 3 guidance.
+phase_id: 10_implementation
+generated_at: "2026-07-16T09:30:00.000Z"
+trace_rows:
+  - journey_id: Journey-002
+    feature_id: Feature-005
+    acceptance_criteria_refs:
+      - Feature-005-AC-02
+      - Feature-005-AC-09
+      - Feature-005-AC-10
+    changed_files:
+      - src/lib/governance/mutation_authorize.mjs
+      - src/lib/governance/runtime_capability.mjs
+      - src/lib/brief/build_delegation_contract.mjs
+      - packages/schemas/brief.schema.json
+      - src/cli/delivery-os.mjs
+      - tests/unit/execution_lease.test.mjs
+      - tests/unit/delegation_contract.test.mjs
+    test_refs:
+      - name: mutation authorization and runtime capability suites
+        kind: unit
+        status: pass
+        path: tests/unit/execution_lease.test.mjs
+    evidence_ids: []
+    official_doc_refs:
+      - source_type: industry_standard
+        source_url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+        standard_id: std-owasp-authorization
+        toolkit_cache_path: packages/official-docs/sources/owasp/owasp-authorization-cheat-sheet.md
+        retrieved_on: "2026-07-15"
+        implementation_rule: Deny by default on unknown commands, actors, paths, runtimes, missing or expired leases; separate human/CI authentication from agent leases.
+      - source_type: official_docs
+        source_url: https://cursor.com/docs/hooks.md
+        standard_id: cursor-hooks
+        toolkit_cache_path: packages/official-docs/sources/cursor/cursor-hooks.md
+        retrieved_on: "2026-07-15"
+        implementation_rule: Treat Task/hook capability as observed evidence via capability probes; never infer from agent file existence.
+    decision_ids:
+      - DEC-008
+      - DEC-007
+      - DEC-006
+    linked_issue_ids:
+      - INV-001
+      - INV-002
+      - INV-003
+    notes: Router decision engine gates agent mutations through centralized authorization; DEC-007 supersedes prompt-based DEC-004 routing.
+  - journey_id: Journey-002
+    feature_id: Feature-006
+    acceptance_criteria_refs:
+      - Feature-006-AC-01
+      - Feature-006-AC-02
+      - Feature-006-AC-09
+      - Feature-006-AC-10
+    changed_files:
+      - src/lib/governance/question_bridge.mjs
+      - src/lib/governance/task_envelope.mjs
+      - src/lib/governance/runtime_capability.mjs
+      - src/lib/brief/build_delegation_contract.mjs
+      - packages/delivery-os-plugin/skills/delivery-router/SKILL.md
+      - packages/delivery-os-plugin/skills/delivery-interview/SKILL.md
+      - packages/delivery-os-plugin/skills/delivery-interview/assets/output-template.md
+      - packages/delivery-os-plugin/agents/delivery-interview.md
+      - packages/schemas/resumed-answer-envelope.schema.json
+      - docs/delivery/runbooks/interview-cursor-hitl-matrix.md
+      - src/cli/delivery-os.mjs
+      - tests/unit/delegation_contract.test.mjs
+      - tests/unit/question_bridge.test.mjs
+    test_refs:
+      - name: lease-bound structured interview recording
+        kind: unit
+        status: pass
+        path: tests/unit/question_bridge.test.mjs
+    evidence_ids: []
+    official_doc_refs:
+      - source_type: official_docs
+        source_url: https://cursor.com/docs/cli/acp.md
+        standard_id: cursor-acp-ask-question
+        toolkit_cache_path: packages/official-docs/sources/cursor/cursor-acp.md
+        retrieved_on: "2026-07-15"
+        implementation_rule: Structured interview recording requires specialist lease and resumed execution correlation; prose fallback only with auditable reason.
+    decision_ids:
+      - DEC-008
+      - DEC-007
+      - DEC-006
+    linked_issue_ids:
+      - Q-032
+    notes: Interview recording is lease-bound under DEC-008. A confirmed HITL answer starts a fresh contract-bearing delivery-interview execution; the input envelope uses selected_option_ids plus confirmation_state confirmed, while confirmed_ready_to_record remains authorization output only.
+  - journey_id: Journey-003
+    feature_id: Feature-007
+    acceptance_criteria_refs:
+      - Feature-007-AC-02
+      - Feature-007-AC-08
+      - Feature-007-AC-09
+      - Feature-007-AC-10
+    changed_files:
+      - src/lib/governance/execution_lease.mjs
+      - src/lib/governance/task_envelope.mjs
+      - src/lib/governance/runtime_capability.mjs
+      - src/lib/governance/verifier_receipt.mjs
+      - src/lib/governance/delegation_audit.mjs
+      - packages/schemas/execution-lease.schema.json
+      - packages/schemas/brief.schema.json
+      - packages/delivery-os-plugin/hooks/delegation-gate.mjs
+      - packages/delivery-os-plugin/hooks/hooks.json
+      - src/lib/brief/build_delegation_contract.mjs
+      - packages/delivery-os-plugin/skills/delivery-router/SKILL.md
+      - packages/delivery-os-plugin/skills/delivery-interview/SKILL.md
+      - scripts/generate-delivery-subagents.mjs
+      - tests/integration/delegation_hook_handshake.test.mjs
+      - tests/unit/delegation_contract.test.mjs
+      - tests/unit/execution_lease.test.mjs
+    test_refs:
+      - name: execution lease and fail-closed Task envelopes
+        kind: unit
+        status: pass
+        path: tests/unit/execution_lease.test.mjs
+      - name: delegation contract without inline fallback
+        kind: unit
+        status: pass
+        path: tests/unit/delegation_contract.test.mjs
+    evidence_ids: []
+    official_doc_refs:
+      - source_type: official_docs
+        source_url: https://cursor.com/docs/subagents.md
+        standard_id: cursor-subagents-specialization
+        toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+        retrieved_on: "2026-07-15"
+        implementation_rule: Issue mutation leases only from fail-closed subagentStart after validating Task envelopes; self-attested specialist_invoked flags are insufficient.
+      - source_type: industry_standard
+        source_url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+        standard_id: std-nist-sp-800-53-ac-au
+        toolkit_cache_path: packages/official-docs/sources/nist/nist-sp-800-53-r5-public-scope.md
+        retrieved_on: "2026-07-15"
+        implementation_rule: Separate parent/specialist/verifier duties; keep verifier readonly and require receipts before completion claims. Do not overclaim cryptographic identity from local digests.
+    decision_ids:
+      - DEC-008
+      - DEC-007
+    linked_issue_ids:
+      - DEC-004
+    notes: DEC-008 supersedes DEC-007 for late-bound enforced specialist execution. Task and Subagent tool aliases share one fail-closed boundary; every post-HITL recording attempt uses a fresh lease and consumed leases are never reused.
+  - journey_id: Journey-008
+    feature_id: Feature-023
+    acceptance_criteria_refs:
+      - Feature-023-AC-02
+      - Feature-023-AC-08
+      - Feature-023-AC-09
+      - Feature-023-AC-10
+    changed_files:
+      - src/lib/governance/runtime_capability.mjs
+      - src/lib/sync/install_plugin.mjs
+      - packages/delivery-os-plugin/.cursor-plugin/plugin.json
+      - packages/delivery-os-plugin/hooks/delegation-gate.mjs
+      - packages/delivery-os-plugin/hooks/hooks.json
+      - tests/integration/delegation_hook_handshake.test.mjs
+      - tests/integration/polish.test.mjs
+      - tests/unit/compliance.test.mjs
+    test_refs:
+      - name: portable capability adapter and isolated consumer installation
+        kind: integration
+        status: pass
+        path: tests/integration/polish.test.mjs
+      - name: cross-runtime reservation activation and cleanup handshake
+        kind: integration
+        status: pass
+        path: tests/integration/delegation_hook_handshake.test.mjs
+    evidence_ids: []
+    official_doc_refs:
+      - source_type: official_docs
+        source_url: https://cursor.com/docs/hooks.md
+        standard_id: cursor-hooks
+        toolkit_cache_path: packages/official-docs/sources/cursor/cursor-hooks.md
+        retrieved_on: "2026-07-15"
+        implementation_rule: Use only documented per-event hook inputs and outputs; treat Task and AskQuestion support as late-bound runtime capabilities and report unavailable surfaces explicitly.
+      - source_type: official_docs
+        source_url: https://cursor.com/docs/reference/plugins
+        standard_id: cursor-plugins
+        toolkit_cache_path: packages/official-docs/sources/cursor/cursor-plugins-ref.md
+        retrieved_on: "2026-07-15"
+        implementation_rule: Keep native plugin paths and CLI-installed consumer paths internally consistent and independently testable.
+    decision_ids:
+      - DEC-008
+    linked_issue_ids:
+      - runtime_capability_unproven
+      - ask_question_unavailable
+    notes: Capability adapters attempt real supported operations and distinguish unavailable runtime surfaces from repository installation defects.
+  - journey_id: Journey-006
+    feature_id: Feature-017
+    acceptance_criteria_refs:
+      - Feature-017-AC-01
+      - Feature-017-AC-02
+      - Feature-017-AC-09
+      - Feature-017-AC-10
+    changed_files:
+      - src/lib/governance/migrate_agent_mutation_enforcement.mjs
+      - packages/schemas/config.schema.json
+      - packages/templates/delivery.config.yaml
+      - packages/templates/gitignore.delivery-os.append
+      - src/lib/governance/audit.mjs
+      - tests/unit/execution_lease.test.mjs
+      - tests/unit/delegation_contract.test.mjs
+    test_refs:
+      - name: adversarial authorization and audit integrity
+        kind: unit
+        status: pass
+        path: tests/unit/execution_lease.test.mjs
+    evidence_ids: []
+    official_doc_refs:
+      - source_type: industry_standard
+        source_url: https://json-schema.org/draft/2020-12/json-schema-validation
+        standard_id: std-json-schema-2020-12
+        toolkit_cache_path: packages/official-docs/sources/json-schema/json-schema-2020-12-validation.md
+        retrieved_on: "2026-07-15"
+        implementation_rule: Validate leases and envelopes structurally before authorization.
+    decision_ids:
+      - DEC-007
+      - DEC-006
+    linked_issue_ids:
+      - INV-001
+      - INV-002
+      - INV-003
+    notes: Migration defaults agent_mutation_enforcement to report_only; enforce requires explicit PO activation after probes. Existing INV-* blockers remain until genuine replacement evidence.
+  - journey_id: Journey-008
+    feature_id: Feature-024
+    acceptance_criteria_refs:
+      - Feature-024-AC-02
+      - Feature-024-AC-05
+      - Feature-024-AC-06
+      - Feature-024-AC-08
+      - Feature-024-AC-09
+      - Feature-024-AC-10
+    changed_files:
+      - src/lib/governance/cursor_audit.mjs
+      - src/lib/governance/cursor_audit_coverage.mjs
+      - src/lib/governance/cursor_audit_commands.mjs
+      - src/lib/governance/audit.mjs
+      - src/lib/governance/delegation_audit.mjs
+      - src/lib/governance/verifier_receipt.mjs
+      - src/lib/brief/compute_brief.mjs
+      - src/cli/delivery-os.mjs
+      - packages/schemas/cursor-audit-event.schema.json
+      - packages/schemas/cursor-audit-session.schema.json
+      - packages/schemas/config.schema.json
+      - packages/templates/delivery.config.yaml
+      - packages/official-docs/sources/cursor/cursor-compliance-and-monitoring.md
+      - delivery.config.yaml
+      - .gitignore
+      - docs/delivery/review/cursor-audit-contract.md
+      - tests/unit/cursor_audit.test.mjs
+      - tests/integration/cursor_audit_hooks.test.mjs
+      - tests/integration/polish.test.mjs
+      - tests/unit/compliance.test.mjs
+    test_refs:
+      - name: Cursor audit ledger, privacy, tamper, concurrency, and runtime coverage
+        kind: unit
+        status: pass
+        path: tests/unit/cursor_audit.test.mjs
+      - name: Official Cursor hook registration and response portability
+        kind: integration
+        status: pass
+        path: tests/integration/cursor_audit_hooks.test.mjs
+    evidence_ids: []
+    official_doc_refs:
+      - source_type: official_docs
+        source_url: https://cursor.com/docs/hooks
+        standard_id: cursor-hooks
+        toolkit_cache_path: packages/official-docs/sources/cursor/cursor-hooks.md
+        retrieved_on: "2026-07-16"
+        implementation_rule: Capture only documented hook inputs, return event-supported outputs, fail closed on enforceable before-events, and report runtime-specific unsupported surfaces.
+      - source_type: industry_standard
+        source_url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+        standard_id: std-nist-sp-800-53-ac-au
+        toolkit_cache_path: packages/official-docs/sources/nist/nist-sp-800-53-r5-public-scope.md
+        retrieved_on: "2026-07-15"
+        implementation_rule: Preserve append-only audit lineage, correlate execution identities, retain receipts, and distinguish local tamper evidence from non-repudiation.
+      - source_type: industry_standard
+        source_url: docs/delivery/research/standards-snapshot.yaml
+        standard_id: std-evidence-privacy
+        toolkit_cache_path: docs/delivery/research/standards-snapshot.yaml
+        retrieved_on: "2026-07-15"
+        implementation_rule: Minimize, redact, access-control, retain, and explicitly purge sensitive local evidence without uploading or committing raw content.
+    decision_ids:
+      - DEC-008
+      - DEC-007
+    linked_issue_ids:
+      - cursor-progress-audit-ledger
+    notes: Per-project raw ledgers remain local; committed manifests and workspace metadata report observable completeness and known blind spots without claiming omniscience.
+  - journey_id: Journey-003
+    feature_id: Feature-007
+    acceptance_criteria_refs:
+      - Feature-007-AC-02
+      - Feature-007-AC-08
+      - Feature-007-AC-09
+      - Feature-007-AC-10
+    changed_files:
+      - packages/delivery-os-plugin/hooks/cursor-audit.mjs
+      - packages/delivery-os-plugin/hooks/hooks.json
+      - .cursor/hooks/cursor-audit.mjs
+      - .cursor/hooks.json
+      - src/lib/governance/audit.mjs
+      - src/lib/governance/delegation_audit.mjs
+      - src/lib/governance/verifier_receipt.mjs
+    test_refs:
+      - name: Official Cursor hook registration and response portability
+        kind: integration
+        status: pass
+        path: tests/integration/cursor_audit_hooks.test.mjs
+    evidence_ids: []
+    official_doc_refs:
+      - source_type: official_docs
+        source_url: https://cursor.com/docs/hooks
+        standard_id: cursor-hooks
+        toolkit_cache_path: packages/official-docs/sources/cursor/cursor-hooks.md
+        retrieved_on: "2026-07-16"
+        implementation_rule: Keep audit collection alongside the independent delegation authorization hook and correlate by documented conversation, generation, tool, and subagent fields.
+    decision_ids:
+      - DEC-008
+      - DEC-007
+    linked_issue_ids:
+      - cursor-progress-audit-ledger
+    notes: Authorization remains in delegation-gate; the audit collector cannot grant specialist mutation authority.
+unresolved_risks:
+  - Local hash chaining is correlation evidence, not cryptographic non-repudiation without an external anchor.
+  - Cursor AskQuestion remains capability-dependent; prose fallback must stay audited and may be blocked by strict project config.
+  - app.byenshvidevareservice still carries prior INV-010/INV-011 and phase invalidations; enforcement rollout must not falsely resolve them.
+  - Hooks must be install-plugin synchronized; stale .cursor/hooks.json without failClosed gates reintroduce prompt-hope failure.

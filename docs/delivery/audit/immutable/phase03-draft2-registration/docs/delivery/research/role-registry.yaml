@@ -1,0 +1,92 @@
+artifact_role: role_registry
+phase_id: 02_research_and_standards
+generated_at: 2026-07-15T12:40:29.525Z
+context_of_use_standard_id: std-iso-12207-2026-public-scope
+interview_refs:
+  - Q-011
+  - Q-012
+  - Q-013
+  - Q-014
+  - Q-028
+  - Q-029
+roles:
+  - role_id: role_product_owner
+    label_da: "Product owner (project language: English)"
+    label_en: Business owner / product owner
+    goals:
+      - Authorize business outcomes, risk, waivers, releases, rollback, and approvals with understandable evidence.
+    constraints:
+      - Cannot redefine technical conformance or let a builder action substitute for an owner decision.
+    interview_refs:
+      - Q-011
+      - Q-012
+      - Q-014
+      - Q-028
+      - Q-029
+  - role_id: role_builder
+    label_da: "Builder (project language: English)"
+    label_en: Solo Laravel builder
+    goals:
+      - Use one deterministic router action to deliver and recover customer-flow outcomes safely.
+    constraints:
+      - Cannot self-approve or accept unsupported technical status.
+    interview_refs:
+      - Q-011
+      - Q-012
+      - Q-014
+  - role_id: role_client_reviewer
+    label_da: "Client reviewer (project language: English)"
+    label_en: Client reviewer
+    goals:
+      - Review scoped external deliverables and submit understandable feedback.
+    constraints:
+      - Cannot access internal/sensitive evidence or mutate canonical requirements unless also separately recorded as product owner.
+    interview_refs:
+      - Q-011
+      - Q-012
+      - Q-013
+  - role_id: role_capability_adapter
+    label_da: "Capability adapter (project language: English)"
+    label_en: Capability adapter
+    goals:
+      - Execute contract-tested external capability actions with least privilege.
+    constraints:
+      - Cannot authorize business decisions, approvals, or fallback equivalence.
+    interview_refs:
+      - Q-011
+      - Q-012
+      - Q-022
+      - Q-024
+      - Q-028
+  - role_id: role_independent_verifier
+    label_da: "Independent verifier (project language: English)"
+    label_en: Independent verifier
+    goals:
+      - Read-only verify claims, hashes, behavior, permissions, privacy, and validation output.
+    constraints:
+      - Cannot mutate delivery artifacts or approve the work being verified.
+    interview_refs:
+      - Q-011
+      - Q-012
+  - role_id: role_toolkit_maintainer
+    label_da: "Toolkit maintainer (project language: English)"
+    label_en: Toolkit maintainer
+    goals:
+      - Maintain canonical contracts, generation, distribution, fixtures, migration, and releases.
+    constraints:
+      - Cannot bypass verifier or product-owner release authority.
+    interview_refs:
+      - Q-011
+      - Q-012
+      - Q-016
+      - Q-018
+  - role_id: role_automated_enforcement
+    label_da: "Automated enforcement (project language: English)"
+    label_en: Automated enforcement
+    goals:
+      - Run immutable mandatory local and CI checks and report exact results.
+    constraints:
+      - Cannot make approval or risk decisions and must fail closed on missing required checks.
+    interview_refs:
+      - Q-012
+      - Q-019

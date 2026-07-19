@@ -1,0 +1,299 @@
+artifact_role: cursor_audit_session
+schema_version: 1
+conversation_id: 4558bf97-6989-4be4-b9f0-96cff5a0fba4
+generated_at: 2026-07-19T10:44:16.197Z
+event_count: 832
+first_event_at: 2026-07-19T10:00:18.707Z
+last_event_at: 2026-07-19T10:44:13.153Z
+terminal_digest: sha256:27ee845a7bec01e7892d301bb27c22ae9b97673551f07ebb6dfb4260e2824c49
+tamper_assurance: tamper_evident
+observable_complete: false
+observable_coverage_percent: 94.7
+runtime_kind: desktop
+models:
+  - cursor-grok-4.5-high-fast
+  - grok-4.5
+  - composer-2.5-fast
+transcript_status: captured
+missing_events: []
+known_blind_spots:
+  - Desktop AskQuestion/HITL has no separately documented hook event.
+  - Local hash chains are tamper-evident, not tamper-proof without an external
+    anchor.
+unmatched_operations:
+  - kind: subagent
+    operation_id: |-
+      124
+      fc_osjCqyc-3LYxF7-df73eef2-aws_ue1_2
+    reason: terminal_without_start
+    event_id: CAE-1784455304255-59d674ccc7b7
+  - kind: subagent
+    operation_id: |-
+      127
+      fc_osjCsXs-3LYxF7-9ea10cb5-aws_ue1_2
+    reason: terminal_without_start
+    event_id: CAE-1784455311962-3c27f2bc19ce
+  - kind: subagent
+    operation_id: |-
+      128
+      fc_osjCuq1-3LYxF7-816d2456-aws_ue1_0
+    reason: terminal_without_start
+    event_id: CAE-1784455314767-8f0a110bbb93
+  - kind: subagent
+    operation_id: |-
+      85
+      fc_osjLGun-3LYxF7-5d77f7f0-aws_ue1_0
+    reason: terminal_without_start
+    event_id: CAE-1784456759464-d1c57795fa72
+  - kind: subagent
+    operation_id: |-
+      86
+      fc_osjLGun-3LYxF7-5d77f7f0-aws_ue1_1
+    reason: terminal_without_start
+    event_id: CAE-1784456761105-4e8c7aeea1e9
+  - kind: subagent
+    operation_id: |-
+      87
+      fc_osjLGun-3LYxF7-5d77f7f0-aws_ue1_2
+    reason: terminal_without_start
+    event_id: CAE-1784456762360-2160b31fd7a3
+  - kind: tool
+    operation_id: |-
+      124
+      fc_osjCqyc-3LYxF7-df73eef2-aws_ue1_2
+    reason: start_without_terminal
+    event_id: CAE-1784455303989-3e29cafb7f42
+  - kind: tool
+    operation_id: |-
+      127
+      fc_osjCsXs-3LYxF7-9ea10cb5-aws_ue1_2
+    reason: start_without_terminal
+    event_id: CAE-1784455311756-9bdc8fa46b51
+  - kind: tool
+    operation_id: |-
+      128
+      fc_osjCuq1-3LYxF7-816d2456-aws_ue1_0
+    reason: start_without_terminal
+    event_id: CAE-1784455314530-4158fe5c4c05
+  - kind: tool
+    operation_id: |-
+      129
+      fc_osjCvf2-3LYxF7-89310137-aws_ue1_0
+    reason: start_without_terminal
+    event_id: CAE-1784455316971-25270635e465
+  - kind: tool
+    operation_id: |-
+      85
+      fc_osjLGun-3LYxF7-5d77f7f0-aws_ue1_0
+    reason: start_without_terminal
+    event_id: CAE-1784456759278-6b5886226ce2
+  - kind: tool
+    operation_id: |-
+      86
+      fc_osjLGun-3LYxF7-5d77f7f0-aws_ue1_1
+    reason: start_without_terminal
+    event_id: CAE-1784456760938-395bf8a2de90
+  - kind: tool
+    operation_id: |-
+      87
+      fc_osjLGun-3LYxF7-5d77f7f0-aws_ue1_2
+    reason: start_without_terminal
+    event_id: CAE-1784456762156-420e6737880f
+unexplained_file_changes:
+  - docs/DAY1.md
+  - docs/DELIVERY_OS_BUSINESS_FLOW.da.html
+  - docs/DELIVERY_OS_BUSINESS_FLOW.da.md
+  - docs/DELIVERY_OS_BUSINESS_FLOW.da.pdf
+  - docs/DELIVERY_OS_BUSINESS_FLOW.md
+  - docs/DOCUMENTATION_FIRST_ROLLOUT_REPORT.md
+  - docs/INDEX.md
+  - docs/MULTI_PROJECT_VERIFICATION.md
+  - docs/SETUP_VERIFICATION.md
+  - packages/acp-interview-harness/
+  - packages/official-docs/fetch-report-cursor.json
+  - packages/official-docs/fetch-report.json
+  - packages/official-docs/sources/agentskills/agentskills-best-practices.md
+  - packages/official-docs/sources/agentskills/agentskills-evaluating.md
+  - packages/official-docs/sources/agentskills/agentskills-index-agent-skills-overview.md
+  - packages/official-docs/sources/agentskills/agentskills-index-best-practices-for-skill-creators.md
+  - packages/official-docs/sources/agentskills/agentskills-index-client-showcase.md
+  - packages/official-docs/sources/agentskills/agentskills-index-evaluating-skill-output-quality.md
+  - packages/official-docs/sources/agentskills/agentskills-index-how-to-add-skills-support-to-your-agent.md
+  - packages/official-docs/sources/agentskills/agentskills-index-index.md
+  - packages/official-docs/sources/agentskills/agentskills-index-optimizing-skill-descriptions.md
+  - packages/official-docs/sources/agentskills/agentskills-index-quickstart.md
+  - packages/official-docs/sources/agentskills/agentskills-index-specification.md
+  - packages/official-docs/sources/agentskills/agentskills-index-using-scripts-in-skills.md
+  - packages/official-docs/sources/agentskills/agentskills-optimizing-descriptions.md
+  - packages/official-docs/sources/agentskills/agentskills-spec.md
+  - packages/official-docs/sources/agentskills/agentskills-using-scripts.md
+  - packages/official-docs/sources/cursor/cursor-customize.md
+  - packages/official-docs/sources/cursor/cursor-index-acp.md
+  - packages/official-docs/sources/cursor/cursor-index-agent-issues.md
+  - packages/official-docs/sources/cursor/cursor-index-agent-review.md
+  - packages/official-docs/sources/cursor/cursor-index-agent.md
+  - packages/official-docs/sources/cursor/cursor-index-agentic-coding.md
+  - packages/official-docs/sources/cursor/cursor-index-agents-window.md
+  - packages/official-docs/sources/cursor/cursor-index-ai-pair-programming.md
+  - packages/official-docs/sources/cursor/cursor-index-analytics.md
+  - packages/official-docs/sources/cursor/cursor-index-api-keys.md
+  - packages/official-docs/sources/cursor/cursor-index-approval-agents.md
+  - packages/official-docs/sources/cursor/cursor-index-ask-mode.md
+  - packages/official-docs/sources/cursor/cursor-index-authentication.md
+  - packages/official-docs/sources/cursor/cursor-index-automations.md
+  - packages/official-docs/sources/cursor/cursor-index-available-models.md
+  - packages/official-docs/sources/cursor/cursor-index-azure-devops.md
+  - packages/official-docs/sources/cursor/cursor-index-baa.md
+  - packages/official-docs/sources/cursor/cursor-index-background-agents.md
+  - packages/official-docs/sources/cursor/cursor-index-best-practices.md
+  - packages/official-docs/sources/cursor/cursor-index-billing-groups.md
+  - packages/official-docs/sources/cursor/cursor-index-bitbucket.md
+  - packages/official-docs/sources/cursor/cursor-index-browser.md
+  - packages/official-docs/sources/cursor/cursor-index-bugbot.md
+  - packages/official-docs/sources/cursor/cursor-index-canvas.md
+  - packages/official-docs/sources/cursor/cursor-index-capabilities.md
+  - packages/official-docs/sources/cursor/cursor-index-changelog.md
+  - packages/official-docs/sources/cursor/cursor-index-claude-fable-5.md
+  - packages/official-docs/sources/cursor/cursor-index-claude-opus-4-8.md
+  - packages/official-docs/sources/cursor/cursor-index-claude-sonnet-5.md
+  - packages/official-docs/sources/cursor/cursor-index-cloud-agent.md
+  - packages/official-docs/sources/cursor/cursor-index-cloud-agents.md
+  - packages/official-docs/sources/cursor/cursor-index-coding-agents.md
+  - packages/official-docs/sources/cursor/cursor-index-compliance-and-monitoring.md
+  - packages/official-docs/sources/cursor/cursor-index-configuration.md
+  - packages/official-docs/sources/cursor/cursor-index-context.md
+  - packages/official-docs/sources/cursor/cursor-index-conversation-search.md
+  - packages/official-docs/sources/cursor/cursor-index-cursor-blame.md
+  - packages/official-docs/sources/cursor/cursor-index-cursor-composer-2-5.md
+  - packages/official-docs/sources/cursor/cursor-index-customize-cursor.md
+  - packages/official-docs/sources/cursor/cursor-index-cyber-safeguards.md
+  - packages/official-docs/sources/cursor/cursor-index-dashboard.md
+  - packages/official-docs/sources/cursor/cursor-index-debug-mode.md
+  - packages/official-docs/sources/cursor/cursor-index-deeplinks.md
+  - packages/official-docs/sources/cursor/cursor-index-deployment-patterns.md
+  - packages/official-docs/sources/cursor/cursor-index-design-mode.md
+  - packages/official-docs/sources/cursor/cursor-index-endpoint-security.md
+  - packages/official-docs/sources/cursor/cursor-index-endpoints.md
+  - packages/official-docs/sources/cursor/cursor-index-enterprise.md
+  - packages/official-docs/sources/cursor/cursor-index-extensions.md
+  - packages/official-docs/sources/cursor/cursor-index-gemini-3-1-pro.md
+  - packages/official-docs/sources/cursor/cursor-index-gemini-3-5-flash.md
+  - packages/official-docs/sources/cursor/cursor-index-github-actions.md
+  - packages/official-docs/sources/cursor/cursor-index-github.md
+  - packages/official-docs/sources/cursor/cursor-index-gitlab.md
+  - packages/official-docs/sources/cursor/cursor-index-gpt-5-6-luna.md
+  - packages/official-docs/sources/cursor/cursor-index-gpt-5-6-sol.md
+  - packages/official-docs/sources/cursor/cursor-index-gpt-5-6-terra.md
+  - packages/official-docs/sources/cursor/cursor-index-grok-4-5.md
+  - packages/official-docs/sources/cursor/cursor-index-headless.md
+  - packages/official-docs/sources/cursor/cursor-index-hooks.md
+  - packages/official-docs/sources/cursor/cursor-index-identity-and-access-management.md
+  - packages/official-docs/sources/cursor/cursor-index-ignore-files.md
+  - packages/official-docs/sources/cursor/cursor-index-index.md
+  - packages/official-docs/sources/cursor/cursor-index-indexing.md
+  - packages/official-docs/sources/cursor/cursor-index-inline-edit.md
+  - packages/official-docs/sources/cursor/cursor-index-install-issues.md
+  - packages/official-docs/sources/cursor/cursor-index-installation.md
+  - packages/official-docs/sources/cursor/cursor-index-jetbrains.md
+  - packages/official-docs/sources/cursor/cursor-index-jira.md
+  - packages/official-docs/sources/cursor/cursor-index-keyboard-shortcuts.md
+  - packages/official-docs/sources/cursor/cursor-index-linear.md
+  - packages/official-docs/sources/cursor/cursor-index-llm-safety-and-controls.md
+  - packages/official-docs/sources/cursor/cursor-index-max-mode.md
+  - packages/official-docs/sources/cursor/cursor-index-mcp.md
+  - packages/official-docs/sources/cursor/cursor-index-members.md
+  - packages/official-docs/sources/cursor/cursor-index-microsoft-teams.md
+  - packages/official-docs/sources/cursor/cursor-index-mobile-app.md
+  - packages/official-docs/sources/cursor/cursor-index-mobile.md
+  - packages/official-docs/sources/cursor/cursor-index-model-and-integration-management.md
+  - packages/official-docs/sources/cursor/cursor-index-models-and-pricing.md
+  - packages/official-docs/sources/cursor/cursor-index-multi-agent.md
+  - packages/official-docs/sources/cursor/cursor-index-network-configuration.md
+  - packages/official-docs/sources/cursor/cursor-index-network.md
+  - packages/official-docs/sources/cursor/cursor-index-notion.md
+  - packages/official-docs/sources/cursor/cursor-index-organization-groups.md
+  - packages/official-docs/sources/cursor/cursor-index-organizations.md
+  - packages/official-docs/sources/cursor/cursor-index-output-format.md
+  - packages/official-docs/sources/cursor/cursor-index-overview.md
+  - packages/official-docs/sources/cursor/cursor-index-parameters.md
+  - packages/official-docs/sources/cursor/cursor-index-performance.md
+  - packages/official-docs/sources/cursor/cursor-index-permissions.md
+  - packages/official-docs/sources/cursor/cursor-index-plan-mode.md
+  - packages/official-docs/sources/cursor/cursor-index-plugins.md
+  - packages/official-docs/sources/cursor/cursor-index-pooled-usage.md
+  - packages/official-docs/sources/cursor/cursor-index-pricing.md
+  - packages/official-docs/sources/cursor/cursor-index-privacy-and-data-governance.md
+  - packages/official-docs/sources/cursor/cursor-index-private-connectivity.md
+  - packages/official-docs/sources/cursor/cursor-index-prompting.md
+  - packages/official-docs/sources/cursor/cursor-index-python.md
+  - packages/official-docs/sources/cursor/cursor-index-quickstart.md
+  - packages/official-docs/sources/cursor/cursor-index-reporting-bugs.md
+  - packages/official-docs/sources/cursor/cursor-index-rules.md
+  - packages/official-docs/sources/cursor/cursor-index-run-modes.md
+  - packages/official-docs/sources/cursor/cursor-index-scim.md
+  - packages/official-docs/sources/cursor/cursor-index-search.md
+  - packages/official-docs/sources/cursor/cursor-index-security-agents.md
+  - packages/official-docs/sources/cursor/cursor-index-security-hardening.md
+  - packages/official-docs/sources/cursor/cursor-index-security-network.md
+  - packages/official-docs/sources/cursor/cursor-index-security.md
+  - packages/official-docs/sources/cursor/cursor-index-service-accounts.md
+  - packages/official-docs/sources/cursor/cursor-index-settings.md
+  - packages/official-docs/sources/cursor/cursor-index-setup.md
+  - packages/official-docs/sources/cursor/cursor-index-shared-transcripts.md
+  - packages/official-docs/sources/cursor/cursor-index-shell-mode.md
+  - packages/official-docs/sources/cursor/cursor-index-side-chats.md
+  - packages/official-docs/sources/cursor/cursor-index-skills.md
+  - packages/official-docs/sources/cursor/cursor-index-slack.md
+  - packages/official-docs/sources/cursor/cursor-index-slash-commands.md
+  - packages/official-docs/sources/cursor/cursor-index-sso.md
+  - packages/official-docs/sources/cursor/cursor-index-subagents.md
+  - packages/official-docs/sources/cursor/cursor-index-tab-issues.md
+  - packages/official-docs/sources/cursor/cursor-index-tab.md
+  - packages/official-docs/sources/cursor/cursor-index-terminal-setup.md
+  - packages/official-docs/sources/cursor/cursor-index-terminal.md
+  - packages/official-docs/sources/cursor/cursor-index-themes.md
+  - packages/official-docs/sources/cursor/cursor-index-token-rate.md
+  - packages/official-docs/sources/cursor/cursor-index-typescript.md
+  - packages/official-docs/sources/cursor/cursor-index-usage-limits.md
+  - packages/official-docs/sources/cursor/cursor-index-using.md
+  - packages/official-docs/sources/cursor/cursor-index-vibe-coding.md
+  - packages/official-docs/sources/cursor/cursor-index-worktrees.md
+  - packages/official-docs/sources/cursor/cursor-index-xcode.md
+  - packages/official-docs/sources/cursor/cursor-mcp.md
+  - packages/official-docs/sources/cursor/cursor-model-composer-2-5.md
+  - packages/official-docs/sources/cursor/cursor-model-gpt-5-6-sol.md
+  - packages/official-docs/sources/cursor/cursor-model-grok-4-5.md
+  - packages/official-docs/sources/cursor/cursor-models-and-pricing.md
+  - packages/official-docs/sources/cursor/cursor-rules.md
+  - packages/official-docs/sources/cursor/cursor-skills.md
+  - packages/official-docs/sources/cursor/cursor-subagents.md
+  - packages/official-docs/sources/mcp/mcp-build-server.md
+  - packages/official-docs/sources/mcp/mcp-client-best-practices.md
+  - packages/official-docs/sources/mcp/mcp-index-antitrust-policy.md
+  - packages/official-docs/sources/mcp/mcp-index-authorization-charter.md
+  - packages/official-docs/sources/mcp/mcp-index-contributing-to-mcp.md
+  - packages/official-docs/sources/mcp/mcp-index-contributor-communication.md
+  - packages/official-docs/sources/mcp/mcp-index-contributor-ladder.md
+  - packages/official-docs/sources/mcp/mcp-index-design-principles.md
+  - packages/official-docs/sources/mcp/mcp-index-enterprise-managed-authorization-charter.md
+  - packages/official-docs/sources/mcp/mcp-index-feature-lifecycle-and-deprecation-policy.md
+  - packages/official-docs/sources/mcp/mcp-index-file-uploads-charter.md
+  - packages/official-docs/sources/mcp/mcp-index-financial-services-charter.md
+  - packages/official-docs/sources/mcp/mcp-index-governance-and-stewardship.md
+  - packages/official-docs/sources/mcp/mcp-index-group-charter-template.md
+  - packages/official-docs/sources/mcp/mcp-index-index.md
+  - packages/official-docs/sources/mcp/mcp-index-inspector-v2-working-group-charter.md
+  - packages/official-docs/sources/mcp/mcp-index-interceptors-charter.md
+  - packages/official-docs/sources/mcp/mcp-index-primitive-grouping-charter.md
+  - packages/official-docs/sources/mcp/mcp-index-registry-charter.md
+  - packages/official-docs/sources/mcp/mcp-index-sdk-tiering-system.md
+  - packages/official-docs/sources/mcp/mcp-index-sdk-working-group-charter.md
+  - packages/official-docs/sources/mcp/mcp-index-security-charter.md
+  - packages/official-docs/sources/mcp/mcp-index-security-policy.md
+  - packages/official-docs/sources/mcp/mcp-index-sep-guidelines.md
+  - packages/official-docs/sources/mcp/mcp-index-server-card-charter.md
+  - packages/official-docs/sources/mcp/mcp-index-skills-over-mcp-charter.md
+  - packages/official-docs/sources/mcp/mcp-index-tool-annotations-charter.md
+  - packages/official-docs/sources/mcp/mcp-index-triggers-and-events-charter.md
+  - packages/official-docs/sources/mcp/mcp-intro.md
+  - packages/official-docs/sources/mcp/mcp-security.md

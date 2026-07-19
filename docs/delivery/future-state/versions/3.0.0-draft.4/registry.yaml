@@ -1,0 +1,581 @@
+version: 2
+contract_version: 3.0.0-draft.3
+revision: 3
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:aeb4217656be201239fcf9891d7db58a97e2992d46cc2dcec82f726fdf89d83f
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
+journeys:
+  Journey-001:
+    title: Onboard or migrate a Laravel project
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:3ca1d40f78964f41916f906c0efe84d757dc5ef71cb8b737d9df0a429eaaa350
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+    source_journey_ids:
+      - CJ-001
+    actor_role_ids:
+      - role_builder
+      - role_product_owner
+    feature_ids:
+      - Feature-001
+      - Feature-002
+      - Feature-003
+  Journey-002:
+    title: Route the next customer-flow decision
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:4539549e611d223359cb7618b19c35fd221cbc57d3cd99ed1c6743ab56f50cb2
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+    source_journey_ids:
+      - CJ-002
+    actor_role_ids:
+      - role_builder
+      - role_product_owner
+    feature_ids:
+      - Feature-004
+      - Feature-005
+      - Feature-006
+  Journey-003:
+    title: Execute scoped work and independently verify behavior
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:24816d1f61f7abf4a006beef16671ca74070fac96bbb65925ec97521b3c61692
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+    source_journey_ids:
+      - CJ-003
+    actor_role_ids:
+      - role_builder
+      - role_independent_verifier
+    feature_ids:
+      - Feature-007
+      - Feature-008
+      - Feature-009
+  Journey-004:
+    title: Enforce one quality and governance floor
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:f0c57839409ad0127915dbdbba6be948216d244a55ae4e7ff540e5fbe7c46b0a
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+    source_journey_ids:
+      - CJ-004
+    actor_role_ids:
+      - role_builder
+      - role_automated_enforcement
+      - role_independent_verifier
+    feature_ids:
+      - Feature-010
+      - Feature-011
+      - Feature-012
+  Journey-005:
+    title: Generate and distribute unified toolkit behavior
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:7dda3ab922959fe79943eb9f055ec279242e7958756cfbdaea5e880bd4d37d9b
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+    source_journey_ids:
+      - CJ-005
+    actor_role_ids:
+      - role_toolkit_maintainer
+      - role_independent_verifier
+    feature_ids:
+      - Feature-013
+      - Feature-014
+      - Feature-015
+  Journey-006:
+    title: Evaluate contracts with portable fixtures
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:af7e3fc95670aa31cb9462c93ba01aa28f783867414730c60f1693a7a1010a78
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+    source_journey_ids:
+      - CJ-006
+    actor_role_ids:
+      - role_toolkit_maintainer
+      - role_automated_enforcement
+      - role_independent_verifier
+    feature_ids:
+      - Feature-016
+      - Feature-017
+      - Feature-018
+  Journey-007:
+    title: Release, deploy, rollback, and migrate safely
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:86f59b721ba7eed2fcf189ba4b0a97bc1cbb4b5854ff3b4b9c6e84e45915ec42
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+    source_journey_ids:
+      - CJ-007
+    actor_role_ids:
+      - role_toolkit_maintainer
+      - role_builder
+      - role_product_owner
+      - role_capability_adapter
+      - role_independent_verifier
+    feature_ids:
+      - Feature-019
+      - Feature-020
+      - Feature-021
+  Journey-008:
+    title: Operate, recover, maintain, and improve delivery
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:db78ab79f0ba86e9cbf9f35eced72d9a862ad6e5d6edf4fd582d7f1a56ff5034
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+    source_journey_ids:
+      - CJ-008
+    actor_role_ids:
+      - role_builder
+      - role_product_owner
+      - role_client_reviewer
+      - role_capability_adapter
+      - role_independent_verifier
+    feature_ids:
+      - Feature-022
+      - Feature-023
+      - Feature-024
+features:
+  Feature-001:
+    title: Versioned 2.x baseline and migration input
+    journey_id: Journey-001
+    journey_ids:
+      - Journey-001
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:8345203ba1a221cda873f525de081ac802af92b3645a9dd6fb103a7b159e9ff3
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-002:
+    title: Adaptive Laravel and runtime detection
+    journey_id: Journey-001
+    journey_ids:
+      - Journey-001
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:4f5a790f6ac722d073080eb02e2576b710d742d221b37ad2546df9fea206a8d4
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-003:
+    title: Localized owner context and jurisdiction discovery
+    journey_id: Journey-001
+    journey_ids:
+      - Journey-001
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:507cbc7a4e58e1d83344958ed617fa88529c083810811480a43b52af6fcac8d8
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-004:
+    title: Canonical product and phase contract schemas
+    journey_id: Journey-002
+    journey_ids:
+      - Journey-002
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:a14069003831fe3d1b70c825314433ade42ac785fa0c00e0b9624c5badb7dc66
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-005:
+    title: Router decision engine
+    journey_id: Journey-002
+    journey_ids:
+      - Journey-002
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:a53097e73766864db90a24b714a10253ca67c81ae80614ddb144b149a13168e1
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-006:
+    title: Adaptive interviews and risk-classified unknowns
+    journey_id: Journey-002
+    journey_ids:
+      - Journey-002
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:28fd8ec9cfeed508678daa94529ed2c658880061b0402fc9877e90eb8859b7e7
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-007:
+    title: Specialist execution contracts
+    journey_id: Journey-003
+    journey_ids:
+      - Journey-003
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:e5708da9b2ceab5bd5f7d4ba10d4ff620bcd9a92eac59d3bfa0cc70fe1b26ed1
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-008:
+    title: Behavior-based state evidence
+    journey_id: Journey-003
+    journey_ids:
+      - Journey-003
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:ff076b51a0034bff2e95a9abcc82e68b756cc67cf47f779f7083d772fc7b4308
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-009:
+    title: Independent verification and claim reconciliation
+    journey_id: Journey-003
+    journey_ids:
+      - Journey-003
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:44f15e367b132a0504862dacc6bc59acc892eb6d5b04215211b5d2ae431b5d45
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-010:
+    title: Universal quality, accessibility, security, and evidence gates
+    journey_id: Journey-004
+    journey_ids:
+      - Journey-004
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:7a40d3630c72d3734561ad597ee2a2f4d2b3cdd6ac22d36683b19d02ca5227ba
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-011:
+    title: Mandatory CI and fail-closed pre-commit enforcement
+    journey_id: Journey-004
+    journey_ids:
+      - Journey-004
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:75e978d80ddd19ae5bf42e87e395bcf5e19c27ec722c1fc1943fb0e9a7f98506
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-012:
+    title: Impact-scoped invalidation and deterministic safe repair
+    journey_id: Journey-004
+    journey_ids:
+      - Journey-004
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:f2116f70dd06cff41354fee8c6baeaaa7c84a7e674dedd9d1669808830a5607a
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-013:
+    title: Canonical generator unification
+    journey_id: Journey-005
+    journey_ids:
+      - Journey-005
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:5fecd53eb490518b52ea2a6bb280d2a90cef9af2504625dfd965d10c8ff4044c
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-014:
+    title: Distribution consolidation and managed asset boundaries
+    journey_id: Journey-005
+    journey_ids:
+      - Journey-005
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:243a51c35a0790e84afcec2cca689d97e5228b40c25442fde02f11712591f374
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-015:
+    title: Central version and managed-header authority
+    journey_id: Journey-005
+    journey_ids:
+      - Journey-005
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:90d4e96611db7443ddd3723bd899a962452c27ffef7369269e62909a0059ed99
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-016:
+    title: Portable isolated evaluation fixtures
+    journey_id: Journey-006
+    journey_ids:
+      - Journey-006
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:a011e4ba413c75362a2fa468cb2d56fd04a8702221b6417dcc20d035d5a788b3
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-017:
+    title: Contract, router, generator, and migration regression suite
+    journey_id: Journey-006
+    journey_ids:
+      - Journey-006
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:43d71cd31cad41ac00e45115d041f9f5d57704ca20ad6744880155d9030c8572
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-018:
+    title: Authority and source drift verification
+    journey_id: Journey-006
+    journey_ids:
+      - Journey-006
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:1a8efcd10217f89172df7efd13794188a4f18ea561b61f64d83c11bfba7a0ef0
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-019:
+    title: Release readiness and distribution gate
+    journey_id: Journey-007
+    journey_ids:
+      - Journey-007
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:3543cd942f16d299fd8bda45f3ac4a66cd690662ebb009d5b5d5a4614de6db56
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-020:
+    title: New-major migration tooling
+    journey_id: Journey-007
+    journey_ids:
+      - Journey-007
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:6df31a4acd5caf31a37926e2292be3b3e95929d2beb4d87858038c1caf026664
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-021:
+    title: Deployment, rollback, and production-readonly gates
+    journey_id: Journey-007
+    journey_ids:
+      - Journey-007
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:7185b9d09f3a24f569c61c83e3ede345b54a321b84805dd08e4891a5f86fe9de
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-022:
+    title: Operations, maintenance, incident, and recovery lifecycle
+    journey_id: Journey-008
+    journey_ids:
+      - Journey-008
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:c172db1622998c8aa088be0ba63bc403835414c5b274a5254d7223bc137f5136
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-023:
+    title: Capability adapter contracts and degraded states
+    journey_id: Journey-008
+    journey_ids:
+      - Journey-008
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:3eac575d4d1e945e3d2f2d36b932e1d435185786b65aab230d3e0187ee6b25dd
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
+  Feature-024:
+    title: Audited improvement and lifecycle feedback
+    journey_id: Journey-008
+    journey_ids:
+      - Journey-008
+    status: proposed
+    contract_version: 3.0.0-draft.3
+    revision: 3
+    lineage:
+      status: supersedes
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:a96e976c0fea51414f2f196ced4096f846035db5a6f4a7e5086c3756ddeebcd4
+      compatibility:
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.

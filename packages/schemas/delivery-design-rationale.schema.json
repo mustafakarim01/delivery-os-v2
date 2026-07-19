@@ -124,6 +124,10 @@
       "minItems": 1,
       "items": { "$ref": "#/$defs/official_doc_ref" }
     },
+    "decision_ids": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^DEC-[0-9]{3,}$" }
+    },
     "updated_at": { "type": "string", "format": "date-time" }
   },
   "allOf": [

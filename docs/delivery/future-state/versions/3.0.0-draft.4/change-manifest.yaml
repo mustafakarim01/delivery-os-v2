@@ -1,0 +1,22 @@
+artifact_role: phase_change_manifest
+phase_id: 03_future_state_journeys_features
+contract_version: 3.0.0-draft.4
+revision: 4
+generated_at: 2026-07-15T13:29:49.495Z
+repository_baseline:
+  pre_phase_git_commit_exists: false
+  repository_diff_claimed: false
+  statement: No pre-phase commit existed. Draft.4 is a new immutable evidence package and does not rewrite draft.3.
+draft3_mutated: false
+contract_schema_changes_in_draft4: []
+runtime_implementation_changes_in_draft4: []
+documentation_changes:
+  - Corrected future-state specification and Feature-004 future runtime acceptance criterion.
+  - Complete role/permission documentation cross-reference for 24 features.
+  - Benchmark fixture generation, environment, command, algorithm, result schema, and examples.
+  - Decision-first owner review package.
+  - Phase-01 and phase-02 immutable upstream replacement evidence packages.
+  - Draft.3 index supersession and corrected integrity/timestamp classifications.
+pre_implementation_schema_record: ISSUE-CONTRACT-SCHEMA-001 remains the honest record for earlier contract-schema changes.
+approvals_created: []
+invalidations_resolved: []

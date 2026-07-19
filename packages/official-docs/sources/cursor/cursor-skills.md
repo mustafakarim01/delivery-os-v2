@@ -1,9 +1,10 @@
 ---
-source_id: cursor-skills
+source_id: cursor-skills-refresh
 source_url: "https://cursor.com/docs/skills"
-fetched_at: 2026-07-15T12:03:52.157Z
-relevance: "Cursor skill discovery, paths, disable-model-invocation"
-title: "cursor-skills"
+fetched_at: 2026-07-19T12:48:36.410Z
+fidelity: full
+relevance: "Cursor skills paths and disable-model-invocation"
+title: "cursor-skills-refresh"
 ---
 ## Fetched public source
 
@@ -296,4 +297,4 @@ Agent Skills is an open standard. Learn more at [agentskills.io](https://agentsk
 
 ## Delivery OS interpretation
 
-Cursor skill discovery, paths, disable-model-invocation
+Cursor skills paths and disable-model-invocation

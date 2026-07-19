@@ -1,0 +1,86 @@
+artifact_role: decision_record
+decision_id: DEC-011
+category: architecture
+scope_type: project
+scope_refs:
+  - delivery-os-v2
+status: accepted
+decision: Delivery OS 3 uses Cursor rules, skills, subagents, hooks, AskQuestion
+  and ACP only for their documented capabilities. Deterministic CLI schema and
+  state contracts authorize mutations and emit append-only hash-verifiable
+  receipts; subagents provide scoped workflow help, not identity.
+context: The 2.x setup mixed documented Cursor behavior with unsupported
+  lifecycle and identity assumptions. Official documentation proves platform
+  mechanics but not custom Delivery OS governance, and runtime evidence
+  contradicted lease activation assumptions.
+alternatives:
+  - label: Preserve 2.x behavior behind more capability probes
+    rejected_because: Capability probes cannot create guarantees omitted by Cursor documentation.
+  - label: Use official documentation as sole proof
+    rejected_because: Documentation describes intended platform contracts but does
+      not prove this implementation or a live runtime observation.
+rationale: Separate platform guidance from authorization. A deterministic local
+  contract is portable, testable, recoverable, and independently verifiable
+  across Cursor runtimes.
+consequences: All 3.x support claims require accepted full-fidelity authority,
+  code trace, automated result evidence, and observed runtime acceptance. Hooks
+  are optional observers or documented blockers. Unsupported matrix cells remain
+  blocked.
+authority_refs:
+  - authority_type: vendor_documentation
+    authority_id: cursor-hooks-documented-events
+    source_url: https://cursor.com/docs/hooks
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-hooks.md
+    version_scope: Cursor hooks documentation fetched 2026-07-19
+    retrieved_on: 2026-07-19
+    topic: Documented hook events, matchers, payloads, and runtime limitations
+    supported_claim: Hooks may enforce or observe only documented events and
+      payloads; Delivery OS must not infer agent identity or lifecycle events
+      that Cursor does not guarantee.
+    refresh_trigger: Cursor hook event, matcher, payload, or runtime documentation changes.
+  - authority_type: vendor_documentation
+    authority_id: cursor-subagents-scoped-helpers
+    source_url: https://cursor.com/docs/subagents
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+    version_scope: Cursor subagent documentation fetched 2026-07-19
+    retrieved_on: 2026-07-19
+    topic: Isolated specialist context
+    supported_claim: Custom subagents provide scoped context and tool configuration;
+      the documentation does not provide cryptographic agent identity or a
+      mutation-authorization primitive.
+    refresh_trigger: Cursor subagent guarantees or Task tool contract changes.
+  - authority_type: vendor_documentation
+    authority_id: cursor-acp-structured-hitl
+    source_url: https://cursor.com/docs/cli/acp
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-acp.md
+    version_scope: Cursor ACP documentation fetched 2026-07-19
+    retrieved_on: 2026-07-19
+    topic: Structured ask_question interaction
+    supported_claim: ACP exposes structured question outcomes for compatible
+      clients; unsupported clients must remain explicitly blocked rather than
+      inferred from repository configuration.
+    refresh_trigger: Cursor ACP ask_question protocol changes.
+  - authority_type: product_owner_judgment
+    authority_id: po-delivery-os-3-evidence-reset
+    source_url: cursor-chat:delivery-os-3-evidence-reset-2026-07-19
+    retrieved_on: 2026-07-19
+    topic: Breaking 3.x reset and proof standard
+    supported_claim: Replace fragile lease and identity enforcement with a breaking
+      3.x architecture; require accepted authority, code trace, automated tests,
+      and observed runtime evidence for verified claims; retain a two-minor and
+      at-least-90-day 2.x compatibility window.
+    refresh_trigger: Product owner changes the reset scope, proof standard, or
+      compatibility window.
+    interview_ref: Q-060
+owner: product_owner
+revision: 2
+created_at: 2026-07-19T12:08:41.833Z
+updated_at: 2026-07-19T12:08:42.065Z
+lineage:
+  status: supersedes
+  previous_decision_id: DEC-009
+  previous_hash: sha256:053e216cd99578c1aedcf47bd02ca91fa199f994ee33ac9956fd1e6147e0b2ef
+  compatibility:
+    - Supersedes DEC-009
+approver: product_owner
+approved_at: 2026-07-19T12:08:42.065Z

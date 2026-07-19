@@ -1,5 +1,5 @@
 delivery_os:
-  version: "2.8.0"
+  version: "3.0.0"
   source: "npm"
   install_mode: "synced"
 
@@ -34,6 +34,15 @@ standards:
   education_briefs_required: true
   custom_code_naming: "snake_case"
   public_api_naming_exceptions_allowed: true
+cursor_audit:
+  enabled: true
+  capture_content: metadata_only
+  capture_transcripts: false
+  blob_threshold_bytes: 65536
+  retention_days: 30
+  custom_redaction_patterns: []
+  raw_content_upload: false
+  commit_raw_evidence: false
 
 constitution:
   required_screen_ids: []

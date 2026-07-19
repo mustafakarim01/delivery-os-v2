@@ -34,7 +34,7 @@ Change behavior once, regenerate all declared surfaces, and publish one consiste
 - **Tradeoff:** Legacy layouts require explicit migration rather than remaining indefinitely writable.
 - **Cost/effort:** Package migration tooling, distribution manifests, and conflict handling.
 - **Example:** A managed skill with local edits is reported as a conflict; synchronization does not overwrite it silently.
-- **Authority:** [`std-iso-12207-2026-public-scope` — Flexible software lifecycle process application](https://www.iso.org/standard/90219.html), [`std-source-verification-evidence` — Honest source-cache and online verification claims](phases/02_research_and_standards/official-doc-manifest.yaml), [`std-evidence-privacy` — Privacy-safe delivery evidence](docs/delivery/research/standards-snapshot.yaml).
+- **Authority:** [`std-npm-package-json-version` — npm package metadata, version, and packaged-file authority](https://docs.npmjs.com/cli/v11/configuring-npm/package-json), [`std-cursor-plugin-distribution` — Cursor plugin manifest and distribution structure](https://cursor.com/docs/reference/plugins), [`std-source-verification-evidence` — Honest source-cache and online verification claims](phases/02_research_and_standards/official-doc-manifest.yaml), [`std-evidence-privacy` — Privacy-safe delivery evidence](docs/delivery/research/standards-snapshot.yaml).
 
 ### Central version and managed-header authority
 
@@ -43,7 +43,7 @@ Change behavior once, regenerate all declared surfaces, and publish one consiste
 - **Tradeoff:** Every generated consumer must declare compatibility and reject unsupported majors.
 - **Cost/effort:** Version-manifest maintenance and migrations when contract majors change.
 - **Example:** A draft contract revision carries its previous hash while package 2.x remains migration input, preventing false compatibility claims.
-- **Authority:** [`std-versioned-snapshot-drift` — Versioned authority snapshots and drift handling](docs/delivery/research/standards-snapshot.yaml), [`std-iso-12207-2026-public-scope` — Flexible software lifecycle process application](https://www.iso.org/standard/90219.html), [`std-source-verification-evidence` — Honest source-cache and online verification claims](phases/02_research_and_standards/official-doc-manifest.yaml), [`std-evidence-privacy` — Privacy-safe delivery evidence](docs/delivery/research/standards-snapshot.yaml).
+- **Authority:** [`std-npm-package-json-version` — npm package metadata, version, and packaged-file authority](https://docs.npmjs.com/cli/v11/configuring-npm/package-json), [`std-npm-semantic-versioning` — npm semantic version meaning](https://docs.npmjs.com/about-semantic-versioning), [`std-cursor-plugin-distribution` — Cursor plugin manifest and distribution structure](https://cursor.com/docs/reference/plugins), [`std-versioned-snapshot-drift` — Versioned authority snapshots and drift handling](docs/delivery/research/standards-snapshot.yaml), [`std-evidence-privacy` — Privacy-safe delivery evidence](docs/delivery/research/standards-snapshot.yaml).
 
 ## Failure and recovery choices
 

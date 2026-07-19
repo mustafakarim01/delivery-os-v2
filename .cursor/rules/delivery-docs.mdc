@@ -3,7 +3,7 @@ description: "Delivery documentation conventions for docs/delivery paths"
 globs: "docs/delivery/**"
 alwaysApply: false
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 For delivery documentation:
 

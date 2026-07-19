@@ -1,4 +1,4 @@
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 # Golden project example — phase 06 response shape
 
 Use this as the quality bar for `/delivery-router` output on `app.byenshvidevareservice`.
@@ -14,6 +14,12 @@ Continue prototype visual UX review for all registry journeys with desktop/mobil
 ## Specialist skill
 
 `delivery-ui-ux-review`
+
+## Delegation capability
+
+- Confirm Task/subagent invocation from the current runtime; installed agent files alone are not proof.
+- If unavailable, state the runtime reason and use the contract compatibility fallback without claiming specialist invocation.
+- For an interview `question_request`, use AskQuestion when representable, resume the same specialist with the schema-backed envelope, and let only `delivery-interview` record through `question answer --recording-mode structured_bridge --question-request <path> --resumed-answer <path> --contract-hash <active_hash>` after authorization.
 
 ## Scope
 

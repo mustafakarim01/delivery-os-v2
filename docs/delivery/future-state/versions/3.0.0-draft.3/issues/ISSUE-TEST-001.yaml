@@ -1,0 +1,11 @@
+artifact_role: governed_issue
+issue_id: ISSUE-TEST-001
+phase_id: 03_future_state_journeys_features
+status: open
+severity: medium
+title: Viability audit unit test assumes phase 00 mutable repository state
+detected_at: 2026-07-15T13:03:30.003Z
+source_test: tests/unit/viability_audit.test.mjs
+observed_result: Full suite passes 387/388; test expects current_phase '00_project_setup' while canonical state is '03_future_state_journeys_features'.
+classification: test debt; not feature evidence and not remediated in phase 03
+required_follow_up: Under traced implementation, isolate the fixture from repository progress or assert the phase derived from its explicit fixture.

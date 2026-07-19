@@ -1,0 +1,23 @@
+{
+  "tier": "expand_later",
+  "dry_run": false,
+  "fetched": 2,
+  "skipped": 0,
+  "failed": 0,
+  "results": [
+    {
+      "target_path": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/official-docs/sources/laravel/laravel-13-documentation-index.md",
+      "skipped": false,
+      "ok": true,
+      "source_id": "laravel-13-documentation-index",
+      "fetch_url": "https://laravel.com/docs/13.x/documentation"
+    },
+    {
+      "target_path": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/official-docs/sources/shopify/shopify-os2.md",
+      "skipped": false,
+      "ok": true,
+      "source_id": "shopify-os2",
+      "fetch_url": "https://www.shopify.com/partners/blog/shopify-online-store"
+    }
+  ]
+}

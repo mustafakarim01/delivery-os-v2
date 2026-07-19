@@ -1,0 +1,21 @@
+artifact_role: upstream_replacement_evidence_package
+phase_id: 02_research_and_standards
+generated_at: 2026-07-15T13:29:49.495Z
+invalidation_id: INV-003
+damaged_approval_id: APR-003
+replacement_approval_created: false
+package_status: ready_for_independent_verification
+entries:
+  - source_path: docs/delivery/research/standards-snapshot.yaml
+    immutable_path: upstream-replacements/phase-02/docs/delivery/research/standards-snapshot.yaml
+    hash: sha256:1c3d0b9eb652190a8bfa2fb8767ce76cefcc382084ec118f548ac5f5e03acb27
+  - source_path: phases/02_research_and_standards/official-doc-manifest.yaml
+    immutable_path: upstream-replacements/phase-02/phases/02_research_and_standards/official-doc-manifest.yaml
+    hash: sha256:e0782f6f4e1541fe45b6fdff46db5f7f4b65b0430398946c4c06642e2a0ff5b6
+  - source_path: phases/02_research_and_standards/README.md
+    immutable_path: upstream-replacements/phase-02/phases/02_research_and_standards/README.md
+    hash: sha256:62316f2c57820f44e7894604f9bf5d98446a5bae935e68f4fd64522038211173
+  - source_path: phases/02_research_and_standards/product-owner-guide.md
+    immutable_path: upstream-replacements/phase-02/phases/02_research_and_standards/product-owner-guide.md
+    hash: sha256:c8610fa6c59cd17069efd9fb26722ea8f17a4513e2f53629ac2ab8baf0ed4bc6
+source_cache_index: docs/delivery/future-state/versions/3.0.0-draft.4/upstream-replacements/phase-02/source-cache-index.yaml

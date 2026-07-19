@@ -47,7 +47,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Implement per project standards-snapshot and stack docs during Implementation.
 
-**Why (official documentation):** The fetched source states: Herd is a blazing fast, native Laravel and PHP development environment for macOS. It provides everything that you need to get started with Laravel development.
+**Why (official documentation):** The fetched source states: export const InlineNewsletterForm = ({id}) => <div className="newsletter-card-container"> <div className="newsletter-card-content"> <h1 className="font-medium text-2xl sm:text-3xl text-gray-800 dark:text-white">Laravel Herd Quick Wins</h1> <div className="text-lg text-gray-800 dark:text-white mb-4">Make the most of Herd in your first week — even if
 
 **Source:** [https://herd.laravel.com/docs/macos/getting-started/installation](https://herd.laravel.com/docs/macos/getting-started/installation) — toolkit cache: [`packages/official-docs/sources/laravel/herd-installation.md`](../../packages/official-docs/sources/laravel/herd-installation.md) — manifest rule: `stack_official_docs`
 
@@ -57,7 +57,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Shopify Theme Check when stack is Shopify during Implementation.
 
-**Why (official documentation):** The fetched source states: Theme Check is a linter for the Liquid and JSON inside your theme and [theme app extensions](https://shopify.dev/docs/apps/build/online-store/theme-app-extensions). It detects errors and enforces Liquid best practices.
+**Why (official documentation):** The fetched source states: title: Theme Check description: Check your theme's Liquid and JSON to identify errors and apply best practices.
 
 **Source:** [https://shopify.dev/docs/storefronts/themes/tools/theme-check/index](https://shopify.dev/docs/storefronts/themes/tools/theme-check/index) — toolkit cache: [`packages/official-docs/sources/shopify/shopify-theme-check.md`](../../packages/official-docs/sources/shopify/shopify-theme-check.md) — manifest rule: `shopify_theme_check`
 

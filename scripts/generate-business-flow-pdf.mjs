@@ -49,7 +49,7 @@ function build_html(body_html, css_text) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Delivery OS v2 — Forretningsguide for ejere</title>
+  <title>Delivery OS 3 — Forretningsguide for ejere</title>
   <style>${css_text}</style>
 </head>
 <body>

@@ -1,22 +1,21 @@
-# Delivery OS v2
+# Delivery OS 3
 
 A hard-gated, versioned Cursor delivery governance toolkit for solo builders working across client and stakeholder projects.
 
 **Start here:** [phases/README.md](phases/README.md) — canonical 14-phase map (00–13).
 
-**Day 1 path:** [docs/DAY1.md](docs/DAY1.md)
+**Architecture and proof contract:** [docs/delivery/architecture/v3/README.md](docs/delivery/architecture/v3/README.md)
 
-**Business owner guide:** [docs/DELIVERY_OS_BUSINESS_FLOW.md](docs/DELIVERY_OS_BUSINESS_FLOW.md) — step-by-step English flow for stakeholders.
+**Migration runbook:** [docs/delivery/architecture/v3/MIGRATION-RUNBOOK.md](docs/delivery/architecture/v3/MIGRATION-RUNBOOK.md)
 
-**Setup compliance proof:** [docs/SETUP_VERIFICATION.md](docs/SETUP_VERIFICATION.md) — official-doc alignment verified by `npm run validate:setup`.
+**Proof contract:** [docs/delivery/architecture/v3/PROOF-CONTRACT.md](docs/delivery/architecture/v3/PROOF-CONTRACT.md)
 
-## What changed from v1
+## Evidence-first architecture
 
-- Real CLI enforcement for approvals, invalidations, evidence, and interviews
-- Exhaustive domain-by-domain interview gate with hard blocking
-- Plugin-only install via `delivery-os install-plugin` (replaces legacy `sync-cursor`)
-- JSON Schema validation instead of regex-only checks
-- Always-on Cursor governance rule + eval gates (`eval:router`, `eval:skills`, `eval:trigger`)
+- Deterministic CLI/state contracts authorize mutations; prompts, hooks, and subagent identity do not.
+- Every verified claim requires accepted authority, exact code trace, automated tests, and observed runtime evidence.
+- One canonical plugin source generates installed and compatibility mirrors.
+- Unsupported runtime cells and incomplete proof remain visibly blocked.
 
 ## Install
 
@@ -34,7 +33,7 @@ npm link
 
 ## Bootstrap a project
 
-Canonical order (see [docs/DAY1.md](docs/DAY1.md)):
+Canonical order:
 
 ```bash
 delivery-os install-plugin

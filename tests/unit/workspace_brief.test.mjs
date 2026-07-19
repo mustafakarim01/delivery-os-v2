@@ -69,6 +69,7 @@ test('compute_delivery_brief returns structured phase and work plan', () => {
   assert.ok(brief.phase?.id);
   assert.ok(Array.isArray(brief.work_plan));
   assert.ok(brief.work_plan.length > 0);
+  assert.ok(brief.delegation?.contract_hash);
   assert.ok(Array.isArray(brief.mcp_actions));
   if (brief.design_rationale?.gate_active) {
     assert.ok(['ok', 'needs_sync', 'invalid'].includes(brief.design_rationale.status));

@@ -1,4 +1,4 @@
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 # Phase future state journeys features — Future state journeys and features output contract
 
 Canonical human guide: `phases/03_future_state_journeys_features/README.md`

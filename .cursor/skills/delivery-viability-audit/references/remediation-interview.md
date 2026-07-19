@@ -1,4 +1,4 @@
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 # Phase 3 — Remediation interview
 
 Ask domain-by-domain until remediation scope is explicit. Do not edit until the user confirms.

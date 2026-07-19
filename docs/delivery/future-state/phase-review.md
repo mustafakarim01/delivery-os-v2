@@ -6,7 +6,7 @@
 
 ## Operational contract
 
-The new major is Laravel-only, contract-first, router-first, and designed for one builder working with a product owner. Eight distinct future journeys map all eight current critical flows. Twenty-four capabilities define 240 dimension-specific acceptance criteria, including explicit role authorization, validation, privacy, security, performance, resilience, failure/recovery, and operations behavior.
+The new major is Laravel-only, contract-first, router-first, and designed for one builder working with a product owner. Eight distinct future journeys map all eight current critical flows. Twenty-four capabilities define 240 dimension-specific acceptance criteria and 24 structured benchmark profiles, including explicit role authorization, validation, privacy, security, performance, resilience, failure/recovery, and operations behavior.
 
 ## Consequence and tradeoff
 
@@ -22,7 +22,7 @@ The new major is Laravel-only, contract-first, router-first, and designed for on
 - Features: 24.
 - Acceptance criteria: 240 across ten explicit dimensions per feature.
 - Journey steps: 88/88 mapped to features.
-- Official references: 99 directly selected refs; privacy claims cite `std-evidence-privacy`.
+- Official references: 104 directly selected refs; privacy claims cite `std-evidence-privacy`.
 
 ## Authority boundary
 
@@ -30,4 +30,4 @@ role_product_owner authorizes business outcomes and acceptable business risk. Ap
 
 ## Contract lineage
 
-`3.0.0-draft.2`, revision 2, supersedes `3.0.0-draft.1`. Stable CJ/Journey/Feature IDs remain; generic paths, generic criteria, padded citations, and mixed-language owner files are superseded.
+`3.0.0-draft.3`, revision 3, supersedes `3.0.0-draft.2`. Stable CJ/Journey/Feature IDs remain; generic paths, generic criteria, padded citations, and mixed-language owner files are superseded.

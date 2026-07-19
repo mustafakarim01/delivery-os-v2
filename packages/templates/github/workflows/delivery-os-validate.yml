@@ -1,9 +1,11 @@
+# @delivery-os/managed version=3.0.0
 name: delivery-os-validate
 
 on:
   pull_request:
   push:
     branches: [main, master]
+    tags: ["v*"]
 
 jobs:
   delivery_os_validate:
@@ -12,19 +14,34 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22.13
           cache: npm
-      - name: Install project dependencies
-        run: npm ci
-      - name: Validate delivery state
-        run: |
-          if [ -f scripts/delivery-os.mjs ]; then
-            node scripts/delivery-os.mjs validate --validation-mode ci
-          elif [ -x node_modules/.bin/delivery-os ]; then
-            npx delivery-os validate --validation-mode ci
-          elif command -v delivery-os >/dev/null 2>&1; then
-            delivery-os validate --validation-mode ci
-          else
-            echo "delivery-os not installed; add @delivery-os/toolkit and run delivery-os install-plugin"
-            exit 1
-          fi
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run validate:fixture
+      - run: npm run validate:setup
+      - run: npm run catalog:check
+      - run: npm run eval:router
+      - run: npm run eval:trigger
+      - run: npm run validate:proof
+      - run: npm pack --dry-run
+
+  release_evidence_gate:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: delivery_os_validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.13
+          cache: npm
+      - run: npm ci
+      - run: npm run eval:router:sdk
+        env:
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+      - run: npm run eval:skills:sdk
+        env:
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+      - run: npm run validate:release

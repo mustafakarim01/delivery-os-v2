@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/proof-registry.schema.json",
+  "title": "Delivery OS Proof Registry",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "sources",
+    "claims",
+    "environments",
+    "receipts"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "authority-source.schema.json" }
+    },
+    "claims": {
+      "type": "array",
+      "items": { "$ref": "implementation-claim.schema.json" }
+    },
+    "environments": {
+      "type": "array",
+      "items": { "$ref": "runtime-environment.schema.json" }
+    },
+    "receipts": {
+      "type": "array",
+      "items": { "$ref": "evidence-receipt.schema.json" }
+    }
+  }
+}

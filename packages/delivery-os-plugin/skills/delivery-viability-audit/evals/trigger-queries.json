@@ -1,0 +1,21 @@
+{
+  "skill_name": "delivery-viability-audit",
+  "queries": [
+    { "query": "run a delivery os viability audit before handoff", "should_trigger": true },
+    { "query": "validate passes but the delivery project still feels wrong", "should_trigger": true },
+    { "query": "find false passes and governance gaps across all delivery phases", "should_trigger": true },
+    { "query": "audit migrated delivery os evidence before remediation", "should_trigger": true },
+    { "query": "run a read-only evidence-first delivery viability audit and produce a structured gap report", "should_trigger": true },
+    { "query": "run the delivery viability audit then interview me about every remediation blocker", "should_trigger": true },
+    { "query": "audit delivery handoff readiness because validate passes but the project feels wrong", "should_trigger": true },
+    { "query": "run an evidence-first delivery viability audit for false approval passes", "should_trigger": true },
+    { "query": "implement a login form", "should_trigger": false },
+    { "query": "review this pull request for code bugs", "should_trigger": false },
+    { "query": "run a security penetration test", "should_trigger": false },
+    { "query": "create a figma component library", "should_trigger": false },
+    { "query": "optimize a database query", "should_trigger": false },
+    { "query": "write unit tests for a parser", "should_trigger": false },
+    { "query": "deploy the app to production", "should_trigger": false },
+    { "query": "generate a project status line", "should_trigger": false }
+  ]
+}

@@ -1,0 +1,52 @@
+artifact_role: runtime_capability_registry
+generated_at: 2026-07-19T10:01:57.360Z
+revision: 2
+runtimes:
+  desktop_agent:
+    runtime_mode: desktop_agent
+    declared:
+      task_tool_available: false
+      pre_tool_use_hooks: false
+      subagent_start_hooks: false
+      fail_closed_hooks: false
+      ask_question_available: false
+      execution_correlation_stable: false
+      at: null
+      notes: null
+      evidence_digest: null
+      session_ref: null
+    session_attested:
+      task_tool_available: false
+      pre_tool_use_hooks: false
+      subagent_start_hooks: false
+      fail_closed_hooks: false
+      ask_question_available: false
+      execution_correlation_stable: false
+      at: null
+      notes: null
+      evidence_digest: null
+      session_ref: null
+    observed:
+      task_tool_available: true
+      pre_tool_use_hooks: true
+      subagent_start_hooks: true
+      fail_closed_hooks: true
+      ask_question_available: false
+      execution_correlation_stable: true
+      at: 2026-07-19T10:01:57.359Z
+      notes: Observed failClosed subagentStart for delivery-interview
+      evidence_digest: sha256:aca31d994874b3371a978e6c94b7fc75bdcdd0e2149b1e309319f49fa7097abd
+      session_ref: 4558bf97-6989-4be4-b9f0-96cff5a0fba4
+      lease_id: LEASE-1784455316968-17630f7d
+      task_execution_id: 129 fc_osjCvf2-3LYxF7-89310137-aws_ue1_0
+    task_tool_available: true
+    pre_tool_use_hooks: true
+    subagent_start_hooks: true
+    fail_closed_hooks: true
+    execution_correlation_stable: true
+    ask_question_available: false
+    session_attested_ask_question_diagnostic: false
+    agent_execution_allowed: true
+    interview_ready: false
+    evidence_source: observed
+    declared_only_claim: false

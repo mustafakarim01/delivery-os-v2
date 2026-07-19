@@ -1,0 +1,31 @@
+%% Audience: internal (AI/machine)
+%% Contract 3.0.0-draft.3, revision 3
+flowchart TD
+  A["A product/phase contract, schema, generator, guide, agent, rule, validator, fixture, or distribution declaration changes."]
+  H1["Maintainer updates the canonical contract/schema and version lineage."]
+  H2["Generator validates sources and creates guides, agents, rules, validators, schemas, commands, and fixtures in staging."]
+  H3["Generation runs twice and proves byte-identical idempotency with a source-to-output manifest."]
+  H4["Distribution validator checks one source per asset, managed headers, package contents, and obsolete-path migrations."]
+  H5["Verifier confirms consistency; maintainer synchronizes/publishes the complete managed distribution."]
+  V["Verified outcome: Change behavior once, regenerate all declared surfaces, and publish one consistent versioned distribution."]
+  X11["Generator blocks promotion and identifies source/template/output mismatch."]
+  X12["Maintainer fixes canonical source or generator and reruns from clean staging."]
+  X21["Synchronizer reports conflict and performs no overwrite."]
+  X22["Maintainer/builder explicitly preserves, migrates, or discards the local variant before retry."]
+  X31["Prepublish fails and quarantines the candidate."]
+  X32["Maintainer removes the prohibited content and rebuilds a new candidate hash."]
+  A --> H1
+  H1 --> H2
+  H2 --> H3
+  H3 --> H4
+  H4 --> H5
+  H5 --> V
+  H1 -. "Generated output differs on the second run or targets report conflicting versions." .-> X11
+  X11 --> X12
+  X12 --> H1
+  H2 -. "Installed managed file has local edits or output collides with unmanaged content." .-> X21
+  X21 --> X22
+  X22 --> H2
+  H3 -. "Package scan finds secret, local path, duplicate authority, or undeclared file." .-> X31
+  X31 --> X32
+  X32 --> H3

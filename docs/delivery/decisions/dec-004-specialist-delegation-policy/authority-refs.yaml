@@ -1,0 +1,16 @@
+- authority_type: vendor_documentation
+  authority_id: cursor-subagents-specialization
+  source_url: https://cursor.com/docs/subagents
+  toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+  version_scope: Cursor subagents public documentation
+  retrieved_on: 2026-07-15
+  topic: Specialized subagent delegation and context isolation
+  supported_claim: Delivery OS should delegate specialized multi-step work to isolated subagents instead of loading specialist skills inline in the parent context.
+  refresh_trigger: Cursor subagent documentation or Task tool contract change.
+- authority_type: internal_policy
+  authority_id: std-specialist-execution-contracts
+  source_url: docs/delivery/features/Feature-007-specialist-execution-contracts/internal/feature-spec.md
+  retrieved_on: 2026-07-15
+  topic: Specialist execution contracts and router delegation boundaries
+  supported_claim: Routed work items must carry versioned scope, permitted mutations, evidence obligations, and verifier separation.
+  refresh_trigger: Feature-007 contract version change.

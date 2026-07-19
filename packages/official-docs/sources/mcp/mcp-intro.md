@@ -1,7 +1,8 @@
 ---
 source_id: mcp-intro
 source_url: "https://modelcontextprotocol.io/docs/getting-started/intro.md"
-fetched_at: 2026-07-15T12:03:54.155Z
+fetched_at: 2026-07-19T12:24:29.567Z
+fidelity: full
 relevance: "MCP architecture overview"
 title: "mcp-intro"
 ---

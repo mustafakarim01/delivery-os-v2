@@ -1,0 +1,58 @@
+artifact_role: askquestion_injection_smoke_matrix
+audience: internal
+generated_at: 2026-07-19T10:05:00.000Z
+purpose: >
+  Separate Cursor product-doc expectation (Ask questions listed for Agent; no Grok denylist)
+  from this IDE session's injectable tool surface.
+prompt: Use the AskQuestion tool to ask one multi-choice question with 2 options.
+official_docs:
+  - packages/official-docs/sources/cursor/cursor-agent-overview.md
+  - packages/official-docs/sources/cursor/cursor-plan-mode.md
+  - packages/official-docs/sources/cursor/cursor-acp.md
+forum_composer_bug: https://forum.cursor.com/t/the-composer-model-cannot-use-the-askquestion-tool/155614
+cells:
+  - mode: agent
+    model: cursor-grok-4.5-high-fast
+    parent_session_ref: 4558bf97-6989-4be4-b9f0-96cff5a0fba4
+    ask_question_tool_use: false
+    evidence: >
+      Parent Agent tool schema for this session does not include AskQuestion
+      (available tools include Task, Shell, MCP, CreatePlan/SwitchMode — no AskQuestion).
+      No AskQuestion tool_use emitted. Not a documentation exclusion of Grok.
+    request_id: not_captured_ui
+  - mode: agent
+    model: composer-2.5-fast
+    execution: Task_subagent_delivery-interview
+    agent_id: f6dafa95-d843-4bfe-be95-437597ed2cd0
+    ask_question_tool_use: false
+    evidence: >
+      Subagent returned ask_question_tool_use:false —
+      "AskQuestion tool not present in Composer Agent tool inventory for this subagent session".
+      Aligns with Cursor staff forum known Composer Agent bug; not proof docs ban Composer in Plan.
+    request_id: not_captured_ui
+  - mode: plan
+    model: cursor-grok-4.5-high-fast
+    parent_session_ref: 4558bf97-6989-4be4-b9f0-96cff5a0fba4
+    ask_question_tool_use: false
+    evidence: >
+      SwitchMode to plan succeeded for smoke. While in Plan, AskQuestion was still not
+      available as an injectable tool_use in this turn before returning to Agent.
+      Plan clarifying-question behavior exists in docs; this session did not observe a multi-choice UI.
+    request_id: not_captured_ui
+  - mode: plan
+    model: composer
+    ask_question_tool_use: not_run
+    evidence: >
+      Cannot force Composer Plan as parent from an Agent Task. Staff forum claims
+      Plan mode + Composer AskQuestion works as workaround. Requires a human-opened
+      Composer Plan chat for a true cell. Marked not_run — do not invent a pass/fail.
+    request_id: null
+conclusions:
+  - Official docs still expect Ask questions on Desktop Agent; they do not denylist Grok.
+  - This session's Grok Agent/Plan and Composer Agent Task surfaces did not inject AskQuestion.
+  - Model switch remains a workaround for injection failure, not documented product law.
+  - Q-004 recording must stay blocked until a parent Desktop multi-choice UI is observed.
+operator_next: >
+  Open a fresh Desktop Agent (or Composer Plan) chat where AskQuestion appears in the
+  parent tool surface, confirm with the one-prompt smoke, then /delivery-router for Q-004.
+  Capture Request ID from chat menu if injection still fails — escalate to Cursor as runtime bug.

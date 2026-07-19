@@ -67,7 +67,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Structured requirements in future-state-spec.yaml during Future state journeys and features.
 
-**Why (industry standard):** The fetched source states: Systems and software engineering — Life cycle processes — Requirements engineering — specifies the required processes implemented in the engineering activities that result in requirements for systems and software products (including services) throughout the life cycle; — provides guidelines for applying the requirements and requirements-related pro
+**Why (industry standard):** Structured requirements in future-state-spec.yaml. ISO/IEC/IEEE 29148:2018 — fetched public abstract + SEVOCAB; structured requirements and traceability
 
 **Source:** [https://www.iso.org/standard/72089.html](https://www.iso.org/standard/72089.html) — toolkit cache: [`packages/official-docs/sources/iso/iso-29148-requirements.md`](../../packages/official-docs/sources/iso/iso-29148-requirements.md) — manifest rule: `requirements_traceability`
 
@@ -102,7 +102,7 @@ Details for each part — including official doc sources — are below.
 
 #### Data and persistence (`data`)
 
-**Why (industry standard):** ISO/IEC/IEEE 29148 structured requirements must describe data created, retained, and traced through the life cycle. The fetched source states: Systems and software engineering — Life cycle processes — Requirements engineering — specifies the required processes implemented in the engineering activities that result in requirements for systems and software products (including services) throughout the life cycle; — provides guidelines for applying the requirements and requirements-related pro
+**Why (industry standard):** ISO/IEC/IEEE 29148 structured requirements must describe data created, retained, and traced through the life cycle.
 
 **Source:** [https://www.iso.org/standard/72089.html](https://www.iso.org/standard/72089.html) — [`packages/official-docs/sources/iso/iso-29148-requirements.md`](../../packages/official-docs/sources/iso/iso-29148-requirements.md) — manifest rule: `requirements_traceability` — [interview-gate.yaml](./interview-gate.yaml)
 
@@ -115,7 +115,7 @@ Details for each part — including official doc sources — are below.
 
 #### Permissions and access control (`permissions`)
 
-**Why (industry standard):** ISO/IEC/IEEE 29148 requires security and access constraints as structured requirements traceable to stakeholder needs. The fetched source states: Systems and software engineering — Life cycle processes — Requirements engineering — specifies the required processes implemented in the engineering activities that result in requirements for systems and software products (including services) throughout the life cycle; — provides guidelines for applying the requirements and requirements-related pro
+**Why (industry standard):** ISO/IEC/IEEE 29148 requires security and access constraints as structured requirements traceable to stakeholder needs.
 
 **Source:** [https://www.iso.org/standard/72089.html](https://www.iso.org/standard/72089.html) — [`packages/official-docs/sources/iso/iso-29148-requirements.md`](../../packages/official-docs/sources/iso/iso-29148-requirements.md) — manifest rule: `requirements_traceability` — [interview-gate.yaml](./interview-gate.yaml)
 
@@ -128,7 +128,7 @@ Details for each part — including official doc sources — are below.
 
 #### Validation and business rules (`validation`)
 
-**Why (industry standard):** ISO/IEC/IEEE 29148 defines attributes of good requirements including verifiable constraints and business rules. The fetched source states: Systems and software engineering — Life cycle processes — Requirements engineering — specifies the required processes implemented in the engineering activities that result in requirements for systems and software products (including services) throughout the life cycle; — provides guidelines for applying the requirements and requirements-related pro
+**Why (industry standard):** ISO/IEC/IEEE 29148 defines attributes of good requirements including verifiable constraints and business rules.
 
 **Source:** [https://www.iso.org/standard/72089.html](https://www.iso.org/standard/72089.html) — [`packages/official-docs/sources/iso/iso-29148-requirements.md`](../../packages/official-docs/sources/iso/iso-29148-requirements.md) — manifest rule: `requirements_traceability` — [interview-gate.yaml](./interview-gate.yaml)
 
@@ -141,7 +141,7 @@ Details for each part — including official doc sources — are below.
 
 #### Edge cases and failure handling (`edge_cases`)
 
-**Why (industry standard):** ISO/IEC/IEEE 29148 requires complete requirements including failure, boundary, and exceptional conditions. The fetched source states: Systems and software engineering — Life cycle processes — Requirements engineering — specifies the required processes implemented in the engineering activities that result in requirements for systems and software products (including services) throughout the life cycle; — provides guidelines for applying the requirements and requirements-related pro
+**Why (industry standard):** ISO/IEC/IEEE 29148 requires complete requirements including failure, boundary, and exceptional conditions.
 
 **Source:** [https://www.iso.org/standard/72089.html](https://www.iso.org/standard/72089.html) — [`packages/official-docs/sources/iso/iso-29148-requirements.md`](../../packages/official-docs/sources/iso/iso-29148-requirements.md) — manifest rule: `requirements_traceability` — [interview-gate.yaml](./interview-gate.yaml)
 

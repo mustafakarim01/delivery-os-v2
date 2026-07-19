@@ -4,10 +4,10 @@
 
 ## Contract lineage
 
-- Contract version: `3.0.0-draft.2`
-- Revision: 2
-- Supersedes: `3.0.0-draft.1`
-- Previous artifact hash: `sha256:f2cda5bc63b47411606259e32df544ccfce069c48cdea76bd54b50f0592d7f55`
+- Contract version: `3.0.0-draft.3`
+- Revision: 3
+- Supersedes: `3.0.0-draft.2`
+- Previous artifact hash: `sha256:8345203ba1a221cda873f525de081ac802af92b3645a9dd6fb103a7b159e9ff3`
 - Compatibility: stable feature ID retained; generic draft criteria and padded citations are superseded.
 
 ## Outcome and authority
@@ -17,6 +17,33 @@
 - Outcome: Capture a read-only 2.x baseline as migration input and regression evidence without treating legacy behavior as the new-major authority.
 - Requirement authority: `role_product_owner` for business outcome/risk.
 - Technical authority: only the directly applicable refs below and detected first-party capability/project docs.
+
+## Structured actor roles and permissions
+
+- `role_builder`
+- `role_product_owner`
+- `role_client_reviewer`
+- `role_capability_adapter`
+
+- Authorized actor roles: role_builder, role_product_owner, role_client_reviewer, role_capability_adapter.
+- Given a repository selected by role_builder, when baseline capture starts, then role_builder may create the snapshot; role_product_owner may confirm retention decisions; role_client_reviewer and role_capability_adapter cannot mutate it.
+- Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+
+## Reproducible performance benchmark
+
+```yaml
+benchmark_id: BF-001
+fixture: phase03-baseline-10k
+environment: "BE-LOCAL-001: arm64 8-core, 16 GiB RAM, APFS, Node.js 22 LTS, npm 11, network disabled"
+data_profile: 10,000 tracked non-vendor files, 500 evidence records, 50 MiB total
+state: cold_and_warm
+warm_up_runs: 3
+measured_runs: 30
+percentile_method: Nearest-rank p95 over measured runs; warm-up runs excluded; report raw durations and median.
+timeout_ms: 45000
+pass_threshold: nearest-rank p95; cold run <= 45,000 ms and warm p95 <= 30,000 ms
+rationale: The fixture exercises the capability boundary at an interactive, CI, or provider-specific scale without substituting a broad universal provider claim.
+```
 
 ## Business-owner impact
 
@@ -33,7 +60,7 @@
 - Feature-001-AC-04 — [accessibility] N/A — this feature emits machine metadata only; any human-readable report must use the accessible review contract in Feature-010.
 - Feature-001-AC-05 — [privacy] Given candidate baseline content, when capture runs, then secrets and unnecessary personal data are rejected, evidence is classified, redaction is recorded, and retention/deletion authority is attached under std-evidence-privacy.
 - Feature-001-AC-06 — [security] Given a symlink outside the repository, secret-like value, path traversal, or unmanaged executable file, when scanning occurs, then the item is excluded and reported without dereferencing or executing it.
-- Feature-001-AC-07 — [performance] Given at most 10,000 tracked non-vendor files, when baseline capture runs on the supported local runtime, then P95 completes within 30 seconds; this budget keeps onboarding interactive while allowing hashing.
+- Feature-001-AC-07 — [performance] Given benchmark BF-001 (phase03-baseline-10k) on BE-LOCAL-001: arm64 8-core, 16 GiB RAM, APFS, Node.js 22 LTS, npm 11, network disabled with 10,000 tracked non-vendor files, 500 evidence records, 50 MiB total, when 3 warm-up runs and 30 measured runs execute in cold_and_warm state using nearest-rank p95 with a 45000 ms hard timeout, then nearest-rank p95; cold run <= 45,000 ms and warm p95 <= 30,000 ms; raw durations, median, p95, environment versions, and failures are retained.
 - Feature-001-AC-08 — [resilience] Given capture interruption, when the command is rerun, then incomplete temporary output is discarded and the same source state yields the same baseline hash.
 - Feature-001-AC-09 — [failure_recovery] Given an unreadable or inconsistent source, when capture fails, then the prior project remains unchanged and recovery identifies the exact file, parser error, and safe retry condition.
 - Feature-001-AC-10 — [operations] Given a completed baseline, when migration planning begins, then the snapshot hash, capture tool version, actor, UTC time, and retention policy are available for audit.

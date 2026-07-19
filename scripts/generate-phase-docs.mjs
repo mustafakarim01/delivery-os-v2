@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import YAML from 'yaml';
 import { PHASES, PHASE_LABELS } from '../src/lib/governance/phases.mjs';
 import { PHASE_SPECIALIST_SKILLS } from '../src/lib/governance/phase_registry.mjs';
 import { PHASE_REQUIRED_EVIDENCE } from '../src/lib/governance/phase_evidence.mjs';
@@ -21,6 +22,23 @@ import {
 } from './lib/interview-domains.mjs';
 
 const package_root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const standards_snapshot_path = path.join(
+  package_root,
+  'docs/delivery/research/standards-snapshot.yaml',
+);
+const snapshot_external_rules = fs.existsSync(standards_snapshot_path)
+  ? (YAML.parse(fs.readFileSync(standards_snapshot_path, 'utf8')).standards || [])
+    .filter((standard) => ['official_docs', 'industry_standard'].includes(standard.source_type))
+    .map((standard) => ({
+      rule_id: standard.standard_id,
+      description: standard.topic || standard.standard_id,
+      authority: standard.source_type,
+      source_url: standard.source_url,
+      toolkit_cache_path: standard.toolkit_cache_path,
+      research_notes: standard.implementation_rule,
+      recommendation: 'keep',
+    }))
+  : [];
 
 const PHASE_CONTENT = {
   '00_project_setup': {
@@ -439,6 +457,20 @@ const HAND_AUTHORED_PO_PHASES = new Set(['00_project_setup']);
 
 function manifest_rules_for_phase(phase_id) {
   const rules = [...(MANIFEST_RULES[phase_id] || [])];
+  if (phase_id === '02_research_and_standards') {
+    for (const snapshot_rule of snapshot_external_rules) {
+      if (snapshot_rule.toolkit_cache_path === CURSOR_SUBAGENTS_RULE.toolkit_cache_path) {
+        continue;
+      }
+      const duplicate = rules.some((rule) => (
+        rule.rule_id === snapshot_rule.rule_id
+        || (rule.toolkit_cache_path
+          && rule.toolkit_cache_path === snapshot_rule.toolkit_cache_path)
+        || (rule.toolkit_cache_paths || []).includes(snapshot_rule.toolkit_cache_path)
+      ));
+      if (!duplicate) rules.push(snapshot_rule);
+    }
+  }
   if (phase_id !== '00_project_setup' && !rules.some((rule) => rule.rule_id === 'cursor_subagents_delegation')) {
     rules.push({ ...CURSOR_SUBAGENTS_RULE });
   }

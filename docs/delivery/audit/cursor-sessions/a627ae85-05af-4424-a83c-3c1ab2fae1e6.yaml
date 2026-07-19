@@ -1,0 +1,55 @@
+artifact_role: cursor_audit_session
+schema_version: 1
+conversation_id: a627ae85-05af-4424-a83c-3c1ab2fae1e6
+generated_at: 2026-07-19T09:58:57.093Z
+event_count: 168
+first_event_at: 2026-07-19T09:55:58.545Z
+last_event_at: 2026-07-19T09:58:56.334Z
+terminal_digest: sha256:3f15a4d735aca18dc738b9b8f70468dde3802ef522cb5f929f19121de155b458
+tamper_assurance: tamper_evident
+observable_complete: false
+observable_coverage_percent: 91.18
+runtime_kind: desktop
+models:
+  - cursor-grok-4.5-high-fast
+  - grok-4.5
+transcript_status: captured
+missing_events: []
+known_blind_spots:
+  - Desktop AskQuestion/HITL has no separately documented hook event.
+  - Local hash chains are tamper-evident, not tamper-proof without an external
+    anchor.
+unmatched_operations:
+  - kind: subagent
+    operation_id: |-
+      13
+      fc_osjBEpY-6SkKZu-e4c8483d-aws_ue1_3
+    reason: terminal_without_start
+    event_id: CAE-1784454993326-754b94592c00
+  - kind: subagent
+    operation_id: |-
+      14
+      fc_osjBEpY-6SkKZu-e4c8483d-aws_ue1_4
+    reason: terminal_without_start
+    event_id: CAE-1784454996501-2aeda929f465
+  - kind: tool
+    operation_id: |-
+      13
+      fc_osjBEpY-6SkKZu-e4c8483d-aws_ue1_3
+    reason: start_without_terminal
+    event_id: CAE-1784454993151-80aac2b89979
+  - kind: tool
+    operation_id: |-
+      14
+      fc_osjBEpY-6SkKZu-e4c8483d-aws_ue1_4
+    reason: start_without_terminal
+    event_id: CAE-1784454996279-48932069a89b
+  - kind: tool
+    operation_id: 9f6c5212-9a07-406e-9bfe-5e6a067f3ae6
+    reason: start_without_terminal
+    event_id: CAE-1784455134606-8e71ec0e87d9
+  - kind: mcp
+    operation_id: mcp:d327fbe2-222b-4397-ab1c-726d9f982a74:167
+    reason: start_without_terminal
+    event_id: CAE-1784455134700-fda6d5206b90
+unexplained_file_changes: []

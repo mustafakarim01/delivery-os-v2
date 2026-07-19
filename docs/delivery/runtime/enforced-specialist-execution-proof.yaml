@@ -1,0 +1,14 @@
+artifact_role: enforced_specialist_execution_proof
+at: 2026-07-15T20:32:38.864Z
+decision: DEC-007
+contract_hash: sha256:abababababababababababababababababababababababababababababababab
+lease_id: LEASE-1784147558840-6ea190d8
+task_execution_id: proof-task-interview-1
+mutation_authorized: true
+delegation_valid: true
+verifier_valid: true
+errors: []
+notes:
+  - Synthetic chain proof for toolkit conformance
+  - Does not resolve INV-* or approve phases
+  - Live Cursor Task observation still required on app.byenshvidevareservice

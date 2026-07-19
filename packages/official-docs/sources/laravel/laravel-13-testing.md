@@ -1,7 +1,8 @@
 ---
 source_id: laravel-13-testing
 source_url: "https://laravel.com/docs/13.x/testing"
-fetched_at: 2026-07-15T12:04:51.835Z
+fetched_at: 2026-07-19T12:25:34.359Z
+fidelity: full
 relevance: "Laravel's testing guide distinguishes Unit and Feature suites and points to HTTP, console, browser, database, mocking, and related test facilities."
 title: "laravel-13-testing"
 ---
@@ -326,6 +327,12 @@ Copy as markdown
 Laravel is the most productive way to  
  build, deploy, and monitor software.
 
+First name
+
+Last name
+
+Email address
+
 Stay updated
 
 By submitting this form, you agree to our [terms](https://laravel.com/legal). You can opt-out anytime.
@@ -375,16 +382,16 @@ By submitting this form, you agree to our [terms](https://laravel.com/legal). Yo
 
 #### Partners
 
-* [byte5](https://laravel.com/partners/byte5)
+* [Pixel](https://laravel.com/partners/pixel)
+* [Jump24](https://laravel.com/partners/jump24)
+* [CACI Limited](https://laravel.com/partners/caci-limited)
+* [64 Robots](https://laravel.com/partners/64-robots)
+* [Kirschbaum](https://laravel.com/partners/kirschbaum)
 * [Redberry](https://laravel.com/partners/redberry)
 * [Tighten](https://laravel.com/partners/tighten)
-* [Threadable](https://laravel.com/partners/threadable)
-* [Pixel](https://laravel.com/partners/pixel)
-* [Kirschbaum](https://laravel.com/partners/kirschbaum)
-* [64 Robots](https://laravel.com/partners/64-robots)
 * [Steadfast Collective](https://laravel.com/partners/steadfast-collective)
+* [UCodeSoft](https://laravel.com/partners/ucodesoft)
 * [Vehikl](https://laravel.com/partners/vehikl)
-* [Jump24](https://laravel.com/partners/jump24)
 * [See All](https://laravel.com/partners)
 
 ## Delivery OS interpretation

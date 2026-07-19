@@ -92,7 +92,7 @@ Details for each part — including official doc sources — are below.
 
 #### Implementation scope (`implementation_scope`)
 
-**Why (industry standard):** ISO/IEC/IEEE 29148 traceability requires implementation scope to map approved requirements before coding. The fetched source states: Systems and software engineering — Life cycle processes — Requirements engineering — specifies the required processes implemented in the engineering activities that result in requirements for systems and software products (including services) throughout the life cycle; — provides guidelines for applying the requirements and requirements-related pro
+**Why (industry standard):** ISO/IEC/IEEE 29148 traceability requires implementation scope to map approved requirements before coding.
 
 **Source:** [https://www.iso.org/standard/72089.html](https://www.iso.org/standard/72089.html) — [`packages/official-docs/sources/iso/iso-29148-requirements.md`](../../packages/official-docs/sources/iso/iso-29148-requirements.md) — manifest rule: `requirements_traceability` — [interview-gate.yaml](./interview-gate.yaml)
 

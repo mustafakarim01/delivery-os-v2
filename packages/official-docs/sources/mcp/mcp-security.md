@@ -1,7 +1,8 @@
 ---
 source_id: mcp-security
 source_url: "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices.md"
-fetched_at: 2026-07-15T12:03:57.238Z
+fetched_at: 2026-07-19T12:24:32.448Z
+fidelity: full
 relevance: "Safe local MCP server installation"
 title: "mcp-security"
 ---

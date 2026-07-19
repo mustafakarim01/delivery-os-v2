@@ -71,6 +71,7 @@ function check_plugin_manifest(checks) {
 
   for (const [field, expected] of [
     ['skills', './skills'],
+    ['agents', './agents'],
     ['rules', './rules'],
     ['hooks', './hooks/hooks.json'],
     ['mcpServers', './mcp.json'],
@@ -80,6 +81,16 @@ function check_plugin_manifest(checks) {
     } else {
       add_check(checks, `plugin.manifest.${field}`, 'plugin', 'pass', `${field} path configured`);
     }
+  }
+
+  const agents_root = path.join(plugin_root, 'agents');
+  const agent_files = fs.existsSync(agents_root)
+    ? fs.readdirSync(agents_root).filter((entry) => entry.endsWith('.md'))
+    : [];
+  if (agent_files.length !== 13) {
+    add_check(checks, 'plugin.agents.count', 'plugin', 'fail', `Expected 13 packaged agents, found ${agent_files.length}`);
+  } else {
+    add_check(checks, 'plugin.agents.count', 'plugin', 'pass', '13 packaged agents present');
   }
 }
 
@@ -184,10 +195,10 @@ function check_hooks(checks) {
   add_check(checks, 'hooks.config.parse', 'hooks', 'pass', 'hooks.json parses as valid JSON');
 
   const session_start = hooks_config.hooks?.sessionStart?.[0]?.command;
-  if (session_start !== 'node .cursor/hooks/session-brief.mjs') {
+  if (session_start !== 'node hooks/session-brief.mjs') {
     add_check(checks, 'hooks.session_start.command', 'hooks', 'fail', `Unexpected sessionStart command: ${session_start}`);
   } else {
-    add_check(checks, 'hooks.session_start.command', 'hooks', 'pass', 'sessionStart command uses project-root hook path');
+    add_check(checks, 'hooks.session_start.command', 'hooks', 'pass', 'sessionStart command uses native plugin-relative hook path');
   }
 
   const session_brief_path = path.join(plugin_root, 'hooks', 'session-brief.mjs');

@@ -1,0 +1,20 @@
+artifact_role: governed_issue
+issue_id: ISSUE-TIME-001
+phase_id: 03_future_state_journeys_features
+status: open
+severity: high
+title: Five append-only addenda embedded future UTC timestamps
+detected_at: 2026-07-15T13:15:25Z
+affected_evidence_ids:
+  - EVD-406
+  - EVD-407
+  - EVD-408
+  - EVD-410
+  - EVD-411
+cause: Manual rounded timestamps were inserted before actual UTC reached those values.
+containment: >-
+  Registered bytes remain immutable. timestamp-correction-001.yaml supersedes
+  only their embedded generated_at/detected_at metadata with objective CLI
+  captured_at timestamps from progress.yaml.
+fabricated_timestamps: false
+phase_03_approved: false

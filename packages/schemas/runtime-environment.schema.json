@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/runtime-environment.schema.json",
+  "title": "Delivery OS Runtime Environment",
+  "type": "object",
+  "required": [
+    "environment_id",
+    "surface",
+    "product",
+    "product_version",
+    "operating_system",
+    "support_status",
+    "observed_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "environment_id": {
+      "type": "string",
+      "pattern": "^ENV-[A-Z0-9][A-Z0-9_-]*$"
+    },
+    "surface": {
+      "type": "string",
+      "enum": [
+        "desktop_agent",
+        "desktop_plan",
+        "cli_acp",
+        "headless_ci",
+        "sdk_local",
+        "sdk_cloud",
+        "cloud_agent",
+        "automation",
+        "mcp",
+        "browser",
+        "bugbot",
+        "security_review",
+        "canvas",
+        "statusline",
+        "frameio",
+        "recovery",
+        "offline"
+      ]
+    },
+    "product": { "type": "string", "minLength": 1 },
+    "product_version": { "type": "string", "minLength": 1 },
+    "operating_system": { "type": "string", "minLength": 1 },
+    "node_version": { "type": "string", "minLength": 1 },
+    "support_status": {
+      "type": "string",
+      "enum": ["required", "conditional", "unsupported", "blocked"]
+    },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "notes": { "type": "string" }
+  }
+}

@@ -51,7 +51,7 @@ Before this phase begins, you must answer the questions in [interview-gate.yaml]
 
 See [official-doc-manifest.yaml](./official-doc-manifest.yaml) for the full research matrix. Per-rule fetched excerpts:
 
-- **`tailwind_responsive`** (official docs) — [https://tailwindcss.com/docs/responsive-design](https://tailwindcss.com/docs/responsive-design) — cache [`packages/official-docs/sources/tailwind/tailwind-responsive-design.md`](../../packages/official-docs/sources/tailwind/tailwind-responsive-design.md) — excerpt: "Using responsive utility variants to build adaptive user interfaces. v 4.3 ⌘K Ctrl K Docs Blog Showcase Partners Plus Core concepts Responsive design Documentation Components Templates UI Kit Playground Course New Community Getting started Installation Editor setup Compatibility Upgrade guide Core concepts Styling with utility classes Hover, focus,"
+- **`tailwind_responsive`** (official docs) — [https://tailwindcss.com/docs/responsive-design](https://tailwindcss.com/docs/responsive-design) — cache [`packages/official-docs/sources/tailwind/tailwind-responsive-design.md`](../../packages/official-docs/sources/tailwind/tailwind-responsive-design.md)
 - **`cursor_subagents_delegation`** (official docs) — [https://cursor.com/docs/subagents](https://cursor.com/docs/subagents) — cache [`packages/official-docs/sources/cursor/cursor-subagents.md`](../../packages/official-docs/sources/cursor/cursor-subagents.md) — excerpt: "Subagents are specialized AI assistants that Cursor's agent can delegate tasks to. Each subagent operates in its own context window, handles specific types of work, and returns its result to the parent agent."
 
 ## Delivery OS policy (no external official doc)

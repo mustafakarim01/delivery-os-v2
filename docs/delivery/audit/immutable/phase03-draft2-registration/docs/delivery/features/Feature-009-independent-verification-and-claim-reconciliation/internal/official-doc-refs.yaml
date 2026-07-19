@@ -1,0 +1,33 @@
+artifact_role: feature_official_doc_refs
+feature_id: Feature-009
+journey_id: Journey-003
+contract_version: 3.0.0-draft.2
+revision: 2
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.1
+  previous_hash: sha256:f5a313da0108206bbecd86a8bcfb1841306e9ffa0589add4f4a004a736f190c0
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
+    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
+    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+updated_at: 2026-07-15T12:40:29.525Z
+official_doc_refs:
+  - source_type: internal_policy
+    source_url: phases/02_research_and_standards/official-doc-manifest.yaml
+    standard_id: std-source-verification-evidence
+    retrieved_on: 2026-07-15
+    topic: Honest source-cache and online verification claims
+    implementation_rule: "Base research claims on fetched cache content, recorded cache/evidence hashes, and documented direct source checks. Treat online availability, HEAD, or secondary verification warnings as fail-open diagnostics: they may trigger review but are not live validator proof of content, currency, or authority. Never report an online warning-only check as successful live verification."
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-authority-separation
+    retrieved_on: 2026-07-15
+    topic: Business and technical authority boundaries
+    implementation_rule: Business owners authorize outcomes, business rules, constraints, risk acceptance, and approvals. Applicable standards and detected first-party project/platform docs authorize technical behavior. Record conflicts and engineering decisions; never silently substitute one authority for another.
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-evidence-privacy
+    retrieved_on: 2026-07-15
+    topic: Privacy-safe delivery evidence
+    implementation_rule: Minimize collected data; classify, redact, control access to, retain, and delete evidence throughout delivery. Detect and cite applicable legal/client authority per project instead of treating one jurisdiction's guidance as universal.

@@ -39,11 +39,11 @@ function strip_existing_design_rationale(content) {
 
 function insert_design_rationale_before_official_docs(content, rationale_lines, locale = 'da') {
   const marker = locale === 'da' ? DESIGN_RATIONALE_MARKER_DA : DESIGN_RATIONALE_MARKER_EN;
-  const official_docs_index = content.indexOf('## Official documentation');
   const section = rationale_lines.join('\n').trimEnd();
   if (!section.includes(marker)) return content;
 
   const stripped = strip_existing_design_rationale(content);
+  const official_docs_index = stripped.indexOf('## Official documentation');
   if (official_docs_index === -1) {
     return `${stripped.trimEnd()}\n\n${section}\n`;
   }
@@ -93,12 +93,7 @@ export function sync_review_design_rationale(root_path, options = {}) {
     }
     const summary_rel = layout.feature_review_summary_rel(feature_id, feature?.title);
     const summary_abs = resolve_repo_path(root_path, summary_rel);
-    const summary_content = fs.existsSync(summary_abs) ? fs.readFileSync(summary_abs, 'utf8') : '';
-    const review_locale = config?.project?.doc_language === 'en'
-      || summary_content.includes('**Decision requested:**')
-      ? 'en'
-      : 'da';
-    if (!dry_run && append_design_rationale_to_summary(summary_abs, rationale_result.document, review_locale, context)) {
+    if (!dry_run && append_design_rationale_to_summary(summary_abs, rationale_result.document, 'da', context)) {
       report.feature_summaries_updated.push(summary_rel);
     }
   }
@@ -112,7 +107,16 @@ export function sync_review_design_rationale(root_path, options = {}) {
       report.errors.push(`missing journey design rationale for ${journey_id}`);
       continue;
     }
-    // Stakeholder journey briefs omit technical design rationale; keep it in machine artifacts only.
+    const client_rel = layout.journey_review_client_da_rel(journey_id, journey?.title);
+    const client_abs = resolve_repo_path(root_path, client_rel);
+    if (!dry_run && append_design_rationale_to_summary(
+      client_abs,
+      rationale_result.document,
+      'da',
+      context,
+    )) {
+      report.journey_client_updated.push(client_rel);
+    }
   }
 
   if (report.errors.length) report.ok = false;

@@ -1,7 +1,8 @@
 ---
 source_id: mcp-index-index
 source_url: "https://modelcontextprotocol.io/llms.txt"
-fetched_at: 2026-07-15T12:03:58.261Z
+fetched_at: 2026-07-19T12:24:33.129Z
+fidelity: full
 relevance: "Full MCP specification index"
 title: "mcp-index index"
 ---

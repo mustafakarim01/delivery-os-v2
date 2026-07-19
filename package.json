@@ -1,11 +1,11 @@
 {
   "name": "@delivery-os/toolkit",
-  "version": "2.9.0",
-  "description": "Hard-gated Cursor delivery governance toolkit with exhaustive interviews, approvals, evidence, and CLI enforcement.",
+  "version": "3.0.0",
+  "description": "Evidence-first delivery governance toolkit with deterministic state contracts and documented Cursor integration.",
   "type": "module",
   "license": "MIT",
   "engines": {
-    "node": ">=18"
+    "node": ">=22.13"
   },
   "repository": {
     "type": "git",
@@ -24,7 +24,22 @@
   },
   "files": [
     "src",
-    "packages",
+    "packages/acp-interview-harness",
+    "packages/adapters",
+    "packages/delivery-os-plugin",
+    "!packages/delivery-os-plugin/skills/**/evals/report.json",
+    "!packages/delivery-os-plugin/skills/**/evals/progress.json",
+    "!packages/delivery-os-plugin/skills/**/evals/output.json",
+    "!packages/delivery-os-plugin/skills/**/evals/trigger-report.json",
+    "!packages/delivery-os-plugin/skills/**/evals/sdk/**",
+    "!packages/delivery-os-plugin/skills/**/evals/with_skill/**",
+    "!packages/delivery-os-plugin/skills/**/evals/without_skill/**",
+    "packages/official-docs/MANIFEST.yaml",
+    "packages/official-docs/scripts",
+    "packages/official-docs/sources",
+    "packages/schemas",
+    "packages/templates",
+    "docs/delivery/architecture/v3",
     "scripts",
     "LICENSE",
     "README.md",
@@ -40,7 +55,9 @@
     "validate:setup": "node scripts/validate-setup-compliance.mjs",
     "validate:fixture": "node scripts/validate-fixture.mjs",
     "docs:fetch": "node packages/official-docs/scripts/fetch-official-docs.mjs --tier=priority",
-    "docs:fetch:all": "node packages/official-docs/scripts/fetch-official-docs.mjs --tier=priority && node packages/official-docs/scripts/fetch-official-docs.mjs --tier=expand_later && node packages/official-docs/scripts/fetch-official-docs.mjs --tier=curated && node scripts/build-verified-source-cache.mjs --force",
+    "docs:fetch:cursor": "node packages/official-docs/scripts/fetch-official-docs.mjs --tier=cursor --force",
+    "acp:interview": "node packages/acp-interview-harness/bin/acp-interview.mjs",
+    "docs:fetch:all": "node packages/official-docs/scripts/fetch-official-docs.mjs --tier=priority --force && node packages/official-docs/scripts/fetch-official-docs.mjs --tier=expand_later --force && node packages/official-docs/scripts/fetch-official-docs.mjs --tier=curated --force && node packages/official-docs/scripts/fetch-official-docs.mjs --tier=cursor --force",
     "docs:build:iso-verified": "node scripts/build-iso-verified-cache.mjs --force",
     "docs:build:verified-sources": "node scripts/build-verified-source-cache.mjs --force",
     "docs:sync-phase-sources": "node scripts/sync-phase-official-sources.mjs",
@@ -48,6 +65,10 @@
     "validate:iso-sources": "node scripts/validate-iso-source-claims.mjs",
     "validate:verified-sources": "node scripts/validate-verified-sources.mjs",
     "validate:phase-doc-prose": "node scripts/validate-phase-doc-prose.mjs",
+    "catalog:generate": "node scripts/generate-capability-catalog.mjs",
+    "catalog:check": "node scripts/generate-capability-catalog.mjs --check",
+    "validate:proof": "node scripts/validate-v3-proof.mjs",
+    "validate:release": "node scripts/validate-v3-proof.mjs --release",
     "phases:generate": "node scripts/generate-phase-docs.mjs",
     "skills:sync": "node scripts/generate-phase-docs.mjs && node scripts/generate-phase-contracts.mjs && node scripts/generate-delivery-subagents.mjs && node scripts/sync-plugin-skills.mjs",
     "subagents:generate": "node scripts/generate-delivery-subagents.mjs",
@@ -60,8 +81,8 @@
     "eval:sdk:progress": "node scripts/watch-sdk-eval-progress.mjs",
     "verify:projects": "node scripts/run-project-verification.mjs",
     "eval:trigger": "node scripts/run-skill-trigger-evals.mjs",
-    "lint": "node --check src/cli/delivery-os.mjs && node --check scripts/delivery-os-wrapper.mjs && node --check scripts/validate-fixture.mjs && find src/lib -name '*.mjs' -print0 | xargs -0 node --check",
-    "prepublishOnly": "npm test && npm run lint && npm run validate:fixture"
+    "lint": "node scripts/lint.mjs",
+    "prepublishOnly": "npm test && npm run lint && npm run validate:fixture && npm run validate:setup && npm run catalog:check && npm run eval:router && npm run eval:trigger && npm run eval:router:sdk && npm run eval:skills:sdk && npm run validate:release && npm pack --dry-run"
   },
   "dependencies": {
     "ajv": "^8.17.1",
@@ -77,5 +98,8 @@
     "governance",
     "agents",
     "skills"
-  ]
+  ],
+  "overrides": {
+    "undici": "^6.27.0"
+  }
 }

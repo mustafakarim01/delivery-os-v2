@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-07-12T06:14:58.554Z",
-  "toolkit_version": "2.5.1",
+  "generated_at": "2026-07-19T14:31:00.434Z",
+  "toolkit_version": "3.0.0",
   "summary": {
-    "total": 86,
-    "passed": 85,
+    "total": 126,
+    "passed": 125,
     "failed": 0,
     "warnings": 1,
     "ok": true
@@ -25,13 +25,19 @@
       "id": "plugin.manifest.version",
       "category": "plugin",
       "status": "pass",
-      "message": "Plugin version matches 2.5.1"
+      "message": "Plugin version matches 3.0.0"
     },
     {
       "id": "plugin.manifest.skills",
       "category": "plugin",
       "status": "pass",
       "message": "skills path configured"
+    },
+    {
+      "id": "plugin.manifest.agents",
+      "category": "plugin",
+      "status": "pass",
+      "message": "agents path configured"
     },
     {
       "id": "plugin.manifest.rules",
@@ -52,10 +58,28 @@
       "message": "mcpServers path configured"
     },
     {
+      "id": "plugin.agents.count",
+      "category": "plugin",
+      "status": "pass",
+      "message": "13 packaged agents present"
+    },
+    {
       "id": "skills.count",
       "category": "skills",
       "status": "pass",
-      "message": "16 skills present"
+      "message": "21 skills present"
+    },
+    {
+      "id": "skills.delivery-app-surface-inventory.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-app-surface-inventory name matches directory"
+    },
+    {
+      "id": "skills.delivery-app-surface-inventory.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-app-surface-inventory description present"
     },
     {
       "id": "skills.delivery-approval.name_match",
@@ -80,6 +104,30 @@
       "category": "skills",
       "status": "pass",
       "message": "delivery-code description present"
+    },
+    {
+      "id": "skills.delivery-customer-flow-auditor.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-customer-flow-auditor name matches directory"
+    },
+    {
+      "id": "skills.delivery-customer-flow-auditor.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-customer-flow-auditor description present"
+    },
+    {
+      "id": "skills.delivery-design-constitution.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-design-constitution name matches directory"
+    },
+    {
+      "id": "skills.delivery-design-constitution.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-design-constitution description present"
     },
     {
       "id": "skills.delivery-discovery.name_match",
@@ -256,6 +304,30 @@
       "message": "delivery-ui-ux-review description present"
     },
     {
+      "id": "skills.delivery-viability-audit.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-viability-audit name matches directory"
+    },
+    {
+      "id": "skills.delivery-viability-audit.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-viability-audit description present"
+    },
+    {
+      "id": "skills.delivery-workplace-validation.name_match",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-workplace-validation name matches directory"
+    },
+    {
+      "id": "skills.delivery-workplace-validation.description",
+      "category": "skills",
+      "status": "pass",
+      "message": "delivery-workplace-validation description present"
+    },
+    {
       "id": "rules.count",
       "category": "rules",
       "status": "pass",
@@ -313,7 +385,7 @@
       "id": "hooks.session_start.command",
       "category": "hooks",
       "status": "pass",
-      "message": "sessionStart command uses project-root hook path"
+      "message": "sessionStart command uses native plugin-relative hook path"
     },
     {
       "id": "hooks.session_brief.exists",
@@ -343,7 +415,19 @@
       "id": "schemas.count",
       "category": "schemas",
       "status": "pass",
-      "message": "18 JSON schemas present"
+      "message": "45 JSON schemas present"
+    },
+    {
+      "id": "schemas.authority-ref.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "authority-ref.schema.json parses"
+    },
+    {
+      "id": "schemas.authority-source.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "authority-source.schema.json parses"
     },
     {
       "id": "schemas.brief.schema.json",
@@ -352,10 +436,28 @@
       "message": "brief.schema.json parses"
     },
     {
+      "id": "schemas.capability-catalog.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "capability-catalog.schema.json parses"
+    },
+    {
       "id": "schemas.config.schema.json",
       "category": "schemas",
       "status": "pass",
       "message": "config.schema.json parses"
+    },
+    {
+      "id": "schemas.cursor-audit-event.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "cursor-audit-event.schema.json parses"
+    },
+    {
+      "id": "schemas.cursor-audit-session.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "cursor-audit-session.schema.json parses"
     },
     {
       "id": "schemas.delivery-boundary-journey-exception.schema.json",
@@ -370,10 +472,58 @@
       "message": "delivery-client-handoff.schema.json parses"
     },
     {
+      "id": "schemas.delivery-critical-journeys.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-critical-journeys.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-decision-record.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-decision-record.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-decision-registry.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-decision-registry.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-design-constitution-decision.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-design-constitution-decision.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-design-constitution-red-team.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-design-constitution-red-team.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-design-rationale.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-design-rationale.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-design-standards-decision.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-design-standards-decision.schema.json parses"
+    },
+    {
       "id": "schemas.delivery-education-brief.schema.json",
       "category": "schemas",
       "status": "pass",
       "message": "delivery-education-brief.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-existing-systems-map.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-existing-systems-map.schema.json parses"
     },
     {
       "id": "schemas.delivery-feature-official-doc-refs.schema.json",
@@ -392,6 +542,18 @@
       "category": "schemas",
       "status": "pass",
       "message": "delivery-implementation-trace.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-layout-capture-report.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-layout-capture-report.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-po-chat-audit.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-po-chat-audit.schema.json parses"
     },
     {
       "id": "schemas.delivery-policy-waiver.schema.json",
@@ -424,10 +586,58 @@
       "message": "delivery-research-standards-snapshot.schema.json parses"
     },
     {
+      "id": "schemas.delivery-role-registry.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-role-registry.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-screen-spec.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-screen-spec.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-viability-audit-report.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-viability-audit-report.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-visual-identity-spec.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-visual-identity-spec.schema.json parses"
+    },
+    {
       "id": "schemas.delivery-visual-review-rubric.schema.json",
       "category": "schemas",
       "status": "pass",
       "message": "delivery-visual-review-rubric.schema.json parses"
+    },
+    {
+      "id": "schemas.delivery-workplace-validation.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "delivery-workplace-validation.schema.json parses"
+    },
+    {
+      "id": "schemas.evidence-receipt.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "evidence-receipt.schema.json parses"
+    },
+    {
+      "id": "schemas.execution-lease.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "execution-lease.schema.json parses"
+    },
+    {
+      "id": "schemas.implementation-claim.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "implementation-claim.schema.json parses"
     },
     {
       "id": "schemas.interview.schema.json",
@@ -448,10 +658,34 @@
       "message": "progress.schema.json parses"
     },
     {
+      "id": "schemas.proof-registry.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "proof-registry.schema.json parses"
+    },
+    {
+      "id": "schemas.question-request.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "question-request.schema.json parses"
+    },
+    {
       "id": "schemas.registry.schema.json",
       "category": "schemas",
       "status": "pass",
       "message": "registry.schema.json parses"
+    },
+    {
+      "id": "schemas.resumed-answer-envelope.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "resumed-answer-envelope.schema.json parses"
+    },
+    {
+      "id": "schemas.runtime-environment.schema.json",
+      "category": "schemas",
+      "status": "pass",
+      "message": "runtime-environment.schema.json parses"
     },
     {
       "id": "schemas.brief.exists",
@@ -466,10 +700,10 @@
       "message": "Official docs fetch report has 0 failures"
     },
     {
-      "id": "official_docs.staleness",
+      "id": "official_docs.phase_doc_cache",
       "category": "official_docs",
       "status": "pass",
-      "message": "Official docs fetched within 90 days"
+      "message": "Phase manifest cache coverage ok (64 external rules)"
     },
     {
       "id": "version.package_json",
@@ -487,13 +721,13 @@
       "id": "version.delivered_constant",
       "category": "version",
       "status": "pass",
-      "message": "DELIVERY_OS_VERSION constant set"
+      "message": "DELIVERY_OS_VERSION is 3.0.0"
     },
     {
       "id": "evals.delivery-router.cases",
       "category": "evals",
       "status": "pass",
-      "message": "delivery-router has 4 structural eval case(s)"
+      "message": "delivery-router has 5 structural eval case(s)"
     },
     {
       "id": "evals.delivery-approval.cases",
@@ -520,10 +754,16 @@
       "message": "delivery-implementation has 1 structural eval case(s)"
     },
     {
+      "id": "evals.delivery-viability-audit.cases",
+      "category": "evals",
+      "status": "pass",
+      "message": "delivery-viability-audit has 1 structural eval case(s)"
+    },
+    {
       "id": "evals.coverage.honest_limit",
       "category": "evals",
       "status": "warn",
-      "message": "11 skills without structural evals (documented limit): delivery-code, delivery-discovery, delivery-education, delivery-feature-artifacts, delivery-future-state, delivery-handoff, delivery-interview, delivery-orchestrator, delivery-prototype, delivery-refactor-quality, delivery-research-standards"
+      "message": "15 skills without structural evals (documented limit): delivery-app-surface-inventory, delivery-code, delivery-customer-flow-auditor, delivery-design-constitution, delivery-discovery, delivery-education, delivery-feature-artifacts, delivery-future-state, delivery-handoff, delivery-interview, delivery-orchestrator, delivery-prototype, delivery-refactor-quality, delivery-research-standards, delivery-workplace-validation"
     }
   ]
 }

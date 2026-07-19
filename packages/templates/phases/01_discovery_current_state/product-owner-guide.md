@@ -47,7 +47,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Evaluate and trace legacy documentation sources before reuse per ISO/IEC/IEEE 29148 §6.3 during Discovery current state.
 
-**Why (industry standard):** The fetched source states: Systems and software engineering — Life cycle processes — Requirements engineering — specifies the required processes implemented in the engineering activities that result in requirements for systems and software products (including services) throughout the life cycle; — provides guidelines for applying the requirements and requirements-related pro
+**Why (industry standard):** Evaluate and trace legacy documentation sources before reuse per ISO/IEC/IEEE 29148 §6.3. ISO/IEC/IEEE 29148:2018 — fetched public abstract + SEVOCAB; stakeholder needs source evaluation; clause refs verified via EVS preview TOC at validate time.
 
 **Source:** [https://www.iso.org/standard/72089.html](https://www.iso.org/standard/72089.html) — toolkit cache: [`packages/official-docs/sources/iso/iso-29148-requirements.md`](../../packages/official-docs/sources/iso/iso-29148-requirements.md) — manifest rule: `legacy_intake`
 
@@ -57,7 +57,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Document business context and operational concept for existing systems per ISO/IEC/IEEE 15288 during Discovery current state.
 
-**Why (industry standard):** The fetched source states: Systems and software engineering — System life cycle processes This document establishes a common framework of process descriptions for describing the life cycle of systems created by humans, defining a set of processes and associated terminology from an engineering viewpoint. These processes can be applied to systems of interest, their system elem
+**Why (industry standard):** Document business context and operational concept for existing systems per ISO/IEC/IEEE 15288. ISO/IEC/IEEE 15288:2023 — fetched public abstract + SEVOCAB; clause refs 6.4.1–6.4.2 verified via EVS preview TOC at validate time.
 
 **Source:** [https://www.iso.org/standard/81702.html](https://www.iso.org/standard/81702.html) — toolkit cache: [`packages/official-docs/sources/iso/iso-15288-current-system.md`](../../packages/official-docs/sources/iso/iso-15288-current-system.md) — manifest rule: `operational_concept`
 
@@ -67,7 +67,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Document users, tasks, and environment per ISO 9241-210 context of use before specification during Discovery current state.
 
-**Why (industry standard):** The fetched source states: Ergonomics of human-system interaction — Part 210: Human-centred design for interactive systems This document provides requirements and recommendations for human-centred design principles and activities throughout the life cycle of computer-based interactive systems. It is intended to be used by those managing design processes, and is concerned wit
+**Why (industry standard):** The fetched source states: Ergonomics of human-system interaction — Part 11: Usability: Definitions and concepts ISO 9241-11:2018 provides a framework for understanding the concept of usability and applying it to situations where people use interactive systems, and other types of systems (including built environments), and products (including industrial and consumer products
 
 **Source:** [https://www.iso.org/standard/77520.html](https://www.iso.org/standard/77520.html) — toolkit cache: [`packages/official-docs/sources/iso/iso-9241-210-context-of-use.md`](../../packages/official-docs/sources/iso/iso-9241-210-context-of-use.md) — [`packages/official-docs/sources/iso/iso-9241-11-context-of-use.md`](../../packages/official-docs/sources/iso/iso-9241-11-context-of-use.md) — manifest rule: `context_of_use`
 
@@ -102,7 +102,7 @@ Details for each part — including official doc sources — are below.
 
 #### Users and roles (`users_roles`)
 
-**Why (industry standard):** ISO 9241-11 defines context of use as users, tasks, equipment, and environments — users and roles must be documented before specification. The fetched source states: Ergonomics of human-system interaction — Part 210: Human-centred design for interactive systems This document provides requirements and recommendations for human-centred design principles and activities throughout the life cycle of computer-based interactive systems. It is intended to be used by those managing design processes, and is concerned wit
+**Why (industry standard):** ISO 9241-11 defines context of use as users, tasks, equipment, and environments — users and roles must be documented before specification.
 
 **Source:** [https://www.iso.org/standard/77520.html](https://www.iso.org/standard/77520.html) — [`packages/official-docs/sources/iso/iso-9241-210-context-of-use.md`](../../packages/official-docs/sources/iso/iso-9241-210-context-of-use.md) — [`packages/official-docs/sources/iso/iso-9241-11-context-of-use.md`](../../packages/official-docs/sources/iso/iso-9241-11-context-of-use.md) — manifest rule: `context_of_use` — [interview-gate.yaml](./interview-gate.yaml)
 
@@ -117,7 +117,7 @@ Details for each part — including official doc sources — are below.
 
 #### Workflows and triggers (`workflows`)
 
-**Why (industry standard):** ISO/IEC/IEEE 15288 operational concept documents how operations actually run — workflows feed critical-journeys.yaml. The fetched source states: Systems and software engineering — System life cycle processes This document establishes a common framework of process descriptions for describing the life cycle of systems created by humans, defining a set of processes and associated terminology from an engineering viewpoint. These processes can be applied to systems of interest, their system elem
+**Why (industry standard):** ISO/IEC/IEEE 15288 operational concept documents how operations actually run — workflows feed critical-journeys.yaml.
 
 **Source:** [https://www.iso.org/standard/81702.html](https://www.iso.org/standard/81702.html) — [`packages/official-docs/sources/iso/iso-15288-current-system.md`](../../packages/official-docs/sources/iso/iso-15288-current-system.md) — manifest rule: `operational_concept` — [interview-gate.yaml](./interview-gate.yaml)
 
@@ -130,7 +130,7 @@ Details for each part — including official doc sources — are below.
 
 #### Existing systems and source of truth (`existing_systems`)
 
-**Why (industry standard):** ISO/IEC/IEEE 29148 requires identifying and evaluating sources of needs; ISO 15288 business analysis needs the current information environment. The fetched source states: Systems and software engineering — Life cycle processes — Requirements engineering — specifies the required processes implemented in the engineering activities that result in requirements for systems and software products (including services) throughout the life cycle; — provides guidelines for applying the requirements and requirements-related pro
+**Why (industry standard):** ISO/IEC/IEEE 29148 requires identifying and evaluating sources of needs; ISO 15288 business analysis needs the current information environment.
 
 **Source:** [https://www.iso.org/standard/72089.html](https://www.iso.org/standard/72089.html) — [`packages/official-docs/sources/iso/iso-29148-requirements.md`](../../packages/official-docs/sources/iso/iso-29148-requirements.md) — [`packages/official-docs/sources/iso/iso-15288-current-system.md`](../../packages/official-docs/sources/iso/iso-15288-current-system.md) — manifest rule: `legacy_intake` — [interview-gate.yaml](./interview-gate.yaml)
 
@@ -145,7 +145,7 @@ Details for each part — including official doc sources — are below.
 
 #### Integrations and external systems (`integrations`)
 
-**Why (industry standard):** ISO/IEC/IEEE 15288 covers systems of systems and external interfaces in the operational concept. The fetched source states: Systems and software engineering — System life cycle processes This document establishes a common framework of process descriptions for describing the life cycle of systems created by humans, defining a set of processes and associated terminology from an engineering viewpoint. These processes can be applied to systems of interest, their system elem
+**Why (industry standard):** ISO/IEC/IEEE 15288 covers systems of systems and external interfaces in the operational concept.
 
 **Source:** [https://www.iso.org/standard/81702.html](https://www.iso.org/standard/81702.html) — [`packages/official-docs/sources/iso/iso-15288-current-system.md`](../../packages/official-docs/sources/iso/iso-15288-current-system.md) — manifest rule: `operational_concept` — [interview-gate.yaml](./interview-gate.yaml)
 

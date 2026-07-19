@@ -1,0 +1,14 @@
+artifact_role: audit_legacy_segment_migration
+generated_at: 2026-07-16T09:20:02.158Z
+historical_record_count: 505
+historical_segment_digest: sha256:4a418f374baad4e12cad2334a0e604793cc152cfb04cf966b2baed88897540f9
+signature_algorithm: ed25519
+signature: joat1dh3SlC4rdPbZo0PCSZAv2tEj/hmt4lzXeK7XW6beQmNtaB+V7ahLaA+h/PwVDKHnO2s+SDXWhX4/QJJAw==
+public_key_pem: |
+  -----BEGIN PUBLIC KEY-----
+  MCowBQYDK2VwAyEAsSsiXq26AwT1BSDBq88egJicpW3K6U9TJZdYh3jIZZU=
+  -----END PUBLIC KEY-----
+assurance: local_signature_tamper_evident_not_external_anchor
+migration_rule: Records before this anchor remain immutable historical evidence
+  and are not represented as originally chained.
+manifest_digest: sha256:e1c14ff110d89a018a20379e498edc8ff541d61e809cac9fb6847b498cf1a13e

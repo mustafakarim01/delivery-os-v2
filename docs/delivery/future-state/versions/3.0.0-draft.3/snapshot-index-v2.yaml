@@ -1,0 +1,522 @@
+artifact_role: immutable_snapshot_index_v2
+phase_id: 03_future_state_journeys_features
+contract_version: 3.0.0-draft.3
+created_at: 2026-07-15T13:08:27.834Z
+immutability_rule: Files under this snapshot are write-once for this remediation. Any correction requires a new contract version path.
+canonical_pointer_policy: Canonical paths remain review/router pointers; all new evidence registrations use immutable_path.
+entries:
+  - canonical_path: docs/delivery/future-state/future-state-spec.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/future-state-spec.yaml
+    hash: sha256:d313b64dcdac26e8650646a8d0914cc47a9ded6d80bbb9f25fe6999a7c18f1c7
+  - canonical_path: docs/delivery/future-state/trace-coverage.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/trace-coverage.yaml
+    hash: sha256:59da971502e44cf8aa4ab60f5e82d618b97a20e0625da7d1a5d5df62b72688d4
+  - canonical_path: docs/delivery/future-state/phase-review.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/phase-review.md
+    hash: sha256:eb3b2fb9d6cbff0e32155ee60e97c12852d3749d5e4edef2d53136cb3de78db4
+  - canonical_path: docs/delivery/registry.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/registry.yaml
+    hash: sha256:d53b76d7f716d86daef12334976a87990d3e2335863ebb26c714bf22caafb084
+  - canonical_path: docs/delivery/research/standards-snapshot.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/standards-snapshot.yaml
+    hash: sha256:1c3d0b9eb652190a8bfa2fb8767ce76cefcc382084ec118f548ac5f5e03acb27
+  - canonical_path: docs/delivery/research/role-registry.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/role-registry.yaml
+    hash: sha256:9f543248655d832762ab75a2031f7a9828fc87bec7cc1bbebc624617c3c70ea1
+  - canonical_path: docs/delivery/internal/issues/ISSUE-EVIDENCE-001.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/issues/ISSUE-EVIDENCE-001.yaml
+    hash: sha256:f562cf7472ac60d75ee6db2b403a02ed7b7a67739bfd352032f313e1622039d9
+  - canonical_path: docs/delivery/internal/issues/ISSUE-TEST-001.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/issues/ISSUE-TEST-001.yaml
+    hash: sha256:13b16af1c43a495b8cb4c531ecf055c1a6ffcf1b27e8d8a25d0be67c3ad95425
+  - canonical_path: docs/delivery/internal/issues/ISSUE-CONTRACT-SCHEMA-001.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/issues/ISSUE-CONTRACT-SCHEMA-001.yaml
+    hash: sha256:eafffefa6daef3c9f94065228c9b74fd15c22b61ac619970355d375f355965de
+  - canonical_path: docs/delivery/journeys/Journey-001-onboard-or-migrate-a-laravel-project/internal/journey-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-001-onboard-or-migrate-a-laravel-project/internal/journey-spec.md
+    hash: sha256:b8998fbfff2d03a6697653fc78e8170226f2b07f69d9af8633224883e92ac8c2
+  - canonical_path: docs/delivery/journeys/Journey-001-onboard-or-migrate-a-laravel-project/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-001-onboard-or-migrate-a-laravel-project/internal/design-rationale.yaml
+    hash: sha256:4ea4e4b6ec64a63be3687b3b648ae6aa32a2fc7715eabfc7b329fda7e15ed241
+  - canonical_path: docs/delivery/journeys/Journey-001-onboard-or-migrate-a-laravel-project/internal/visual-flow.mmd
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-001-onboard-or-migrate-a-laravel-project/internal/visual-flow.mmd
+    hash: sha256:091bddec70988e05c153a25bc8f861d88056fe4f51a9cb0ac3a58fdae0218227
+  - canonical_path: docs/delivery/journeys/Journey-001-onboard-or-migrate-a-laravel-project/review/journey-client.en.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-001-onboard-or-migrate-a-laravel-project/review/journey-client.en.md
+    hash: sha256:ba0aac8abaf9b4437107190a3eb02fae73c522e3b7bb0565f4bfcfde7c22464a
+  - canonical_path: docs/delivery/journeys/Journey-001-onboard-or-migrate-a-laravel-project/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-001-onboard-or-migrate-a-laravel-project/review/official-doc-refs.md
+    hash: sha256:df758d7cf1fc56e487beb2f44bfaa6378adcdc5f25ec61acb85b77c9f688de7d
+  - canonical_path: docs/delivery/journeys/Journey-002-route-the-next-customer-flow-decision/internal/journey-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-002-route-the-next-customer-flow-decision/internal/journey-spec.md
+    hash: sha256:3d748c97f22e77050cdb12b634dfc6ecc8fd4d1b74a887384b1b8f05bcadc7e3
+  - canonical_path: docs/delivery/journeys/Journey-002-route-the-next-customer-flow-decision/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-002-route-the-next-customer-flow-decision/internal/design-rationale.yaml
+    hash: sha256:18f7521004115340a9c9a8bae7aeb9e6fcbe263b172a93e23215b2f85a1d2001
+  - canonical_path: docs/delivery/journeys/Journey-002-route-the-next-customer-flow-decision/internal/visual-flow.mmd
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-002-route-the-next-customer-flow-decision/internal/visual-flow.mmd
+    hash: sha256:3958c4010a29c5edacb4798ceee8f8bd3b5feb250a519bfc997a8cdd37ce7289
+  - canonical_path: docs/delivery/journeys/Journey-002-route-the-next-customer-flow-decision/review/journey-client.en.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-002-route-the-next-customer-flow-decision/review/journey-client.en.md
+    hash: sha256:a9649952f3a364c437229b57aaff3b89fdedb26fbc4fb9d53ef0db515bdbdb65
+  - canonical_path: docs/delivery/journeys/Journey-002-route-the-next-customer-flow-decision/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-002-route-the-next-customer-flow-decision/review/official-doc-refs.md
+    hash: sha256:735d06e7c8e6534d6e0e21d124948395b63551524192a41c9333f1ca1244dcb0
+  - canonical_path: docs/delivery/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/internal/journey-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/internal/journey-spec.md
+    hash: sha256:22976333f04ead73730263b47161e66db74955d08df342d0dd00a48932f36dfb
+  - canonical_path: docs/delivery/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/internal/design-rationale.yaml
+    hash: sha256:f2e186fb005ea348fe4516cbc5473e3df5c2d02e11579c4b70fb25ea811c5088
+  - canonical_path: docs/delivery/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/internal/visual-flow.mmd
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/internal/visual-flow.mmd
+    hash: sha256:25d4f74317c6a0c74fb6fa2d4aaf5c3d236dd0180841922a378941bc58df264c
+  - canonical_path: docs/delivery/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/review/journey-client.en.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/review/journey-client.en.md
+    hash: sha256:d4effb14cb4003989ea7e7e72a20db391018b23586570f21782b1e19935680f7
+  - canonical_path: docs/delivery/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/review/official-doc-refs.md
+    hash: sha256:b73863a90664099b4d25de8a2426296c9f7f7062045bd76503ca204963ccd3dc
+  - canonical_path: docs/delivery/journeys/Journey-004-enforce-one-quality-and-governance-floor/internal/journey-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-004-enforce-one-quality-and-governance-floor/internal/journey-spec.md
+    hash: sha256:0ded16b4686fb5c4ef99ba89a27c0126b2d4f21a0a2dcc1741887f8c88f4225d
+  - canonical_path: docs/delivery/journeys/Journey-004-enforce-one-quality-and-governance-floor/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-004-enforce-one-quality-and-governance-floor/internal/design-rationale.yaml
+    hash: sha256:75f9bdf6a59739550008b5fbf9ff3fdf20333830cf0dba639b84af8995dfd722
+  - canonical_path: docs/delivery/journeys/Journey-004-enforce-one-quality-and-governance-floor/internal/visual-flow.mmd
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-004-enforce-one-quality-and-governance-floor/internal/visual-flow.mmd
+    hash: sha256:4daa5a5498e355588bac71f00d0ce8ce69053bb89a7587f354931155d02949df
+  - canonical_path: docs/delivery/journeys/Journey-004-enforce-one-quality-and-governance-floor/review/journey-client.en.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-004-enforce-one-quality-and-governance-floor/review/journey-client.en.md
+    hash: sha256:c5b843cb2eb3bf1f0527ce43df5e3ae42c530c2e3342c2497aec4ec7b9b14f99
+  - canonical_path: docs/delivery/journeys/Journey-004-enforce-one-quality-and-governance-floor/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-004-enforce-one-quality-and-governance-floor/review/official-doc-refs.md
+    hash: sha256:df67c5c1deae3487b06668b6b09b5886239b5ed9ad6214b54bfaf41402656040
+  - canonical_path: docs/delivery/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/internal/journey-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/internal/journey-spec.md
+    hash: sha256:cd7e2c256986d3b302ce5805e5981b6c388debbd4940f7d07f44b2636b245c5d
+  - canonical_path: docs/delivery/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/internal/design-rationale.yaml
+    hash: sha256:c7eb15059a484e310a8582fa47f7279000793cf9a49475e303bef533d7e1d5b3
+  - canonical_path: docs/delivery/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/internal/visual-flow.mmd
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/internal/visual-flow.mmd
+    hash: sha256:5511d8819291beb369e8064b1af552cebaa11e1028c98922b33fd1fc3bd205b0
+  - canonical_path: docs/delivery/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/review/journey-client.en.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/review/journey-client.en.md
+    hash: sha256:d2ee7e3f44ac54f9c91f3cd03544a2893a72fa1088ef79ffd1096e5efacdaf87
+  - canonical_path: docs/delivery/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/review/official-doc-refs.md
+    hash: sha256:d9c996a9fe9b5a421e0a7930aea685e3588e969acc962f928f88c6b0501b49c6
+  - canonical_path: docs/delivery/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/internal/journey-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/internal/journey-spec.md
+    hash: sha256:90693e4e952564073dbc586a109a2283da9d7551b146ce7c1410089619022a92
+  - canonical_path: docs/delivery/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/internal/design-rationale.yaml
+    hash: sha256:b49806a6a1036e4249b2e011694838c7093ad225bf695519d5b30ad1bddb3081
+  - canonical_path: docs/delivery/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/internal/visual-flow.mmd
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/internal/visual-flow.mmd
+    hash: sha256:a195f1993c1fa2ba4f480255a3eae76bc2938e501cd5f04cb1120ab99f56fddc
+  - canonical_path: docs/delivery/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/review/journey-client.en.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/review/journey-client.en.md
+    hash: sha256:9747f7b1cfd455bd28fcbe0a4488244655413590ef84e691414fbad32172eef7
+  - canonical_path: docs/delivery/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/review/official-doc-refs.md
+    hash: sha256:60411f3cfbec3c4aab1925620e482c6eb334c07ef5232b4a8628d8d11d3f652a
+  - canonical_path: docs/delivery/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/internal/journey-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/internal/journey-spec.md
+    hash: sha256:775fc57325872160ca7b9e355d16029e2e7b73295e3d755fb41604d5c31983de
+  - canonical_path: docs/delivery/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/internal/design-rationale.yaml
+    hash: sha256:7d59612eba3a144bf48953c98b16114fb0c1e0efd5093c72e2b515f0af5618d0
+  - canonical_path: docs/delivery/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/internal/visual-flow.mmd
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/internal/visual-flow.mmd
+    hash: sha256:2ab7b80e6758fd89c28aeaab550dcf7e9d032a82ee18dc68195ba5ebbf5ff7b9
+  - canonical_path: docs/delivery/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/review/journey-client.en.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/review/journey-client.en.md
+    hash: sha256:a52a7f44801cdff52061fc67fd4cd186501e35de8cdb6a1c9d13a33b7c988be5
+  - canonical_path: docs/delivery/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/review/official-doc-refs.md
+    hash: sha256:590a4f3494301864fb55505ec090bb552147db3c6378a8fdcae8dca849efbf56
+  - canonical_path: docs/delivery/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/internal/journey-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/internal/journey-spec.md
+    hash: sha256:c8d7a785942869dfa41e46d4dbf8aa4c359ac2e3e8abdc22264418d179ca8cbc
+  - canonical_path: docs/delivery/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/internal/design-rationale.yaml
+    hash: sha256:ebc0cadb6487096ea0f96e627a30697eddb8deced7fa7cbf8b2a31945c471dec
+  - canonical_path: docs/delivery/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/internal/visual-flow.mmd
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/internal/visual-flow.mmd
+    hash: sha256:abfbe2ed5ec66307907c6dd8036bed0310d973fe52f562a3cfcd0df3e7f758f3
+  - canonical_path: docs/delivery/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/review/journey-client.en.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/review/journey-client.en.md
+    hash: sha256:85deeeeb983c3c1675f7a4bd8ea78a64807ddfe009829fc4c2fcd7c7c4e0fba3
+  - canonical_path: docs/delivery/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/review/official-doc-refs.md
+    hash: sha256:bcb558e5c0b11218b8c86e839035683d6137cd169adf10020126f432dee75188
+  - canonical_path: docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-001-versioned-2-x-baseline-and-migration-input/internal/feature-spec.md
+    hash: sha256:2d8c0ccf915546c75f51773bae313ceacaf7b9bfff6cfad699c3226b92e6af7a
+  - canonical_path: docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-001-versioned-2-x-baseline-and-migration-input/internal/official-doc-refs.yaml
+    hash: sha256:7b71156f3da13b84c427a01db9eccf6d88b420794b14c97ac01908b9241f95fb
+  - canonical_path: docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-001-versioned-2-x-baseline-and-migration-input/internal/design-rationale.yaml
+    hash: sha256:c0241f9a8923841cf4fd61815ac7c6b707bd87319240a0e3eb16c3bca65fa718
+  - canonical_path: docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-001-versioned-2-x-baseline-and-migration-input/review/feature-summary.md
+    hash: sha256:2dd6b6e94d0677fa3a53b98ffbc47d3435731e825e72542e7d4f9e0cee782fd9
+  - canonical_path: docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-001-versioned-2-x-baseline-and-migration-input/review/official-doc-refs.md
+    hash: sha256:5d5db1e27a737553dead76a0adff756eec6f2df2de4fe7c6c570a3642464a264
+  - canonical_path: docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-002-adaptive-laravel-and-runtime-detection/internal/feature-spec.md
+    hash: sha256:b2e1b0c96ba33e4817981df4ff60abd1c3ca3a649b9d54a3c4d61d6ba4adaa4e
+  - canonical_path: docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-002-adaptive-laravel-and-runtime-detection/internal/official-doc-refs.yaml
+    hash: sha256:6c642b6c39fe6e4987a2bedbac0ca3d6874f7a4939efd54b01d9700fbf81f8fd
+  - canonical_path: docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-002-adaptive-laravel-and-runtime-detection/internal/design-rationale.yaml
+    hash: sha256:50b8831c6822ce6b17c5857d665f816c166988bab008257842f63eb28f65fa31
+  - canonical_path: docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-002-adaptive-laravel-and-runtime-detection/review/feature-summary.md
+    hash: sha256:77e7ec265020182678bd3c6b9829ba775c960f4f348f7c4b529b9c00693598ca
+  - canonical_path: docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-002-adaptive-laravel-and-runtime-detection/review/official-doc-refs.md
+    hash: sha256:dbce65a60c97b9f1d814f3fe4e01f89d710ff84f60864e97b711375a2c59cb80
+  - canonical_path: docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/internal/feature-spec.md
+    hash: sha256:d6022bea4a514a65734c3738cf3f9fcfd8aaca7c51f46cb25cf06be58fcf4561
+  - canonical_path: docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/internal/official-doc-refs.yaml
+    hash: sha256:b3d60551be62f5e88c885101f785f95ca297d841910de39e3954e669129608fa
+  - canonical_path: docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/internal/design-rationale.yaml
+    hash: sha256:8552184b3cd560d670085330e86d5c916dced6d518816166cd6e239e8c711ce4
+  - canonical_path: docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/review/feature-summary.md
+    hash: sha256:2eec64f04aacc83ad3cc1acf8578e3a8f2d336c51dc29a8c42d195835bdac156
+  - canonical_path: docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/review/official-doc-refs.md
+    hash: sha256:976a1fd81edc1676ea69e6223862abaa8eb77c1e331614917bb068bfd0803c8a
+  - canonical_path: docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-004-canonical-product-and-phase-contract-schemas/internal/feature-spec.md
+    hash: sha256:87c4810f330d2c873a901d008a4d3c140ace5c5619e5886fb25313d3919cfc4c
+  - canonical_path: docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-004-canonical-product-and-phase-contract-schemas/internal/official-doc-refs.yaml
+    hash: sha256:db0442ed851c67825ae9164c2b02d91437a1ba73293bf996c848b9792247490b
+  - canonical_path: docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-004-canonical-product-and-phase-contract-schemas/internal/design-rationale.yaml
+    hash: sha256:c1a5dfc9f4880627ed53e06abf518c32bbae814270bb61732bdfbb8e47456151
+  - canonical_path: docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-004-canonical-product-and-phase-contract-schemas/review/feature-summary.md
+    hash: sha256:1bec321e2bac7695b35b310e9bf303ae8517775b0dfed53042bff29afe450150
+  - canonical_path: docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-004-canonical-product-and-phase-contract-schemas/review/official-doc-refs.md
+    hash: sha256:3e99bf9c33d77a11050598900da4981011fea87fad6fc1f8250746cc04c8f1cb
+  - canonical_path: docs/delivery/features/Feature-005-router-decision-engine/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-005-router-decision-engine/internal/feature-spec.md
+    hash: sha256:7faed033648cba63dd513327349e8ce645718cecfd3905c8c0d5b296a22a64f9
+  - canonical_path: docs/delivery/features/Feature-005-router-decision-engine/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-005-router-decision-engine/internal/official-doc-refs.yaml
+    hash: sha256:0bbda9c64be13880f7b85715e84c4457e16b7e367015ea92dacb148f5b24eb21
+  - canonical_path: docs/delivery/features/Feature-005-router-decision-engine/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-005-router-decision-engine/internal/design-rationale.yaml
+    hash: sha256:b2855df14c975be3891712c826bfa9e7d0b7721ad76eea81f502c2be13606b65
+  - canonical_path: docs/delivery/features/Feature-005-router-decision-engine/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-005-router-decision-engine/review/feature-summary.md
+    hash: sha256:26b91e4cf9f9001dc2356e677c1425f8338bb915716bc3c8f981beef78847f8b
+  - canonical_path: docs/delivery/features/Feature-005-router-decision-engine/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-005-router-decision-engine/review/official-doc-refs.md
+    hash: sha256:0ab1fe3e0ca58dfd2179a9e4617d475937e7c7f44403c9504461376e25b06dfa
+  - canonical_path: docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/internal/feature-spec.md
+    hash: sha256:c90fe66f077ffb50ff9662bd8b879cdbffbf1a5f2b6838f38c1337812343367f
+  - canonical_path: docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/internal/official-doc-refs.yaml
+    hash: sha256:358bb7a850831c6ee01a3a4c6198ca51a377ded57811012a9011f0c8351f5593
+  - canonical_path: docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/internal/design-rationale.yaml
+    hash: sha256:73c063a536bb7fefb29c8b51e334ee86b3d2050f597fde9a1e4e983593648ffd
+  - canonical_path: docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/review/feature-summary.md
+    hash: sha256:a792229865ba462d7fcdce6fe7c496da610c7fae9bce88fce82ba16a87a3ec36
+  - canonical_path: docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/review/official-doc-refs.md
+    hash: sha256:57d3e5bf5811be6e176fc05966d061cae7accca6831d780a545d5c7738d036e4
+  - canonical_path: docs/delivery/features/Feature-007-specialist-execution-contracts/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-007-specialist-execution-contracts/internal/feature-spec.md
+    hash: sha256:6a5f51b72e13f3ccd439c4af41aa36872b0b9db4ad04bd3432eaadcd4658d55e
+  - canonical_path: docs/delivery/features/Feature-007-specialist-execution-contracts/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-007-specialist-execution-contracts/internal/official-doc-refs.yaml
+    hash: sha256:741e2ba2491706af418ac7c713b717a2c7815700df380c30f55be8fc41597699
+  - canonical_path: docs/delivery/features/Feature-007-specialist-execution-contracts/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-007-specialist-execution-contracts/internal/design-rationale.yaml
+    hash: sha256:b5a7bc7782b5e29c1b2b486eb125038681ca9af8e0d0c944f32002d6cdb57e8e
+  - canonical_path: docs/delivery/features/Feature-007-specialist-execution-contracts/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-007-specialist-execution-contracts/review/feature-summary.md
+    hash: sha256:268d6ff1f7c3528276ae2cc24fd999f683fc6f207baaad1e7eec04fff686c4de
+  - canonical_path: docs/delivery/features/Feature-007-specialist-execution-contracts/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-007-specialist-execution-contracts/review/official-doc-refs.md
+    hash: sha256:52b39abea76222e7ea2923ea27d8397b862629423be7fc208bd0c71446b4d978
+  - canonical_path: docs/delivery/features/Feature-008-behavior-based-state-evidence/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-008-behavior-based-state-evidence/internal/feature-spec.md
+    hash: sha256:3f236ff9f0ec940884500c8fed44392340a8257997ac9393ca5ce1a522b6a349
+  - canonical_path: docs/delivery/features/Feature-008-behavior-based-state-evidence/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-008-behavior-based-state-evidence/internal/official-doc-refs.yaml
+    hash: sha256:5350aacb47e79cede8489715a01be8ad34080cb75e18db2e1a89a90f06d97ae6
+  - canonical_path: docs/delivery/features/Feature-008-behavior-based-state-evidence/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-008-behavior-based-state-evidence/internal/design-rationale.yaml
+    hash: sha256:f093311cb1b73df17cd653c5b334a79068c70f8764788ff1c937d4118a898440
+  - canonical_path: docs/delivery/features/Feature-008-behavior-based-state-evidence/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-008-behavior-based-state-evidence/review/feature-summary.md
+    hash: sha256:16483e11979ca5c99845d5e1020b1712a9324174a03e7b65f3e13f92ed2480e2
+  - canonical_path: docs/delivery/features/Feature-008-behavior-based-state-evidence/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-008-behavior-based-state-evidence/review/official-doc-refs.md
+    hash: sha256:92557bbc07bd3a90e779c4f5e59b12664722fffbed063a60fb4874658aa074aa
+  - canonical_path: docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-009-independent-verification-and-claim-reconciliation/internal/feature-spec.md
+    hash: sha256:6a73fa4c477ba6825c7080ad26b10d271a783444461d326be465da355f1bb739
+  - canonical_path: docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-009-independent-verification-and-claim-reconciliation/internal/official-doc-refs.yaml
+    hash: sha256:5d69e6dda95ea22854a0df9f0a7a1fb60a9f78f1353c34f46d903fb1eb00faa2
+  - canonical_path: docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-009-independent-verification-and-claim-reconciliation/internal/design-rationale.yaml
+    hash: sha256:4012fa0fced90285cd665dd7ad324c89725b1b223e95a3f887e1bccc376e6e71
+  - canonical_path: docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-009-independent-verification-and-claim-reconciliation/review/feature-summary.md
+    hash: sha256:0ab3448085836ce5eebc0b34d65e93e1a041c99ac4ced0d910528ae16c3ba93c
+  - canonical_path: docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-009-independent-verification-and-claim-reconciliation/review/official-doc-refs.md
+    hash: sha256:4a706e2d405009ccfdb4a63a609254343dd059a46eae7f12d768c342769d6c87
+  - canonical_path: docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/internal/feature-spec.md
+    hash: sha256:892c920e5707fae57505182e98a67db701f6e81e86d51853694810044a21e1d2
+  - canonical_path: docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/internal/official-doc-refs.yaml
+    hash: sha256:2a9170fc8acd9322b05987359b3259e1d76418b57d1764f7943f6b01690bf8c4
+  - canonical_path: docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/internal/design-rationale.yaml
+    hash: sha256:26dbad06fc9bcc27cf11a38f215f8332ce757015bcfa86f3043c698af08902ef
+  - canonical_path: docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/review/feature-summary.md
+    hash: sha256:287b981f80435e642672bf77c8cc31de06f8b4d0c2a722e4258dd7c659663e3a
+  - canonical_path: docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/review/official-doc-refs.md
+    hash: sha256:a5c2e53c3fad796ad856555d08072bd14621fd368ea9d93e83475f79e1a0ffbb
+  - canonical_path: docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/internal/feature-spec.md
+    hash: sha256:3e39f6f4fa7ec99b26fe87545539fa9dae69267dff2d35ad282a227f72217656
+  - canonical_path: docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/internal/official-doc-refs.yaml
+    hash: sha256:421ce28f79500800a500a93cf1b72a2d03ba6d6069344cb193c6c23696a46f75
+  - canonical_path: docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/internal/design-rationale.yaml
+    hash: sha256:d9485d5f9bf34a6baec1e9364d752def7b850ca84ca8bb02972de5f22ca9d363
+  - canonical_path: docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/review/feature-summary.md
+    hash: sha256:5c9708fb5c522e954bed5b0d7d200dc71728d4b1546f5826167537067671c60c
+  - canonical_path: docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/review/official-doc-refs.md
+    hash: sha256:94793f57ffb346dbaa55a60dc1ffdbe584a7004993d309ad79d86e37e8cdac3f
+  - canonical_path: docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/internal/feature-spec.md
+    hash: sha256:20f5f8e1ca58bb15a0481a10227dd4df90608933ea33d8b1d8d09c00aabee242
+  - canonical_path: docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/internal/official-doc-refs.yaml
+    hash: sha256:acf8106eed8967d4e5468ca49cad62e93b60b86b61a5b4abe238f1e5efac8ad8
+  - canonical_path: docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/internal/design-rationale.yaml
+    hash: sha256:8cbf3857002ee35e7ff8a528568b2bbe9bbd5d4eb5cf9895c90eaa78c7166f51
+  - canonical_path: docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/review/feature-summary.md
+    hash: sha256:06616a8d87e7e0052738ce25608d0601546727fb27e3ff91eb15f8fcbc0a0b9c
+  - canonical_path: docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/review/official-doc-refs.md
+    hash: sha256:0fda4bccf8290f56c0b98d9aa1bc33dd215d199c2c39d9f65591d4846e689c73
+  - canonical_path: docs/delivery/features/Feature-013-canonical-generator-unification/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-013-canonical-generator-unification/internal/feature-spec.md
+    hash: sha256:41a73285624dbe186f700d07d61e67cb5db333ed6081c4a69c18dec70a301431
+  - canonical_path: docs/delivery/features/Feature-013-canonical-generator-unification/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-013-canonical-generator-unification/internal/official-doc-refs.yaml
+    hash: sha256:80e814bb4824b123df38c61096ebdca6bc0c25f580e9cc5e5632968dfd347724
+  - canonical_path: docs/delivery/features/Feature-013-canonical-generator-unification/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-013-canonical-generator-unification/internal/design-rationale.yaml
+    hash: sha256:e4800e48d9f315b5e099008799ff12b18e3d98f8d91aa9b140eb617e67ad4d09
+  - canonical_path: docs/delivery/features/Feature-013-canonical-generator-unification/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-013-canonical-generator-unification/review/feature-summary.md
+    hash: sha256:239328501f655ea9da30a33038148c94597ac41bffe2c6a71ad1ab14b7f070fb
+  - canonical_path: docs/delivery/features/Feature-013-canonical-generator-unification/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-013-canonical-generator-unification/review/official-doc-refs.md
+    hash: sha256:b9f553d9074fec77d15aaeec447fc4c18814a25bc7eefc1500a8b91e7deaac5c
+  - canonical_path: docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/internal/feature-spec.md
+    hash: sha256:e081313393d42bc070874378e98cdcb153966bbe348d5037b1b66481da5f2ddf
+  - canonical_path: docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/internal/official-doc-refs.yaml
+    hash: sha256:9b92a5d07b2f891a310de74a6a614aacff18208f5495caec874847778dd75724
+  - canonical_path: docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/internal/design-rationale.yaml
+    hash: sha256:6bad09f73c9e57c664f8ca9c43ae4922097009a996fb0e00630e39096cf7fe42
+  - canonical_path: docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/review/feature-summary.md
+    hash: sha256:d1876d22ee5d83c8ae8ec6e521c619a220512186f715bcff16a220ee8a1d57e8
+  - canonical_path: docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/review/official-doc-refs.md
+    hash: sha256:3a145efaf3d173e778236222fdd00fdf707486bb93e49cdc9adbcce041f17ea2
+  - canonical_path: docs/delivery/features/Feature-015-central-version-and-managed-header-authority/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-015-central-version-and-managed-header-authority/internal/feature-spec.md
+    hash: sha256:1c13baedf58313ea663fe2b8bf925fb149abaabd2ced791305f69542c8ddd487
+  - canonical_path: docs/delivery/features/Feature-015-central-version-and-managed-header-authority/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-015-central-version-and-managed-header-authority/internal/official-doc-refs.yaml
+    hash: sha256:6a424139db8d4be15ece498c1f3efa75b7f0a660bc079f60dcd0d97a0b5c8045
+  - canonical_path: docs/delivery/features/Feature-015-central-version-and-managed-header-authority/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-015-central-version-and-managed-header-authority/internal/design-rationale.yaml
+    hash: sha256:266066f2ca13c3479d72b4b56a4c681e31926a7928746befaa55eff15c32416d
+  - canonical_path: docs/delivery/features/Feature-015-central-version-and-managed-header-authority/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-015-central-version-and-managed-header-authority/review/feature-summary.md
+    hash: sha256:14c98ae30054cb75e50eb2b7a888842afc603ca1f2269271775623ee5fdd061e
+  - canonical_path: docs/delivery/features/Feature-015-central-version-and-managed-header-authority/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-015-central-version-and-managed-header-authority/review/official-doc-refs.md
+    hash: sha256:c201aaa275655d08e9e74e075da5de80752e17e574f7ea15e157543d44238d12
+  - canonical_path: docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-016-portable-isolated-evaluation-fixtures/internal/feature-spec.md
+    hash: sha256:12f13abff05eaf6fd793ca868bc56003ea79b9261eaaa1ff376d8d6a6aeba5ba
+  - canonical_path: docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-016-portable-isolated-evaluation-fixtures/internal/official-doc-refs.yaml
+    hash: sha256:f8cedfe498e9f7819ea6112e3fa778abed42384c123ec59428b0826b7099011e
+  - canonical_path: docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-016-portable-isolated-evaluation-fixtures/internal/design-rationale.yaml
+    hash: sha256:d4eccbfc400aa91876a4589df85548731b71905c22dd1fba977b215249f6a5ab
+  - canonical_path: docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-016-portable-isolated-evaluation-fixtures/review/feature-summary.md
+    hash: sha256:3f9326ae70b62b11f14b81662abc3fe4e43e53619a7993a8b2da42e723ee607b
+  - canonical_path: docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-016-portable-isolated-evaluation-fixtures/review/official-doc-refs.md
+    hash: sha256:40e786f8d29c89c33631f6a99c5047b257a55fb47409dae4977bf396fba1189a
+  - canonical_path: docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-017-contract-router-generator-and-migration-regression-suite/internal/feature-spec.md
+    hash: sha256:f34d6b7870f936bb2cd9142d62848dffd4453bdf97b256818864d6d8132c97da
+  - canonical_path: docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-017-contract-router-generator-and-migration-regression-suite/internal/official-doc-refs.yaml
+    hash: sha256:fca3a5362fceb4ea0f80e184e8a8ce8d128a3b78565455bcd01733e3dd406c90
+  - canonical_path: docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-017-contract-router-generator-and-migration-regression-suite/internal/design-rationale.yaml
+    hash: sha256:64291c159800dc8065ee708ffa86ee65777e9494b4c9722dce67c2b9ab12ebfa
+  - canonical_path: docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-017-contract-router-generator-and-migration-regression-suite/review/feature-summary.md
+    hash: sha256:f8280823111367fce3ef8010e734fd5dfc9741475c8352614dbdec4b79f00fa1
+  - canonical_path: docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-017-contract-router-generator-and-migration-regression-suite/review/official-doc-refs.md
+    hash: sha256:c7428c8dc329c6b2f5880252560c648c65c7244aeed419640ab890ea08b7a029
+  - canonical_path: docs/delivery/features/Feature-018-authority-and-source-drift-verification/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-018-authority-and-source-drift-verification/internal/feature-spec.md
+    hash: sha256:5105a2cce11f84327e3adee8a6402ba4310de94c994ccbf870edd9a6fc0f4763
+  - canonical_path: docs/delivery/features/Feature-018-authority-and-source-drift-verification/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-018-authority-and-source-drift-verification/internal/official-doc-refs.yaml
+    hash: sha256:81ca97df78d663b0518b5a9dfce6d94f0965754cf04a76612d2a1b0937148c7d
+  - canonical_path: docs/delivery/features/Feature-018-authority-and-source-drift-verification/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-018-authority-and-source-drift-verification/internal/design-rationale.yaml
+    hash: sha256:2e559875256afbc08be8b8f62aa453f99c7860cb0b656e63d62e3af3d776337d
+  - canonical_path: docs/delivery/features/Feature-018-authority-and-source-drift-verification/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-018-authority-and-source-drift-verification/review/feature-summary.md
+    hash: sha256:23794599f1ae281d7a76f3b2fe57bce174daa7107dc2bcee6a29f326cf7e0d1a
+  - canonical_path: docs/delivery/features/Feature-018-authority-and-source-drift-verification/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-018-authority-and-source-drift-verification/review/official-doc-refs.md
+    hash: sha256:8342ad40b968d500fc77e25a4d684dac880886fdc478f7ddbdb84de823ba30d1
+  - canonical_path: docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-019-release-readiness-and-distribution-gate/internal/feature-spec.md
+    hash: sha256:ddc7f7a4c8196012cd03f744b149656cae60990b851f5d33103120082964d01c
+  - canonical_path: docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-019-release-readiness-and-distribution-gate/internal/official-doc-refs.yaml
+    hash: sha256:7a07c90d38fe053ac22f94328b34a43e4db8568a6f7d97c49c56d731c9fc2f37
+  - canonical_path: docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-019-release-readiness-and-distribution-gate/internal/design-rationale.yaml
+    hash: sha256:702b18621dbf02d0d90ec68652a8fd844ca238e302c2aa4bb89f9844a90121e1
+  - canonical_path: docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-019-release-readiness-and-distribution-gate/review/feature-summary.md
+    hash: sha256:31add0988f323d59e931759560fad2d8dbea7af9181cf2568a9becf3112324ed
+  - canonical_path: docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-019-release-readiness-and-distribution-gate/review/official-doc-refs.md
+    hash: sha256:4ebcb0402999820aee61fbd23e95c869492ec0c6db97d466fccceee4dacbcbbe
+  - canonical_path: docs/delivery/features/Feature-020-new-major-migration-tooling/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-020-new-major-migration-tooling/internal/feature-spec.md
+    hash: sha256:a17beda116067329403be389460789722ee2adac42368d50648ed297093b0cbb
+  - canonical_path: docs/delivery/features/Feature-020-new-major-migration-tooling/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-020-new-major-migration-tooling/internal/official-doc-refs.yaml
+    hash: sha256:35cf6780326ca6aa93d8c4776f15232b24446e0d88343888f2731bc9cdb3b321
+  - canonical_path: docs/delivery/features/Feature-020-new-major-migration-tooling/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-020-new-major-migration-tooling/internal/design-rationale.yaml
+    hash: sha256:aad9a6589613d7f2f7dbfe7a3027054d35b1ec119956cc1906fb0e774e63b821
+  - canonical_path: docs/delivery/features/Feature-020-new-major-migration-tooling/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-020-new-major-migration-tooling/review/feature-summary.md
+    hash: sha256:97c17212d36b1de174736412bf0fa3cd1d9d28ece5d75e8b54bf26ceb0ddc934
+  - canonical_path: docs/delivery/features/Feature-020-new-major-migration-tooling/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-020-new-major-migration-tooling/review/official-doc-refs.md
+    hash: sha256:ccc620b0232ed5aea16c9fdaa29c84705cb6c73936da14ff47a1f8fbabb6f890
+  - canonical_path: docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-021-deployment-rollback-and-production-readonly-gates/internal/feature-spec.md
+    hash: sha256:ea3f84e141c93301ba986e9d2d0292f906f65de50ef68f0097a620d3e97a735a
+  - canonical_path: docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-021-deployment-rollback-and-production-readonly-gates/internal/official-doc-refs.yaml
+    hash: sha256:1ace35f5e358f41fc6e5a376bc7e029bfeb5a61732d675ced909e0376843d1ec
+  - canonical_path: docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-021-deployment-rollback-and-production-readonly-gates/internal/design-rationale.yaml
+    hash: sha256:d1f7fa00e4ae2bec8c06b2aabc93c0abf5079ff279d3b91c44667e8fa474ea66
+  - canonical_path: docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-021-deployment-rollback-and-production-readonly-gates/review/feature-summary.md
+    hash: sha256:c1c5f5cb2daeb89e6891457927bf2eec20bfa7c1777297eed4c94fc133c81a42
+  - canonical_path: docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-021-deployment-rollback-and-production-readonly-gates/review/official-doc-refs.md
+    hash: sha256:130dee386ee3d466a32a7759a198d474120f54dc680f0d4bdff6a14da0e92854
+  - canonical_path: docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/internal/feature-spec.md
+    hash: sha256:47b8e586269092061c76e1a49afbd0481fd8422bbf84d6cd8ba7841ad2e0cd1b
+  - canonical_path: docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/internal/official-doc-refs.yaml
+    hash: sha256:1250e33e9fa15af2cd1832f736d831fa3a57455c799c9309c0977052cc36b442
+  - canonical_path: docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/internal/design-rationale.yaml
+    hash: sha256:72b25c7d2f8b822e5f445b3775d536791edb325916552b7e575a0a591afe7be1
+  - canonical_path: docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/review/feature-summary.md
+    hash: sha256:796f0a870c8460e23ed8eac66195270b157b4300d1431e73f04602c5067b2f51
+  - canonical_path: docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/review/official-doc-refs.md
+    hash: sha256:5cee8c106b791b018648ec6ead32d93232dedaaa98dab5f3cc02eda58e37671f
+  - canonical_path: docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-023-capability-adapter-contracts-and-degraded-states/internal/feature-spec.md
+    hash: sha256:bb2c5c100912469d8e06f4e37a32f77449c438659d3c827777434bec0fe5bcf0
+  - canonical_path: docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-023-capability-adapter-contracts-and-degraded-states/internal/official-doc-refs.yaml
+    hash: sha256:76b35c67cbcbd396b8cd8a0076c9dfa28c86c9e256ae36d701b3835b12d34ae0
+  - canonical_path: docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-023-capability-adapter-contracts-and-degraded-states/internal/design-rationale.yaml
+    hash: sha256:21e574659a72da62aee70e0fa9d8a0155740538aac8e47491b4f3d1ca9114839
+  - canonical_path: docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-023-capability-adapter-contracts-and-degraded-states/review/feature-summary.md
+    hash: sha256:a074f4ab9e9daa70750559d754e672602f4284c67c7777c99c17224202c6f714
+  - canonical_path: docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-023-capability-adapter-contracts-and-degraded-states/review/official-doc-refs.md
+    hash: sha256:10c853c6b4c867352992bdc77c8acf3c0c02c17f69c45bf738b92b30beadd9c1
+  - canonical_path: docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/internal/feature-spec.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-024-audited-improvement-and-lifecycle-feedback/internal/feature-spec.md
+    hash: sha256:2f5c571afb166cf999a402c4dd5e057d23d733a6377b7f9cffd964b546623192
+  - canonical_path: docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/internal/official-doc-refs.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-024-audited-improvement-and-lifecycle-feedback/internal/official-doc-refs.yaml
+    hash: sha256:6499e1873683344a889d4600b4da0926bf2a1e18c63565609ec8e30c4f80b312
+  - canonical_path: docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/internal/design-rationale.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-024-audited-improvement-and-lifecycle-feedback/internal/design-rationale.yaml
+    hash: sha256:9c282ef833eddfcfc8052b21c05ebec35beb745113262bd0eb6b3242e69963fe
+  - canonical_path: docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/review/feature-summary.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-024-audited-improvement-and-lifecycle-feedback/review/feature-summary.md
+    hash: sha256:f430acfa1a68262a7da0cef825e61c80553f4bc1a151fa76a7ce6426e0807220
+  - canonical_path: docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/review/official-doc-refs.md
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/features/Feature-024-audited-improvement-and-lifecycle-feedback/review/official-doc-refs.md
+    hash: sha256:995c52829ea9ec42a9a105fec44cb58866360be0639c9171041c7c4634c245f5
+  - canonical_path: docs/delivery/future-state/evidence-integrity-reconciliation.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/evidence-integrity-reconciliation.yaml
+    hash: sha256:c6178b9c9b83eb717b8eac53959ccf552797361e3a7d64e22cd582b02d975e86
+  - canonical_path: docs/delivery/future-state/phase-03-change-manifest.yaml
+    immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/phase-03-change-manifest.yaml
+    hash: sha256:65d910e8578644562684747278de0934eec976bf825fc7fd8b38bd97287094f2
+supersedes_evidence_id: EVD-395
+integrity_incident: EVD-395 was mutated after registration when report/manifest entries were appended. Its current bytes are contained under audit/immutable/incidents; this v2 index is a new write-once record.

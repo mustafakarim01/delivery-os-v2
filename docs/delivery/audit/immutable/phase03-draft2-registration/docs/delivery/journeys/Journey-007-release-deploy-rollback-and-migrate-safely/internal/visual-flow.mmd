@@ -1,0 +1,31 @@
+%% Audience: internal (AI/machine)
+%% Contract 3.0.0-draft.2, revision 2
+flowchart TD
+  A["A toolkit release candidate, project new-major adoption, deployment, or rollback decision is prepared."]
+  H1["Maintainer runs release readiness and verifier confirms package/tests/evidence."]
+  H2["Product owner authorizes the exact release artifact; maintainer publishes it."]
+  H3["Builder inspects, plans, dry-runs, applies, and verifies project migration with journal/backups."]
+  H4["Builder executes detected-provider deployment/migration/process runbook under least privilege."]
+  H5["Verifier performs read-only production smoke/health checks and product owner records operational acceptance."]
+  V["Verified outcome: Publish a verified major release and move a governed Laravel project through explicit migration/deployment with tested rollback and read-only production proof."]
+  X11["Candidate remains unpublished/immutable and the failing check or registry state is recorded."]
+  X12["Maintainer builds a corrected candidate/new version and reruns full readiness."]
+  X21["Apply is blocked with exact proposed changes and owner decisions."]
+  X22["Builder resolves, excludes, or explicitly migrates each conflict before a new dry-run."]
+  X31["Runbook crosses the defined rollback threshold and authorized rollback/forward-fix is selected."]
+  X32["System rechecks health, opens incident evidence, and never reports release success until recovered."]
+  A --> H1
+  H1 --> H2
+  H2 --> H3
+  H3 --> H4
+  H4 --> H5
+  H5 --> V
+  H1 -. "Release readiness, publication, or package integrity fails." .-> X11
+  X11 --> X12
+  X12 --> H1
+  H2 -. "Migration dry-run finds unsupported customization, secret, or unmanaged conflict." .-> X21
+  X21 --> X22
+  X22 --> H2
+  H3 -. "Deployment health, migration, or process reload fails." .-> X31
+  X31 --> X32
+  X32 --> H3

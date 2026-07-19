@@ -27,6 +27,12 @@ function read_frontmatter_source_url(cache_path) {
   return match ? match[1].trim() : null;
 }
 
+function normalized_source_url(source_url) {
+  return String(source_url || '')
+    .replace(/\.md$/i, '')
+    .replace(/\/$/, '');
+}
+
 export function validate_phase_doc_cache({ root_path = package_root } = {}) {
   const errors = [];
   let external_rules = 0;
@@ -56,7 +62,11 @@ export function validate_phase_doc_cache({ root_path = package_root } = {}) {
           continue;
         }
         const cached_url = read_frontmatter_source_url(cache_path);
-        if (cached_url && rule.source_url && cache_path === rule.toolkit_cache_path && cached_url !== rule.source_url && !rule.curated_summary) {
+        if (cached_url
+          && rule.source_url
+          && cache_path === rule.toolkit_cache_path
+          && normalized_source_url(cached_url) !== normalized_source_url(rule.source_url)
+          && !rule.curated_summary) {
           errors.push(`${phase_id}/${rule.rule_id}: source_url mismatch manifest=${rule.source_url} cache=${cached_url}`);
         }
       }

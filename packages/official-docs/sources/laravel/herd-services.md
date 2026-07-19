@@ -1,7 +1,8 @@
 ---
 source_id: herd-services
 source_url: "https://herd.laravel.com/docs/macos/herd-pro-services/services"
-fetched_at: 2026-07-15T12:04:22.567Z
+fetched_at: 2026-07-19T12:24:57.217Z
+fidelity: full
 relevance: "herd.yml per-project service config"
 title: "herd-services"
 ---

@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/authority-source.schema.json",
+  "title": "Delivery OS Authority Source",
+  "type": "object",
+  "required": [
+    "source_id",
+    "authority_type",
+    "publisher",
+    "canonical_url",
+    "version_scope",
+    "retrieved_at",
+    "retrieval_method",
+    "cache_path",
+    "content_sha256",
+    "fidelity",
+    "status",
+    "refresh_trigger"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^SRC-[A-Z0-9][A-Z0-9_-]*$"
+    },
+    "authority_type": {
+      "type": "string",
+      "enum": [
+        "vendor_documentation",
+        "industry_standard",
+        "confirmed_stakeholder",
+        "user_research",
+        "brand_authority",
+        "product_owner_judgment",
+        "internal_policy"
+      ]
+    },
+    "publisher": { "type": "string", "minLength": 1 },
+    "canonical_url": { "type": "string", "minLength": 1 },
+    "version_scope": { "type": "string", "minLength": 1 },
+    "retrieved_at": { "type": "string", "format": "date-time" },
+    "retrieval_method": {
+      "type": "string",
+      "enum": ["direct_http", "authenticated_api", "manual_export", "stakeholder_confirmation"]
+    },
+    "cache_path": { "type": "string", "minLength": 1 },
+    "content_sha256": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "etag": { "type": "string", "minLength": 1 },
+    "last_modified": { "type": "string", "minLength": 1 },
+    "fidelity": {
+      "type": "string",
+      "enum": ["full", "bounded_excerpt", "summary"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["proposed", "accepted", "deprecated", "rejected", "superseded"]
+    },
+    "accepted_by": { "type": "string", "minLength": 1 },
+    "accepted_at": { "type": "string", "format": "date-time" },
+    "supersedes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^SRC-[A-Z0-9][A-Z0-9_-]*$" }
+    },
+    "refresh_trigger": { "type": "string", "minLength": 1 }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "status": { "const": "accepted" } },
+        "required": ["status"]
+      },
+      "then": {
+        "required": ["accepted_by", "accepted_at"],
+        "properties": { "fidelity": { "const": "full" } }
+      }
+    }
+  ]
+}

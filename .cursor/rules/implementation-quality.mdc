@@ -2,7 +2,7 @@
 description: "Implementation quality expectations for delivery-governed code changes"
 alwaysApply: false
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 When implementing delivery-governed code:
 

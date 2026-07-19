@@ -1,4 +1,4 @@
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 # delivery-router eval methodology
 
 Per [agentskills-evaluating.md](../../../official-docs/sources/agentskills/agentskills-evaluating.md), skill quality should be compared **with skill vs without skill**.

@@ -21,7 +21,7 @@ Detect exact Laravel, PHP, Composer, extension, frontend, CI, and hosting facts 
 - **Feature-002-AC-04:** [accessibility] N/A — no interface is produced by detection; accessible owner communication is covered by Feature-003.
 - **Feature-002-AC-05:** [privacy] Given environment and provider metadata, when facts are stored, then credentials, tokens, host secrets, and unnecessary account identifiers are redacted while capability and version facts remain auditable.
 - **Feature-002-AC-06:** [security] Given forged lock data, command injection characters, hostile package names, or executable manifest hooks, when detection runs, then files are parsed as data and no package script or project code executes.
-- **Feature-002-AC-07:** [performance] Given a repository with lockfiles up to 20 MB and 10,000 packages/files excluding vendor and node_modules, when local detection runs, then P95 completes within 5 seconds; the router requires near-interactive feedback.
+- **Feature-002-AC-07:** [performance] Given benchmark BF-002 (laravel-detection-20mb) on BE-LARAVEL-001: BE-LOCAL-001 plus PHP 8.3 and Composer 2.8; project code/scripts disabled with 20 MiB composer.lock, 10,000 package/file metadata records, when 5 warm-up runs and 50 measured runs execute in cold_and_warm state using nearest-rank p95 with a 10000 ms hard timeout, then nearest-rank p95; warm p95 <= 5,000 ms and no measured run > 10,000 ms; raw durations, median, p95, environment versions, and failures are retained.
 - **Feature-002-AC-08:** [resilience] Given one runtime probe is unavailable, when other authoritative files are readable, then detection returns a partial state with the exact missing probe and blocks only decisions depending on it.
 - **Feature-002-AC-09:** [failure_recovery] Given an unsupported Laravel major or EOL PHP target, when classified, then implementation and release scopes are blocked with upgrade evidence requirements while read-only discovery remains available.
 - **Feature-002-AC-10:** [operations] Given manifest, runtime, CI, or hosting drift, when detection is rerun, then changed facts produce a new snapshot and impact-scoped invalidation under std-versioned-snapshot-drift.
@@ -40,7 +40,7 @@ No provider-specific adapter is implied unless detection enables it and records 
 
 ## Contract lineage
 
-`3.0.0-draft.2`, revision 2, supersedes `3.0.0-draft.1` at `sha256:45401d551a4b88a4fdf4b121425ed6ee3f57f8f4c2a3c95416758b674dbf1e6c`. Stable feature ID retained; prior generic criteria are superseded.
+`3.0.0-draft.3`, revision 3, supersedes `3.0.0-draft.2` at `sha256:4f5a790f6ac722d073080eb02e2576b710d742d221b37ad2546df9fea206a8d4`. Stable feature ID retained; prior generic criteria are superseded.
 
 ## Why this design makes sense
 

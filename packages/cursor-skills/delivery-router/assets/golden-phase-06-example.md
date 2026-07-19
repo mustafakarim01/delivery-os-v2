@@ -14,6 +14,12 @@ Continue prototype visual UX review for all registry journeys with desktop/mobil
 
 `delivery-ui-ux-review`
 
+## Delegation capability
+
+- Confirm Task/subagent invocation from the current runtime; installed agent files alone are not proof.
+- If unavailable, state the runtime reason and use the contract compatibility fallback without claiming specialist invocation.
+- For an interview `question_request`, use AskQuestion when representable, resume the same specialist with the schema-backed envelope, and let only `delivery-interview` record through `question answer --recording-mode structured_bridge --question-request <path> --resumed-answer <path> --contract-hash <active_hash>` after authorization.
+
 ## Scope
 
 - Journeys: Journey-001 through Journey-007 (all registry journeys)

@@ -2,7 +2,7 @@
 name: delivery-approval
 description: Manages explicit internal/client approval gates, not_applicable exceptions, approval evidence, review decisions, and comment reconciliation. Use for prototype approval, client approval, production approval, or exception handling.
 ---
-# @delivery-os/managed version=2.6.0
+# @delivery-os/managed version=3.0.0
 
 # Delivery Approval
 
@@ -74,6 +74,7 @@ Do **not** upload a new Frame.io version until all `implemented` comments pass g
 Phase 06 internal PO review may set `product_owner_signoff_obtained: true` after explicit PO approval, but must not set `client_signoff_obtained: true` or `review_closed: true` until phase 07 client sign-off. When `comment_count` is 0, signoff flags require `po_explicit_approval: true` on the reconciliation record with audit evidence of explicit PO confirmation.
 
 Zero comments from Frame.io only means no comments were observed for that version. It is not client signoff, does not imply `review_closed: true`, and cannot set `client_signoff_obtained: true` without separate explicit stakeholder/client confirmation.
+Zero observed comments do not constitute client sign-off.
 
 Stakeholder videos must come from Playwright screencast recordings with visible actions (`page.screencast.showActions({ cursor: 'pointer' })`) and human-paced interactions. Do not upload screenshot slideshows, synthetic placeholder videos, or Cursor/browser snapshot exports as Frame.io walkthrough recordings.
 

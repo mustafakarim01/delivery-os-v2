@@ -1,0 +1,20 @@
+artifact_role: governed_issue
+issue_id: ISSUE-TEST-002
+phase_id: 03_future_state_journeys_features
+status: open
+severity: medium
+title: Phase-02 authority coverage test hard-codes twenty external standards
+detected_at: 2026-07-15T13:13:00Z
+source_test: tests/unit/phase_docs.test.mjs
+observed_result: >-
+  The standards snapshot now has 25 directly applicable external authorities
+  after adding five npm/Cursor sources, but the test asserts exactly 20 before
+  checking manifest and README coverage.
+classification: test_debt_not_feature_evidence
+contract_documents_updated:
+  - phases/02_research_and_standards/official-doc-manifest.yaml
+  - phases/02_research_and_standards/README.md
+required_follow_up: >-
+  Under traced implementation, replace the fixed cardinality assertion with
+  semantic coverage of every external standard. Do not reduce direct authority
+  merely to satisfy the stale count.

@@ -1,0 +1,321 @@
+artifact_role: research_standards_snapshot
+phase_id: 02_research_and_standards
+generated_at: "2026-07-15T11:46:12Z"
+project_context:
+  project_name: delivery-os-v2
+  adapter: generic_toolkit_researching_detected_laravel_projects
+  source_of_truth: "Versioned phase-02 snapshot v1.0.0; project manifests and lockfiles select applicable first-party sources"
+standards:
+  - standard_id: std-laravel-release-support
+    topic: Laravel release compatibility and support risk
+    category: implementation
+    source_type: official_docs
+    source_url: https://laravel.com/docs/13.x/releases
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-releases.md
+    retrieved_on: "2026-07-15"
+    version_scope: "Laravel 13.x current major; support table includes maintained earlier majors"
+    implementation_rule: "Detect the exact installed laravel/framework version from composer.lock. Laravel 13 released 2026-03-17 and requires PHP >=8.3; Laravel 12 receives security fixes until 2027-02-24. Block unsupported majors, and risk-gate security-only majors with an explicit upgrade decision."
+    impacted_scope: [all_laravel_projects, onboarding, implementation_planning, handoff]
+    refresh_trigger: "Before implementation and handoff; on Laravel release/support-table change or composer.lock drift"
+  - standard_id: std-php-support-lifecycle
+    topic: PHP runtime support
+    category: implementation
+    source_type: official_docs
+    source_url: https://www.php.net/supported-versions.php
+    toolkit_cache_path: packages/official-docs/sources/php/php-supported-versions.md
+    retrieved_on: "2026-07-15"
+    version_scope: "PHP project's live supported-version table"
+    implementation_rule: "Detect CLI, test, and hosting PHP versions. Classify each as active, security-only, or end-of-life; block end-of-life production targets and surface runtime parity differences."
+    impacted_scope: [all_laravel_projects, testing, deployment, handoff]
+    refresh_trigger: "Before implementation and handoff; on runtime, hosting, or PHP lifecycle change"
+  - standard_id: std-composer-lock
+    topic: Exact PHP dependency detection
+    category: implementation
+    source_type: official_docs
+    source_url: https://getcomposer.org/doc/01-basic-usage.md
+    toolkit_cache_path: packages/official-docs/sources/composer/composer-basic-usage.md
+    retrieved_on: "2026-07-15"
+    version_scope: "Composer 2.x behavior documented by current official docs"
+    implementation_rule: "Treat composer.json as declared constraints and a valid composer.lock as exact installed dependency authority. Record the Composer runtime version separately."
+    impacted_scope: [all_laravel_projects, stack_detection, reproducible_builds]
+    refresh_trigger: "On composer.json, composer.lock, or Composer runtime drift"
+  - standard_id: std-composer-platform
+    topic: PHP and extension platform requirements
+    category: implementation
+    source_type: official_docs
+    source_url: https://getcomposer.org/doc/articles/composer-platform-dependencies.md
+    toolkit_cache_path: packages/official-docs/sources/composer/composer-platform-dependencies.md
+    retrieved_on: "2026-07-15"
+    version_scope: "Composer platform packages and Composer 2.x platform checks"
+    implementation_rule: "Detect PHP and ext-*/lib-* requirements and run composer check-platform-reqs against deployment reality. Never infer hosting compatibility only from local dependency resolution or a configured fake platform."
+    impacted_scope: [all_laravel_projects, continuous_integration, deployment]
+    refresh_trigger: "On platform requirements, lockfile, PHP extensions, or hosting-image drift"
+  - standard_id: std-frontend-lockfile
+    topic: Exact frontend dependency detection
+    category: implementation
+    source_type: official_docs
+    source_url: https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/
+    toolkit_cache_path: packages/official-docs/sources/npm/npm-package-lock.md
+    retrieved_on: "2026-07-15"
+    version_scope: "npm CLI v11 package-lock semantics; equivalent first-party source required for detected alternative managers"
+    implementation_rule: "Detect the frontend package manager from committed lockfiles and package metadata. Use the matching lockfile for exact versions; do not assume npm, Vite, Tailwind, Inertia, React, Vue, Svelte, Livewire, or a component library unless detected."
+    impacted_scope: [all_laravel_projects, stack_detection, frontend_builds]
+    refresh_trigger: "On package manifest, lockfile, package-manager, or build-tool drift"
+  - standard_id: std-laravel-testing
+    topic: Layered Laravel testing
+    category: implementation
+    source_type: official_docs
+    source_url: https://laravel.com/docs/13.x/testing
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-testing.md
+    retrieved_on: "2026-07-15"
+    version_scope: "Laravel 13.x; resolve matching docs for the detected supported major"
+    implementation_rule: "Map each acceptance criterion to the least broad reliable test layer, while retaining HTTP, database, console, integration, and browser coverage where behavior crosses those boundaries."
+    impacted_scope: [all_future_journeys, all_future_features, implementation, verification]
+    refresh_trigger: "On Laravel major or test-runner/package change"
+  - standard_id: std-laravel-http-tests
+    topic: Laravel HTTP behavior tests
+    category: implementation
+    source_type: official_docs
+    source_url: https://laravel.com/docs/13.x/http-tests
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-http-tests.md
+    retrieved_on: "2026-07-15"
+    version_scope: "Laravel 13.x HTTP testing APIs"
+    implementation_rule: "Verify request validation, authorization, sessions, redirects, responses, and JSON contracts through Laravel HTTP tests when those boundaries are involved."
+    impacted_scope: [all_future_web_journeys, all_future_web_features]
+    refresh_trigger: "On Laravel major or HTTP contract change"
+  - standard_id: std-laravel-database-tests
+    topic: Database test isolation
+    category: implementation
+    source_type: official_docs
+    source_url: https://laravel.com/docs/13.x/database-testing
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-database-testing.md
+    retrieved_on: "2026-07-15"
+    version_scope: "Laravel 13.x database testing"
+    implementation_rule: "Use RefreshDatabase where transactional isolation is valid; use migrations or truncation where the runtime boundary requires a full reset, and prevent fixture leakage between tests."
+    impacted_scope: [data_features, integration_tests, browser_tests]
+    refresh_trigger: "On Laravel major, database driver, test topology, or schema strategy change"
+  - standard_id: std-laravel-browser-tests
+    topic: Browser-visible Laravel behavior
+    category: interaction
+    source_type: official_docs
+    source_url: https://laravel.com/docs/13.x/dusk
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-dusk.md
+    retrieved_on: "2026-07-15"
+    version_scope: "Laravel Dusk 13.x guidance; use detected project's first-party browser test path"
+    implementation_rule: "Exercise critical browser-visible states with the project's detected browser stack. Do not use RefreshDatabase transactions across browser HTTP requests; choose migration or truncation isolation."
+    impacted_scope: [all_future_browser_journeys, visual_verification, production_readiness]
+    refresh_trigger: "On Laravel, browser runner, frontend architecture, or journey-state change"
+  - standard_id: std-laravel-deployment
+    topic: Laravel deployment and process lifecycle
+    category: implementation
+    source_type: official_docs
+    source_url: https://laravel.com/docs/13.x/deployment
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-deployment.md
+    retrieved_on: "2026-07-15"
+    version_scope: "Laravel 13.x deployment guidance plus detected hosting-platform docs"
+    implementation_rule: "Use Laravel optimize and health facilities where applicable, reload long-running Laravel services after release, and obtain exact build, release, rollback, and process commands from the detected hosting platform's first-party docs."
+    impacted_scope: [deployment, operations, production_safety, handoff]
+    refresh_trigger: "Before every release/handoff and on Laravel, hosting, process, or build-image change"
+  - standard_id: std-laravel-isolated-migrations
+    topic: Multi-server migration concurrency
+    category: implementation
+    source_type: official_docs
+    source_url: https://laravel.com/docs/13.x/migrations
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-migrations.md
+    retrieved_on: "2026-07-15"
+    version_scope: "Laravel 13.x migration isolation"
+    implementation_rule: "When deployment nodes can race, run migrations with isolation only after verifying the shared cache driver supports atomic locks; pair schema changes with an approved deployment and rollback strategy."
+    impacted_scope: [database_changes, multi_server_deployment]
+    refresh_trigger: "On migration, topology, cache-driver, or deployment-strategy change"
+  - standard_id: std-laravel-queues-after-commit
+    topic: Queued work and transaction commits
+    category: implementation
+    source_type: official_docs
+    source_url: https://laravel.com/docs/13.x/queues
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-queues.md
+    retrieved_on: "2026-07-15"
+    version_scope: "Laravel 13.x queue transaction behavior"
+    implementation_rule: "When queued work depends on records changed in an open transaction, use connection-level after_commit or explicit afterCommit behavior and test rollback/non-dispatch paths."
+    impacted_scope: [queued_features, transactional_workflows, integrations]
+    refresh_trigger: "On queue connection, transaction boundary, or Laravel major change"
+  - standard_id: std-whatwg-html
+    topic: HTML semantics and browser behavior
+    category: interaction
+    source_type: industry_standard
+    source_url: https://html.spec.whatwg.org/multipage/
+    toolkit_cache_path: packages/official-docs/sources/whatwg/html-living-standard.md
+    retrieved_on: "2026-07-15"
+    version_scope: "WHATWG HTML Living Standard snapshot retrieved 2026-07-15"
+    implementation_rule: "Use native HTML semantics and behavior before custom abstractions. Record retrieval date and re-check affected sections because the authority is continuously maintained."
+    impacted_scope: [all_future_web_journeys, all_future_web_features]
+    refresh_trigger: "Before implementation/handoff when affected HTML behavior changed or snapshot exceeds 90 days"
+  - standard_id: std-ietf-rfc9110
+    topic: HTTP semantics
+    category: implementation
+    source_type: industry_standard
+    source_url: https://www.rfc-editor.org/rfc/rfc9110.html
+    toolkit_cache_path: packages/official-docs/sources/ietf/rfc-9110-http-semantics.md
+    retrieved_on: "2026-07-15"
+    version_scope: "RFC 9110 / STD 97, including current errata status"
+    implementation_rule: "Use RFC 9110 semantics for methods, status codes, representation metadata, caching meaning, and conditional behavior; framework convenience APIs do not override protocol semantics."
+    impacted_scope: [all_http_features, api_features, integrations]
+    refresh_trigger: "On HTTP contract change, relevant erratum, or superseding Internet Standard"
+  - standard_id: std-wcag-22-aa
+    topic: Complete WCAG 2.2 Level AA conformance floor
+    category: accessibility
+    source_type: industry_standard
+    source_url: https://www.w3.org/TR/WCAG22/
+    toolkit_cache_path: packages/official-docs/sources/wcag/wcag-22-spec.md
+    retrieved_on: "2026-07-15"
+    version_scope: "WCAG 2.2 W3C Recommendation, all applicable Level A and AA success criteria"
+    implementation_rule: "Treat WCAG 2.2 Level AA as the universal floor for web projects. A six-item subset is only a smoke check and cannot support a conformance claim; evaluate every applicable A and AA criterion and add stricter jurisdictional duties when detected."
+    impacted_scope: [all_future_web_journeys, all_future_web_features, prototype_review, production_review]
+    refresh_trigger: "At each design/implementation review; on W3C errata, successor recommendation, jurisdiction, or UI change"
+  - standard_id: std-w3c-accessibility-lifecycle
+    topic: Iterative accessibility practice
+    category: accessibility
+    source_type: industry_standard
+    source_url: https://www.w3.org/WAI/planning/involving-users/
+    toolkit_cache_path: packages/official-docs/sources/wai/wai-involving-users.md
+    retrieved_on: "2026-07-15"
+    version_scope: "Current W3C WAI planning guidance"
+    implementation_rule: "Address accessibility from planning onward, involve people with disabilities where proportionate and feasible, test iteratively, and monitor after change. These activities may overlap and do not imply a mandatory sequential lifecycle."
+    impacted_scope: [discovery, design, prototype, implementation, operations]
+    refresh_trigger: "On lifecycle, user-research, accessibility guidance, or product-risk change"
+  - standard_id: std-wai-aria-apg
+    topic: Accessible interaction patterns
+    category: interaction
+    source_type: industry_standard
+    source_url: https://www.w3.org/WAI/ARIA/apg/
+    toolkit_cache_path: packages/official-docs/sources/wai/wai-aria-apg.md
+    retrieved_on: "2026-07-15"
+    version_scope: "Current WAI-ARIA Authoring Practices Guide"
+    implementation_rule: "Prefer native HTML. When a custom widget is necessary, implement its documented roles, states, properties, focus behavior, and keyboard interaction, then verify with browsers and assistive technology."
+    impacted_scope: [interactive_features, component_systems, accessibility_review]
+    refresh_trigger: "On component, ARIA, browser, or assistive-technology behavior change"
+  - standard_id: std-owasp-samm
+    topic: Risk-driven lifecycle security
+    category: implementation
+    source_type: industry_standard
+    source_url: https://owaspsamm.org/about/
+    toolkit_cache_path: packages/official-docs/sources/owasp/owasp-samm-about.md
+    retrieved_on: "2026-07-15"
+    version_scope: "Current OWASP SAMM public model overview"
+    implementation_rule: "Select and scale security activities from project risk and target maturity across the complete lifecycle. SAMM is technology- and process-agnostic; do not turn it into one universal phase sequence or require maximum maturity everywhere."
+    impacted_scope: [discovery, requirements, design, implementation, verification, operations]
+    refresh_trigger: "On threat, data, integration, hosting, maturity target, or OWASP SAMM version change"
+  - standard_id: std-iso-12207-2026-public-scope
+    topic: Flexible software lifecycle process application
+    category: implementation
+    source_type: industry_standard
+    source_url: https://www.iso.org/standard/90219.html
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-12207-2026-public-scope.md
+    retrieved_on: "2026-07-15"
+    version_scope: "ISO/IEC/IEEE 12207:2026 public title, abstract, and scope only"
+    implementation_rule: "Allow processes to operate concurrently, iteratively, recursively, and incrementally. Delivery OS gates evidence and decisions but must not claim ISO mandates its phase order. Do not cite or paraphrase inaccessible paid clauses."
+    impacted_scope: [delivery_os_product_model, all_delivery_phases]
+    refresh_trigger: "On standard revision, public corrigendum, or lifecycle-contract redesign"
+    notes: "No paid standard text was accessed; this rule is bounded to the public ISO page."
+  - standard_id: std-design-authority-selection
+    topic: Project-specific visual authority
+    category: visual
+    source_type: internal_policy
+    source_url: docs/delivery/research/design-standards-decision.yaml
+    retrieved_on: "2026-07-15"
+    version_scope: "Confirmed answers Q-005 through Q-010"
+    implementation_rule: "Select visual authority from detected frontend/component docs, applicable web standards, confirmed user/context evidence, and an approved project design or client brand foundation. Figma is conditional; never impose GOV.UK or a fixed Delivery OS visual brand universally."
+    impacted_scope: [all_future_ui_journeys, all_future_ui_features, prototype_review]
+    refresh_trigger: "On brand, frontend, component library, Figma adapter, context, or approver change"
+  - standard_id: std-design-token-format
+    topic: Portable design-token representation
+    category: visual
+    source_type: industry_standard
+    source_url: https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/
+    toolkit_cache_path: packages/official-docs/sources/design_tokens/w3c-dtcg-format-2025.10.md
+    retrieved_on: "2026-07-15"
+    version_scope: "Design Tokens Community Group Final Report 2025.10"
+    implementation_rule: "When a project exchanges design tokens across tools, use the detected design system first and adopt the DTCG format where compatible; the format does not dictate the project's visual choices."
+    impacted_scope: [design_foundations, component_systems, optional_figma_adapter]
+    refresh_trigger: "On design-system, token-tooling, or DTCG report change"
+    design_token_refs: [project_specific_token_registry]
+  - standard_id: std-authority-separation
+    topic: Business and technical authority boundaries
+    category: content
+    source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    retrieved_on: "2026-07-15"
+    version_scope: "New-major research contract input v1.0.0"
+    implementation_rule: "Business owners authorize outcomes, business rules, constraints, risk acceptance, and approvals. Applicable standards and detected first-party project/platform docs authorize technical behavior. Record conflicts and engineering decisions; never silently substitute one authority for another."
+    impacted_scope: [all_future_journeys, all_future_features, approvals, implementation]
+    refresh_trigger: "On requirement, authority, role, risk, jurisdiction, or platform change"
+  - standard_id: std-evidence-privacy
+    topic: Privacy-safe delivery evidence
+    category: content
+    source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    retrieved_on: "2026-07-15"
+    version_scope: "Delivery OS universal privacy policy; project law remains jurisdiction-specific"
+    implementation_rule: "Minimize collected data; classify, redact, control access to, retain, and delete evidence throughout delivery. Detect and cite applicable legal/client authority per project instead of treating one jurisdiction's guidance as universal."
+    impacted_scope: [all_delivery_phases, evidence, external_review, production_verification]
+    refresh_trigger: "On data, jurisdiction, client contract, evidence destination, retention, or access change"
+  - standard_id: std-engineering-decision-fallback
+    topic: Transparent decisions where official sources are silent
+    category: content
+    source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    retrieved_on: "2026-07-15"
+    version_scope: "New-major research contract input v1.0.0"
+    implementation_rule: "Record context, alternatives, rationale, risk, validation, approver, and refresh/expiry trigger. Label the result as an engineering decision, not an official requirement, and revisit it when evidence changes."
+    impacted_scope: [all_future_journeys, all_future_features, architecture, operations]
+    refresh_trigger: "When assumptions, official guidance, implementation evidence, or risk changes"
+  - standard_id: std-project-authority-detection
+    topic: Exact project and platform authority detection
+    category: implementation
+    source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    retrieved_on: "2026-07-15"
+    version_scope: "New-major Delivery OS authority contract v1.0.0"
+    implementation_rule: "For every Laravel project, detect the exact Laravel framework version from composer.lock; CLI, test, and hosting PHP versions; Composer runtime, constraints, and locked packages; frontend manager, manifests, lockfiles, architecture, build tool, first- and third-party packages; and CI/hosting platforms. Do not assume Blade, Livewire, Inertia, Vite, Tailwind, a JavaScript framework, component library, package, or provider merely because Laravel can use it. Block unsupported Laravel majors and unresolved runtime/platform mismatches; require an explicit risk and upgrade decision for security-only majors."
+    impacted_scope: [project_onboarding, research, implementation_planning, handoff]
+    refresh_trigger: "On any project manifest, lockfile, runtime, package, CI, hosting, or Laravel support-policy change"
+  - standard_id: std-authority-precedence
+    topic: Universal, toolkit-global, and project-specific authority selection
+    category: content
+    source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    retrieved_on: "2026-07-15"
+    version_scope: "New-major Delivery OS authority contract v1.0.0"
+    implementation_rule: "Use W3C, WHATWG, IETF, WCAG 2.2, and OWASP as universal web authorities; PHP, Composer, evidence privacy, traceability, and production safety as toolkit-global authorities; and exact Laravel/package/frontend/hosting/integration/brand/jurisdiction/client sources as project-specific authorities. GOV.UK is never universal and may be selected only when project context makes it applicable. Applicable public standards take precedence for their scope, then detected first-party project/platform docs, then a transparently labeled engineering decision."
+    impacted_scope: [all_delivery_phases, all_future_journeys, all_future_features]
+    refresh_trigger: "On authority, project scope, jurisdiction, client contract, package, platform, or standard change"
+  - standard_id: std-crosscutting-lifecycle
+    topic: Concurrent lifecycle accessibility, security, and privacy
+    category: implementation
+    source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    retrieved_on: "2026-07-15"
+    version_scope: "New-major Delivery OS lifecycle policy v1.0.0"
+    implementation_rule: "Treat Delivery OS phases as evidence and decision checkpoints, not a universal claim about work sequence. Apply complete applicable WCAG 2.2 A+AA accessibility, risk-driven OWASP security, and data minimization/classification/redaction/access/retention/deletion throughout discovery, design, implementation, verification, release, operation, and improvement; activities may be concurrent and iterative."
+    impacted_scope: [discovery, design, implementation, verification, release, operations]
+    refresh_trigger: "On lifecycle, accessibility, threat, data, jurisdiction, evidence, release, or operations change"
+  - standard_id: std-versioned-snapshot-drift
+    topic: Versioned authority snapshots and drift handling
+    category: implementation
+    source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    retrieved_on: "2026-07-15"
+    version_scope: "Phase-02 standards snapshot v1.0.0"
+    implementation_rule: "Run drift checks before implementation planning and client handoff across composer.json, composer.lock, PHP runtimes/extensions, frontend manifests/lockfiles, CI/hosting configuration, official-source versions/retrieval dates, jurisdictions, and client constraints. Retain unchanged snapshots with check evidence, refresh non-material changes with a recorded diff, invalidate affected downstream artifacts on material change, and block touched scope when authority is stale or unavailable."
+    impacted_scope: [implementation_planning, change_control, handoff]
+    refresh_trigger: "At required checkpoints and whenever a listed drift input changes"
+  - standard_id: std-source-verification-evidence
+    topic: Honest source-cache and online verification claims
+    category: content
+    source_type: internal_policy
+    source_url: phases/02_research_and_standards/official-doc-manifest.yaml
+    retrieved_on: "2026-07-15"
+    version_scope: "Delivery OS phase-source verification policy v1.0.0"
+    implementation_rule: "Base research claims on fetched cache content, recorded cache/evidence hashes, and documented direct source checks. Treat online availability, HEAD, or secondary verification warnings as fail-open diagnostics: they may trigger review but are not live validator proof of content, currency, or authority. Never report an online warning-only check as successful live verification."
+    impacted_scope: [research, validation, implementation_planning, handoff]
+    refresh_trigger: "On fetch, cache, verifier, network-check, source URL, or evidence-hash change"
+open_questions: []

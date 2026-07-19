@@ -1,0 +1,35 @@
+# Audience: internal (AI/machine)
+artifact_role: replacement_evidence_registration_receipt
+phase_id: 01_discovery_current_state
+invalidation_id: INV-002
+recorded_at: 2026-07-15T18:07:45.907Z
+manifest:
+  path: docs/delivery/audit/immutable/phase01-inv002-replacement-20260715T1806Z/manifest.yaml
+  hash: sha256:13e7f10976d70b9ebd13305abaf54d1f4d8bc378c2ea525a516d0f6283e6bee7
+fresh_remediation_evidence_ids:
+  - EVD-437
+  - EVD-438
+  - EVD-439
+  - EVD-440
+  - EVD-441
+  - EVD-442
+  - EVD-443
+  - EVD-444
+  - EVD-445
+replacement_approval_attempt:
+  command: >-
+    delivery-os approve --phase 01_discovery_current_state --actor
+    product_owner --artifact
+    docs/delivery/audit/immutable/phase01-inv002-replacement-20260715T1806Z/manifest.yaml
+    --replacement-for INV-002 --evidence EVD-437 --evidence EVD-438
+    --evidence EVD-439 --evidence EVD-440 --evidence EVD-441
+    --evidence EVD-442 --evidence EVD-443 --evidence EVD-444
+    --evidence EVD-445
+  result: blocked
+  reason: "unresolved invalidations remain: INV-001, INV-003"
+  replacement_approval_ids: []
+invalidation_state_after_attempt:
+  resolved: false
+  remediation_evidence_ids: []
+  replacement_approval_ids: []
+history_rewrite_performed: false

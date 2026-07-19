@@ -2,8 +2,7 @@
 name: delivery-app-surface-inventory
 description: Scans the application codebase for routes, pages, and controllers, reconciles them with progress.yaml app_surfaces inventory, and blocks under-scoped journey mapping before future-state work. Use during discovery and before phase 03 approval.
 ---
-# @delivery-os/managed version=2.9.0
-# @delivery-os/managed version=2.7.0
+# @delivery-os/managed version=3.0.0
 
 # Delivery App Surface Inventory
 

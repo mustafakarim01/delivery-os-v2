@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/cursor-audit-event.schema.json",
+  "title": "Delivery OS Cursor Audit Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "observed_at",
+    "sequence_number",
+    "conversation_id",
+    "generation_id",
+    "hook_event_name",
+    "runtime_kind",
+    "payload",
+    "payload_digest",
+    "previous_record_digest",
+    "record_digest"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "event_id": { "type": "string", "pattern": "^CAE-[A-Za-z0-9._:-]+$" },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "sequence_number": { "type": "integer", "minimum": 1 },
+    "conversation_id": { "type": "string", "minLength": 1 },
+    "generation_id": { "type": ["string", "null"] },
+    "hook_event_name": { "type": "string", "minLength": 1 },
+    "runtime_kind": {
+      "type": "string",
+      "enum": ["desktop", "cli", "acp", "cloud", "remote", "unknown"]
+    },
+    "model": { "type": ["string", "null"] },
+    "model_id": { "type": ["string", "null"] },
+    "model_params": { "type": "array" },
+    "cursor_version": { "type": ["string", "null"] },
+    "user_email": { "type": ["string", "null"] },
+    "workspace_roots": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "payload": { "type": "object" },
+    "payload_digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "previous_record_digest": {
+      "type": ["string", "null"],
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "record_digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "transcript": { "type": ["object", "null"] },
+    "redaction_count": { "type": "integer", "minimum": 0 }
+  }
+}

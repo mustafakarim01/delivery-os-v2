@@ -1,7 +1,8 @@
 ---
 source_id: agentskills-index-index
 source_url: "https://agentskills.io/llms.txt"
-fetched_at: 2026-07-15T12:03:46.916Z
+fetched_at: 2026-07-19T12:24:20.403Z
+fidelity: full
 relevance: "Full Agent Skills open standard index"
 title: "agentskills-index index"
 ---

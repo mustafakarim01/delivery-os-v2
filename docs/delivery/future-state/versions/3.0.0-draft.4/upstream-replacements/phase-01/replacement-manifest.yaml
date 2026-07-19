@@ -1,0 +1,32 @@
+artifact_role: upstream_replacement_evidence_package
+phase_id: 01_discovery_current_state
+generated_at: 2026-07-15T13:29:49.495Z
+invalidation_id: INV-002
+damaged_approval_id: APR-002
+replacement_approval_created: false
+package_status: ready_for_independent_verification
+entries:
+  - source_path: docs/delivery/discovery/current-state.md
+    immutable_path: upstream-replacements/phase-01/discovery/current-state.md
+    hash: sha256:a7de890379191a7dab689a0495ff20e7c3ba7287463e3ed03cc6bee7e1663f2e
+  - source_path: docs/delivery/discovery/current-state-capture.html
+    immutable_path: upstream-replacements/phase-01/discovery/current-state-capture.html
+    hash: sha256:8f78b227439e29ac7f05f0e3444156ad6b31fdab4964a391f939f035da813bfe
+  - source_path: docs/delivery/discovery/current-state-command-capture.txt
+    immutable_path: upstream-replacements/phase-01/discovery/current-state-command-capture.txt
+    hash: sha256:b24a87a5c4e18f32123a18c6cd73dbc2ad184daac6dae7da76c9539196ab3ef8
+  - source_path: docs/delivery/discovery/existing-systems-map.yaml
+    immutable_path: upstream-replacements/phase-01/discovery/existing-systems-map.yaml
+    hash: sha256:91f87cd66173dea4f052f2e06a221c8edb1a150d9479e3f699b0b5ff409dd7ef
+  - source_path: docs/delivery/discovery/critical-journeys.yaml
+    immutable_path: upstream-replacements/phase-01/discovery/critical-journeys.yaml
+    hash: sha256:32686d9058534035cf24ddc7c2596cace1f8bb55f4b81aa6027353bbac1ee1e8
+  - source_path: docs/delivery/discovery/current-state-journey-coverage.yaml
+    immutable_path: upstream-replacements/phase-01/discovery/current-state-journey-coverage.yaml
+    hash: sha256:aa6bf27351a3c52ecaa6d32d2bb8675a93e5ba851af834d75fbf0a48b5c03eb7
+  - source_path: docs/delivery/machine/app-surfaces-scan.yaml
+    immutable_path: upstream-replacements/phase-01/machine/app-surfaces-scan.yaml
+    hash: sha256:b5b7a2f6e1f23ee32b815673c4abc3c2de75b0604969631a744aa6e14ac3f85f
+  - source_path: docs/delivery/machine/evidence/customer-flow-gap-report.yaml
+    immutable_path: upstream-replacements/phase-01/machine/evidence/customer-flow-gap-report.yaml
+    hash: sha256:727fceb8e4c4e91b9a02dacab2e71eb53ae2d7fd226d3b35d9763ef666703b92

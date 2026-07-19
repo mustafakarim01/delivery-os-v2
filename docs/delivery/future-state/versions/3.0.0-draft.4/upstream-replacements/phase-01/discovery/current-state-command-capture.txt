@@ -1,0 +1,139 @@
+Audience: internal (AI/machine)
+Artifact role: current_state_capture
+Capture date: 2026-07-15
+Repository: /Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2
+
+Purpose
+-------
+Direct, reproducible command/output evidence supplementing EVD-001.
+Commands were executed from the repository root. Outputs below are verbatim
+except that status and brief JSON were deterministically reduced with jq to the
+fields under review.
+
+Capture 1: canonical status
+---------------------------
+COMMAND:
+node src/cli/delivery-os.mjs status | jq '{project, phase_01: .phases["01_discovery_current_state"], phase_01_interview: "complete", global_blocking_count: (.interview.blocking_questions | length)}'
+
+EXIT CODE: 0
+
+STDOUT:
+{
+  "project": {
+    "name": "delivery-os-v2",
+    "current_phase": "01_discovery_current_state",
+    "adapter_locked": true,
+    "adapter_config_hash": "sha256:90a671be9746e5633f1e92304ee996c35a7c5115cd94a9f634bcb609cbaebc36"
+  },
+  "phase_01": {
+    "status": "in_progress"
+  },
+  "phase_01_interview": "complete",
+  "global_blocking_count": 62
+}
+
+Capture 2: router brief
+-----------------------
+COMMAND:
+node src/cli/delivery-os.mjs brief --json | jq '{phase: .phase, next_step: .next_step, approval_gaps: .approval_gaps}'
+
+EXIT CODE: 0
+
+STDOUT:
+{
+  "phase": {
+    "id": "01_discovery_current_state",
+    "label": "Discovery current state",
+    "status": "in_progress",
+    "effective_status": "blocked",
+    "specialist_skill": "delivery-discovery",
+    "doc_path": "phases/01_discovery_current_state/README.md",
+    "interview_gate_path": "phases/01_discovery_current_state/interview-gate.yaml",
+    "ai_commands_path": "phases/01_discovery_current_state/ai-commands.md"
+  },
+  "next_step": {
+    "title": "Continue current phase: 01_discovery_current_state.",
+    "why": "Discovery current state is marked in_progress in progress.yaml.",
+    "action": "Invoke delivery-discovery for 01_discovery_current_state and execute the numbered work plan below.",
+    "blocked_from": "Downstream phases until this phase is approved or explicitly marked not_applicable.",
+    "phase_doc_path": "phases/01_discovery_current_state/README.md"
+  },
+  "approval_gaps": [
+    {
+      "kind": "phase_not_approved",
+      "message": "01_discovery_current_state status is in_progress — approval required before downstream phases",
+      "remediation": "delivery-os approve --phase 01_discovery_current_state"
+    },
+    {
+      "kind": "downstream_blocked",
+      "message": "02_research_and_standards is blocked until 01_discovery_current_state is approved",
+      "remediation": "Complete 01_discovery_current_state and run delivery-os approve --phase 01_discovery_current_state"
+    }
+  ]
+}
+
+Capture 3: next action
+----------------------
+COMMAND:
+node src/cli/delivery-os.mjs next
+
+EXIT CODE: 0
+
+STDOUT:
+## Delivery OS next step
+Continue current phase: 01_discovery_current_state.
+
+## Why this is next
+Discovery current state is marked in_progress in progress.yaml.
+
+
+## I will do now
+Inspect required artifacts/evidence for this phase and propose the next scoped task.
+
+## Blocked from
+Downstream phases until this phase is approved or explicitly marked not_applicable.
+
+Capture 4: shipped app-surface scanner
+--------------------------------------
+COMMAND:
+node src/cli/delivery-os.mjs app-surface scan
+
+EXIT CODE: 1
+
+STDERR:
+delivery-os: no supported app-surface adapter detected for this repository
+
+Capture 5: app-surface validation
+---------------------------------
+COMMAND:
+node src/cli/delivery-os.mjs app-surface validate
+
+EXIT CODE: 0
+
+STDOUT:
+app surface scan validation passed
+
+Capture 6: viability audit test
+-------------------------------
+COMMAND:
+node --test tests/unit/viability_audit.test.mjs
+
+EXIT CODE: 1
+
+FAILURE:
+Subtest: compute_viability_audit returns audit skeleton for toolkit repo
+Expected values to be strictly equal:
++ actual - expected
+
++ '01_discovery_current_state'
+- '00_project_setup'
+
+SOURCE:
+tests/unit/viability_audit.test.mjs:16
+
+REPRODUCTION:
+1. Confirm docs/delivery/progress.yaml project.current_phase is
+   01_discovery_current_state.
+2. Run node --test tests/unit/viability_audit.test.mjs.
+3. Observe that compute_viability_audit correctly returns canonical current
+   phase while the test hard-codes 00_project_setup.

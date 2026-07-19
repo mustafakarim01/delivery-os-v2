@@ -1,0 +1,51 @@
+artifact_role: design_rationale
+scope_type: feature
+scope_id: Feature-001
+journey_id: Journey-001
+contract_version: 3.0.0-draft.3
+revision: 3
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:28470e7e5347765fa0b2f373e5c163ef850fb19b4e1048f6f079e2a645de8b27
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
+status: proposed
+primary_role_ids:
+  - role_builder
+  - role_product_owner
+interview_refs:
+  - Q-014
+  - Q-025
+  - Q-028
+  - Q-031
+  - Q-032
+  - Q-034
+  - Q-035
+  - Q-036
+visual_identity_standard_id: std-design-authority-selection
+because:
+  - pillar: official_documentation
+    standard_id: std-iso-12207-2026-public-scope
+    statement_da: "English-project rationale: Flexible software lifecycle process application directly governs the feature behavior described above."
+    statement_en: Flexible software lifecycle process application directly governs the feature behavior described above.
+  - pillar: user_role
+    role_id: role_builder
+    statement_da: "English-project rationale: Migration can explain exactly what will be retained, transformed, archived, or rejected before any write occurs."
+    statement_en: Migration can explain exactly what will be retained, transformed, archived, or rejected before any write occurs.
+  - pillar: visual_identity
+    standard_id: std-design-authority-selection
+    statement_da: "English-project rationale: any visible state uses the approved project design authority and complete applicable accessibility behavior."
+    statement_en: Any visible state uses the approved project design authority and complete applicable accessibility behavior.
+ai_guidance: English owner materials only. Show decision, consequence, tradeoff, cost, example, and direct citation. Preserve N/A rationale exactly.
+official_doc_refs:
+  - source_type: industry_standard
+    source_url: https://www.iso.org/standard/90219.html
+    standard_id: std-iso-12207-2026-public-scope
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-12207-2026-public-scope.md
+    retrieved_on: 2026-07-15
+    topic: Flexible software lifecycle process application
+    implementation_rule: Allow processes to operate concurrently, iteratively, recursively, and incrementally. Delivery OS gates evidence and decisions but must not claim ISO mandates its phase order. Do not cite or paraphrase inaccessible paid clauses.
+updated_at: 2026-07-15T13:03:30.003Z

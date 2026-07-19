@@ -1,9 +1,3 @@
 {
-  "mcpServers": {},
-  "_delivery_os_notes": {
-    "browser_mcp": "cursor-ide-browser — enable in Cursor Settings > MCP (user-global or project)",
-    "herd_mcp": "user-herd — Laravel Herd MCP for local .test site metadata",
-    "herd_site_url": "https://__HERD_DOMAIN__",
-    "frameio_mcp": "Frame.io adapter disabled in delivery.config.yaml — use repo-native review policy; do not add Frame.io MCP."
-  }
+  "mcpServers": {}
 }

@@ -1,0 +1,48 @@
+artifact_role: feature_official_doc_refs
+feature_id: Feature-011
+journey_id: Journey-004
+contract_version: 3.0.0-draft.3
+revision: 3
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:71fa4b68b46c55b19dc9bbbee9b05b8d1c8c856ca778ffab0acaaef9d688bcab
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
+updated_at: 2026-07-15T13:03:30.003Z
+official_doc_refs:
+  - source_type: official_docs
+    source_url: https://laravel.com/docs/13.x/testing
+    standard_id: std-laravel-testing
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-testing.md
+    retrieved_on: 2026-07-15
+    topic: Layered Laravel testing
+    implementation_rule: Map each acceptance criterion to the least broad reliable test layer, while retaining HTTP, database, console, integration, and browser coverage where behavior crosses those boundaries.
+  - source_type: official_docs
+    source_url: https://getcomposer.org/doc/articles/composer-platform-dependencies.md
+    standard_id: std-composer-platform
+    toolkit_cache_path: packages/official-docs/sources/composer/composer-platform-dependencies.md
+    retrieved_on: 2026-07-15
+    topic: PHP and extension platform requirements
+    implementation_rule: Detect PHP and ext-*/lib-* requirements and run composer check-platform-reqs against deployment reality. Never infer hosting compatibility only from local dependency resolution or a configured fake platform.
+  - source_type: official_docs
+    source_url: https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/
+    standard_id: std-frontend-lockfile
+    toolkit_cache_path: packages/official-docs/sources/npm/npm-package-lock.md
+    retrieved_on: 2026-07-15
+    topic: Exact frontend dependency detection
+    implementation_rule: Detect the frontend package manager from committed lockfiles and package metadata. Use the matching lockfile for exact versions; do not assume npm, Vite, Tailwind, Inertia, React, Vue, Svelte, Livewire, or a component library unless detected.
+  - source_type: internal_policy
+    source_url: phases/02_research_and_standards/official-doc-manifest.yaml
+    standard_id: std-source-verification-evidence
+    retrieved_on: 2026-07-15
+    topic: Honest source-cache and online verification claims
+    implementation_rule: "Base research claims on fetched cache content, recorded cache/evidence hashes, and documented direct source checks. Treat online availability, HEAD, or secondary verification warnings as fail-open diagnostics: they may trigger review but are not live validator proof of content, currency, or authority. Never report an online warning-only check as successful live verification."
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-evidence-privacy
+    retrieved_on: 2026-07-15
+    topic: Privacy-safe delivery evidence
+    implementation_rule: Minimize collected data; classify, redact, control access to, retain, and delete evidence throughout delivery. Detect and cite applicable legal/client authority per project instead of treating one jurisdiction's guidance as universal.

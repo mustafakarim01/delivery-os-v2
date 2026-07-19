@@ -1,0 +1,30 @@
+artifact_role: governed_issue
+issue_id: ISSUE-CONTRACT-SCHEMA-001
+phase_id: 03_future_state_journeys_features
+status: open
+severity: high
+title: Phase-03 contract required documentation-schema changes before implementation planning
+detected_at: 2026-07-15T13:03:30.003Z
+classification: pre_implementation_contract_schema_change
+contract_schema_artifacts:
+  - packages/schemas/delivery-future-state-spec.schema.json
+  - packages/schemas/delivery-feature-official-doc-refs.schema.json
+  - packages/schemas/delivery-design-rationale.schema.json
+  - packages/schemas/official-doc-ref.schema.json
+  - packages/schemas/registry.schema.json
+reason: >-
+  Existing documentation schemas used additionalProperties false and could not
+  represent semantic lineage, internal-policy refs, structured feature roles,
+  permission rules, benchmark profiles, or immutable snapshot pointers required
+  by the phase-03 contract.
+runtime_changes_delivered: false
+runtime_change_reverted:
+  - src/lib/governance/design_rationale_review.mjs
+test_change_deferred:
+  - tests/unit/phase03_contract_lineage.test.mjs
+implementation_trace_status: not_created
+phase_09_approval_claimed: false
+required_follow_up: >-
+  Phase 09 must create an approved implementation trace before changing
+  evidence registration, invalidation semantics, locale synchronization, or
+  runtime validators beyond documentation-schema conformance.

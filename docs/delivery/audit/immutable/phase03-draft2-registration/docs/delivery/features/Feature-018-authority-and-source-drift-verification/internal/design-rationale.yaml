@@ -1,0 +1,51 @@
+artifact_role: design_rationale
+scope_type: feature
+scope_id: Feature-018
+journey_id: Journey-006
+contract_version: 3.0.0-draft.2
+revision: 2
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.1
+  previous_hash: sha256:89aac14ea2f19eeb5f8913b045e4a8894301ee9b49d65024723e48d7d00eaa9e
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
+    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
+    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+status: proposed
+primary_role_ids:
+  - role_toolkit_maintainer
+  - role_automated_enforcement
+  - role_independent_verifier
+interview_refs:
+  - Q-014
+  - Q-025
+  - Q-028
+  - Q-031
+  - Q-032
+  - Q-034
+  - Q-035
+  - Q-036
+visual_identity_standard_id: std-design-authority-selection
+because:
+  - pillar: official_documentation
+    standard_id: std-versioned-snapshot-drift
+    statement_da: "English-project rationale: Versioned authority snapshots and drift handling directly governs the feature behavior described above."
+    statement_en: Versioned authority snapshots and drift handling directly governs the feature behavior described above.
+  - pillar: user_role
+    role_id: role_toolkit_maintainer
+    statement_da: "English-project rationale: Implementation and handoff cannot rely on old framework, provider, jurisdiction, or client authority unnoticed."
+    statement_en: Implementation and handoff cannot rely on old framework, provider, jurisdiction, or client authority unnoticed.
+  - pillar: visual_identity
+    standard_id: std-design-authority-selection
+    statement_da: "English-project rationale: any visible state uses the approved project design authority and complete applicable accessibility behavior."
+    statement_en: Any visible state uses the approved project design authority and complete applicable accessibility behavior.
+ai_guidance: English owner materials only. Show decision, consequence, tradeoff, cost, example, and direct citation. Preserve N/A rationale exactly.
+official_doc_refs:
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-versioned-snapshot-drift
+    retrieved_on: 2026-07-15
+    topic: Versioned authority snapshots and drift handling
+    implementation_rule: Run drift checks before implementation planning and client handoff across composer.json, composer.lock, PHP runtimes/extensions, frontend manifests/lockfiles, CI/hosting configuration, official-source versions/retrieval dates, jurisdictions, and client constraints. Retain unchanged snapshots with check evidence, refresh non-material changes with a recorded diff, invalidate affected downstream artifacts on material change, and block touched scope when authority is stale or unavailable.
+updated_at: 2026-07-15T12:40:29.525Z

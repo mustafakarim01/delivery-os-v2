@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "hooks": {
+    "workspaceOpen": [
+      {
+        "command": "node hooks/cursor-audit.mjs workspaceOpen"
+      }
+    ],
+    "sessionStart": [
+      {
+        "command": "node hooks/session-brief.mjs"
+      },
+      {
+        "command": "node hooks/cursor-audit.mjs sessionStart"
+      }
+    ],
+    "sessionEnd": [
+      {
+        "command": "node hooks/cursor-audit.mjs sessionEnd"
+      }
+    ],
+    "beforeSubmitPrompt": [
+      {
+        "command": "node hooks/cursor-audit.mjs beforeSubmitPrompt",
+        "failClosed": true
+      }
+    ],
+    "afterAgentResponse": [
+      {
+        "command": "node hooks/cursor-audit.mjs afterAgentResponse"
+      }
+    ],
+    "afterAgentThought": [
+      {
+        "command": "node hooks/cursor-audit.mjs afterAgentThought"
+      }
+    ],
+    "preCompact": [
+      {
+        "command": "node hooks/cursor-audit.mjs preCompact"
+      }
+    ],
+    "stop": [
+      {
+        "command": "node hooks/cursor-audit.mjs stop"
+      }
+    ],
+    "preToolUse": [
+      {
+        "command": "node hooks/cursor-audit.mjs preToolUse",
+        "failClosed": true
+      },
+      {
+        "command": "node hooks/delegation-gate.mjs preToolUse",
+        "matcher": "Task|Subagent",
+        "failClosed": true
+      }
+    ],
+    "postToolUse": [
+      {
+        "command": "node hooks/cursor-audit.mjs postToolUse"
+      }
+    ],
+    "postToolUseFailure": [
+      {
+        "command": "node hooks/cursor-audit.mjs postToolUseFailure"
+      },
+      {
+        "command": "node hooks/delegation-gate.mjs postToolUseFailure",
+        "matcher": "Task|Subagent"
+      }
+    ],
+    "beforeShellExecution": [
+      {
+        "command": "node hooks/cursor-audit.mjs beforeShellExecution",
+        "failClosed": true
+      }
+    ],
+    "afterShellExecution": [
+      {
+        "command": "node hooks/cursor-audit.mjs afterShellExecution"
+      }
+    ],
+    "beforeMCPExecution": [
+      {
+        "command": "node hooks/cursor-audit.mjs beforeMCPExecution",
+        "failClosed": true
+      }
+    ],
+    "afterMCPExecution": [
+      {
+        "command": "node hooks/cursor-audit.mjs afterMCPExecution"
+      }
+    ],
+    "beforeReadFile": [
+      {
+        "command": "node hooks/cursor-audit.mjs beforeReadFile",
+        "failClosed": true
+      }
+    ],
+    "afterFileEdit": [
+      {
+        "command": "node hooks/cursor-audit.mjs afterFileEdit"
+      }
+    ],
+    "beforeTabFileRead": [
+      {
+        "command": "node hooks/cursor-audit.mjs beforeTabFileRead",
+        "failClosed": true
+      }
+    ],
+    "afterTabFileEdit": [
+      {
+        "command": "node hooks/cursor-audit.mjs afterTabFileEdit"
+      }
+    ],
+    "subagentStart": [
+      {
+        "command": "node hooks/cursor-audit.mjs subagentStart",
+        "failClosed": true
+      },
+      {
+        "command": "node hooks/delegation-gate.mjs subagentStart",
+        "failClosed": true
+      }
+    ],
+    "subagentStop": [
+      {
+        "command": "node hooks/cursor-audit.mjs subagentStop"
+      },
+      {
+        "command": "node hooks/delegation-gate.mjs subagentStop"
+      }
+    ]
+  }
+}

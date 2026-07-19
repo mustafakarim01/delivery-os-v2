@@ -1,4 +1,4 @@
-export const DELIVERY_OS_VERSION = '2.9.0';
+export const DELIVERY_OS_VERSION = '3.0.0';
 
 export const PHASES = [
   '00_project_setup',

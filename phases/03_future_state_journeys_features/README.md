@@ -57,7 +57,7 @@ Before this phase begins, you must answer the questions in [interview-gate.yaml]
 
 See [official-doc-manifest.yaml](./official-doc-manifest.yaml) for the full research matrix. Per-rule fetched excerpts:
 
-- **`requirements_traceability`** (industry standard) — [https://www.iso.org/standard/72089.html](https://www.iso.org/standard/72089.html) — cache [`packages/official-docs/sources/iso/iso-29148-requirements.md`](../../packages/official-docs/sources/iso/iso-29148-requirements.md) — excerpt: "Systems and software engineering — Life cycle processes — Requirements engineering — specifies the required processes implemented in the engineering activities that result in requirements for systems and software products (including services) throughout the life cycle; — provides guidelines for applying the requirements and requirements-related pro"
+- **`requirements_traceability`** (industry standard) — [https://www.iso.org/standard/72089.html](https://www.iso.org/standard/72089.html) — cache [`packages/official-docs/sources/iso/iso-29148-requirements.md`](../../packages/official-docs/sources/iso/iso-29148-requirements.md)
 - **`cursor_subagents_delegation`** (official docs) — [https://cursor.com/docs/subagents](https://cursor.com/docs/subagents) — cache [`packages/official-docs/sources/cursor/cursor-subagents.md`](../../packages/official-docs/sources/cursor/cursor-subagents.md) — excerpt: "Subagents are specialized AI assistants that Cursor's agent can delegate tasks to. Each subagent operates in its own context window, handles specific types of work, and returns its result to the parent agent."
 
 ## Delivery OS policy (no external official doc)
