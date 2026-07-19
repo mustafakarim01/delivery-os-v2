@@ -25,6 +25,7 @@ const golden_project = path.resolve(
   package_root,
   process.env.DELIVERY_OS_GOLDEN_PROJECT || '.',
 );
+const write_artifacts = process.argv.includes('--write');
 
 function run_brief(project_root) {
   const result = spawnSync('node', [cli_path, 'brief', '--json'], {
@@ -64,6 +65,7 @@ function validate_frameio_structural(brief) {
 }
 
 function write_eval_artifact(relative_dir, filename, payload) {
+  if (!write_artifacts) return;
   const dir = path.join(evals_output_dir, relative_dir);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, filename), JSON.stringify(payload, null, 2));

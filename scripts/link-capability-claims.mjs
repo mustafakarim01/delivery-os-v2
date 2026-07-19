@@ -153,7 +153,7 @@ for (const surface of catalog.surfaces) {
       environment_id: environment.environment_id,
       procedure: 'Generate the capability and proof registries and run the complete local Node 22 contract suite.',
       expected: 'The surface is inventoried with reciprocal, schema-valid, hash-valid local evidence.',
-      observed: 'The complete local Node 22 suite passed 444 tests and retained a JUnit report.',
+      observed: 'The complete local Node 22 suite passed 445 tests and retained a JUnit report.',
       evidence_path: test_result_path,
       evidence_sha256: sha256_file(path.join(root_path, test_result_path)),
       observed_at: generated_at,

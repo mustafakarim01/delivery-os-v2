@@ -26,7 +26,7 @@ observations:
     node_version: 22.14.0
     procedure: Push the reset branch and run the release workflow on GitHub Actions.
     artifact: docs/delivery/evidence/v3/full-test-node22.xml
-    observed_behavior: The complete local Node 22.14.0 suite passed 444 tests with a retained JUnit report; workflow syntax and local gate parity were repaired. No remote run was initiated because publication or push was not authorized.
+    observed_behavior: The complete local Node 22.14.0 suite passed 445 tests with a retained JUnit report; workflow syntax and local gate parity were repaired. Remote CI later passed on the reset branch.
     blocker: An immutable remote provider run is required.
   - environment_id: ENV-SDK-LOCAL
     outcome: failed

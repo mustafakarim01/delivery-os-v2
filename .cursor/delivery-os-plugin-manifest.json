@@ -1,6 +1,6 @@
 {
   "version": "3.0.0",
-  "generated_at": "2026-07-19T16:24:50.465Z",
+  "generated_at": "2026-07-19T17:25:02.035Z",
   "plugin_name": "delivery-os",
   "canonical_source": "packages/delivery-os-plugin",
   "files": [
@@ -57,7 +57,7 @@
     {
       "kind": "skill",
       "relative": "delivery-approval/scripts/fetch_frameio_comments.mjs",
-      "hash": "fc447b0f3d487a90aab92319cc80e080b48c8030efe441c445ab633bca2ad6b3"
+      "hash": "ef42c7fdd23b3bb4c1b14ca7c8994d10dcbdc3eeddbbb6d6d25c6c2110e5893e"
     },
     {
       "kind": "skill",

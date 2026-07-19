@@ -8,12 +8,13 @@ import {
 
 const package_root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const report_path = path.join(package_root, 'packages/official-docs/compliance-report.json');
+const write_report = process.argv.includes('--write');
 
 const report = run_setup_compliance_checks();
-write_compliance_report(report, report_path);
+if (write_report) write_compliance_report(report, report_path);
 
 console.log(JSON.stringify(report.summary, null, 2));
-console.error(`Compliance report written to ${report_path}`);
+if (write_report) console.error(`Compliance report written to ${report_path}`);
 
 if (!report.summary.ok) {
   const failures = report.checks.filter((check) => check.status === 'fail');

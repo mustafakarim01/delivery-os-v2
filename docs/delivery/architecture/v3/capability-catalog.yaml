@@ -1,5 +1,5 @@
 schema_version: 1
-generated_at: 2026-07-19T16:31:10.852Z
+generated_at: 2026-07-19T17:25:02.469Z
 catalog_id: delivery-os-v3
 surfaces:
   - surface_id: SURFACE-CURSOR_PLUGIN_PLUGIN_JSON
