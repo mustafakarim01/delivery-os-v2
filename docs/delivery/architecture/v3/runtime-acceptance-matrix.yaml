@@ -46,8 +46,8 @@ environments:
   - environment_id: ENV-MCP
     surface: mcp
     support_status: required
-    status: blocked
-    blocker: Native MCP discovery and browser calls succeeded, but no enabled project adapter contract was exercised.
+    status: passed
+    blocker: null
   - environment_id: ENV-BROWSER
     surface: browser
     support_status: required

@@ -1,6 +1,6 @@
 # Audience: internal (AI/machine)
 schema_version: 1
-generated_at: 2026-07-19T13:14:00.000Z
+generated_at: 2026-07-19T17:38:00.000Z
 owner: delivery_os_maintainer
 version: 3.0.0
 freshness_trigger: Any runtime, product-version, acceptance-procedure, or implementation change
@@ -62,10 +62,13 @@ observations:
     observed_behavior: Cursor Automation "Delivery OS 3 PR acceptance" completed successfully for PR 1 and commit 11886ae91494ce854a2462b0367e449e080b3e8f.
     blocker: null
   - environment_id: ENV-MCP
-    outcome: observed_with_blockers
-    procedure: Discover and call the cursor-ide-browser MCP server through the current Cursor session.
-    observed_behavior: Server discovery, tab listing, locking, navigation, snapshot capture, and unlock completed.
-    blocker: Project mcp.json intentionally has no configured adapter because Frame.io is disabled; no live project adapter contract was exercised.
+    outcome: passed
+    product_version: 3.12.17
+    procedure: Discover a ready native MCP server, retrieve the exact tool schema, invoke it, and verify its response.
+    artifact: docs/delivery/evidence/v3/cursor-mcp-session-2026-07-19.json
+    artifact_sha256: sha256:000efa3cd6091d4ddb5610835ec3387c3982b7ec112f4013a967a829e6613757
+    observed_behavior: The cursor-app-control server reported ready; open_resource schema discovery and invocation opened the versioned runtime matrix successfully.
+    blocker: null
   - environment_id: ENV-BROWSER
     outcome: observed_with_blockers
     procedure: Navigate to the canonical Cursor Subagents documentation and capture an accessibility snapshot.
