@@ -1,6 +1,6 @@
 {
   "version": "3.0.0",
-  "generated_at": "2026-07-19T14:43:25.523Z",
+  "generated_at": "2026-07-19T16:24:50.465Z",
   "plugin_name": "delivery-os",
   "canonical_source": "packages/delivery-os-plugin",
   "files": [
@@ -692,7 +692,7 @@
     {
       "kind": "hook",
       "relative": "cursor-audit.mjs",
-      "hash": "beccf4ffc9700a3ebc48f2ee7662637ca247565150fe165d53fe5437188304c6"
+      "hash": "79e5e155f3f0715a27f6fe39fd7e2d93c353542f16e4164c9f478de62afb509e"
     },
     {
       "kind": "hook",

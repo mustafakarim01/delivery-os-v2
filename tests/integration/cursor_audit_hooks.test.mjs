@@ -109,3 +109,36 @@ test('collector returns valid per-event response shapes and closes a session', (
   );
   assert.equal(fs.existsSync(manifest_path), true);
 });
+
+test('collector records a non-blocking evidence gap before dependencies install', () => {
+  const project_root = fs.mkdtempSync(path.join(os.tmpdir(), 'delivery-os-hook-bootstrap-'));
+  const input = {
+    hook_event_name: 'preToolUse',
+    conversation_id: 'bootstrap-contract',
+    generation_id: 'generation-bootstrap',
+    workspace_roots: [project_root],
+  };
+  const result = spawnSync(process.execPath, [hook_path, 'preToolUse'], {
+    input: JSON.stringify(input),
+    encoding: 'utf8',
+    cwd: project_root,
+    env: {
+      ...process.env,
+      DELIVERY_OS_FORCE_AUDIT_BOOTSTRAP: '1',
+    },
+  });
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout), { permission: 'allow' });
+  const gap_path = path.join(
+    project_root,
+    'docs',
+    'delivery',
+    'runtime',
+    'cursor-audit',
+    'bootstrap-gaps.jsonl',
+  );
+  const gap = JSON.parse(fs.readFileSync(gap_path, 'utf8').trim());
+  assert.equal(gap.reason, 'toolkit_runtime_dependencies_unavailable');
+  assert.equal(gap.assurance, 'evidence_gap_only');
+});

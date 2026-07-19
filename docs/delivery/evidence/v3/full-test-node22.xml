@@ -1,455 +1,456 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testcase name="init and interview seed create canonical state" time="0.386773" classname="test"/>
-	<testcase name="CLI help documents structured and audited legacy recording modes" time="0.138191" classname="test"/>
-	<testcase name="legacy intake preserves existing classifications" time="0.465637" classname="test"/>
-	<testcase name="interview seed is non-destructive unless forced" time="1.012261" classname="test"/>
-	<testcase name="question answer enforces strict answer states and substantive confirmed answers" time="0.804292" classname="test"/>
-	<testcase name="confirmed question answer requires bridge authorization and rejects tampering before mutation" time="2.503181" classname="test"/>
-	<testcase name="legacy non-bridge confirmed recording is explicit and audited" time="0.421493" classname="test"/>
-	<testcase name="journey scoped commands require registry authority" time="0.346509" classname="test"/>
-	<testcase name="interview start does not regress complete status" time="0.306317" classname="test"/>
-	<testcase name="plugin registers every officially documented hook surface" time="0.000479" classname="test"/>
-	<testcase name="collector returns valid per-event response shapes and closes a session" time="4.291889" classname="test"/>
-	<testcase name="docs and generated docs stay aligned with current CLI examples" time="0.001150" classname="test"/>
-	<testcase name="install-enforcement supports managed CI and gitignore modes" time="0.004368" classname="test"/>
-	<testcase name="install-plugin forwards enforcement mode flags" time="0.074074" classname="test"/>
-	<testcase name="install-enforcement CLI exposes no-ci and no-managed-gitignore flags" time="0.191411" classname="test"/>
-	<testcase name="v1 migration backfill links approvals to migration artifact" time="0.011510" classname="test"/>
-	<testcase name="sync preflight rejects unmanaged skill conflict without partial writes" time="0.021416" classname="test"/>
-	<testcase name="sync preflight rejects unmanaged cli wrapper without manifest writes" time="0.007239" classname="test"/>
-	<testcase name="standalone install-enforcement hook conflict leaves workflow untouched" time="0.003157" classname="test"/>
-	<testcase name="cli invalidate clears stale approval metadata from blocked phase" time="0.519859" classname="test"/>
-	<testcase name="cli invalidate clears exception metadata from not_applicable phase" time="0.418377" classname="test"/>
-	<testcase name="resolve rejects pre-invalidation remediation evidence and replacement approval" time="0.054218" classname="test"/>
-	<testcase name="validate rejects contradictory phase metadata" time="0.000179" classname="test"/>
-	<testcase name="phase not-applicable rejects incomplete upstream phases" time="0.405203" classname="test"/>
-	<testcase name="validate_progress_document flags blocked phase with stale approval metadata" time="0.060165" classname="test"/>
-	<testcase name="adapter lock stores adapter_config_hash and validate rejects drift" time="0.864626" classname="test"/>
-	<testcase name="validate rejects locked config placeholder drift" time="0.002470" classname="test"/>
-	<testcase name="invalidate rejects unsupported scope types" time="0.378516" classname="test"/>
-	<testcase name="invalidation resolve unblocks affected phase when remediation is valid" time="0.045725" classname="test"/>
-	<testcase name="validate flags resolved invalidations with stale remediation evidence" time="0.046816" classname="test"/>
-	<testcase name="client-facing approve rejects stale signoff evidence before write" time="0.566659" classname="test"/>
-	<testcase name="phase not-applicable removes stale approval metadata and advances current phase" time="0.476959" classname="test"/>
-	<testcase name="phase not-applicable rejects non product-owner exception approval" time="0.351411" classname="test"/>
-	<testcase name="install-plugin preflights enforcement and avoids partial writes on conflict" time="0.001002" classname="test"/>
-	<testcase name="validate --stamp records last_validated_at" time="0.915471" classname="test"/>
-	<testcase name="package metadata is release-ready" time="0.000280" classname="test"/>
-	<testcase name="backfill frameio evidence is dry-run by default and requires live verification confirmation" time="0.498957" classname="test"/>
-	<testcase name="frameio reset requires explicit confirm and rewrites placeholder reconciliation" time="0.204550" classname="test"/>
-	<testcase name="frameio manifest rejects folder_id used as review_id or asset_id" time="0.015496" classname="test"/>
-	<testcase name="feedback reconciliation rejects zero-comment signoff without explicit PO approval" time="0.000223" classname="test"/>
-	<testcase name="fetch_frameio_comments fixture mode writes snapshot without token" time="0.167592" classname="test"/>
-	<testcase name="fetch_frameio_comments library builds snapshot from fixture payload" time="0.001438" classname="test"/>
-	<testcase name="fetch_all_frameio_comments paginates across links.next" time="0.001748" classname="test"/>
-	<testcase name="flatten_frameio_comments includes nested replies in snapshot" time="0.000346" classname="test"/>
-	<testcase name="fetch_all_frameio_comments_from_fixtures merges multi-page fixtures" time="0.000241" classname="test"/>
-	<testcase name="fetch_frameio_comments library rejects missing token" time="0.000240" classname="test"/>
-	<testcase name="confirmed interview cache passes validation with application folder leaf" time="0.003145" classname="test"/>
-	<testcase name="push_frameio_package aborts upload when pre-upload-check fails" time="0.185101" classname="test"/>
-	<testcase name="unknown phase is rejected by phase_can_advance" time="0.000658" classname="test"/>
-	<testcase name="install-plugin copies specialist subagents to .cursor/agents" time="0.064845" classname="test"/>
-	<testcase name="sync-cursor dry-run does not write files" time="0.016149" classname="test"/>
-	<testcase name="validate is read-only without --stamp" time="0.817451" classname="test"/>
-	<testcase name="legacy intake tombstones missing classified sources" time="0.605205" classname="test"/>
-	<testcase name="invalidate resolve requires remediation evidence and replacement approval" time="0.415662" classname="test"/>
-	<testcase name="journey invalidation resolves with journey scoped approval flow" time="1.190776" classname="test"/>
-	<testcase name="journey artifact add registers all required artifact types" time="0.423317" classname="test"/>
-	<testcase name="evidence add rejects markdown file spoofed as screenshot" time="0.332667" classname="test"/>
-	<testcase name="CLI flag routing preserves command flags" time="0.560305" classname="test"/>
-	<testcase name="CLI flag routing preserves --dry-run for sync-cursor" time="0.212152" classname="test"/>
-	<testcase name="adapter lock rejects placeholder config values" time="0.441195" classname="test"/>
-	<testcase name="evidence add supports browser_snapshot and test_result" time="0.518960" classname="test"/>
-	<testcase name="client-facing approval requires stakeholder signoff obtained" time="0.060380" classname="test"/>
-	<testcase name="invalidation resolve rejects unknown evidence and approval ids" time="0.053953" classname="test"/>
-	<testcase name="install-plugin replaces unmanaged scripts/delivery-os.mjs with managed wrapper" time="0.049406" classname="test"/>
-	<testcase name="install-plugin writes hooks config to .cursor/hooks.json" time="0.040842" classname="test"/>
-	<testcase name="managed script wrapper is detected and installable" time="0.000579" classname="test"/>
-	<testcase name="install-enforcement writes workflow and optional pre-commit hook" time="0.001972" classname="test"/>
-	<testcase name="runtime progress omits null optional fields" time="0.419216" classname="test"/>
-	<testcase name="phase not-applicable requires exception artifact and approval" time="0.337163" classname="test"/>
-	<testcase name="unknown evidence type is rejected by CLI" time="0.324440" classname="test"/>
-	<testcase name="client-facing approve rejects missing stakeholder signoff evidence before write" time="0.430852" classname="test"/>
-	<testcase name="invalidate rejects missing upstream artifact and unknown phase scope" time="0.666779" classname="test"/>
-	<testcase name="invalidation resolve rejects already resolved and scope-mismatched remediation evidence" time="0.049725" classname="test"/>
-	<testcase name="adapter lock succeeds with valid config and rejects project placeholders" time="0.424313" classname="test"/>
-	<testcase name="phase not-applicable happy path writes auditable exception state" time="1.566215" classname="test"/>
-	<testcase name="future-state approval gates on journey markdown without handoff media" time="0.747623" classname="test"/>
-	<testcase name="enforcement installer uses packaged workflow template and managed headers" time="0.001390" classname="test"/>
-	<testcase name="enforcement installer refuses unmanaged hook overwrite and non-git pre-commit install" time="0.001301" classname="test"/>
-	<testcase name="assert_client_facing_signoff_ready requires evidence when obtained is claimed" time="0.000341" classname="test"/>
-	<testcase name="validate_invalidation_create accepts existing artifact and known phase" time="0.000594" classname="test"/>
-	<testcase name="setup wizard completes greenfield dry-run without writes" time="0.010633" classname="test"/>
-	<testcase name="setup wizard resumes complete repo without rerunning steps" time="0.049667" classname="test"/>
-	<testcase name="setup wizard fails non-interactive when frameio parent folder is missing" time="0.123214" classname="test"/>
-	<testcase name="app-surface coverage is required before future-state work" time="0.000372" classname="test"/>
-	<testcase name="app-surface coverage accepts journey and approved non-applicable dispositions" time="0.000154" classname="test"/>
-	<testcase name="detect_project_adapter identifies Laravel repositories" time="0.000702" classname="test"/>
-	<testcase name="scan_app_surfaces extracts Laravel routes and pages" time="0.010294" classname="test"/>
-	<testcase name="validate_app_surface_scan fails when inventory misses scanned routes" time="0.009353" classname="test"/>
-	<testcase name="revalidate_approval_hashes detects stale artifact content" time="0.054717" classname="test"/>
-	<testcase name="validate_design_token_compliance blocks phase 07 projects with generic shadcn theme CSS" time="0.100067" classname="test"/>
-	<testcase name="validate_progress_document surfaces design_token_compliance errors during ci validation" time="0.045914" classname="test"/>
-	<testcase name="official doc refs validation rejects cache path that does not exist on disk" time="0.060068" classname="test"/>
-	<testcase name="official doc refs validation accepts existing toolkit cache path" time="0.070896" classname="test"/>
-	<testcase name="capability catalog inventories active source, distribution, tests, and workflows" time="0.107495" classname="test"/>
-	<testcase name="lease implementation is quarantined instead of represented as supported 3.x authority" time="0.042100" classname="test"/>
-	<testcase name="build_mcp_config emits only documented mcpServers configuration" time="0.000590" classname="test"/>
-	<testcase name="build_mcp_config omits frameio MCP when adapter disabled" time="0.000061" classname="test"/>
-	<testcase name="build_mcp_config does not invent native or user MCP server definitions" time="0.000047" classname="test"/>
-	<testcase name="plugin hooks.json uses documented audit hooks without retired delegation gate" time="0.000197" classname="test"/>
-	<testcase name="setup compliance checks pass for current toolkit" time="0.029726" classname="test"/>
-	<testcase name="compute_delivery_brief detects split-layout setup state from machine progress path" time="0.024575" classname="test"/>
-	<testcase name="validate_contiguous_trace_ids passes for CJ-001 and CJ-002" time="0.000582" classname="test"/>
-	<testcase name="validate_contiguous_trace_ids fails on CJ gap after CJ-002" time="0.000126" classname="test"/>
-	<testcase name="validate_critical_journeys_semantics rejects non-contiguous CJ IDs" time="0.000063" classname="test"/>
-	<testcase name="validate_critical_journeys_semantics passes for contiguous CJ IDs" time="0.000045" classname="test"/>
-	<testcase name="redacts secret keys and secret-bearing strings recursively" time="0.000859" classname="test"/>
-	<testcase name="metadata-only capture excludes prompt, command, and file content" time="0.232749" classname="test"/>
-	<testcase name="appends a continuous chain and externalizes oversized redacted payloads" time="0.177980" classname="test"/>
-	<testcase name="detects record and blob tampering" time="0.121777" classname="test"/>
-	<testcase name="captures transcript blobs and reports transcript absence explicitly" time="0.158076" classname="test"/>
-	<testcase name="blocks transcript capture outside the project root" time="0.087240" classname="test"/>
-	<testcase name="pairs tool events and preserves runtime-specific blind spots" time="0.376526" classname="test"/>
-	<testcase name="serializes concurrent hook writers without chain forks" time="1.394377" classname="test"/>
-	<testcase name="workspace index centralizes metadata and pointers without raw payloads" time="0.109657" classname="test"/>
-	<testcase name="purge removes only raw sessions older than the explicit cutoff" time="0.076077" classname="test"/>
-	<testcase name="authority ref rejects docs-root URLs for vendor documentation" time="0.062538" classname="test"/>
-	<testcase name="authority ref rejects category and authority type mismatch" time="0.036942" classname="test"/>
-	<testcase name="product owner judgment requires interview ref" time="0.053888" classname="test"/>
-	<testcase name="decision record lifecycle create and accept" time="0.201367" classname="test"/>
-	<testcase name="decision record schema requires alternatives" time="0.019879" classname="test"/>
-	<testcase name="category authority allowlist covers all decision categories" time="0.000351" classname="test"/>
-	<testcase name="v3 router scopes subagents without claiming identity authorization" time="0.000937" classname="test"/>
-	<testcase name="canonical router and generated legacy mirror have identical substance" time="0.000190" classname="test"/>
-	<testcase name="installed router differs only by managed header normalization" time="0.001035" classname="test"/>
-	<testcase name="active plugin hook configuration excludes retired delegation gate" time="0.000349" classname="test"/>
-	<testcase name="template packages/templates/docs/delivery/research/standards-snapshot.yaml validates against delivery-research-standards-snapshot.schema.json" time="0.053663" classname="test"/>
-	<testcase name="template packages/templates/docs/delivery/future-state/future-state-spec.yaml validates against delivery-future-state-spec.schema.json" time="0.069239" classname="test"/>
-	<testcase name="template packages/templates/docs/delivery/prototype/prototype-plan.yaml validates against delivery-prototype-plan.schema.json" time="0.032771" classname="test"/>
-	<testcase name="template packages/templates/docs/delivery/prototype/prototype-state-matrix.yaml validates against delivery-prototype-state-matrix.schema.json" time="0.045233" classname="test"/>
-	<testcase name="template packages/templates/docs/delivery/reviews/visual-review-rubric.yaml validates against delivery-visual-review-rubric.schema.json" time="0.018742" classname="test"/>
-	<testcase name="template packages/templates/docs/delivery/implementation/implementation-trace.yaml validates against delivery-implementation-trace.schema.json" time="0.012377" classname="test"/>
-	<testcase name="template packages/templates/docs/delivery/reviews/refactor-technical-debt-review.yaml validates against delivery-refactor-technical-debt-review.schema.json" time="0.014723" classname="test"/>
-	<testcase name="template packages/templates/docs/delivery/education/education-brief.yaml validates against delivery-education-brief.schema.json" time="0.012338" classname="test"/>
-	<testcase name="template packages/templates/docs/delivery/handoff/client-handoff.yaml validates against delivery-client-handoff.schema.json" time="0.015607" classname="test"/>
-	<testcase name="artifact role schema validation rejects invalid yaml contract" time="0.017749" classname="test"/>
-	<testcase name="artifact role schema validation rejects markdown approval files for schema-backed roles" time="0.004767" classname="test"/>
-	<testcase name="validate_screen_specs fails when required screen specs are missing" time="0.000587" classname="test"/>
-	<testcase name="validate_screen_specs skips required ids when constitution config is empty" time="0.000147" classname="test"/>
-	<testcase name="validate_screen_specs passes with golden lead_detail fixture" time="0.225786" classname="test"/>
-	<testcase name="validate_design_constitution_red_team blocks open blocking findings" time="0.016975" classname="test"/>
-	<testcase name="assess_design_constitution_gate is inactive before phase 06" time="0.000263" classname="test"/>
-	<testcase name="assess_design_constitution_gate fails when interview domain incomplete" time="0.000496" classname="test"/>
-	<testcase name="validate_design_constitution_decision validates schema document" time="0.030475" classname="test"/>
-	<testcase name="validate_design_rationale_document requires three pillars" time="0.055605" classname="test"/>
-	<testcase name="validate_design_rationale_document resolves standard and role ids" time="0.060615" classname="test"/>
-	<testcase name="render_design_rationale_section outputs Danish headings" time="0.000191" classname="test"/>
-	<testcase name="assess_design_rationale_health returns ok when gate is inactive" time="0.000854" classname="test"/>
-	<testcase name="assess_design_rationale_health detects review markdown drift" time="0.236811" classname="test"/>
-	<testcase name="sync_review_design_rationale resolves journey review markdown drift" time="0.107078" classname="test"/>
-	<testcase name="assess_design_rationale_health returns ok when review markdown matches rationale" time="0.108953" classname="test"/>
-	<testcase name="build_design_rationale_remediation_steps includes locale generation by default" time="0.000145" classname="test"/>
-	<testcase name="compute_delivery_brief includes design_rationale block when gate is active" time="0.111316" classname="test"/>
-	<testcase name="load_design_standards_decision returns defaults when file is missing" time="0.000745" classname="test"/>
-	<testcase name="validate_design_standards_decision validates schema when file exists" time="0.099172" classname="test"/>
-	<testcase name="parse_css_color supports hex and hsl" time="0.000742" classname="test"/>
-	<testcase name="assess_design_token_compliance passes when theme CSS matches tokens" time="0.094798" classname="test"/>
-	<testcase name="assess_design_token_compliance fails on generic shadcn primary color" time="0.055429" classname="test"/>
-	<testcase name="discovery semantics require physical touchpoints for onsite journeys" time="0.000391" classname="test"/>
-	<testcase name="validate_discovery_artifacts passes with valid files on disk" time="0.108934" classname="test"/>
-	<testcase name="feature artifact gate fails when required artifacts are missing" time="0.001152" classname="test"/>
-	<testcase name="feature artifact gate passes when required artifacts are registered" time="0.008588" classname="test"/>
-	<testcase name="valid fixture passes progress validation" time="0.081911" classname="test"/>
-	<testcase name="invalid interview fixture fails discovery gate" time="0.072507" classname="test"/>
-	<testcase name="build_pin_context resolves timeline state from timestamp_frames" time="0.001590" classname="test"/>
-	<testcase name="grade_single_assertion passes visible text from dom_assertion.visible_texts" time="0.000168" classname="test"/>
-	<testcase name="grade_single_assertion passes document order via banner_precedes_h1 legacy field" time="0.000182" classname="test"/>
-	<testcase name="comment grading gate fails implemented comment without pin context or grading" time="0.000549" classname="test"/>
-	<testcase name="comment grading gate fails when pin context exists but triage not confirmed" time="0.003608" classname="test"/>
-	<testcase name="comment grading gate passes with pin context, legacy proof, and matching assertions" time="0.003548" classname="test"/>
-	<testcase name="scaffold_eval_cases_from_reconciliation writes one eval case per comment" time="0.002904" classname="test"/>
-	<testcase name="resolve_pin_context writes pin context artifact" time="0.000790" classname="test"/>
-	<testcase name="grade_comment_assertions summarizes mechanical pass rate" time="0.000626" classname="test"/>
-	<testcase name="normalize_assertion_list skips literal lead detail routes" time="0.000713" classname="test"/>
-	<testcase name="normalize_assertion_list marks awaiting_parts_panel as not visible" time="0.000216" classname="test"/>
-	<testcase name="confirm_comment_triage writes reconciliation, eval case, and pin context" time="0.003351" classname="test"/>
-	<testcase name="confirm_comment_triage rejects processing_status implemented when grading gate fails" time="0.001594" classname="test"/>
-	<testcase name="comment grading gate fails when implemented comment missing expected_output" time="0.000589" classname="test"/>
-	<testcase name="grade_all_comments_report marks implemented comments without grading as failed" time="0.001462" classname="test"/>
-	<testcase name="frameio doctor errors when parent_folder_id is a-round project root" time="0.007048" classname="test"/>
-	<testcase name="frameio doctor accepts confirmed hierarchy cache" time="0.004645" classname="test"/>
-	<testcase name="frameio doctor rejects incomplete hierarchy" time="0.001602" classname="test"/>
-	<testcase name="find_child_folder_by_name matches case-insensitively" time="0.000779" classname="test"/>
-	<testcase name="ensure_folder_path reuses existing folders and creates missing ones" time="0.000380" classname="test"/>
-	<testcase name="suggest_client_folder prefers client name over repo slug" time="0.000154" classname="test"/>
-	<testcase name="normalize_folder_match_label strips app prefix and punctuation" time="0.000049" classname="test"/>
-	<testcase name="list_folder_children filters non-folder children" time="0.000070" classname="test"/>
-	<testcase name="feedback_reconciliation rejects zero-comment client closure without po_explicit_approval" time="0.001759" classname="test"/>
-	<testcase name="feedback_reconciliation rejects client closure during phase 07 PO review" time="0.000123" classname="test"/>
-	<testcase name="validate_frameio_gates allows phase 07 PO review without client closure" time="0.005852" classname="test"/>
-	<testcase name="validate_frameio_gates rejects fake pass closure on phase 07" time="0.002041" classname="test"/>
-	<testcase name="validate_frameio_gates requires full closure on phase 08" time="0.000796" classname="test"/>
-	<testcase name="reconciliation_artifact_path_errors rejects markdown reconciliation paths" time="0.000072" classname="test"/>
-	<testcase name="validate_frameio_gates rejects markdown reconciliation artifact paths" time="0.000145" classname="test"/>
-	<testcase name="validate_frameio_gates rejects review_closed when reconciliation lists implemented comments" time="0.001494" classname="test"/>
-	<testcase name="resolve_default_client_name prefers human project name over repo slug" time="0.000350" classname="test"/>
-	<testcase name="resolve_default_application_name uses repo basename" time="0.000089" classname="test"/>
-	<testcase name="write_frameio_interview_cache aliases parent_folder_id to application leaf folder" time="0.001532" classname="test"/>
-	<testcase name="normalize_folder_hierarchy maps legacy project_folder keys to application_folder" time="0.000245" classname="test"/>
-	<testcase name="validate_frameio_local_cache rejects legacy parent_folder_id-only cache" time="0.000708" classname="test"/>
-	<testcase name="resolve_parent_folder_id prefers upload_folder_id over legacy parent_folder_id" time="0.000051" classname="test"/>
-	<testcase name="format_hierarchy_path renders client / programmering / application path" time="0.000106" classname="test"/>
-	<testcase name="frameio_version_is_after compares numeric version segments" time="0.000458" classname="test"/>
-	<testcase name="reconciliation carry-forward fails when reconciled true but thread ids empty with implemented comments" time="0.000158" classname="test"/>
-	<testcase name="reconciliation carry-forward passes when implemented comments are linked" time="0.000048" classname="test"/>
-	<testcase name="version bump media freshness fails when implemented journey recording hash is unchanged" time="0.000101" classname="test"/>
-	<testcase name="version bump media freshness passes for no_action-only journeys with unchanged hash" time="0.000056" classname="test"/>
-	<testcase name="implemented comment triage requires route and visible copy for recording comments" time="0.000059" classname="test"/>
-	<testcase name="implementation evidence rejects prototype-only fixes for production routes" time="0.000252" classname="test"/>
-	<testcase name="implementation evidence passes for production create page banner fix" time="0.001248" classname="test"/>
-	<testcase name="template order validation fails when Create.vue places title before banner" time="0.002764" classname="test"/>
-	<testcase name="comment fix visual proof fails when proof artifact missing for positional comment" time="0.000561" classname="test"/>
-	<testcase name="comment fix visual proof passes with proof artifact and screenshot" time="0.006491" classname="test"/>
-	<testcase name="feedback reconciliation registration guard detects empty thread ids with implemented comments" time="0.002925" classname="test"/>
-	<testcase name="reconciliation_pending_comment_errors blocks reconciled while comments remain pending" time="0.000141" classname="test"/>
-	<testcase name="feedback_reconciliation_registration_errors rejects markdown artifact paths" time="0.000064" classname="test"/>
-	<testcase name="review_closure_implemented_comments_errors blocks closure when implemented comments exist" time="0.000075" classname="test"/>
-	<testcase name="review_closure_implemented_comments_errors allows interim reconciled state with implemented comments" time="0.000043" classname="test"/>
+	<testcase name="init and interview seed create canonical state" time="0.408729" classname="test"/>
+	<testcase name="CLI help documents structured and audited legacy recording modes" time="0.124358" classname="test"/>
+	<testcase name="legacy intake preserves existing classifications" time="0.599368" classname="test"/>
+	<testcase name="interview seed is non-destructive unless forced" time="0.990922" classname="test"/>
+	<testcase name="question answer enforces strict answer states and substantive confirmed answers" time="0.805798" classname="test"/>
+	<testcase name="confirmed question answer requires bridge authorization and rejects tampering before mutation" time="2.658063" classname="test"/>
+	<testcase name="legacy non-bridge confirmed recording is explicit and audited" time="0.419354" classname="test"/>
+	<testcase name="journey scoped commands require registry authority" time="0.351403" classname="test"/>
+	<testcase name="interview start does not regress complete status" time="0.209873" classname="test"/>
+	<testcase name="plugin registers every officially documented hook surface" time="0.000619" classname="test"/>
+	<testcase name="collector returns valid per-event response shapes and closes a session" time="4.436115" classname="test"/>
+	<testcase name="collector records a non-blocking evidence gap before dependencies install" time="0.024810" classname="test"/>
+	<testcase name="docs and generated docs stay aligned with current CLI examples" time="0.001875" classname="test"/>
+	<testcase name="install-enforcement supports managed CI and gitignore modes" time="0.004055" classname="test"/>
+	<testcase name="install-plugin forwards enforcement mode flags" time="0.059220" classname="test"/>
+	<testcase name="install-enforcement CLI exposes no-ci and no-managed-gitignore flags" time="0.157497" classname="test"/>
+	<testcase name="v1 migration backfill links approvals to migration artifact" time="0.016079" classname="test"/>
+	<testcase name="sync preflight rejects unmanaged skill conflict without partial writes" time="0.046700" classname="test"/>
+	<testcase name="sync preflight rejects unmanaged cli wrapper without manifest writes" time="0.009880" classname="test"/>
+	<testcase name="standalone install-enforcement hook conflict leaves workflow untouched" time="0.000869" classname="test"/>
+	<testcase name="cli invalidate clears stale approval metadata from blocked phase" time="0.408126" classname="test"/>
+	<testcase name="cli invalidate clears exception metadata from not_applicable phase" time="0.412126" classname="test"/>
+	<testcase name="resolve rejects pre-invalidation remediation evidence and replacement approval" time="0.049068" classname="test"/>
+	<testcase name="validate rejects contradictory phase metadata" time="0.000178" classname="test"/>
+	<testcase name="phase not-applicable rejects incomplete upstream phases" time="0.382049" classname="test"/>
+	<testcase name="validate_progress_document flags blocked phase with stale approval metadata" time="0.046145" classname="test"/>
+	<testcase name="adapter lock stores adapter_config_hash and validate rejects drift" time="0.776880" classname="test"/>
+	<testcase name="validate rejects locked config placeholder drift" time="0.002031" classname="test"/>
+	<testcase name="invalidate rejects unsupported scope types" time="0.289226" classname="test"/>
+	<testcase name="invalidation resolve unblocks affected phase when remediation is valid" time="0.061972" classname="test"/>
+	<testcase name="validate flags resolved invalidations with stale remediation evidence" time="0.046856" classname="test"/>
+	<testcase name="client-facing approve rejects stale signoff evidence before write" time="0.593760" classname="test"/>
+	<testcase name="phase not-applicable removes stale approval metadata and advances current phase" time="0.521887" classname="test"/>
+	<testcase name="phase not-applicable rejects non product-owner exception approval" time="0.365128" classname="test"/>
+	<testcase name="install-plugin preflights enforcement and avoids partial writes on conflict" time="0.001670" classname="test"/>
+	<testcase name="validate --stamp records last_validated_at" time="0.923067" classname="test"/>
+	<testcase name="package metadata is release-ready" time="0.000138" classname="test"/>
+	<testcase name="backfill frameio evidence is dry-run by default and requires live verification confirmation" time="0.463528" classname="test"/>
+	<testcase name="frameio reset requires explicit confirm and rewrites placeholder reconciliation" time="0.192283" classname="test"/>
+	<testcase name="frameio manifest rejects folder_id used as review_id or asset_id" time="0.011715" classname="test"/>
+	<testcase name="feedback reconciliation rejects zero-comment signoff without explicit PO approval" time="0.000721" classname="test"/>
+	<testcase name="fetch_frameio_comments fixture mode writes snapshot without token" time="0.186122" classname="test"/>
+	<testcase name="fetch_frameio_comments library builds snapshot from fixture payload" time="0.000857" classname="test"/>
+	<testcase name="fetch_all_frameio_comments paginates across links.next" time="0.000926" classname="test"/>
+	<testcase name="flatten_frameio_comments includes nested replies in snapshot" time="0.000791" classname="test"/>
+	<testcase name="fetch_all_frameio_comments_from_fixtures merges multi-page fixtures" time="0.000565" classname="test"/>
+	<testcase name="fetch_frameio_comments library rejects missing token" time="0.000803" classname="test"/>
+	<testcase name="confirmed interview cache passes validation with application folder leaf" time="0.003176" classname="test"/>
+	<testcase name="push_frameio_package aborts upload when pre-upload-check fails" time="0.188342" classname="test"/>
+	<testcase name="unknown phase is rejected by phase_can_advance" time="0.000500" classname="test"/>
+	<testcase name="install-plugin copies specialist subagents to .cursor/agents" time="0.051096" classname="test"/>
+	<testcase name="sync-cursor dry-run does not write files" time="0.019801" classname="test"/>
+	<testcase name="validate is read-only without --stamp" time="0.705226" classname="test"/>
+	<testcase name="legacy intake tombstones missing classified sources" time="0.524281" classname="test"/>
+	<testcase name="invalidate resolve requires remediation evidence and replacement approval" time="0.318883" classname="test"/>
+	<testcase name="journey invalidation resolves with journey scoped approval flow" time="1.243987" classname="test"/>
+	<testcase name="journey artifact add registers all required artifact types" time="0.413033" classname="test"/>
+	<testcase name="evidence add rejects markdown file spoofed as screenshot" time="0.322454" classname="test"/>
+	<testcase name="CLI flag routing preserves command flags" time="0.621697" classname="test"/>
+	<testcase name="CLI flag routing preserves --dry-run for sync-cursor" time="0.222995" classname="test"/>
+	<testcase name="adapter lock rejects placeholder config values" time="0.493684" classname="test"/>
+	<testcase name="evidence add supports browser_snapshot and test_result" time="0.516198" classname="test"/>
+	<testcase name="client-facing approval requires stakeholder signoff obtained" time="0.049730" classname="test"/>
+	<testcase name="invalidation resolve rejects unknown evidence and approval ids" time="0.047211" classname="test"/>
+	<testcase name="install-plugin replaces unmanaged scripts/delivery-os.mjs with managed wrapper" time="0.039877" classname="test"/>
+	<testcase name="install-plugin writes hooks config to .cursor/hooks.json" time="0.039719" classname="test"/>
+	<testcase name="managed script wrapper is detected and installable" time="0.001556" classname="test"/>
+	<testcase name="install-enforcement writes workflow and optional pre-commit hook" time="0.003043" classname="test"/>
+	<testcase name="runtime progress omits null optional fields" time="0.335522" classname="test"/>
+	<testcase name="phase not-applicable requires exception artifact and approval" time="0.384329" classname="test"/>
+	<testcase name="unknown evidence type is rejected by CLI" time="0.315293" classname="test"/>
+	<testcase name="client-facing approve rejects missing stakeholder signoff evidence before write" time="0.451937" classname="test"/>
+	<testcase name="invalidate rejects missing upstream artifact and unknown phase scope" time="0.683078" classname="test"/>
+	<testcase name="invalidation resolve rejects already resolved and scope-mismatched remediation evidence" time="0.058122" classname="test"/>
+	<testcase name="adapter lock succeeds with valid config and rejects project placeholders" time="0.584803" classname="test"/>
+	<testcase name="phase not-applicable happy path writes auditable exception state" time="1.548520" classname="test"/>
+	<testcase name="future-state approval gates on journey markdown without handoff media" time="0.736059" classname="test"/>
+	<testcase name="enforcement installer uses packaged workflow template and managed headers" time="0.001556" classname="test"/>
+	<testcase name="enforcement installer refuses unmanaged hook overwrite and non-git pre-commit install" time="0.001413" classname="test"/>
+	<testcase name="assert_client_facing_signoff_ready requires evidence when obtained is claimed" time="0.000425" classname="test"/>
+	<testcase name="validate_invalidation_create accepts existing artifact and known phase" time="0.000793" classname="test"/>
+	<testcase name="setup wizard completes greenfield dry-run without writes" time="0.009337" classname="test"/>
+	<testcase name="setup wizard resumes complete repo without rerunning steps" time="0.051647" classname="test"/>
+	<testcase name="setup wizard fails non-interactive when frameio parent folder is missing" time="0.082390" classname="test"/>
+	<testcase name="app-surface coverage is required before future-state work" time="0.000371" classname="test"/>
+	<testcase name="app-surface coverage accepts journey and approved non-applicable dispositions" time="0.000159" classname="test"/>
+	<testcase name="detect_project_adapter identifies Laravel repositories" time="0.000706" classname="test"/>
+	<testcase name="scan_app_surfaces extracts Laravel routes and pages" time="0.010440" classname="test"/>
+	<testcase name="validate_app_surface_scan fails when inventory misses scanned routes" time="0.014617" classname="test"/>
+	<testcase name="revalidate_approval_hashes detects stale artifact content" time="0.055566" classname="test"/>
+	<testcase name="validate_design_token_compliance blocks phase 07 projects with generic shadcn theme CSS" time="0.129931" classname="test"/>
+	<testcase name="validate_progress_document surfaces design_token_compliance errors during ci validation" time="0.059946" classname="test"/>
+	<testcase name="official doc refs validation rejects cache path that does not exist on disk" time="0.050942" classname="test"/>
+	<testcase name="official doc refs validation accepts existing toolkit cache path" time="0.032467" classname="test"/>
+	<testcase name="capability catalog inventories active source, distribution, tests, and workflows" time="0.083252" classname="test"/>
+	<testcase name="lease implementation is quarantined instead of represented as supported 3.x authority" time="0.033781" classname="test"/>
+	<testcase name="build_mcp_config emits only documented mcpServers configuration" time="0.000581" classname="test"/>
+	<testcase name="build_mcp_config omits frameio MCP when adapter disabled" time="0.000057" classname="test"/>
+	<testcase name="build_mcp_config does not invent native or user MCP server definitions" time="0.000048" classname="test"/>
+	<testcase name="plugin hooks.json uses documented audit hooks without retired delegation gate" time="0.000166" classname="test"/>
+	<testcase name="setup compliance checks pass for current toolkit" time="0.039469" classname="test"/>
+	<testcase name="compute_delivery_brief detects split-layout setup state from machine progress path" time="0.018909" classname="test"/>
+	<testcase name="validate_contiguous_trace_ids passes for CJ-001 and CJ-002" time="0.000650" classname="test"/>
+	<testcase name="validate_contiguous_trace_ids fails on CJ gap after CJ-002" time="0.000134" classname="test"/>
+	<testcase name="validate_critical_journeys_semantics rejects non-contiguous CJ IDs" time="0.000066" classname="test"/>
+	<testcase name="validate_critical_journeys_semantics passes for contiguous CJ IDs" time="0.000042" classname="test"/>
+	<testcase name="redacts secret keys and secret-bearing strings recursively" time="0.002027" classname="test"/>
+	<testcase name="metadata-only capture excludes prompt, command, and file content" time="0.208079" classname="test"/>
+	<testcase name="appends a continuous chain and externalizes oversized redacted payloads" time="0.192588" classname="test"/>
+	<testcase name="detects record and blob tampering" time="0.103007" classname="test"/>
+	<testcase name="captures transcript blobs and reports transcript absence explicitly" time="0.209808" classname="test"/>
+	<testcase name="blocks transcript capture outside the project root" time="0.075692" classname="test"/>
+	<testcase name="pairs tool events and preserves runtime-specific blind spots" time="0.348192" classname="test"/>
+	<testcase name="serializes concurrent hook writers without chain forks" time="1.466557" classname="test"/>
+	<testcase name="workspace index centralizes metadata and pointers without raw payloads" time="0.102948" classname="test"/>
+	<testcase name="purge removes only raw sessions older than the explicit cutoff" time="0.068147" classname="test"/>
+	<testcase name="authority ref rejects docs-root URLs for vendor documentation" time="0.139252" classname="test"/>
+	<testcase name="authority ref rejects category and authority type mismatch" time="0.092474" classname="test"/>
+	<testcase name="product owner judgment requires interview ref" time="0.036483" classname="test"/>
+	<testcase name="decision record lifecycle create and accept" time="0.181591" classname="test"/>
+	<testcase name="decision record schema requires alternatives" time="0.014470" classname="test"/>
+	<testcase name="category authority allowlist covers all decision categories" time="0.000144" classname="test"/>
+	<testcase name="v3 router scopes subagents without claiming identity authorization" time="0.000715" classname="test"/>
+	<testcase name="canonical router and generated legacy mirror have identical substance" time="0.000157" classname="test"/>
+	<testcase name="installed router differs only by managed header normalization" time="0.000743" classname="test"/>
+	<testcase name="active plugin hook configuration excludes retired delegation gate" time="0.000200" classname="test"/>
+	<testcase name="template packages/templates/docs/delivery/research/standards-snapshot.yaml validates against delivery-research-standards-snapshot.schema.json" time="0.085814" classname="test"/>
+	<testcase name="template packages/templates/docs/delivery/future-state/future-state-spec.yaml validates against delivery-future-state-spec.schema.json" time="0.091923" classname="test"/>
+	<testcase name="template packages/templates/docs/delivery/prototype/prototype-plan.yaml validates against delivery-prototype-plan.schema.json" time="0.053912" classname="test"/>
+	<testcase name="template packages/templates/docs/delivery/prototype/prototype-state-matrix.yaml validates against delivery-prototype-state-matrix.schema.json" time="0.054433" classname="test"/>
+	<testcase name="template packages/templates/docs/delivery/reviews/visual-review-rubric.yaml validates against delivery-visual-review-rubric.schema.json" time="0.034359" classname="test"/>
+	<testcase name="template packages/templates/docs/delivery/implementation/implementation-trace.yaml validates against delivery-implementation-trace.schema.json" time="0.022800" classname="test"/>
+	<testcase name="template packages/templates/docs/delivery/reviews/refactor-technical-debt-review.yaml validates against delivery-refactor-technical-debt-review.schema.json" time="0.054322" classname="test"/>
+	<testcase name="template packages/templates/docs/delivery/education/education-brief.yaml validates against delivery-education-brief.schema.json" time="0.018636" classname="test"/>
+	<testcase name="template packages/templates/docs/delivery/handoff/client-handoff.yaml validates against delivery-client-handoff.schema.json" time="0.015629" classname="test"/>
+	<testcase name="artifact role schema validation rejects invalid yaml contract" time="0.011057" classname="test"/>
+	<testcase name="artifact role schema validation rejects markdown approval files for schema-backed roles" time="0.000517" classname="test"/>
+	<testcase name="validate_screen_specs fails when required screen specs are missing" time="0.000954" classname="test"/>
+	<testcase name="validate_screen_specs skips required ids when constitution config is empty" time="0.000617" classname="test"/>
+	<testcase name="validate_screen_specs passes with golden lead_detail fixture" time="0.243541" classname="test"/>
+	<testcase name="validate_design_constitution_red_team blocks open blocking findings" time="0.083634" classname="test"/>
+	<testcase name="assess_design_constitution_gate is inactive before phase 06" time="0.000603" classname="test"/>
+	<testcase name="assess_design_constitution_gate fails when interview domain incomplete" time="0.000739" classname="test"/>
+	<testcase name="validate_design_constitution_decision validates schema document" time="0.022190" classname="test"/>
+	<testcase name="validate_design_rationale_document requires three pillars" time="0.043526" classname="test"/>
+	<testcase name="validate_design_rationale_document resolves standard and role ids" time="0.028493" classname="test"/>
+	<testcase name="render_design_rationale_section outputs Danish headings" time="0.000186" classname="test"/>
+	<testcase name="assess_design_rationale_health returns ok when gate is inactive" time="0.001220" classname="test"/>
+	<testcase name="assess_design_rationale_health detects review markdown drift" time="0.219316" classname="test"/>
+	<testcase name="sync_review_design_rationale resolves journey review markdown drift" time="0.118749" classname="test"/>
+	<testcase name="assess_design_rationale_health returns ok when review markdown matches rationale" time="0.100853" classname="test"/>
+	<testcase name="build_design_rationale_remediation_steps includes locale generation by default" time="0.000112" classname="test"/>
+	<testcase name="compute_delivery_brief includes design_rationale block when gate is active" time="0.298128" classname="test"/>
+	<testcase name="load_design_standards_decision returns defaults when file is missing" time="0.002089" classname="test"/>
+	<testcase name="validate_design_standards_decision validates schema when file exists" time="0.068868" classname="test"/>
+	<testcase name="parse_css_color supports hex and hsl" time="0.000710" classname="test"/>
+	<testcase name="assess_design_token_compliance passes when theme CSS matches tokens" time="0.134879" classname="test"/>
+	<testcase name="assess_design_token_compliance fails on generic shadcn primary color" time="0.057508" classname="test"/>
+	<testcase name="discovery semantics require physical touchpoints for onsite journeys" time="0.000423" classname="test"/>
+	<testcase name="validate_discovery_artifacts passes with valid files on disk" time="0.108816" classname="test"/>
+	<testcase name="feature artifact gate fails when required artifacts are missing" time="0.000404" classname="test"/>
+	<testcase name="feature artifact gate passes when required artifacts are registered" time="0.002704" classname="test"/>
+	<testcase name="valid fixture passes progress validation" time="0.092579" classname="test"/>
+	<testcase name="invalid interview fixture fails discovery gate" time="0.106217" classname="test"/>
+	<testcase name="build_pin_context resolves timeline state from timestamp_frames" time="0.002241" classname="test"/>
+	<testcase name="grade_single_assertion passes visible text from dom_assertion.visible_texts" time="0.000189" classname="test"/>
+	<testcase name="grade_single_assertion passes document order via banner_precedes_h1 legacy field" time="0.000353" classname="test"/>
+	<testcase name="comment grading gate fails implemented comment without pin context or grading" time="0.001571" classname="test"/>
+	<testcase name="comment grading gate fails when pin context exists but triage not confirmed" time="0.003935" classname="test"/>
+	<testcase name="comment grading gate passes with pin context, legacy proof, and matching assertions" time="0.003757" classname="test"/>
+	<testcase name="scaffold_eval_cases_from_reconciliation writes one eval case per comment" time="0.004455" classname="test"/>
+	<testcase name="resolve_pin_context writes pin context artifact" time="0.006627" classname="test"/>
+	<testcase name="grade_comment_assertions summarizes mechanical pass rate" time="0.000507" classname="test"/>
+	<testcase name="normalize_assertion_list skips literal lead detail routes" time="0.000291" classname="test"/>
+	<testcase name="normalize_assertion_list marks awaiting_parts_panel as not visible" time="0.000151" classname="test"/>
+	<testcase name="confirm_comment_triage writes reconciliation, eval case, and pin context" time="0.003418" classname="test"/>
+	<testcase name="confirm_comment_triage rejects processing_status implemented when grading gate fails" time="0.004828" classname="test"/>
+	<testcase name="comment grading gate fails when implemented comment missing expected_output" time="0.001040" classname="test"/>
+	<testcase name="grade_all_comments_report marks implemented comments without grading as failed" time="0.004555" classname="test"/>
+	<testcase name="frameio doctor errors when parent_folder_id is a-round project root" time="0.006828" classname="test"/>
+	<testcase name="frameio doctor accepts confirmed hierarchy cache" time="0.003753" classname="test"/>
+	<testcase name="frameio doctor rejects incomplete hierarchy" time="0.003260" classname="test"/>
+	<testcase name="find_child_folder_by_name matches case-insensitively" time="0.001518" classname="test"/>
+	<testcase name="ensure_folder_path reuses existing folders and creates missing ones" time="0.000350" classname="test"/>
+	<testcase name="suggest_client_folder prefers client name over repo slug" time="0.000142" classname="test"/>
+	<testcase name="normalize_folder_match_label strips app prefix and punctuation" time="0.000047" classname="test"/>
+	<testcase name="list_folder_children filters non-folder children" time="0.000071" classname="test"/>
+	<testcase name="feedback_reconciliation rejects zero-comment client closure without po_explicit_approval" time="0.000669" classname="test"/>
+	<testcase name="feedback_reconciliation rejects client closure during phase 07 PO review" time="0.000133" classname="test"/>
+	<testcase name="validate_frameio_gates allows phase 07 PO review without client closure" time="0.007765" classname="test"/>
+	<testcase name="validate_frameio_gates rejects fake pass closure on phase 07" time="0.000841" classname="test"/>
+	<testcase name="validate_frameio_gates requires full closure on phase 08" time="0.000583" classname="test"/>
+	<testcase name="reconciliation_artifact_path_errors rejects markdown reconciliation paths" time="0.000054" classname="test"/>
+	<testcase name="validate_frameio_gates rejects markdown reconciliation artifact paths" time="0.000124" classname="test"/>
+	<testcase name="validate_frameio_gates rejects review_closed when reconciliation lists implemented comments" time="0.006059" classname="test"/>
+	<testcase name="resolve_default_client_name prefers human project name over repo slug" time="0.001066" classname="test"/>
+	<testcase name="resolve_default_application_name uses repo basename" time="0.000133" classname="test"/>
+	<testcase name="write_frameio_interview_cache aliases parent_folder_id to application leaf folder" time="0.002110" classname="test"/>
+	<testcase name="normalize_folder_hierarchy maps legacy project_folder keys to application_folder" time="0.000074" classname="test"/>
+	<testcase name="validate_frameio_local_cache rejects legacy parent_folder_id-only cache" time="0.000973" classname="test"/>
+	<testcase name="resolve_parent_folder_id prefers upload_folder_id over legacy parent_folder_id" time="0.000075" classname="test"/>
+	<testcase name="format_hierarchy_path renders client / programmering / application path" time="0.000143" classname="test"/>
+	<testcase name="frameio_version_is_after compares numeric version segments" time="0.000490" classname="test"/>
+	<testcase name="reconciliation carry-forward fails when reconciled true but thread ids empty with implemented comments" time="0.000163" classname="test"/>
+	<testcase name="reconciliation carry-forward passes when implemented comments are linked" time="0.000047" classname="test"/>
+	<testcase name="version bump media freshness fails when implemented journey recording hash is unchanged" time="0.000105" classname="test"/>
+	<testcase name="version bump media freshness passes for no_action-only journeys with unchanged hash" time="0.000052" classname="test"/>
+	<testcase name="implemented comment triage requires route and visible copy for recording comments" time="0.000061" classname="test"/>
+	<testcase name="implementation evidence rejects prototype-only fixes for production routes" time="0.000259" classname="test"/>
+	<testcase name="implementation evidence passes for production create page banner fix" time="0.000584" classname="test"/>
+	<testcase name="template order validation fails when Create.vue places title before banner" time="0.001721" classname="test"/>
+	<testcase name="comment fix visual proof fails when proof artifact missing for positional comment" time="0.001367" classname="test"/>
+	<testcase name="comment fix visual proof passes with proof artifact and screenshot" time="0.004415" classname="test"/>
+	<testcase name="feedback reconciliation registration guard detects empty thread ids with implemented comments" time="0.001181" classname="test"/>
+	<testcase name="reconciliation_pending_comment_errors blocks reconciled while comments remain pending" time="0.000115" classname="test"/>
+	<testcase name="feedback_reconciliation_registration_errors rejects markdown artifact paths" time="0.000055" classname="test"/>
+	<testcase name="review_closure_implemented_comments_errors blocks closure when implemented comments exist" time="0.000063" classname="test"/>
+	<testcase name="review_closure_implemented_comments_errors allows interim reconciled state with implemented comments" time="0.000039" classname="test"/>
 	<testcase name="review_closure_implemented_comments_errors allows closure when only non-implemented dispositions exist" time="0.000044" classname="test"/>
-	<testcase name="feedback_reconciliation_registration_errors blocks review_closed with implemented comments" time="0.012041" classname="test"/>
-	<testcase name="should_run_frameio_reupload_gate is true only when next version is after prior" time="0.000340" classname="test"/>
-	<testcase name="validate_frameio_reupload_readiness fails when implemented comment lacks grading" time="0.008093" classname="test"/>
-	<testcase name="validate_frameio_reupload_readiness blocks version bump with unchanged recording_sha256" time="0.003603" classname="test"/>
-	<testcase name="validate_frameio_reupload_readiness rejects markdown reconciliation path" time="0.000567" classname="test"/>
-	<testcase name="FALSE_PASS_PATTERNS includes FP-001 through FP-006" time="0.000457" classname="test"/>
-	<testcase name="po_chat_audit_gate_errors requires evidence for client-facing phase" time="0.000171" classname="test"/>
-	<testcase name="load_po_chat_audit_document validates schema" time="0.059079" classname="test"/>
-	<testcase name="viability_audit_gate_errors blocks phase 12 without report" time="0.000110" classname="test"/>
-	<testcase name="validate_full_journey_media_required rejects missing media when configured" time="0.000179" classname="test"/>
-	<testcase name="detect_false_pass_findings flags Frame.io signoff without po_chat_audit" time="0.000421" classname="test"/>
-	<testcase name="normalize_answer_state maps aliases" time="0.000318" classname="test"/>
-	<testcase name="blocking questions prevent interview completion" time="0.000608" classname="test"/>
-	<testcase name="confirmed interview becomes complete" time="0.003730" classname="test"/>
-	<testcase name="seed_questions_from_domains creates unanswered questions" time="0.001066" classname="test"/>
-	<testcase name="validate_question_answer requires substantive confirmed answer" time="0.000106" classname="test"/>
-	<testcase name="seed_domain_questions appends only missing prompts for a domain" time="0.000152" classname="test"/>
-	<testcase name="validate_interview_state enforces required domain coverage" time="0.000096" classname="test"/>
-	<testcase name="ISO source status reports fully verified online availability only when all checks succeed" time="0.000394" classname="test"/>
-	<testcase name="ISO source status reports partially verified availability when checks are mixed" time="0.000058" classname="test"/>
-	<testcase name="ISO source status reports availability unverified when every online check warns or fails" time="0.000072" classname="test"/>
-	<testcase name="ISO source status distinguishes offline cache validation" time="0.000045" classname="test"/>
-	<testcase name="journey artifact gate fails when required artifacts are missing" time="0.000706" classname="test"/>
-	<testcase name="journey artifact gate can target phase-specific artifact subsets" time="0.002392" classname="test"/>
-	<testcase name="journey artifact gate passes when all four artifacts are registered" time="0.002458" classname="test"/>
-	<testcase name="frameio gate requires review and reconciliation when enabled" time="0.000223" classname="test"/>
-	<testcase name="frameio gate enforces required review metadata" time="0.000233" classname="test"/>
-	<testcase name="frameio gate requires explicit review closure when reconciliation exists" time="0.000141" classname="test"/>
-	<testcase name="frameio gate passes when review is reconciled and explicitly closed" time="0.000077" classname="test"/>
-	<testcase name="frameio gate requires reconciliation linked to current review version" time="0.000170" classname="test"/>
-	<testcase name="frameio gate fails v0.16-style reconciliation with yaml implemented comments but empty thread ids" time="0.006923" classname="test"/>
-	<testcase name="frameio gate requires reconciliation coverage for each comment thread id" time="0.000379" classname="test"/>
-	<testcase name="journey artifact validation rejects duplicate journey media hashes" time="0.000250" classname="test"/>
-	<testcase name="journey artifact validation allows duplicate media with explicit policy waiver" time="0.000131" classname="test"/>
-	<testcase name="journey artifact validation accepts boundary-only journey exceptions for media artifacts" time="0.044036" classname="test"/>
-	<testcase name="journey feature coverage fails when step lacks feature_ids" time="0.000532" classname="test"/>
-	<testcase name="journey feature coverage fails when feature artifacts are missing" time="0.000143" classname="test"/>
-	<testcase name="journey feature coverage passes with registered feature artifacts" time="0.004274" classname="test"/>
-	<testcase name="is_stub_client_markdown detects placeholder journey client docs" time="0.000325" classname="test"/>
-	<testcase name="sync_journey_review_package copies screenshots into review journey folder" time="0.011494" classname="test"/>
-	<testcase name="evaluate_layout_metrics flags horizontal overflow as major" time="0.000365" classname="test"/>
-	<testcase name="evaluate_layout_metrics flags duplicate table rows as major" time="0.000331" classname="test"/>
-	<testcase name="evaluate_layout_metrics treats form field imbalance as minor only" time="0.000126" classname="test"/>
-	<testcase name="append_layout_capture_report writes and updates journey report" time="0.181478" classname="test"/>
-	<testcase name="managed header preserves SKILL frontmatter at byte zero" time="0.000586" classname="test"/>
-	<testcase name="placeholder media detectors reject tiny artifacts" time="0.000887" classname="test"/>
-	<testcase name="journey media quality validation fails on placeholder artifacts" time="0.000780" classname="test"/>
-	<testcase name="ci validation allows local_only journey media with regeneration metadata" time="0.004596" classname="test"/>
-	<testcase name="walkthrough source manifests reject screenshot slideshow capture methods" time="0.001689" classname="test"/>
-	<testcase name="walkthrough source manifests accept Playwright screencast metadata" time="0.000945" classname="test"/>
-	<testcase name="evidence file-kind validation rejects markdown-as-screenshot spoofing" time="0.000929" classname="test"/>
-	<testcase name="evidence file-kind validation blocks failed visual browser snapshots" time="0.001089" classname="test"/>
-	<testcase name="test result and github check validators reject explicit failures" time="0.001730" classname="test"/>
-	<testcase name="frameio manifest validation rejects pending stub packages" time="0.001672" classname="test"/>
-	<testcase name="frameio manifest validation fails safely on malformed JSON" time="0.000946" classname="test"/>
-	<testcase name="frameio manifest validation requires canonical manifest location" time="0.001269" classname="test"/>
-	<testcase name="frameio manifest validation requires json extension and parsable json" time="0.000511" classname="test"/>
-	<testcase name="frameio manifest validation requires pdf and video uploads per journey" time="0.000378" classname="test"/>
-	<testcase name="frameio manifest validation requires every non-waived registry journey" time="0.000456" classname="test"/>
-	<testcase name="frameio manifest validation excludes boundary-waived media journeys" time="0.000551" classname="test"/>
-	<testcase name="frameio manifest validation enforces linked review/version metadata" time="0.000397" classname="test"/>
-	<testcase name="migrate review layout moves flat journey files into review and internal folders" time="0.007187" classname="test"/>
-	<testcase name="v3 migrator supports inspect, plan, apply, verify, and rollback" time="0.102855" classname="test"/>
-	<testcase name="v3 migrator rejects managed symlinks" time="0.005673" classname="test"/>
-	<testcase name="v3 migration journal verification rejects tampering and incomplete journals" time="0.083256" classname="test"/>
-	<testcase name="official doc refs validation fails when refs are missing" time="0.017354" classname="test"/>
-	<testcase name="official doc refs validation passes with matching standards snapshot" time="0.067531" classname="test"/>
-	<testcase name="official doc refs validation is skipped when official docs not required" time="0.000067" classname="test"/>
-	<testcase name="is_docs_root_only_url detects Laravel docs root URLs" time="0.000090" classname="test"/>
-	<testcase name="official doc refs validation rejects docs-root URLs on feature specs" time="0.059650" classname="test"/>
-	<testcase name="official doc refs validation accepts anchored subsection URLs" time="0.036486" classname="test"/>
-	<testcase name="render_feature_official_doc_refs_markdown prefers topic headings" time="0.000452" classname="test"/>
-	<testcase name="render_standards_snapshot_markdown lists project standards" time="0.000166" classname="test"/>
-	<testcase name="open issue gate blocks progress when blocking discovery issue is open" time="0.006946" classname="test"/>
-	<testcase name="open issue gate ignores closed issues" time="0.000781" classname="test"/>
-	<testcase name="each phase has subagents folder with specialist and verifier human docs" time="0.006777" classname="test"/>
-	<testcase name="phases 01–13 have generated product-owner guides linking subagents" time="0.004741" classname="test"/>
-	<testcase name="phase 00 product-owner guide remains hand-authored" time="0.000304" classname="test"/>
-	<testcase name="phase 01 discovery product-owner guide uses fetched source citations" time="0.000193" classname="test"/>
-	<testcase name="phase 01 discovery manifest includes ISO-backed current-system rules" time="0.000095" classname="test"/>
-	<testcase name="accepted authority registry uses full-fidelity hash-valid canonical sources" time="0.058563" classname="test"/>
-	<testcase name="phase 02 research product-owner guide is generated with official-doc proof" time="0.000269" classname="test"/>
-	<testcase name="phase 07 prototype UX PO guide cites fetched WCAG content not paraphrase" time="0.000098" classname="test"/>
-	<testcase name="phase 03 PO guide references ISO 29148 verified cache" time="0.000268" classname="test"/>
-	<testcase name="phase 02 research manifest includes expanded rules and subagent delegation" time="0.000364" classname="test"/>
-	<testcase name="accepted authority registry covers every external standard cache" time="0.035929" classname="test"/>
-	<testcase name="generated phase contracts leave managed header insertion to the installer" time="0.000496" classname="test"/>
-	<testcase name="phase 03 manifest includes ISO 29148 requirements cache" time="0.000606" classname="test"/>
-	<testcase name="PHASES array places discovery before research per ISO 9241-210 order" time="0.000062" classname="test"/>
-	<testcase name="phases 01–13 manifests include cursor_subagents_delegation" time="0.000416" classname="test"/>
-	<testcase name="interview domain catalog documents why for every question" time="0.014140" classname="test"/>
-	<testcase name="phase PO guides with interviews include Why we ask for each domain" time="0.004794" classname="test"/>
-	<testcase name="validate_phase_doc_prose passes offline for all phase docs" time="0.020596" classname="test"/>
-	<testcase name="phase README official-doc sections cite manifest rules with cache paths" time="0.000517" classname="test"/>
-	<testcase name="validate_phase_doc_cache passes for all external manifest rules" time="0.029868" classname="test"/>
-	<testcase name="each phase README links subagents and product owner guide" time="0.000466" classname="test"/>
-	<testcase name="future-state phase rejects current-state lifecycle evidence" time="0.000585" classname="test"/>
-	<testcase name="future-state phase accepts matching lifecycle evidence role" time="0.000054" classname="test"/>
-	<testcase name="collect_required_journey_artifact_types_for_approved_phases is phase-aware" time="0.000308" classname="test"/>
-	<testcase name="journey artifact requirements only include handoff media at handoff" time="0.000684" classname="test"/>
-	<testcase name="discovery phase requires existing systems and critical journeys evidence roles" time="0.000345" classname="test"/>
-	<testcase name="implementation phase evidence is not blocked by missing education brief" time="0.000384" classname="test"/>
-	<testcase name="canonical plugin installs portable drift-free generated assets" time="0.076588" classname="test"/>
-	<testcase name="project MCP configuration contains only documented mcpServers root" time="0.000315" classname="test"/>
-	<testcase name="legacy cursor-skills mirror is generated exactly from canonical plugin skills" time="0.020660" classname="test"/>
-	<testcase name="proof registry verifies only complete hash-valid four-cell claims" time="0.122656" classname="test"/>
-	<testcase name="proof registry blocks summary authority and failed runtime evidence" time="0.050729" classname="test"/>
-	<testcase name="qa_layout_capture fails when layout report is missing" time="0.010140" classname="test"/>
-	<testcase name="qa_layout_capture fails when layout capture status is fail" time="0.051973" classname="test"/>
-	<testcase name="qa_layout_capture passes when layout report matches registered screenshots" time="0.024796" classname="test"/>
-	<testcase name="qa_stakeholder_pdf_content rejects legacy stakeholder PDF text" time="0.000923" classname="test"/>
-	<testcase name="qa_stakeholder_pdf_content accepts human Danish brief text" time="0.000424" classname="test"/>
-	<testcase name="qa_stakeholder_pdf_embedded_evidence rejects zero-screenshot disclaimer" time="0.000610" classname="test"/>
-	<testcase name="qa_stakeholder_pdf_embedded_evidence accepts Visuel dokumentation with Trin captions" time="0.000269" classname="test"/>
-	<testcase name="qa_stakeholder_pdf_content rejects narrative-only PDF when embedded screenshots required" time="0.000097" classname="test"/>
-	<testcase name="qa_stakeholder_pdf_freshness fails when PDF is older than markdown" time="0.001305" classname="test"/>
-	<testcase name="qa_stakeholder_pdf_file falls back to markdown QA when pdftotext is unavailable" time="0.015867" classname="test"/>
-	<testcase name="parse_pdfimages_list_output groups screenshot dimensions by page" time="0.000225" classname="test"/>
-	<testcase name="evaluate_pdf_layout_metadata rejects blank pages and multi-screenshot pages" time="0.000336" classname="test"/>
-	<testcase name="evaluate_pdf_layout_metadata ignores gray PDF shadow artifacts" time="0.000272" classname="test"/>
-	<testcase name="evaluate_pdf_layout_metadata accepts one screenshot per page" time="0.000123" classname="test"/>
-	<testcase name="qa_stakeholder_pdf_layout passes on Journey-001 golden PDF when present" time="0.417862" classname="test"/>
-	<testcase name="qa_walkthrough_content fails generic stub walkthrough assets" time="0.012773" classname="test"/>
-	<testcase name="qa_walkthrough_content passes journey-specific assets" time="0.005442" classname="test"/>
-	<testcase name="qa_walkthrough_recording fails when recording outcome is blocked for chat journey" time="0.084773" classname="test"/>
-	<testcase name="frameio manifest validation rejects duplicate walkthrough.mp4 upload names" time="0.001520" classname="test"/>
-	<testcase name="question bridge authorizes confirmed specialist-owned AskQuestion answer" time="0.004053" classname="test"/>
-	<testcase name="question bridge authorization depends on explicit schema-valid input, not a lease" time="0.000218" classname="test"/>
-	<testcase name="resumed answer rejects production alias and authorization-output state as input" time="0.071432" classname="test"/>
-	<testcase name="question bridge authorizes desktop_interactive HITL outcomes" time="0.000092" classname="test"/>
-	<testcase name="question bridge authorizes ACP cursor/ask_question answers" time="0.000170" classname="test"/>
-	<testcase name="question bridge rejects prose fallback without reason" time="0.000202" classname="test"/>
-	<testcase name="question bridge blocks prose fallback even with an unspecified HITL reason" time="0.001369" classname="test"/>
-	<testcase name="legacy unavailable status maps to cursor_hitl_surface_unspecified blocker" time="0.000114" classname="test"/>
-	<testcase name="question bridge rejects wrong contract hash" time="0.000241" classname="test"/>
-	<testcase name="question bridge rejects invalid selected option" time="0.000757" classname="test"/>
-	<testcase name="question bridge rejects recording before confirmation" time="0.000380" classname="test"/>
-	<testcase name="question bridge rejects parent-owned recording" time="0.000129" classname="test"/>
-	<testcase name="question bridge rejects prose-only path while HITL is available" time="0.000058" classname="test"/>
-	<testcase name="question bridge rejects tool-inventory false-negative fallback reasons" time="0.000059" classname="test"/>
-	<testcase name="question request options may be empty only when free text is required" time="0.053921" classname="test"/>
-	<testcase name="resumed answer envelope schema preserves blocked HITL diagnostics and owner contracts" time="0.067829" classname="test"/>
-	<testcase name="brief blocker routes recording through the deterministic local operator contract" time="0.000588" classname="test"/>
-	<testcase name="next step routes blocking interview through resumed specialist" time="0.000699" classname="test"/>
-	<testcase name="build_question_request_from_catalog supports parent-asks-first" time="0.000134" classname="test"/>
-	<testcase name="build_resumed_answer_envelope maps Desktop and ACP selections" time="0.000334" classname="test"/>
-	<testcase name="map_acp_ask_question_response extracts selectedOptionIds" time="0.000068" classname="test"/>
-	<testcase name="slugify_title creates stable lowercase ascii slugs" time="0.001438" classname="test"/>
-	<testcase name="directory name helpers include id and human title slug" time="0.000351" classname="test"/>
-	<testcase name="parse_trace_numeric_id extracts numeric suffix for known prefixes" time="0.000383" classname="test"/>
-	<testcase name="validate_contiguous_trace_ids passes for Journey-001 and Journey-002" time="0.000292" classname="test"/>
-	<testcase name="validate_contiguous_trace_ids fails on gap after Journey-002" time="0.000138" classname="test"/>
-	<testcase name="validate_contiguous_trace_ids fails when sequence does not start at 001" time="0.000044" classname="test"/>
-	<testcase name="validate_registry_semantics rejects non-contiguous journey IDs" time="0.000189" classname="test"/>
-	<testcase name="validate_registry_semantics rejects orphan feature journey references" time="0.000081" classname="test"/>
-	<testcase name="validate_registry_semantics rejects missing journey feature linkage" time="0.000217" classname="test"/>
-	<testcase name="validate_registry_semantics passes with reciprocal journey-feature references" time="0.000255" classname="test"/>
-	<testcase name="validate_registry_directory_names rejects number-only folders" time="0.000981" classname="test"/>
-	<testcase name="registry coverage rejects under-scoped registry vs critical journeys" time="0.001153" classname="test"/>
-	<testcase name="registry coverage rejects empty future-state journey_specs" time="0.000273" classname="test"/>
-	<testcase name="registry coverage passes aligned registry, critical journeys, and future-state spec" time="0.000198" classname="test"/>
-	<testcase name="registry coverage is inactive before phase 03" time="0.000220" classname="test"/>
-	<testcase name="approve --replacement-for atomically approves, resolves, and audits" time="0.817587" classname="test"/>
-	<testcase name="replacement validation exempts only its target invalidation" time="0.000783" classname="test"/>
-	<testcase name="an independent downstream invalidation does not block target replacement approval" time="0.042391" classname="test"/>
-	<testcase name="same-scope and upstream invalidations block replacement in deterministic order" time="0.010250" classname="test"/>
-	<testcase name="stale remediation evidence cannot create replacement approval state" time="0.001568" classname="test"/>
-	<testcase name="remediation evidence scope must match replacement phase" time="0.000669" classname="test"/>
-	<testcase name="client-facing replacement approval preserves Frame.io and PO chat signoff gates" time="0.000863" classname="test"/>
-	<testcase name="case-2 skill-like fixture passes more assertions than baseline" time="0.001048" classname="test"/>
-	<testcase name="case-2 baseline fails premature upload assertion" time="0.000141" classname="test"/>
-	<testcase name="case-1 yaml reconciliation assertion distinguishes yaml from markdown" time="0.000077" classname="test"/>
-	<testcase name="detect_setup_mode returns greenfield when progress is missing" time="0.000658" classname="test"/>
-	<testcase name="detect_setup_mode returns migrate for v1 progress" time="0.012311" classname="test"/>
-	<testcase name="frameio local cache validation fails when interview hierarchy is missing" time="0.000811" classname="test"/>
-	<testcase name="resolve_parent_folder_id prefers explicit value" time="0.000059" classname="test"/>
-	<testcase name="detect_setup_status reports missing setup steps" time="0.002209" classname="test"/>
-	<testcase name="resolve_setup_mode returns light profile" time="0.000310" classname="test"/>
-	<testcase name="apply_setup_mode_to_options merges light settings" time="0.000067" classname="test"/>
-	<testcase name="full mode enables frameio and pre_commit" time="0.000042" classname="test"/>
-	<testcase name="canonical skills reject stale all-journey Frame.io package guidance" time="0.000793" classname="test"/>
-	<testcase name="canonical skills preserve boundary and Danish PDF package standards" time="0.000964" classname="test"/>
-	<testcase name="canonical skills reject zero-comments-as-signoff and folder-as-review-id guidance" time="0.000523" classname="test"/>
-	<testcase name="detect_stack_kind identifies shopify theme directory" time="0.001473" classname="test"/>
-	<testcase name="detect_stack_kind identifies nextjs from package.json" time="0.001711" classname="test"/>
-	<testcase name="build_delivery_config applies detected stack template" time="0.007063" classname="test"/>
-	<testcase name="stack_template_overrides includes shopify theme-check unit test" time="0.000057" classname="test"/>
-	<testcase name="deterministic state mutation writes atomically and chains receipts" time="0.005977" classname="test"/>
-	<testcase name="deterministic state mutation rejects unknown commands and path escape" time="0.000876" classname="test"/>
-	<testcase name="trigger suite passes for delivery-router golden queries" time="0.001689" classname="test"/>
-	<testcase name="every active inventoried surface has reciprocal claim coverage" time="0.210013" classname="test"/>
-	<testcase name="v3 human documentation declares audience and machine registries validate shape" time="0.013700" classname="test"/>
-	<testcase name="discovery is blocked while interview has unknown answers" time="0.000637" classname="test"/>
-	<testcase name="visual approval gating rejects failed browser snapshot semantics" time="0.004742" classname="test"/>
-	<testcase name="future-state phase approval does not require handoff PDF/video artifacts" time="0.022088" classname="test"/>
-	<testcase name="prototype planning is blocked until workplace validation is approved" time="0.000122" classname="test"/>
-	<testcase name="validate_wcag_aa passes complete accessibility-review.yaml with progress evidence" time="0.009616" classname="test"/>
-	<testcase name="validate_wcag_aa fails incomplete checklist fixture" time="0.014874" classname="test"/>
-	<testcase name="validate_wcag_aa fails when accessibility_report evidence missing" time="0.001553" classname="test"/>
-	<testcase name="compute_viability_audit returns audit skeleton for toolkit repo" time="134.067344" classname="test"/>
-	<testcase name="compute_viability_audit includes baseline commands" time="133.121400" classname="test"/>
-	<testcase name="qa_visual_evidence passes with per-journey desktop and mobile evidence" time="0.015678" classname="test"/>
-	<testcase name="qa_visual_evidence fails when journey review row lacks evidence_ref file" time="0.003508" classname="test"/>
-	<testcase name="validate_visual_identity_spec fails when decision exists but spec missing" time="0.058639" classname="test"/>
-	<testcase name="validate_visual_review_rubric_coverage requires every registry journey" time="0.061539" classname="test"/>
-	<testcase name="validate_visual_review_rubric_coverage requires boundary_review for boundary journeys" time="0.039177" classname="test"/>
-	<testcase name="validate_visual_review_rubric_coverage passes when all journeys are covered" time="0.032192" classname="test"/>
-	<testcase name="validate_visual_review_rubric_coverage rejects pass rubric when brand_token_compliance is fail" time="0.033585" classname="test"/>
-	<testcase name="validate_visual_review_rubric_coverage enforces score threshold from design standards decision" time="0.103817" classname="test"/>
-	<testcase name="is_stakeholder_walkthrough_path matches review walkthrough mp4 only" time="0.000359" classname="test"/>
+	<testcase name="feedback_reconciliation_registration_errors blocks review_closed with implemented comments" time="0.000641" classname="test"/>
+	<testcase name="should_run_frameio_reupload_gate is true only when next version is after prior" time="0.000396" classname="test"/>
+	<testcase name="validate_frameio_reupload_readiness fails when implemented comment lacks grading" time="0.006462" classname="test"/>
+	<testcase name="validate_frameio_reupload_readiness blocks version bump with unchanged recording_sha256" time="0.001878" classname="test"/>
+	<testcase name="validate_frameio_reupload_readiness rejects markdown reconciliation path" time="0.000096" classname="test"/>
+	<testcase name="FALSE_PASS_PATTERNS includes FP-001 through FP-006" time="0.000315" classname="test"/>
+	<testcase name="po_chat_audit_gate_errors requires evidence for client-facing phase" time="0.000147" classname="test"/>
+	<testcase name="load_po_chat_audit_document validates schema" time="0.100105" classname="test"/>
+	<testcase name="viability_audit_gate_errors blocks phase 12 without report" time="0.000101" classname="test"/>
+	<testcase name="validate_full_journey_media_required rejects missing media when configured" time="0.000168" classname="test"/>
+	<testcase name="detect_false_pass_findings flags Frame.io signoff without po_chat_audit" time="0.000412" classname="test"/>
+	<testcase name="normalize_answer_state maps aliases" time="0.000319" classname="test"/>
+	<testcase name="blocking questions prevent interview completion" time="0.000924" classname="test"/>
+	<testcase name="confirmed interview becomes complete" time="0.002773" classname="test"/>
+	<testcase name="seed_questions_from_domains creates unanswered questions" time="0.000257" classname="test"/>
+	<testcase name="validate_question_answer requires substantive confirmed answer" time="0.000113" classname="test"/>
+	<testcase name="seed_domain_questions appends only missing prompts for a domain" time="0.000496" classname="test"/>
+	<testcase name="validate_interview_state enforces required domain coverage" time="0.000308" classname="test"/>
+	<testcase name="ISO source status reports fully verified online availability only when all checks succeed" time="0.000349" classname="test"/>
+	<testcase name="ISO source status reports partially verified availability when checks are mixed" time="0.000054" classname="test"/>
+	<testcase name="ISO source status reports availability unverified when every online check warns or fails" time="0.000063" classname="test"/>
+	<testcase name="ISO source status distinguishes offline cache validation" time="0.000041" classname="test"/>
+	<testcase name="journey artifact gate fails when required artifacts are missing" time="0.000659" classname="test"/>
+	<testcase name="journey artifact gate can target phase-specific artifact subsets" time="0.001246" classname="test"/>
+	<testcase name="journey artifact gate passes when all four artifacts are registered" time="0.002282" classname="test"/>
+	<testcase name="frameio gate requires review and reconciliation when enabled" time="0.000205" classname="test"/>
+	<testcase name="frameio gate enforces required review metadata" time="0.000222" classname="test"/>
+	<testcase name="frameio gate requires explicit review closure when reconciliation exists" time="0.000134" classname="test"/>
+	<testcase name="frameio gate passes when review is reconciled and explicitly closed" time="0.000134" classname="test"/>
+	<testcase name="frameio gate requires reconciliation linked to current review version" time="0.000166" classname="test"/>
+	<testcase name="frameio gate fails v0.16-style reconciliation with yaml implemented comments but empty thread ids" time="0.006587" classname="test"/>
+	<testcase name="frameio gate requires reconciliation coverage for each comment thread id" time="0.000380" classname="test"/>
+	<testcase name="journey artifact validation rejects duplicate journey media hashes" time="0.000617" classname="test"/>
+	<testcase name="journey artifact validation allows duplicate media with explicit policy waiver" time="0.000175" classname="test"/>
+	<testcase name="journey artifact validation accepts boundary-only journey exceptions for media artifacts" time="0.073214" classname="test"/>
+	<testcase name="journey feature coverage fails when step lacks feature_ids" time="0.000537" classname="test"/>
+	<testcase name="journey feature coverage fails when feature artifacts are missing" time="0.000148" classname="test"/>
+	<testcase name="journey feature coverage passes with registered feature artifacts" time="0.002912" classname="test"/>
+	<testcase name="is_stub_client_markdown detects placeholder journey client docs" time="0.000322" classname="test"/>
+	<testcase name="sync_journey_review_package copies screenshots into review journey folder" time="0.008728" classname="test"/>
+	<testcase name="evaluate_layout_metrics flags horizontal overflow as major" time="0.000389" classname="test"/>
+	<testcase name="evaluate_layout_metrics flags duplicate table rows as major" time="0.000090" classname="test"/>
+	<testcase name="evaluate_layout_metrics treats form field imbalance as minor only" time="0.000048" classname="test"/>
+	<testcase name="append_layout_capture_report writes and updates journey report" time="0.183594" classname="test"/>
+	<testcase name="managed header preserves SKILL frontmatter at byte zero" time="0.000643" classname="test"/>
+	<testcase name="placeholder media detectors reject tiny artifacts" time="0.000807" classname="test"/>
+	<testcase name="journey media quality validation fails on placeholder artifacts" time="0.000916" classname="test"/>
+	<testcase name="ci validation allows local_only journey media with regeneration metadata" time="0.004246" classname="test"/>
+	<testcase name="walkthrough source manifests reject screenshot slideshow capture methods" time="0.003285" classname="test"/>
+	<testcase name="walkthrough source manifests accept Playwright screencast metadata" time="0.001849" classname="test"/>
+	<testcase name="evidence file-kind validation rejects markdown-as-screenshot spoofing" time="0.001911" classname="test"/>
+	<testcase name="evidence file-kind validation blocks failed visual browser snapshots" time="0.001061" classname="test"/>
+	<testcase name="test result and github check validators reject explicit failures" time="0.000759" classname="test"/>
+	<testcase name="frameio manifest validation rejects pending stub packages" time="0.001097" classname="test"/>
+	<testcase name="frameio manifest validation fails safely on malformed JSON" time="0.002463" classname="test"/>
+	<testcase name="frameio manifest validation requires canonical manifest location" time="0.003927" classname="test"/>
+	<testcase name="frameio manifest validation requires json extension and parsable json" time="0.000839" classname="test"/>
+	<testcase name="frameio manifest validation requires pdf and video uploads per journey" time="0.001435" classname="test"/>
+	<testcase name="frameio manifest validation requires every non-waived registry journey" time="0.000978" classname="test"/>
+	<testcase name="frameio manifest validation excludes boundary-waived media journeys" time="0.001443" classname="test"/>
+	<testcase name="frameio manifest validation enforces linked review/version metadata" time="0.001823" classname="test"/>
+	<testcase name="migrate review layout moves flat journey files into review and internal folders" time="0.006114" classname="test"/>
+	<testcase name="v3 migrator supports inspect, plan, apply, verify, and rollback" time="0.089835" classname="test"/>
+	<testcase name="v3 migrator rejects managed symlinks" time="0.001323" classname="test"/>
+	<testcase name="v3 migration journal verification rejects tampering and incomplete journals" time="0.033801" classname="test"/>
+	<testcase name="official doc refs validation fails when refs are missing" time="0.019542" classname="test"/>
+	<testcase name="official doc refs validation passes with matching standards snapshot" time="0.150811" classname="test"/>
+	<testcase name="official doc refs validation is skipped when official docs not required" time="0.000070" classname="test"/>
+	<testcase name="is_docs_root_only_url detects Laravel docs root URLs" time="0.000089" classname="test"/>
+	<testcase name="official doc refs validation rejects docs-root URLs on feature specs" time="0.036213" classname="test"/>
+	<testcase name="official doc refs validation accepts anchored subsection URLs" time="0.047675" classname="test"/>
+	<testcase name="render_feature_official_doc_refs_markdown prefers topic headings" time="0.000398" classname="test"/>
+	<testcase name="render_standards_snapshot_markdown lists project standards" time="0.000158" classname="test"/>
+	<testcase name="open issue gate blocks progress when blocking discovery issue is open" time="0.005088" classname="test"/>
+	<testcase name="open issue gate ignores closed issues" time="0.000882" classname="test"/>
+	<testcase name="each phase has subagents folder with specialist and verifier human docs" time="0.007840" classname="test"/>
+	<testcase name="phases 01–13 have generated product-owner guides linking subagents" time="0.002947" classname="test"/>
+	<testcase name="phase 00 product-owner guide remains hand-authored" time="0.000433" classname="test"/>
+	<testcase name="phase 01 discovery product-owner guide uses fetched source citations" time="0.000315" classname="test"/>
+	<testcase name="phase 01 discovery manifest includes ISO-backed current-system rules" time="0.000129" classname="test"/>
+	<testcase name="accepted authority registry uses full-fidelity hash-valid canonical sources" time="0.053658" classname="test"/>
+	<testcase name="phase 02 research product-owner guide is generated with official-doc proof" time="0.000286" classname="test"/>
+	<testcase name="phase 07 prototype UX PO guide cites fetched WCAG content not paraphrase" time="0.000095" classname="test"/>
+	<testcase name="phase 03 PO guide references ISO 29148 verified cache" time="0.000257" classname="test"/>
+	<testcase name="phase 02 research manifest includes expanded rules and subagent delegation" time="0.000357" classname="test"/>
+	<testcase name="accepted authority registry covers every external standard cache" time="0.038493" classname="test"/>
+	<testcase name="generated phase contracts leave managed header insertion to the installer" time="0.000455" classname="test"/>
+	<testcase name="phase 03 manifest includes ISO 29148 requirements cache" time="0.000064" classname="test"/>
+	<testcase name="PHASES array places discovery before research per ISO 9241-210 order" time="0.000032" classname="test"/>
+	<testcase name="phases 01–13 manifests include cursor_subagents_delegation" time="0.000267" classname="test"/>
+	<testcase name="interview domain catalog documents why for every question" time="0.030416" classname="test"/>
+	<testcase name="phase PO guides with interviews include Why we ask for each domain" time="0.002822" classname="test"/>
+	<testcase name="validate_phase_doc_prose passes offline for all phase docs" time="0.026129" classname="test"/>
+	<testcase name="phase README official-doc sections cite manifest rules with cache paths" time="0.000398" classname="test"/>
+	<testcase name="validate_phase_doc_cache passes for all external manifest rules" time="0.030310" classname="test"/>
+	<testcase name="each phase README links subagents and product owner guide" time="0.000476" classname="test"/>
+	<testcase name="future-state phase rejects current-state lifecycle evidence" time="0.000538" classname="test"/>
+	<testcase name="future-state phase accepts matching lifecycle evidence role" time="0.000057" classname="test"/>
+	<testcase name="collect_required_journey_artifact_types_for_approved_phases is phase-aware" time="0.000295" classname="test"/>
+	<testcase name="journey artifact requirements only include handoff media at handoff" time="0.000711" classname="test"/>
+	<testcase name="discovery phase requires existing systems and critical journeys evidence roles" time="0.000163" classname="test"/>
+	<testcase name="implementation phase evidence is not blocked by missing education brief" time="0.000249" classname="test"/>
+	<testcase name="canonical plugin installs portable drift-free generated assets" time="0.051040" classname="test"/>
+	<testcase name="project MCP configuration contains only documented mcpServers root" time="0.000309" classname="test"/>
+	<testcase name="legacy cursor-skills mirror is generated exactly from canonical plugin skills" time="0.031321" classname="test"/>
+	<testcase name="proof registry verifies only complete hash-valid four-cell claims" time="0.102638" classname="test"/>
+	<testcase name="proof registry blocks summary authority and failed runtime evidence" time="0.076437" classname="test"/>
+	<testcase name="qa_layout_capture fails when layout report is missing" time="0.015410" classname="test"/>
+	<testcase name="qa_layout_capture fails when layout capture status is fail" time="0.077521" classname="test"/>
+	<testcase name="qa_layout_capture passes when layout report matches registered screenshots" time="0.027464" classname="test"/>
+	<testcase name="qa_stakeholder_pdf_content rejects legacy stakeholder PDF text" time="0.000875" classname="test"/>
+	<testcase name="qa_stakeholder_pdf_content accepts human Danish brief text" time="0.000402" classname="test"/>
+	<testcase name="qa_stakeholder_pdf_embedded_evidence rejects zero-screenshot disclaimer" time="0.000216" classname="test"/>
+	<testcase name="qa_stakeholder_pdf_embedded_evidence accepts Visuel dokumentation with Trin captions" time="0.000208" classname="test"/>
+	<testcase name="qa_stakeholder_pdf_content rejects narrative-only PDF when embedded screenshots required" time="0.000071" classname="test"/>
+	<testcase name="qa_stakeholder_pdf_freshness fails when PDF is older than markdown" time="0.002296" classname="test"/>
+	<testcase name="qa_stakeholder_pdf_file falls back to markdown QA when pdftotext is unavailable" time="0.060105" classname="test"/>
+	<testcase name="parse_pdfimages_list_output groups screenshot dimensions by page" time="0.000570" classname="test"/>
+	<testcase name="evaluate_pdf_layout_metadata rejects blank pages and multi-screenshot pages" time="0.000720" classname="test"/>
+	<testcase name="evaluate_pdf_layout_metadata ignores gray PDF shadow artifacts" time="0.000289" classname="test"/>
+	<testcase name="evaluate_pdf_layout_metadata accepts one screenshot per page" time="0.000128" classname="test"/>
+	<testcase name="qa_stakeholder_pdf_layout passes on Journey-001 golden PDF when present" time="0.631107" classname="test"/>
+	<testcase name="qa_walkthrough_content fails generic stub walkthrough assets" time="0.032290" classname="test"/>
+	<testcase name="qa_walkthrough_content passes journey-specific assets" time="0.057634" classname="test"/>
+	<testcase name="qa_walkthrough_recording fails when recording outcome is blocked for chat journey" time="0.302809" classname="test"/>
+	<testcase name="frameio manifest validation rejects duplicate walkthrough.mp4 upload names" time="0.000954" classname="test"/>
+	<testcase name="question bridge authorizes confirmed specialist-owned AskQuestion answer" time="0.000642" classname="test"/>
+	<testcase name="question bridge authorization depends on explicit schema-valid input, not a lease" time="0.000071" classname="test"/>
+	<testcase name="resumed answer rejects production alias and authorization-output state as input" time="0.054898" classname="test"/>
+	<testcase name="question bridge authorizes desktop_interactive HITL outcomes" time="0.000084" classname="test"/>
+	<testcase name="question bridge authorizes ACP cursor/ask_question answers" time="0.000147" classname="test"/>
+	<testcase name="question bridge rejects prose fallback without reason" time="0.000199" classname="test"/>
+	<testcase name="question bridge blocks prose fallback even with an unspecified HITL reason" time="0.000266" classname="test"/>
+	<testcase name="legacy unavailable status maps to cursor_hitl_surface_unspecified blocker" time="0.000076" classname="test"/>
+	<testcase name="question bridge rejects wrong contract hash" time="0.000219" classname="test"/>
+	<testcase name="question bridge rejects invalid selected option" time="0.000258" classname="test"/>
+	<testcase name="question bridge rejects recording before confirmation" time="0.000106" classname="test"/>
+	<testcase name="question bridge rejects parent-owned recording" time="0.000056" classname="test"/>
+	<testcase name="question bridge rejects prose-only path while HITL is available" time="0.000046" classname="test"/>
+	<testcase name="question bridge rejects tool-inventory false-negative fallback reasons" time="0.000049" classname="test"/>
+	<testcase name="question request options may be empty only when free text is required" time="0.061390" classname="test"/>
+	<testcase name="resumed answer envelope schema preserves blocked HITL diagnostics and owner contracts" time="0.089372" classname="test"/>
+	<testcase name="brief blocker routes recording through the deterministic local operator contract" time="0.000253" classname="test"/>
+	<testcase name="next step routes blocking interview through resumed specialist" time="0.000389" classname="test"/>
+	<testcase name="build_question_request_from_catalog supports parent-asks-first" time="0.000090" classname="test"/>
+	<testcase name="build_resumed_answer_envelope maps Desktop and ACP selections" time="0.000312" classname="test"/>
+	<testcase name="map_acp_ask_question_response extracts selectedOptionIds" time="0.000060" classname="test"/>
+	<testcase name="slugify_title creates stable lowercase ascii slugs" time="0.001603" classname="test"/>
+	<testcase name="directory name helpers include id and human title slug" time="0.000170" classname="test"/>
+	<testcase name="parse_trace_numeric_id extracts numeric suffix for known prefixes" time="0.000233" classname="test"/>
+	<testcase name="validate_contiguous_trace_ids passes for Journey-001 and Journey-002" time="0.000328" classname="test"/>
+	<testcase name="validate_contiguous_trace_ids fails on gap after Journey-002" time="0.000327" classname="test"/>
+	<testcase name="validate_contiguous_trace_ids fails when sequence does not start at 001" time="0.000165" classname="test"/>
+	<testcase name="validate_registry_semantics rejects non-contiguous journey IDs" time="0.000770" classname="test"/>
+	<testcase name="validate_registry_semantics rejects orphan feature journey references" time="0.000282" classname="test"/>
+	<testcase name="validate_registry_semantics rejects missing journey feature linkage" time="0.000534" classname="test"/>
+	<testcase name="validate_registry_semantics passes with reciprocal journey-feature references" time="0.000284" classname="test"/>
+	<testcase name="validate_registry_directory_names rejects number-only folders" time="0.000714" classname="test"/>
+	<testcase name="registry coverage rejects under-scoped registry vs critical journeys" time="0.000460" classname="test"/>
+	<testcase name="registry coverage rejects empty future-state journey_specs" time="0.000071" classname="test"/>
+	<testcase name="registry coverage passes aligned registry, critical journeys, and future-state spec" time="0.000071" classname="test"/>
+	<testcase name="registry coverage is inactive before phase 03" time="0.000051" classname="test"/>
+	<testcase name="approve --replacement-for atomically approves, resolves, and audits" time="0.899075" classname="test"/>
+	<testcase name="replacement validation exempts only its target invalidation" time="0.001111" classname="test"/>
+	<testcase name="an independent downstream invalidation does not block target replacement approval" time="0.037373" classname="test"/>
+	<testcase name="same-scope and upstream invalidations block replacement in deterministic order" time="0.006578" classname="test"/>
+	<testcase name="stale remediation evidence cannot create replacement approval state" time="0.001083" classname="test"/>
+	<testcase name="remediation evidence scope must match replacement phase" time="0.000795" classname="test"/>
+	<testcase name="client-facing replacement approval preserves Frame.io and PO chat signoff gates" time="0.000901" classname="test"/>
+	<testcase name="case-2 skill-like fixture passes more assertions than baseline" time="0.002751" classname="test"/>
+	<testcase name="case-2 baseline fails premature upload assertion" time="0.000185" classname="test"/>
+	<testcase name="case-1 yaml reconciliation assertion distinguishes yaml from markdown" time="0.000089" classname="test"/>
+	<testcase name="detect_setup_mode returns greenfield when progress is missing" time="0.001121" classname="test"/>
+	<testcase name="detect_setup_mode returns migrate for v1 progress" time="0.006297" classname="test"/>
+	<testcase name="frameio local cache validation fails when interview hierarchy is missing" time="0.000516" classname="test"/>
+	<testcase name="resolve_parent_folder_id prefers explicit value" time="0.000048" classname="test"/>
+	<testcase name="detect_setup_status reports missing setup steps" time="0.000505" classname="test"/>
+	<testcase name="resolve_setup_mode returns light profile" time="0.000312" classname="test"/>
+	<testcase name="apply_setup_mode_to_options merges light settings" time="0.000069" classname="test"/>
+	<testcase name="full mode enables frameio and pre_commit" time="0.000043" classname="test"/>
+	<testcase name="canonical skills reject stale all-journey Frame.io package guidance" time="0.000932" classname="test"/>
+	<testcase name="canonical skills preserve boundary and Danish PDF package standards" time="0.001430" classname="test"/>
+	<testcase name="canonical skills reject zero-comments-as-signoff and folder-as-review-id guidance" time="0.001581" classname="test"/>
+	<testcase name="detect_stack_kind identifies shopify theme directory" time="0.000676" classname="test"/>
+	<testcase name="detect_stack_kind identifies nextjs from package.json" time="0.001678" classname="test"/>
+	<testcase name="build_delivery_config applies detected stack template" time="0.010720" classname="test"/>
+	<testcase name="stack_template_overrides includes shopify theme-check unit test" time="0.000063" classname="test"/>
+	<testcase name="deterministic state mutation writes atomically and chains receipts" time="0.013167" classname="test"/>
+	<testcase name="deterministic state mutation rejects unknown commands and path escape" time="0.001636" classname="test"/>
+	<testcase name="trigger suite passes for delivery-router golden queries" time="0.001466" classname="test"/>
+	<testcase name="every active inventoried surface has reciprocal claim coverage" time="0.260049" classname="test"/>
+	<testcase name="v3 human documentation declares audience and machine registries validate shape" time="0.005586" classname="test"/>
+	<testcase name="discovery is blocked while interview has unknown answers" time="0.000654" classname="test"/>
+	<testcase name="visual approval gating rejects failed browser snapshot semantics" time="0.005377" classname="test"/>
+	<testcase name="future-state phase approval does not require handoff PDF/video artifacts" time="0.023125" classname="test"/>
+	<testcase name="prototype planning is blocked until workplace validation is approved" time="0.000133" classname="test"/>
+	<testcase name="validate_wcag_aa passes complete accessibility-review.yaml with progress evidence" time="0.007985" classname="test"/>
+	<testcase name="validate_wcag_aa fails incomplete checklist fixture" time="0.002901" classname="test"/>
+	<testcase name="validate_wcag_aa fails when accessibility_report evidence missing" time="0.001870" classname="test"/>
+	<testcase name="compute_viability_audit returns audit skeleton for toolkit repo" time="132.733675" classname="test"/>
+	<testcase name="compute_viability_audit includes baseline commands" time="132.947371" classname="test"/>
+	<testcase name="qa_visual_evidence passes with per-journey desktop and mobile evidence" time="0.012637" classname="test"/>
+	<testcase name="qa_visual_evidence fails when journey review row lacks evidence_ref file" time="0.003206" classname="test"/>
+	<testcase name="validate_visual_identity_spec fails when decision exists but spec missing" time="0.068550" classname="test"/>
+	<testcase name="validate_visual_review_rubric_coverage requires every registry journey" time="0.078805" classname="test"/>
+	<testcase name="validate_visual_review_rubric_coverage requires boundary_review for boundary journeys" time="0.037802" classname="test"/>
+	<testcase name="validate_visual_review_rubric_coverage passes when all journeys are covered" time="0.037859" classname="test"/>
+	<testcase name="validate_visual_review_rubric_coverage rejects pass rubric when brand_token_compliance is fail" time="0.017836" classname="test"/>
+	<testcase name="validate_visual_review_rubric_coverage enforces score threshold from design standards decision" time="0.058797" classname="test"/>
+	<testcase name="is_stakeholder_walkthrough_path matches review walkthrough mp4 only" time="0.000364" classname="test"/>
 	<testcase name="ffmpeg_webm_to_mp4_args enforces high-quality h264 settings" time="0.000304" classname="test"/>
-	<testcase name="walkthrough_video_quality_errors skips non-stakeholder media paths" time="0.000067" classname="test"/>
-	<testcase name="walkthrough_video_quality_errors reports ffprobe failure in CI for missing stakeholder file" time="0.000105" classname="test"/>
-	<testcase name="walkthrough quality constants match documented capture bar" time="0.000042" classname="test"/>
-	<testcase name="phase pipeline includes workplace validation as phase 04" time="0.000793" classname="test"/>
-	<testcase name="migrate_progress_to_2_6_0 renumbers legacy phase ids" time="0.000230" classname="test"/>
-	<testcase name="next step prompts workplace meeting after future state approval" time="0.000378" classname="test"/>
-	<testcase name="workplace validation requires completed meeting and journey rows" time="0.067382" classname="test"/>
-	<testcase name="workspace registry registers project with herd domain" time="0.003144" classname="test"/>
-	<testcase name="workspace link writes file dependency to package.json" time="0.001087" classname="test"/>
-	<testcase name="compute_delivery_brief returns structured phase and work plan" time="21.645780" classname="test"/>
-	<testcase name="compute_delivery_brief output validates against brief.schema.json" time="21.173417" classname="test"/>
-	<testcase name="frameio doctor detects project_id drift" time="0.002367" classname="test"/>
-	<testcase name="discover github projects finds progress.yaml repos when scan root exists" time="0.001961" classname="test"/>
-	<testcase name="compute_workspace_router briefs active projects" time="0.100774" classname="test"/>
-	<testcase name="format_workspace_router_markdown includes project table" time="0.057527" classname="test"/>
-	<!-- tests 444 -->
+	<testcase name="walkthrough_video_quality_errors skips non-stakeholder media paths" time="0.000068" classname="test"/>
+	<testcase name="walkthrough_video_quality_errors reports ffprobe failure in CI for missing stakeholder file" time="0.000121" classname="test"/>
+	<testcase name="walkthrough quality constants match documented capture bar" time="0.000046" classname="test"/>
+	<testcase name="phase pipeline includes workplace validation as phase 04" time="0.000299" classname="test"/>
+	<testcase name="migrate_progress_to_2_6_0 renumbers legacy phase ids" time="0.000197" classname="test"/>
+	<testcase name="next step prompts workplace meeting after future state approval" time="0.000351" classname="test"/>
+	<testcase name="workplace validation requires completed meeting and journey rows" time="0.056985" classname="test"/>
+	<testcase name="workspace registry registers project with herd domain" time="0.001765" classname="test"/>
+	<testcase name="workspace link writes file dependency to package.json" time="0.001141" classname="test"/>
+	<testcase name="compute_delivery_brief returns structured phase and work plan" time="21.534908" classname="test"/>
+	<testcase name="compute_delivery_brief output validates against brief.schema.json" time="21.188677" classname="test"/>
+	<testcase name="frameio doctor detects project_id drift" time="0.002930" classname="test"/>
+	<testcase name="discover github projects finds progress.yaml repos when scan root exists" time="0.005586" classname="test"/>
+	<testcase name="compute_workspace_router briefs active projects" time="0.096449" classname="test"/>
+	<testcase name="format_workspace_router_markdown includes project table" time="0.085460" classname="test"/>
+	<!-- tests 445 -->
 	<!-- suites 0 -->
-	<!-- pass 444 -->
+	<!-- pass 445 -->
 	<!-- fail 0 -->
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 270890.829083 -->
+	<!-- duration_ms 269607.40525 -->
 </testsuites>

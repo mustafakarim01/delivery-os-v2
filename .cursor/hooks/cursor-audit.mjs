@@ -60,6 +60,28 @@ function response_for(event_name, project_root, input) {
   return {};
 }
 
+function runtime_dependencies_available(toolkit_root) {
+  return ['yaml', 'ajv'].every((package_name) => (
+    fs.existsSync(path.join(toolkit_root, 'node_modules', package_name, 'package.json'))
+  ));
+}
+
+function append_bootstrap_gap(project_root, event_name, input) {
+  const output_dir = path.join(project_root, 'docs', 'delivery', 'runtime', 'cursor-audit');
+  const output_path = path.join(output_dir, 'bootstrap-gaps.jsonl');
+  fs.mkdirSync(output_dir, { recursive: true });
+  fs.appendFileSync(output_path, `${JSON.stringify({
+    recorded_at: new Date().toISOString(),
+    event_name,
+    conversation_id: input.conversation_id || input.session_id || null,
+    generation_id: input.generation_id || null,
+    cursor_version: input.cursor_version || null,
+    reason: 'toolkit_runtime_dependencies_unavailable',
+    assurance: 'evidence_gap_only',
+  })}\n`, { mode: 0o600 });
+  fs.chmodSync(output_path, 0o600);
+}
+
 async function main() {
   const raw = read_stdin();
   let input;
@@ -76,6 +98,12 @@ async function main() {
   if (!toolkit_root) {
     process.stderr.write('cursor-audit: Delivery OS toolkit not found\n');
     process.exit(2);
+  }
+  if (process.env.DELIVERY_OS_FORCE_AUDIT_BOOTSTRAP === '1'
+    || !runtime_dependencies_available(toolkit_root)) {
+    append_bootstrap_gap(project_root, event_name, input);
+    process.stdout.write(JSON.stringify(response_for(event_name, project_root, input)));
+    return;
   }
 
   const [{ append_cursor_audit_event }, { close_cursor_audit_session }, { read_yaml }] = await Promise.all([
