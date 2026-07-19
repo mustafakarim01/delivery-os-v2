@@ -1,0 +1,29 @@
+{
+  "provider": "cursor_cloud_agent",
+  "run_id": "bc-d8e81bd6-8052-4027-85c0-70f21a4f77a5",
+  "run_url": "https://cursor.com/agents/bc-d8e81bd6-8052-4027-85c0-70f21a4f77a5",
+  "commit_sha": "11886ae91494ce854a2462b0367e449e080b3e8f",
+  "os": "Linux 6.12.94+ x86_64",
+  "node_version": "22.14.0",
+  "npm_version": "10.9.7",
+  "toolkit_version": "3.0.0",
+  "conclusion": "local_contracts_passed",
+  "checks": {
+    "npm_ci": "pass",
+    "lint": "pass",
+    "tests": "445/445 pass",
+    "fixture": "pass",
+    "setup": "pass",
+    "catalog": "pass",
+    "router_evals": "19/19 pass",
+    "trigger_evals": "116/116 pass",
+    "proof": "1353/1353 pass",
+    "migration_verify": "pass",
+    "package_dry_run": "pass",
+    "worktree_clean": true
+  },
+  "release_validation": {
+    "conclusion": "blocked_as_designed",
+    "blocked_required_cells": 16
+  }
+}

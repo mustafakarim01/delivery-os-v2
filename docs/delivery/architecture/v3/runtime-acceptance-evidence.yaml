@@ -7,10 +7,14 @@ freshness_trigger: Any runtime, product-version, acceptance-procedure, or implem
 overall_status: blocked
 observations:
   - environment_id: ENV-DESKTOP-AGENT
-    outcome: observed_with_blockers
+    outcome: passed
+    product_version: 3.12.17
+    product_build: 0fb762053c34788bb7760d5673f8a6d4c8589d50
     procedure: Execute the reset in Cursor Desktop Agent mode, invoke native subagents, and retain returned findings.
-    observed_behavior: Agent tools and five independent native review subagents executed; reviewers found release blockers.
-    blocker: Exact Cursor Desktop product version was not exposed to the session and reviewer findings remain unresolved.
+    artifact: docs/delivery/evidence/v3/desktop-agent-session-2026-07-19.yaml
+    artifact_sha256: sha256:ecb72e5084258f000a0c410ceeb47d2ec217c4d231122740ffbdf2c651540c31
+    observed_behavior: Cursor Desktop Agent 3.12.17 executed the reset; independent migration-integrity and active-reference audits passed after remediation.
+    blocker: null
   - environment_id: ENV-DESKTOP-PLAN
     outcome: observed_with_blockers
     procedure: Load the versioned reset plan in Cursor Plan mode, preserve its todo contract, and transition to Agent mode for implementation.
@@ -22,12 +26,13 @@ observations:
     observed_behavior: Deterministic CLI and ACP-response mapping contracts passed automated tests; no live ACP client was available.
     blocker: A live ACP client observation is required.
   - environment_id: ENV-HEADLESS-CI
-    outcome: unavailable
+    outcome: passed
     node_version: 22.14.0
     procedure: Push the reset branch and run the release workflow on GitHub Actions.
-    artifact: docs/delivery/evidence/v3/full-test-node22.xml
-    observed_behavior: The complete local Node 22.14.0 suite passed 445 tests with a retained JUnit report; workflow syntax and local gate parity were repaired. Remote CI later passed on the reset branch.
-    blocker: An immutable remote provider run is required.
+    artifact: docs/delivery/evidence/v3/github-actions-29696860552.json
+    artifact_sha256: sha256:6ce9eb02e988dc70fa4da8b7b4dca2c2622a8a5588a65984741c212ae501b936
+    observed_behavior: GitHub Actions run 29696860552 passed every pull-request validation step for commit 11886ae91494ce854a2462b0367e449e080b3e8f.
+    blocker: null
   - environment_id: ENV-SDK-LOCAL
     outcome: failed
     product: "@cursor/sdk"
@@ -43,15 +48,19 @@ observations:
     observed_behavior: No authenticated cloud SDK runtime was available to this session.
     blocker: Live authenticated cloud SDK execution is required.
   - environment_id: ENV-CLOUD-AGENT
-    outcome: unavailable
+    outcome: passed
     procedure: Run the reset validation in a Cursor Cloud Agent branch and retain its result.
-    observed_behavior: No cloud branch was created because the current uncommitted reset state is not a valid remote base.
-    blocker: A pushed base branch and live Cloud Agent run are required.
+    artifact: docs/delivery/evidence/v3/cursor-cloud-bc-d8e81bd6.json
+    artifact_sha256: sha256:31a93fec8e81024b690542bbaffbf25d73aa07bde1e825a8b275ad8f7a7b0136
+    observed_behavior: Cursor Cloud run bc-d8e81bd6-8052-4027-85c0-70f21a4f77a5 passed install, 445 tests, validation, eval, proof, migration, package, and clean-worktree checks on Node 22.14.0.
+    blocker: null
   - environment_id: ENV-AUTOMATION
-    outcome: unavailable
+    outcome: passed
     procedure: Install and complete a Cursor Automation that executes the release validation contract.
-    observed_behavior: No automation was installed or run.
-    blocker: Installed automation and completed-run evidence are required.
+    artifact: docs/delivery/evidence/v3/cursor-automation-bc-a6912dca.json
+    artifact_sha256: sha256:66cc9a94b30a547a53c14460f14dcad3bf501d09a61153e84b3c712746047bac
+    observed_behavior: Cursor Automation "Delivery OS 3 PR acceptance" completed successfully for PR 1 and commit 11886ae91494ce854a2462b0367e449e080b3e8f.
+    blocker: null
   - environment_id: ENV-MCP
     outcome: observed_with_blockers
     procedure: Discover and call the cursor-ide-browser MCP server through the current Cursor session.

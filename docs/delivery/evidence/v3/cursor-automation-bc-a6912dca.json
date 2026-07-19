@@ -1,0 +1,12 @@
+{
+  "provider": "cursor_automation",
+  "automation": "Delivery OS 3 PR acceptance",
+  "run_id": "bc-a6912dca-501a-40eb-adba-3996f768f3dd",
+  "run_url": "https://cursor.com/agents/bc-a6912dca-501a-40eb-adba-3996f768f3dd",
+  "repository": "mustafakarim01/delivery-os-v2",
+  "pull_request": 1,
+  "commit_sha": "11886ae91494ce854a2462b0367e449e080b3e8f",
+  "started_at": "2026-07-19T17:27:20Z",
+  "completed_at": "2026-07-19T17:33:19Z",
+  "conclusion": "success"
+}

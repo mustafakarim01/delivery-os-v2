@@ -1,0 +1,17 @@
+artifact_role: cursor_desktop_agent_acceptance
+observed_at: 2026-07-19T17:30:00Z
+cursor:
+  version: 3.12.17
+  build: 0fb762053c34788bb7760d5673f8a6d4c8589d50
+  architecture: arm64
+repository:
+  branch: delivery-os-3-evidence-reset
+  accepted_commit: 11886ae91494ce854a2462b0367e449e080b3e8f
+observations:
+  - Native Agent tools executed the reset and retained local evidence.
+  - Independent Delivery verifier found no remaining local migration integrity defect.
+  - Active-reference cleanup audit passed with no active 3.x violations.
+  - GitHub CI and Cursor Automation were invoked through native integrations.
+conclusion: pass
+limitations:
+  - This receipt proves the Desktop Agent surface, not Desktop Plan, CLI, SDK, or Cloud support.
