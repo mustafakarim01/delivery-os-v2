@@ -2,7 +2,7 @@
 name: delivery-research-standards
 description: Creates and refreshes official-documentation and industry-standard snapshots for project-specific frameworks, packages, UI systems, accessibility, testing, and implementation standards. Use before implementation planning, package choices, framework patterns, or stack-sensitive work.
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 # Delivery Research Standards
 

@@ -21,7 +21,7 @@ Integrate detected external capabilities through least-privilege contracts with 
 - **Feature-023-AC-04:** [accessibility] Given adapter status/configuration is browser-visible, when used, then labels, errors, focus, announcements, keyboard operation, non-color status, contrast, and reflow meet applicable WCAG 2.2 A/AA.
 - **Feature-023-AC-05:** [privacy] Given data crosses an adapter boundary, when sent/received, then fields are minimized/classified, destination/access/retention/deletion are recorded, and sensitive content is redacted from logs.
 - **Feature-023-AC-06:** [security] Given SSRF-like endpoints, forged callbacks, replay, excessive privilege, secret leakage, hostile payloads, or tenant mismatch, when handled, then the adapter rejects/contains the request and records sanitized diagnostics.
-- **Feature-023-AC-07:** [performance] N/A for one universal external timeout — each detected adapter must declare a first-party or justified engineering timeout/retry budget; missing budgets keep the adapter blocked.
+- **Feature-023-AC-07:** [performance] Given benchmark BF-023 (adapter-contract-30-calls) on BE-ADAPTER-001: detected adapter contract fixture plus isolated live sandbox authorized by first-party provider docs with 30 idempotent requests including success, timeout, rate-limit, retry, duplicate, and denial states, when 5 warm-up runs and 30 measured runs execute in provider_bound state using nearest-rank p95 with a 120000 ms hard timeout, then nearest-rank p95; deterministic fixture <= 500 ms; live p95 and timeout must meet the detected provider contract and remain unspecified until detection; raw durations, median, p95, environment versions, and failures are retained.
 - **Feature-023-AC-08:** [resilience] Given timeout/rate limit/provider outage, when retries are allowed, then backoff, idempotency, retry cap, circuit/degraded state, and duplicate-mutation prevention follow the adapter contract.
 - **Feature-023-AC-09:** [failure_recovery] Given adapter failure, when recovered, then capability health is rechecked, pending work is reconciled exactly once, and prior failed checks are not rewritten as successful.
 - **Feature-023-AC-10:** [operations] Given provider API/docs/permissions change, when drift is detected, then the adapter is marked stale, dependent evidence is invalidated, and re-verification uses current detected first-party authority.
@@ -37,7 +37,7 @@ No provider-specific adapter is implied unless detection enables it and records 
 
 ## Contract lineage
 
-`3.0.0-draft.2`, revision 2, supersedes `3.0.0-draft.1` at `sha256:bcdc65c90f84ac8698d996a5435a5faaa273dcde96fa1c5f8e2531de418ac1cd`. Stable feature ID retained; prior generic criteria are superseded.
+`3.0.0-draft.3`, revision 3, supersedes `3.0.0-draft.2` at `sha256:3eac575d4d1e945e3d2f2d36b932e1d435185786b65aab230d3e0187ee6b25dd`. Stable feature ID retained; prior generic criteria are superseded.
 
 ## Why this design makes sense
 

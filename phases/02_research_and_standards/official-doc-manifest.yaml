@@ -197,6 +197,118 @@ rules:
     toolkit_cache_path: packages/official-docs/sources/wai/wai-aria-apg.md
     recommendation: keep
     user_decision: keep
+  - rule_id: std-npm-package-json-version
+    description: npm package metadata, version, and packaged-file authority
+    authority: official_docs
+    source_url: "https://docs.npmjs.com/cli/v11/configuring-npm/package-json"
+    toolkit_cache_path: packages/official-docs/sources/npm/npm-package-json.md
+    research_notes: Use package.json as the direct authority for npm package version and declared package contents. Require a node-semver-parseable version and verify actual packed contents with npm pack --dry-run; do not substitute a generic lifecycle source for npm package semantics.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: std-npm-semantic-versioning
+    description: npm semantic version meaning
+    authority: official_docs
+    source_url: "https://docs.npmjs.com/about-semantic-versioning"
+    toolkit_cache_path: packages/official-docs/sources/npm/npm-semantic-versioning.md
+    research_notes: Use patch for backward-compatible fixes, minor for backward-compatible features, and major for backward-incompatible package changes. Keep npm package version, Delivery OS contract version, and schema version explicit rather than inferring one from another.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: std-npm-publish
+    description: npm registry publication and immutable name/version identity
+    authority: official_docs
+    source_url: "https://docs.npmjs.com/cli/v11/commands/npm-publish"
+    toolkit_cache_path: packages/official-docs/sources/npm/npm-publish.md
+    research_notes: Inspect package contents with npm pack --dry-run, record registry/access/tag/provenance and tarball integrity, and treat a published package name/version as immutable and non-reusable.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: std-npm-unpublish
+    description: npm registry unpublish and non-reuse behavior
+    authority: official_docs
+    source_url: "https://docs.npmjs.com/cli/v11/commands/npm-unpublish"
+    toolkit_cache_path: packages/official-docs/sources/npm/npm-unpublish.md
+    research_notes: Do not describe unpublish as rollback or mutable replacement. Prefer deprecation for upgrade guidance, require explicit authorization for removal, respect the 24-hour whole-package restriction, and publish corrections under a new version.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: std-cursor-plugin-distribution
+    description: Cursor plugin manifest and distribution structure
+    authority: official_docs
+    source_url: "https://cursor.com/docs/reference/plugins"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-plugins-ref.md
+    research_notes: Require .cursor-plugin/plugin.json for a plugin, validate documented manifest fields and relative component paths, use the documented plugin/marketplace structure, test locally, and treat marketplace submission as a distinct detected distribution action.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: std-cursor-hooks-fail-closed
+    description: Fail-closed Cursor Task and preToolUse hooks
+    authority: official_docs
+    source_url: "https://cursor.com/docs/hooks"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-hooks.md
+    research_notes: "Use failClosed preToolUse and subagentStart hooks to deny unauthorized Task launches before execution; never treat agent file existence as proof of Task capability. preToolUse matchers document Shell|Read|Write|Grep|Delete|Task|MCP:* only — never certify AskQuestion or interview_ready from hooks."
+    recommendation: keep
+    user_decision: keep
+  - rule_id: std-cursor-agent-ask-questions
+    description: Desktop Agent Ask questions HITL surface
+    authority: official_docs
+    source_url: "https://cursor.com/docs/agent/overview"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-agent-overview.md
+    research_notes: Treat Ask questions as the parent Desktop HITL product behavior for interview gates. Collect only when an interactive multi-choice UI is observed; do not require a portable tool SLA named AskQuestion; do not claim docs denylist Grok or require GPT.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: std-cursor-plan-mode-questions
+    description: Plan Mode clarifying questions
+    authority: official_docs
+    source_url: "https://cursor.com/docs/agent/plan-mode"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-plan-mode.md
+    research_notes: Plan Mode may ask clarifying questions; only an observed interactive multi-choice surface is representable for Delivery OS interview recording. CreatePlan or chat prose is not a recording path.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: std-cursor-acp-ask-question
+    description: Blocking ACP ask_question and task telemetry
+    authority: official_docs
+    source_url: "https://cursor.com/docs/cli/acp"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-acp.md
+    research_notes: Use blocking structured cursor/ask_question when available; treat answered, skipped, and cancelled as distinct outcomes; Task telemetry is evidence not a routing gate. ACP is the durable HITL alternate when Desktop injection is unavailable.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: std-cursor-model-tool-claims
+    description: Model pages claim all agent tools; injection is late-bound
+    authority: official_docs
+    source_url: "https://cursor.com/docs/models/cursor-composer-2-5"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-model-composer-2-5.md
+    research_notes: Model docs may claim access to all agent tools. That is not an Ask questions injection SLA. Certify HITL only from observed parent Desktop/ACP surfaces; never invent policy from a single model page or forum thread.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: std-nist-sp-800-53-ac-au
+    description: Separation of duties, least privilege, audit protection
+    authority: industry_standard
+    source_url: "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final"
+    toolkit_cache_path: packages/official-docs/sources/nist/nist-sp-800-53-r5-public-scope.md
+    research_notes: Separate specialist mutation from verifier and approval; deny by least privilege; protect audit records against unauthorized modification or deletion.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: std-owasp-authorization
+    description: Deny-by-default authorization
+    authority: industry_standard
+    source_url: "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html"
+    toolkit_cache_path: packages/official-docs/sources/owasp/owasp-authorization-cheat-sheet.md
+    research_notes: Authorize every protected mutation server-side; treat missing/expired/unknown policy as denial; test negative authorization paths.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: std-fips-180-4-sha2
+    description: SHA-2 integrity digests
+    authority: industry_standard
+    source_url: "https://csrc.nist.gov/pubs/fips/180-4/upd1/final"
+    toolkit_cache_path: packages/official-docs/sources/nist/nist-fips-180-4-sha2.md
+    research_notes: Use SHA-256 digests for contract, receipt, and audit chaining; do not claim producer identity from digests alone.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: std-json-schema-2020-12
+    description: JSON Schema structural validation
+    authority: industry_standard
+    source_url: "https://json-schema.org/draft/2020-12/json-schema-validation"
+    toolkit_cache_path: packages/official-docs/sources/json-schema/json-schema-2020-12-validation.md
+    research_notes: Validate governed JSON instances before acting; structural validity is not authorization or approval.
+    recommendation: keep
+    user_decision: keep
   - rule_id: cursor_subagents_delegation
     description: Phase specialists delegate as Cursor subagents with isolated context per cursor.com/docs/subagents
     authority: official_docs

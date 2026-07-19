@@ -1,0 +1,61 @@
+artifact_role: decision_registry
+generated_at: 2026-07-19T12:08:42.069Z
+decisions:
+  - decision_id: DEC-004
+    category: architecture
+    scope_type: project
+    scope_refs:
+      - delivery-os-v2
+    status: superseded
+    path: docs/delivery/decisions/dec-004-specialist-delegation-policy/internal/decision-record.yaml
+  - decision_id: DEC-005
+    category: deliberate_deviation
+    scope_type: implementation
+    scope_refs:
+      - governance-maintenance-invalidation-replacement
+      - governance-maintenance-question-bridge
+    status: superseded
+    path: docs/delivery/decisions/dec-005-governance-maintenance-repair-exception/internal/decision-record.yaml
+  - decision_id: DEC-006
+    category: architecture
+    scope_type: implementation
+    scope_refs:
+      - governance-maintenance-invalidation-replacement
+      - governance-maintenance-question-bridge
+    status: accepted
+    path: docs/delivery/decisions/dec-006-governance-maintenance-repair-exception/internal/decision-record.yaml
+  - decision_id: DEC-007
+    category: architecture
+    scope_type: project
+    scope_refs:
+      - delivery-os-v2
+    status: superseded
+    path: docs/delivery/decisions/dec-007-enforced-specialist-execution/internal/decision-record.yaml
+  - decision_id: DEC-008
+    category: architecture
+    scope_type: project
+    scope_refs:
+      - delivery-os-v2
+    status: superseded
+    path: docs/delivery/decisions/late-bound-delegation-handshake/internal/decision-record.yaml
+  - decision_id: DEC-009
+    category: architecture
+    scope_type: project
+    scope_refs:
+      - delivery-os-v2
+    status: superseded
+    path: docs/delivery/decisions/dec-009-cursor-native-interaction-model/internal/decision-record.yaml
+  - decision_id: DEC-010
+    category: architecture
+    scope_type: project
+    scope_refs:
+      - delivery-os-v2
+    status: accepted
+    path: docs/delivery/decisions/dec-010-retire-lease-identity-enforcement/internal/decision-record.yaml
+  - decision_id: DEC-011
+    category: architecture
+    scope_type: project
+    scope_refs:
+      - delivery-os-v2
+    status: accepted
+    path: docs/delivery/decisions/dec-011-delivery-os-3-evidence-architecture/internal/decision-record.yaml

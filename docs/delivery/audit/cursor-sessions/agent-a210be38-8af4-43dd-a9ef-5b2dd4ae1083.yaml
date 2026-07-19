@@ -1,0 +1,23 @@
+artifact_role: cursor_audit_session
+schema_version: 1
+conversation_id: agent-a210be38-8af4-43dd-a9ef-5b2dd4ae1083
+generated_at: 2026-07-19T12:57:43.520Z
+event_count: 158
+first_event_at: 2026-07-19T12:55:29.045Z
+last_event_at: 2026-07-19T12:57:42.298Z
+terminal_digest: sha256:81e50f0abd8d3497fe8d834cf44ef73ed91716327dad3a0e2577bafce629e536
+tamper_assurance: tamper_evident
+observable_complete: true
+observable_coverage_percent: 100
+runtime_kind: desktop
+models:
+  - composer-2.5
+  - unknown
+transcript_status: captured
+missing_events: []
+known_blind_spots:
+  - Desktop AskQuestion/HITL has no separately documented hook event.
+  - Local hash chains are tamper-evident, not tamper-proof without an external
+    anchor.
+unmatched_operations: []
+unexplained_file_changes: []

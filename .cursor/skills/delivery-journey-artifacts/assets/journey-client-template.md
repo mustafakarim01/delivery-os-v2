@@ -1,4 +1,4 @@
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 # Journey client brief
 
 ## Audience

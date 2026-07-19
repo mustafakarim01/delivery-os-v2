@@ -1,0 +1,35 @@
+artifact_role: decision_record
+decision_id: DEC-001
+category: architecture
+scope_type: project
+scope_refs:
+  - app.byenshvidevareservice
+status: proposed
+decision: Use Microsoft Graph for shared-mailbox customer email read and send.
+context: Customer inquiries arrive at the Microsoft 365 service inbox; staff work in Outlook today.
+alternatives:
+  - label: Laravel SMTP / log mailer
+    rejected_because: No Sent Items sync; wrong From address vs service inbox.
+  - label: Postmark / SendGrid / Mailgun
+    rejected_because: Breaks Outlook thread continuity for service mailbox workflows.
+rationale: Graph keeps inbound, outbound, and Sent Items aligned with the operational mailbox of record.
+consequences: Requires application permissions, mailbox-scoped RBAC, and polling or webhook latency planning.
+authority_refs:
+  - authority_type: vendor_documentation
+    authority_id: std-microsoft-graph-mail
+    source_url: https://learn.microsoft.com/en-us/graph/api/user-sendmail
+    toolkit_cache_path: packages/official-docs/sources/microsoft/microsoft-graph-sendmail.md
+    version_scope: Microsoft Graph v1.0
+    retrieved_on: 2026-07-15
+    topic: Send mail from a user mailbox
+    supported_claim: Outbound customer mail must use Graph sendMail with saveToSentItems true.
+    refresh_trigger: Microsoft Graph mail API or permission model change.
+  - authority_type: confirmed_stakeholder
+    authority_id: stakeholder-mailbox-source-of-truth
+    source_url: interview:workflows:Q-006
+    interview_ref: Q-006
+    retrieved_on: 2026-07-15
+    supported_claim: Shared service email in Microsoft 365 is the operational source of truth.
+owner: product_owner
+created_at: 2026-07-15T12:00:00.000Z
+updated_at: 2026-07-15T12:00:00.000Z

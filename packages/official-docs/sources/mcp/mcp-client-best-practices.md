@@ -1,7 +1,8 @@
 ---
 source_id: mcp-client-best-practices
 source_url: "https://modelcontextprotocol.io/docs/develop/clients/client-best-practices.md"
-fetched_at: 2026-07-15T12:03:56.140Z
+fetched_at: 2026-07-19T12:24:31.634Z
+fidelity: full
 relevance: "Scaling MCP servers in Cursor projects"
 title: "mcp-client-best-practices"
 ---

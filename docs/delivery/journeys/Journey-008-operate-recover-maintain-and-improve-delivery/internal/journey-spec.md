@@ -4,10 +4,10 @@
 
 ## Contract lineage
 
-- Contract version: `3.0.0-draft.2`
-- Revision: 2
-- Status: supersedes `3.0.0-draft.1`
-- Previous artifact hash: `sha256:90aceba2c0c04b2df637a3d6e6b933419fc240f330f107e6933959558a9bf174`
+- Contract version: `3.0.0-draft.3`
+- Revision: 3
+- Status: supersedes `3.0.0-draft.2`
+- Previous artifact hash: `sha256:db78ab79f0ba86e9cbf9f35eced72d9a862ad6e5d6edf4fd582d7f1a56ff5034`
 - Compatibility: stable IDs retained; behavior and acceptance detail are intentionally breaking draft corrections.
 
 ## Actor, goal, and trigger

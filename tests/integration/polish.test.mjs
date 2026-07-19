@@ -194,6 +194,35 @@ test('install-plugin writes hooks config to .cursor/hooks.json', () => {
   const hooks_config = JSON.parse(fs.readFileSync(hooks_config_path, 'utf8'));
   assert.equal(hooks_config.version, 1);
   assert.equal(hooks_config.hooks.sessionStart[0].command, 'node .cursor/hooks/session-brief.mjs');
+  assert.doesNotMatch(JSON.stringify(hooks_config), /delegation-gate/);
+  assert.ok(hooks_config.hooks.preToolUse.some((entry) => (
+    entry.command === 'node .cursor/hooks/cursor-audit.mjs preToolUse'
+      && entry.failClosed === undefined
+  )));
+  assert.ok(!fs.existsSync(path.join(temp_dir, '.cursor/hooks/delegation-gate.mjs')));
+  assert.ok(fs.existsSync(path.join(temp_dir, '.cursor/hooks/cursor-audit.mjs')));
+  const installed_interview_skill = fs.readFileSync(
+    path.join(temp_dir, '.cursor/skills/delivery-interview/SKILL.md'),
+    'utf8',
+  );
+  const installed_interview_agent = fs.readFileSync(
+    path.join(temp_dir, '.cursor/agents/delivery-interview.md'),
+    'utf8',
+  );
+  assert.match(installed_interview_skill, /selected_option_ids/);
+  assert.match(installed_interview_skill, /deterministic.*CLI contract/i);
+  assert.doesNotMatch(installed_interview_skill, /reserved lease|lease_id/);
+  assert.match(installed_interview_agent, /selected_option_ids/);
+  assert.match(installed_interview_agent, /deterministic CLI/i);
+  assert.doesNotMatch(installed_interview_agent, /reserved lease|lease_id/);
+
+  const flattened_manifest = JSON.parse(fs.readFileSync(
+    path.join(temp_dir, '.cursor-plugin/plugin.json'),
+    'utf8',
+  ));
+  assert.equal(flattened_manifest.skills, '.cursor/skills');
+  assert.equal(flattened_manifest.agents, '.cursor/agents');
+  assert.equal(flattened_manifest.hooks, '.cursor/hooks.json');
 });
 
 test('managed script wrapper is detected and installable', () => {

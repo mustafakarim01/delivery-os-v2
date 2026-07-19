@@ -1,16 +1,16 @@
 artifact_role: design_rationale
 scope_type: journey
 scope_id: Journey-001
-contract_version: 3.0.0-draft.2
-revision: 2
+contract_version: 3.0.0-draft.3
+revision: 3
 lineage:
   status: supersedes
-  previous_contract_version: 3.0.0-draft.1
-  previous_hash: sha256:6ef3e0812a0c0d147ef442b952b4341acf712384a64c616e38b90e6e78963e0c
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:fa4e211fb93cc028fea8f284e47863e138764c616f91150951efb58a594f396e
   compatibility:
-    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
 status: proposed
 primary_role_ids:
   - role_builder
@@ -48,4 +48,4 @@ official_doc_refs:
     retrieved_on: 2026-07-15
     topic: Flexible software lifecycle process application
     implementation_rule: Allow processes to operate concurrently, iteratively, recursively, and incrementally. Delivery OS gates evidence and decisions but must not claim ISO mandates its phase order. Do not cite or paraphrase inaccessible paid clauses.
-updated_at: 2026-07-15T12:40:29.525Z
+updated_at: 2026-07-15T13:03:30.003Z

@@ -1,6 +1,6 @@
 # Delivery OS — Full Viability & Gap Audit (single project)
 
-You are auditing THIS repository under Delivery OS v2 governance. Your job is to find gaps, improper implementation relative to Delivery OS skills, and places where the project appears to have passed gates but is not actually viable.
+You are auditing THIS repository under Delivery OS 3 evidence-first governance. Find unsupported claims, implementation gaps, stale architecture, and gates that appear to pass without accepted authority, code trace, automated tests, and observed runtime evidence.
 
 ## Operating rules (non-negotiable)
 

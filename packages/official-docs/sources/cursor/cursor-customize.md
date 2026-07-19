@@ -1,7 +1,8 @@
 ---
 source_id: cursor-customize
 source_url: "https://cursor.com/docs/customize-cursor"
-fetched_at: 2026-07-15T12:03:53.439Z
+fetched_at: 2026-07-19T12:24:28.290Z
+fidelity: full
 relevance: "Plugins bundle rules+skills+MCP+hooks"
 title: "cursor-customize"
 ---

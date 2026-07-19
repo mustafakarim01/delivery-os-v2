@@ -177,7 +177,9 @@ async function main() {
   console.log(`validate:verified-sources ok (${VERIFIED_SOURCE_SPECS.length} verified caches${skip_network ? ', offline' : ''})`);
 }
 
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
+  main().catch((error) => {
+    console.error(error);
+    process.exit(1);
+  });
+}

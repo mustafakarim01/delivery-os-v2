@@ -1,0 +1,52 @@
+- authority_type: vendor_documentation
+  authority_id: cursor-subagents-specialization
+  source_url: https://cursor.com/docs/subagents.md
+  toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+  version_scope: Cursor subagents documentation fetched 2026-07-15
+  retrieved_on: 2026-07-15
+  topic: Isolated specialist subagents and Task delegation
+  supported_claim: Multi-step Delivery OS work should run in isolated subagents; context isolation means the parent must pass a complete machine-readable envelope.
+  refresh_trigger: Cursor subagent or Task tool documentation change.
+- authority_type: vendor_documentation
+  authority_id: cursor-hooks-fail-closed
+  source_url: https://cursor.com/docs/hooks.md
+  toolkit_cache_path: packages/official-docs/sources/cursor/cursor-hooks.md
+  version_scope: Cursor hooks documentation fetched 2026-07-15
+  retrieved_on: 2026-07-15
+  topic: Blocking preToolUse and subagentStart hooks
+  supported_claim: Fail-closed preToolUse and subagentStart hooks can deny unauthorized Task launches before execution.
+  refresh_trigger: Cursor hooks event or failClosed semantics change.
+- authority_type: vendor_documentation
+  authority_id: cursor-acp-ask-question
+  source_url: https://cursor.com/docs/cli/acp.md
+  toolkit_cache_path: packages/official-docs/sources/cursor/cursor-acp.md
+  version_scope: Cursor ACP documentation fetched 2026-07-15
+  retrieved_on: 2026-07-15
+  topic: Blocking cursor/ask_question and task telemetry
+  supported_claim: Structured interview confirmation uses a blocking question protocol when the runtime exposes it; answered/skipped/cancelled are distinct outcomes.
+  refresh_trigger: Cursor ACP ask_question schema change.
+- authority_type: industry_standard
+  authority_id: std-nist-sp-800-53-ac-au
+  source_url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  toolkit_cache_path: packages/official-docs/sources/nist/nist-sp-800-53-r5-public-scope.md
+  version_scope: SP 800-53 Rev. 5 public control summaries AC-5 AC-6 AU-9 AU-10
+  retrieved_on: 2026-07-15
+  topic: Separation of duties, least privilege, audit protection
+  supported_claim: Specialist mutation, independent verification, and approval/audit administration must be separated; authorization fails closed.
+  refresh_trigger: NIST SP 800-53 revision affecting AC/AU controls.
+- authority_type: industry_standard
+  authority_id: std-owasp-authorization
+  source_url: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+  toolkit_cache_path: packages/official-docs/sources/owasp/owasp-authorization-cheat-sheet.md
+  version_scope: OWASP Authorization Cheat Sheet fetched 2026-07-15
+  retrieved_on: 2026-07-15
+  topic: Deny-by-default authorization
+  supported_claim: Missing identity, missing policy, unknown role, expired lease, verifier failure, and authorization-service failure deny protected mutations.
+  refresh_trigger: OWASP Authorization Cheat Sheet revision.
+- authority_type: product_owner_judgment
+  authority_id: po-enforced-specialist-execution
+  source_url: interview:validation:Q-032
+  interview_ref: Q-032
+  retrieved_on: 2026-07-15
+  supported_claim: Product owner mandates universal Delivery OS work-item specialist execution with parent AskQuestion mediation; Cursor documents capability but does not mandate Delivery OS policy.
+  refresh_trigger: Product owner changes Delivery OS orchestration policy.

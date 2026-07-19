@@ -1,0 +1,31 @@
+%% Audience: internal (AI/machine)
+%% Contract 3.0.0-draft.3, revision 3
+flowchart TD
+  A["Toolkit behavior changes, a fixture expectation changes, or a release candidate is prepared."]
+  H1["Harness provisions a clean temporary fixture from checksum-verified portable inputs."]
+  H2["Suite runs unit/integration/CLI and conditional Laravel HTTP/database/browser layers."]
+  H3["Harness separates deterministic contract results from live provider availability."]
+  H4["Authority drift check compares project/source facts and classifies impact."]
+  H5["Results publish criterion coverage, durations, fixture hashes, environment, and cleanup outcome for verifier review."]
+  V["Verified outcome: Reproduce contract, routing, generation, migration, adapter, and recovery behavior outside the mutable developer repository."]
+  X11["Provisioning rejects the fixture before execution."]
+  X12["Maintainer replaces the dependency with declared synthetic/portable input and reruns."]
+  X21["Harness marks live capability checks blocked/degraded while contract fixtures continue."]
+  X22["No unavailable online check is reported as verified; retry follows adapter budget."]
+  X31["Suite records failure, seed/environment, timeout owner, and changed contract relationship."]
+  X32["Maintainer fixes behavior or submits an explicitly reviewed expectation change; rerun starts from isolated state."]
+  A --> H1
+  H1 --> H2
+  H2 --> H3
+  H3 --> H4
+  H4 --> H5
+  H5 --> V
+  H1 -. "Fixture references a developer-local path, hidden credential, live personal data, or mutable source state." .-> X11
+  X11 --> X12
+  X12 --> H1
+  H2 -. "External provider or network is unavailable." .-> X21
+  X21 --> X22
+  X22 --> H2
+  H3 -. "Expected output changes or a test times out/flakes." .-> X31
+  X31 --> X32
+  X32 --> H3

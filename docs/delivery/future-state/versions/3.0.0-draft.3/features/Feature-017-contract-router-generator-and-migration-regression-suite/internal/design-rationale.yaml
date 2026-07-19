@@ -1,0 +1,52 @@
+artifact_role: design_rationale
+scope_type: feature
+scope_id: Feature-017
+journey_id: Journey-006
+contract_version: 3.0.0-draft.3
+revision: 3
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:d8540615acd8499296e653cac97bea5938b5801629f5b228ef13f7e88f6375ae
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
+status: proposed
+primary_role_ids:
+  - role_toolkit_maintainer
+  - role_automated_enforcement
+  - role_independent_verifier
+interview_refs:
+  - Q-014
+  - Q-025
+  - Q-028
+  - Q-031
+  - Q-032
+  - Q-034
+  - Q-035
+  - Q-036
+visual_identity_standard_id: std-design-authority-selection
+because:
+  - pillar: official_documentation
+    standard_id: std-laravel-testing
+    statement_da: "English-project rationale: Layered Laravel testing directly governs the feature behavior described above."
+    statement_en: Layered Laravel testing directly governs the feature behavior described above.
+  - pillar: user_role
+    role_id: role_toolkit_maintainer
+    statement_da: "English-project rationale: A changed fixture expectation becomes an explicit reviewed contract decision."
+    statement_en: A changed fixture expectation becomes an explicit reviewed contract decision.
+  - pillar: visual_identity
+    standard_id: std-design-authority-selection
+    statement_da: "English-project rationale: any visible state uses the approved project design authority and complete applicable accessibility behavior."
+    statement_en: Any visible state uses the approved project design authority and complete applicable accessibility behavior.
+ai_guidance: English owner materials only. Show decision, consequence, tradeoff, cost, example, and direct citation. Preserve N/A rationale exactly.
+official_doc_refs:
+  - source_type: official_docs
+    source_url: https://laravel.com/docs/13.x/testing
+    standard_id: std-laravel-testing
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-testing.md
+    retrieved_on: 2026-07-15
+    topic: Layered Laravel testing
+    implementation_rule: Map each acceptance criterion to the least broad reliable test layer, while retaining HTTP, database, console, integration, and browser coverage where behavior crosses those boundaries.
+updated_at: 2026-07-15T13:03:30.003Z

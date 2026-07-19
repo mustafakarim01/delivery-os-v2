@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { parse as parse_yaml } from 'yaml';
 
@@ -21,17 +22,25 @@ function slugify(value) {
     .slice(0, 120) || 'index';
 }
 
+function stable_url_suffix(value) {
+  return crypto.createHash('sha256').update(value).digest('hex').slice(0, 12);
+}
+
 function parse_args(argv) {
   const args = {
     tier: 'priority',
     dry_run: false,
     force: false,
+    source_ids: [],
   };
 
   for (const arg of argv) {
     if (arg === '--dry-run') args.dry_run = true;
     if (arg === '--force') args.force = true;
     if (arg.startsWith('--tier=')) args.tier = arg.split('=')[1];
+    if (arg.startsWith('--source=')) {
+      args.source_ids.push(...arg.split('=')[1].split(',').filter(Boolean));
+    }
   }
 
   return args;
@@ -43,14 +52,31 @@ function load_manifest() {
 
 function parse_llms_index(content) {
   const links = [];
-  const pattern = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
+  const seen = new Set();
+  const markdown_pattern = /\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g;
   let match;
 
-  while ((match = pattern.exec(content)) !== null) {
+  while ((match = markdown_pattern.exec(content)) !== null) {
+    const url = match[2].trim();
+    if (seen.has(url)) continue;
+    seen.add(url);
     links.push({
       title: match[1].trim(),
-      url: match[2].trim(),
+      url,
     });
+  }
+
+  // Cursor llms.txt (and some others) list bare URLs: "- https://cursor.com/docs/hooks.md"
+  const bare_pattern = /^\s*[-*]\s+(https?:\/\/\S+)/gm;
+  while ((match = bare_pattern.exec(content)) !== null) {
+    let url = match[1].trim().replace(/[),.;]+$/, '');
+    // Repair occasional concatenation glitches in upstream indexes.
+    url = url.replace(/^(https?:\/\/cursor\.com)https:\/\/cursor\.com\//, '$1/');
+    if (seen.has(url)) continue;
+    seen.add(url);
+    const path_part = url.replace(/^https?:\/\/[^/]+/, '').replace(/\.mdx?$/i, '');
+    const title = path_part.split('/').filter(Boolean).pop() || url;
+    links.push({ title, url });
   }
 
   return links;
@@ -67,6 +93,30 @@ function normalize_fetch_url(url) {
   return url;
 }
 
+/** Cursor serves some pages only without .md and others only with .md — try both. */
+function candidate_fetch_urls(url) {
+  const normalized = normalize_fetch_url(url);
+  const candidates = [normalized];
+  if (normalized.endsWith('.md')) {
+    candidates.push(normalized.slice(0, -3));
+  } else if (!normalized.endsWith('.mdx') && !normalized.endsWith('.txt') && !normalized.includes('llms.txt')) {
+    candidates.push(`${normalized.replace(/\/$/, '')}.md`);
+  }
+  return [...new Set(candidates)];
+}
+
+async function fetch_first_ok(urls, policy) {
+  let last_error;
+  for (const url of urls) {
+    try {
+      return { url, body: await fetch_with_retries(url, policy) };
+    } catch (error) {
+      last_error = error;
+    }
+  }
+  throw last_error;
+}
+
 function target_path_for(category, source_id, url, title = '') {
   const category_dir = path.join(sources_root, category);
   const ext = url.endsWith('.mdx') ? '.mdx' : '.md';
@@ -81,6 +131,7 @@ function build_frontmatter({ source_id, source_url, relevance, title = '' }) {
     `source_id: ${source_id}`,
     `source_url: ${JSON.stringify(source_url)}`,
     `fetched_at: ${fetched_at}`,
+    'fidelity: full',
     `relevance: ${JSON.stringify(relevance || '')}`,
     title ? `title: ${JSON.stringify(title)}` : null,
     '---',
@@ -165,8 +216,10 @@ async function fetch_source(source, policy, options) {
     return { target_path, skipped: true, ok: true, source_id: source.id, curated: true };
   }
 
-  const fetch_url = normalize_fetch_url(source.url);
-  const raw_body = await fetch_with_retries(fetch_url, policy);
+  const { url: fetch_url, body: raw_body } = await fetch_first_ok(
+    candidate_fetch_urls(source.url),
+    policy,
+  );
   const body = normalize_body(source.url, raw_body);
   const target_path = resolve_target_path(source);
   const frontmatter = build_frontmatter({
@@ -182,18 +235,37 @@ async function fetch_source(source, policy, options) {
     if (!options.force && fs.existsSync(target_path)) {
       const existing = fs.readFileSync(target_path, 'utf8');
       if (existing === content) {
-        return { target_path, skipped: true, ok: true, source_id: source.id };
+        return { target_path, skipped: true, ok: true, source_id: source.id, fetch_url };
       }
     }
     fs.writeFileSync(target_path, content);
   }
 
-  return { target_path, skipped: false, ok: true, source_id: source.id };
+  return { target_path, skipped: false, ok: true, source_id: source.id, fetch_url };
+}
+
+function link_passes_index_filters(link, source) {
+  const url = String(link.url || '').trim();
+  if (!url.startsWith('http')) return false;
+  // Skip non-English locale mirrors (e.g. cursor.com/es/docs/...).
+  if (/^https?:\/\/cursor\.com\/(cn|ja|zh-Hant|es|fr|pt-BR|ko|ru|tr|id|de|hi)\//i.test(url)) {
+    return false;
+  }
+  const include_prefixes = source.index_url_include || [];
+  if (include_prefixes.length > 0
+    && !include_prefixes.some((prefix) => url.startsWith(prefix))) {
+    return false;
+  }
+  const exclude_substrings = source.index_url_exclude || [];
+  if (exclude_substrings.some((part) => url.includes(part))) {
+    return false;
+  }
+  return true;
 }
 
 async function fetch_index_entries(source, policy, options) {
   const index_body = await fetch_with_retries(source.url, policy);
-  const links = parse_llms_index(index_body);
+  const links = parse_llms_index(index_body).filter((link) => link_passes_index_filters(link, source));
   const limit = source.index_limit ?? links.length;
   const selected = links.slice(0, limit);
   const results = [];
@@ -211,13 +283,15 @@ async function fetch_index_entries(source, policy, options) {
 
   for (const link of selected) {
     await sleep(policy.delay_ms);
-    const entry_id = `${source.id}-${slugify(link.title)}`;
-    const entry_url = link.url.endsWith('.md') || link.url.endsWith('.mdx')
-      ? link.url
-      : `${link.url.replace(/\/$/, '')}.md`;
+    const entry_id = `${source.id}-${slugify(link.title)}-${stable_url_suffix(link.url)}`;
+    const entry_url = link.url;
 
     try {
-      const body = await fetch_with_retries(entry_url, policy);
+      const { url: resolved_url, body: raw_body } = await fetch_first_ok(
+        candidate_fetch_urls(entry_url),
+        policy,
+      );
+      const body = normalize_body(entry_url, raw_body);
       const result = await write_snapshot({
         category: source.category,
         source_id: entry_id,
@@ -228,7 +302,7 @@ async function fetch_index_entries(source, policy, options) {
         dry_run: options.dry_run,
         force: options.force,
       });
-      results.push({ ...result, source_id: entry_id, ok: true });
+      results.push({ ...result, source_id: entry_id, ok: true, fetch_url: resolved_url });
     } catch (error) {
       results.push({
         source_id: entry_id,
@@ -258,62 +332,8 @@ function collect_all_tier_sources(manifest, tier_names) {
   return sources;
 }
 
-function html_to_markdown_summary(html, source_url) {
-  const title_match = html.match(/<title[^>]*>([^<]+)<\/title>/i);
-  const title = title_match ? title_match[1].replace(/\s+/g, ' ').trim() : source_url;
-  const meta_match = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i)
-    || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]+name=["']description["']/i);
-  const description = meta_match ? meta_match[1].trim() : '';
-
-  const paragraphs = [];
-  const paragraph_pattern = /<p[^>]*>([\s\S]*?)<\/p>/gi;
-  let match;
-  while ((match = paragraph_pattern.exec(html)) !== null && paragraphs.length < 5) {
-    const text = match[1]
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (text.length > 40 && !/[{}]/.test(text) && !/^function\s/i.test(text)) {
-      paragraphs.push(text);
-    }
-  }
-
-  const lines = [`# ${title}`, ''];
-  if (description) lines.push(description, '');
-  for (const paragraph of paragraphs) lines.push(paragraph, '');
-  if (lines.length <= 2) {
-    const fallback_text = html
-      .replace(/<script\b[\s\S]*?<\/script>/gi, ' ')
-      .replace(/<style\b[\s\S]*?<\/style>/gi, ' ')
-      .replace(/<svg\b[\s\S]*?<\/svg>/gi, ' ')
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/&nbsp;/gi, ' ')
-      .replace(/&amp;/gi, '&')
-      .replace(/&#39;|&apos;/gi, "'")
-      .replace(/&quot;/gi, '"')
-      .replace(/\s+/g, ' ')
-      .trim()
-      .slice(0, 1200);
-    if (fallback_text.length > 40) lines.push(fallback_text, '');
-    else lines.push(`Source: ${source_url}`, '');
-  }
-  return lines.join('\n').trim();
-}
-
-function normalize_body(source_url, body) {
-  const trimmed = body.trim();
-  if (!trimmed.startsWith('<!DOCTYPE') && !trimmed.startsWith('<html') && !trimmed.startsWith('<HTML')) {
-    if (!trimmed.startsWith('<!doctype')) {
-      return trimmed;
-    }
-  }
-  if (trimmed.startsWith('<!DOCTYPE')
-    || trimmed.startsWith('<!doctype')
-    || trimmed.startsWith('<html')
-    || trimmed.startsWith('<HTML')) {
-    return html_to_markdown_summary(body, source_url);
-  }
-  return trimmed;
+function normalize_body(_source_url, body) {
+  return body.trim();
 }
 
 function resolve_target_path(source) {
@@ -331,9 +351,12 @@ async function main() {
   const tier_names = options.tier === 'all'
     ? Object.keys(manifest.tiers || {})
     : [options.tier];
-  const sources = collect_all_tier_sources(manifest, tier_names);
-  if (sources.length === 0 && options.tier !== 'all') {
-    throw new Error(`unknown tier or empty tier: ${options.tier}`);
+  const collected_sources = collect_all_tier_sources(manifest, tier_names);
+  const sources = options.source_ids.length > 0
+    ? collected_sources.filter((source) => options.source_ids.includes(source.id))
+    : collected_sources;
+  if (sources.length === 0 && options.tier !== 'all' && options.tier !== 'curated') {
+    throw new Error(`unknown tier or empty source selection: ${options.tier}`);
   }
 
   const summary = {
@@ -377,9 +400,13 @@ async function main() {
     }
   }
 
-  const report_path = path.join(docs_root, 'fetch-report.json');
   if (!options.dry_run) {
+    const report_path = path.join(docs_root, 'fetch-report.json');
     fs.writeFileSync(report_path, `${JSON.stringify(summary, null, 2)}\n`);
+    if (options.tier !== 'priority' && options.tier !== 'all') {
+      const tier_report_path = path.join(docs_root, `fetch-report-${options.tier}.json`);
+      fs.writeFileSync(tier_report_path, `${JSON.stringify(summary, null, 2)}\n`);
+    }
   }
 
   console.log(`tier=${summary.tier} fetched=${summary.fetched} skipped=${summary.skipped} failed=${summary.failed}`);

@@ -2,7 +2,7 @@
 name: delivery-viability-audit
 description: Runs a read-only evidence-first viability audit across all Delivery OS phases, finds false passes and governance gaps, produces a structured gap report, then interviews exhaustively before any remediation. Use when validate passes but the project feels wrong, before handoff, or after migration.
 ---
-# @delivery-os/managed version=2.7.2
+# @delivery-os/managed version=3.0.0
 
 # Delivery Viability Audit
 

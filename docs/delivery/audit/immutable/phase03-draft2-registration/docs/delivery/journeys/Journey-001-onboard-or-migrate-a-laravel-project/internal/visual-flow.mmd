@@ -1,0 +1,31 @@
+%% Audience: internal (AI/machine)
+%% Contract 3.0.0-draft.2, revision 2
+flowchart TD
+  A["The builder selects a new or 2.x-governed repository for Delivery OS."]
+  H1["Builder selects the repository and starts read-only baseline capture."]
+  H2["Detector reads lockfiles, local runtimes, CI/hosting facts, and classifies Laravel/PHP support risk."]
+  H3["Builder presents detected facts and unsupported/security-only decisions to role_product_owner."]
+  H4["Product owner confirms English locale, jurisdiction, data sensitivity, client constraints, and competent approvers."]
+  H5["System stores a versioned onboarding snapshot and returns the next scoped discovery or migration action."]
+  V["Verified outcome: Establish an exact, risk-classified project baseline and migration path without mutating application code."]
+  X11["Detector reports not_detected with the exact missing authority and performs no governance migration."]
+  X12["Builder either selects another repository or records that Laravel installation must occur outside Delivery OS."]
+  X21["Detector blocks implementation/release scope and produces an upgrade or explicit risk-decision brief."]
+  X22["Product owner accepts only business risk while technical unsupported status remains explicit; builder reruns detection after remediation."]
+  X31["Capture rejects/redacts unsafe content, preserves the repository, and records the exact incomplete state."]
+  X32["Builder resolves the named conflict and reruns idempotent capture from the unchanged source."]
+  A --> H1
+  H1 --> H2
+  H2 --> H3
+  H3 --> H4
+  H4 --> H5
+  H5 --> V
+  H1 -. "laravel/framework is absent from composer.lock." .-> X11
+  X11 --> X12
+  X12 --> H1
+  H2 -. "Laravel or PHP is unsupported, security-only, mismatched, or lockfiles are invalid." .-> X21
+  X21 --> X22
+  X22 --> H2
+  H3 -. "2.x baseline contains secrets, stale evidence, unmanaged conflicts, or capture is interrupted." .-> X31
+  X31 --> X32
+  X32 --> H3

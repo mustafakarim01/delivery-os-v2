@@ -12,8 +12,8 @@ test('managed header preserves SKILL frontmatter at byte zero', () => {
     '',
   ].join('\n');
 
-  const managed = with_managed_header(content, '2.5.1', 'SKILL.md');
+  const managed = with_managed_header(content, '3.0.0', 'SKILL.md');
   assert.ok(managed.startsWith('---\nname: delivery-router'));
-  assert.ok(managed.includes('\n# @delivery-os/managed version=2.5.1\n# Delivery Router'));
+  assert.ok(managed.includes('\n# @delivery-os/managed version=3.0.0\n# Delivery Router'));
   assert.equal(has_managed_header(managed), true);
 });

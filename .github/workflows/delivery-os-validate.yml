@@ -1,0 +1,47 @@
+# @delivery-os/managed version=3.0.0
+name: delivery-os-validate
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+
+jobs:
+  delivery_os_validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.13
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run validate:fixture
+      - run: npm run validate:setup
+      - run: npm run catalog:check
+      - run: npm run eval:router
+      - run: npm run eval:trigger
+      - run: npm run validate:proof
+      - run: npm pack --dry-run
+
+  release_evidence_gate:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: delivery_os_validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.13
+          cache: npm
+      - run: npm ci
+      - run: npm run eval:router:sdk
+        env:
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+      - run: npm run eval:skills:sdk
+        env:
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+      - run: npm run validate:release

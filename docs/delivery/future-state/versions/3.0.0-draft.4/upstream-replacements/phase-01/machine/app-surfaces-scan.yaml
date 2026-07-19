@@ -1,0 +1,369 @@
+# Audience: internal (AI/machine)
+version: 1
+evidence_classification: supplementary_supporting_evidence
+phase_id: 01_discovery_current_state
+generated_at: "2026-07-15T07:56:00.000Z"
+scan:
+  adapter: toolkit_code_derived
+  status: complete
+  cli_adapter_attempt:
+    command: node src/cli/delivery-os.mjs app-surface scan
+    exit_code: 1
+    output: delivery-os no supported app-surface adapter detected for this repository
+  reason_for_manual_adapter: >-
+    The shipped scanner supports Laravel routes, Vue pages, and controllers.
+    This repository is the Node CLI toolkit, so its operational surfaces are
+    commands, Cursor assets, generators, tests, release tooling, and adapters.
+  source_roots:
+    - src/cli/delivery-os.mjs
+    - src/lib/workspace/commands.mjs
+    - src/lib
+    - scripts
+    - package.json
+    - packages/delivery-os-plugin
+    - .cursor
+    - phases
+    - tests
+surfaces:
+  - id: TSURF-001
+    title: Project bootstrap and configuration
+    kind: cli_workflow
+    source_refs:
+      - src/cli/delivery-os.mjs
+      - src/lib/setup
+      - src/lib/sync
+    entrypoints:
+      - init
+      - setup
+      - legacy-intake
+      - adapter list
+      - adapter validate
+      - adapter lock
+      - install-enforcement
+      - doctor
+      - doctor --all
+    critical_journey_ids:
+      - CJ-001
+      - CJ-004
+      - CJ-007
+  - id: TSURF-002
+    title: Router and phase interview
+    kind: cli_and_agent_workflow
+    source_refs:
+      - src/lib/brief
+      - src/lib/governance/next_step.mjs
+      - src/lib/governance/interview.mjs
+      - .cursor/skills/delivery-router
+      - .cursor/agents
+    entrypoints:
+      - help
+      - status
+      - brief
+      - brief --all
+      - next
+      - plan
+      - interview seed
+      - interview start
+      - question add
+      - question answer
+    critical_journey_ids:
+      - CJ-002
+      - CJ-003
+  - id: TSURF-003
+    title: Evidence, approval, and invalidation governance
+    kind: cli_workflow
+    source_refs:
+      - src/lib/governance/evidence.mjs
+      - src/lib/governance/approvals.mjs
+      - src/lib/governance/invalidations.mjs
+    entrypoints:
+      - evidence add
+      - approve
+      - phase not-applicable
+      - invalidate
+      - invalidate resolve
+      - journey artifact add
+      - feature artifact add
+    critical_journey_ids:
+      - CJ-003
+      - CJ-004
+      - CJ-008
+  - id: TSURF-004
+    title: Discovery and workplace coverage
+    kind: cli_workflow
+    source_refs:
+      - src/lib/governance/discovery_validation.mjs
+      - src/lib/governance/app_surface_scan.mjs
+      - src/lib/governance/app_surface_coverage.mjs
+      - src/lib/governance/workplace_validation.mjs
+    entrypoints:
+      - app-surface scan
+      - app-surface validate
+      - workplace-validation status
+      - workplace-validation meeting schedule
+      - workplace-validation meeting complete
+      - workplace-validation journey confirm
+    critical_journey_ids:
+      - CJ-002
+      - CJ-003
+      - CJ-004
+  - id: TSURF-005
+    title: Journey and feature generation
+    kind: generated_contract_workflow
+    source_refs:
+      - src/lib/governance/journey_artifacts.mjs
+      - src/lib/governance/feature_artifacts.mjs
+      - src/lib/governance/journey_feature_coverage.mjs
+      - scripts/generate-phase-docs.mjs
+    entrypoints:
+      - generate journey-yaml-from-spec
+      - generate da-locales-enrichment
+      - generate journey-client-locales
+      - sync journey-review-package
+      - sync review-official-docs
+    critical_journey_ids:
+      - CJ-003
+      - CJ-005
+  - id: TSURF-006
+    title: Visual, media, and walkthrough quality assurance
+    kind: qa_workflow
+    source_refs:
+      - src/lib/governance/qa_visual_evidence.mjs
+      - src/lib/governance/qa_layout_capture.mjs
+      - src/lib/governance/qa_stakeholder_pdf.mjs
+      - src/lib/governance/media_package.mjs
+    entrypoints:
+      - qa visual-evidence
+      - qa layout-capture
+      - qa journey-review-packages
+      - qa walkthrough-content
+      - qa walkthrough-recording
+    critical_journey_ids:
+      - CJ-003
+      - CJ-004
+  - id: TSURF-007
+    title: Conditional external adapters
+    kind: integration_workflow
+    source_refs:
+      - src/lib/adapters
+      - src/lib/setup/frameio_doctor.mjs
+      - src/lib/setup/frameio_interview.mjs
+    entrypoints:
+      - frameio doctor
+      - frameio interview
+      - frameio confirm-from-leaf
+      - frameio folders list
+      - frameio scaffold-eval
+      - frameio pin-context
+      - frameio grade-all
+      - frameio fetch-comments
+      - frameio pre-upload-check
+      - frameio capture
+      - frameio triage-confirm
+    critical_journey_ids:
+      - CJ-003
+      - CJ-004
+      - CJ-008
+  - id: TSURF-008
+    title: Cursor plugin and workspace distribution
+    kind: distribution_workflow
+    source_refs:
+      - packages/delivery-os-plugin
+      - src/lib/workspace
+      - src/lib/sync
+      - .cursor
+    entrypoints:
+      - install-plugin
+      - install-plugin --all
+      - sync-cursor
+      - workspace discover
+      - workspace register
+      - workspace link
+      - workspace link-all
+      - workspace sync
+      - workspace sync-all
+      - workspace router
+      - workspace status
+    critical_journey_ids:
+      - CJ-001
+      - CJ-005
+      - CJ-007
+  - id: TSURF-009
+    title: Validation and viability audit
+    kind: assurance_workflow
+    source_refs:
+      - src/lib/schema/validate.mjs
+      - src/lib/audit/viability_audit.mjs
+      - src/lib/compliance
+    entrypoints:
+      - validate
+      - audit viability
+      - iteration-close
+    critical_journey_ids:
+      - CJ-004
+      - CJ-006
+      - CJ-008
+  - id: TSURF-010
+    title: Contract generation and official documentation cache
+    kind: maintainer_workflow
+    source_refs:
+      - scripts/generate-phase-docs.mjs
+      - scripts/generate-phase-contracts.mjs
+      - scripts/generate-delivery-subagents.mjs
+      - scripts/sync-plugin-skills.mjs
+      - packages/official-docs
+    entrypoints:
+      - npm run phases:generate
+      - npm run skills:sync
+      - npm run subagents:generate
+      - npm run docs:fetch
+      - npm run docs:fetch:all
+    critical_journey_ids:
+      - CJ-005
+      - CJ-006
+  - id: TSURF-011
+    title: Tests, evaluations, and golden-project verification
+    kind: assurance_workflow
+    source_refs:
+      - tests
+      - scripts/run-router-evals.mjs
+      - scripts/run-router-sdk-evals.mjs
+      - scripts/run-skill-evals.mjs
+      - scripts/run-project-verification.mjs
+    entrypoints:
+      - npm test
+      - npm run test:unit
+      - npm run test:integration
+      - npm run eval:router
+      - npm run eval:router:sdk
+      - npm run eval:skills
+      - npm run eval:skills:sdk
+      - npm run verify:projects
+    critical_journey_ids:
+      - CJ-004
+      - CJ-006
+      - CJ-007
+  - id: TSURF-012
+    title: Release, migration, and operational recovery
+    kind: lifecycle_workflow
+    source_refs:
+      - package.json
+      - CHANGELOG.md
+      - MIGRATION.md
+      - src/lib/governance/migrate_phase_renumber_2_9.mjs
+      - src/lib/governance/migrate_split_layout.mjs
+      - src/lib/governance/migrate_review_layout.mjs
+    entrypoints:
+      - migrate --to 2.6.0
+      - migrate --to 2.9.0
+      - migrate --to phases-root
+      - migrate review-layout
+      - migrate split-layout
+      - npm run prepublishOnly
+    critical_journey_ids:
+      - CJ-001
+      - CJ-007
+      - CJ-008
+coverage_summary:
+  surface_count: 12
+  cli_dispatch:
+    source: src/cli/delivery-os.mjs:2306-2365
+    nested_workspace_source: src/cli/delivery-os.mjs:2159-2169
+    actual_route_count: 72
+    inventoried_route_count: 72
+    routes_by_surface:
+      TSURF-001:
+        - init
+        - setup
+        - legacy-intake
+        - adapter list
+        - adapter validate
+        - adapter lock
+        - install-enforcement
+        - doctor
+        - doctor --all
+      TSURF-002:
+        - help
+        - status
+        - brief
+        - brief --all
+        - next
+        - plan
+        - interview seed
+        - interview start
+        - question add
+        - question answer
+      TSURF-003:
+        - approve
+        - phase not-applicable
+        - invalidate
+        - invalidate resolve
+        - journey artifact add
+        - feature artifact add
+        - evidence add
+      TSURF-004:
+        - app-surface scan
+        - app-surface validate
+        - workplace-validation status
+        - workplace-validation meeting schedule
+        - workplace-validation meeting complete
+        - workplace-validation journey confirm
+      TSURF-005:
+        - sync review-official-docs
+        - sync journey-review-package
+        - generate journey-yaml-from-spec
+        - generate da-locales-enrichment
+        - generate journey-client-locales
+      TSURF-006:
+        - qa visual-evidence
+        - qa layout-capture
+        - qa journey-review-packages
+        - qa walkthrough-content
+        - qa walkthrough-recording
+      TSURF-007:
+        - frameio doctor
+        - frameio interview
+        - frameio confirm-from-leaf
+        - frameio folders list
+        - frameio scaffold-eval
+        - frameio pin-context
+        - frameio grade-all
+        - frameio fetch-comments
+        - frameio pre-upload-check
+        - frameio capture
+        - frameio triage-confirm
+      TSURF-008:
+        - sync-cursor
+        - install-plugin
+        - install-plugin --all
+        - workspace discover
+        - workspace register
+        - workspace link
+        - workspace link-all
+        - workspace sync
+        - workspace sync-all
+        - workspace router
+        - workspace status
+      TSURF-009:
+        - validate
+        - audit viability
+        - iteration-close
+      TSURF-012:
+        - migrate --to 2.6.0
+        - migrate --to 2.9.0
+        - migrate --to phases-root
+        - migrate review-layout
+        - migrate split-layout
+    unregistered_routes: []
+    duplicate_route_assignments: []
+  critical_journey_ids:
+    - CJ-001
+    - CJ-002
+    - CJ-003
+    - CJ-004
+    - CJ-005
+    - CJ-006
+    - CJ-007
+    - CJ-008
+  unmapped_surface_ids: []
+  uncovered_critical_journey_ids: []

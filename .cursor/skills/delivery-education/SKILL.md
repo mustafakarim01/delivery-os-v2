@@ -2,7 +2,7 @@
 name: delivery-education
 description: Creates advisory developer education briefs for high-impact architecture or workflow changes and records understanding checkpoints. Use when implementation changes benefit from explicit team comprehension.
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 # Delivery Education
 

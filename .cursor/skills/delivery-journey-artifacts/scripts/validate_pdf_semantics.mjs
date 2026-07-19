@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @delivery-os/managed version=2.9.0
+// @delivery-os/managed version=3.0.0
 /**
  * Validate journey PDFs or markdown sources do not contain raw markdown pipe-table artifacts.
  * Usage: node scripts/validate_pdf_semantics.mjs [--path <file-or-dir>]

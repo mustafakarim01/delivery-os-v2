@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/capability-catalog.schema.json",
+  "title": "Delivery OS Capability Catalog",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "catalog_id", "surfaces"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "catalog_id": { "type": "string", "minLength": 1 },
+    "surfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "surface_id",
+          "kind",
+          "source_path",
+          "disposition",
+          "support_status",
+          "owner",
+          "lifecycle"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "surface_id": {
+            "type": "string",
+            "pattern": "^SURFACE-[A-Z0-9][A-Z0-9_-]*$"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "cli",
+              "source",
+              "script",
+              "schema",
+              "rule",
+              "skill",
+              "subagent",
+              "hook",
+              "prompt_card",
+              "integration",
+              "test",
+              "workflow",
+              "template",
+              "documentation",
+              "distribution"
+            ]
+          },
+          "source_path": { "type": "string", "minLength": 1 },
+          "generated_from": { "type": "string", "minLength": 1 },
+          "disposition": {
+            "type": "string",
+            "enum": ["retain", "rewrite", "deprecate", "quarantine", "archive", "remove"]
+          },
+          "support_status": {
+            "type": "string",
+            "enum": ["supported", "conditional", "blocked", "deprecated", "historical"]
+          },
+          "owner": { "type": "string", "minLength": 1 },
+          "lifecycle": { "type": "string", "minLength": 1 },
+          "claim_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^CLAIM-[A-Z0-9][A-Z0-9_-]*$" }
+          }
+        }
+      }
+    }
+  }
+}

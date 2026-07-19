@@ -11,6 +11,9 @@ import {
 import {
   render_design_rationale_section,
 } from '../../src/lib/governance/design_rationale.mjs';
+import {
+  sync_review_design_rationale,
+} from '../../src/lib/governance/design_rationale_review.mjs';
 import { compute_delivery_brief } from '../../src/lib/brief/compute_brief.mjs';
 
 const sample_journey_rationale = {
@@ -178,6 +181,26 @@ test('assess_design_rationale_health detects review markdown drift', () => {
   assert.ok(result.remediation_steps.some((step) => step.includes('sync review-official-docs')));
 });
 
+test('sync_review_design_rationale resolves journey review markdown drift', () => {
+  const root_path = fs.mkdtempSync(path.join(os.tmpdir(), 'delivery-os-rationale-sync-'));
+  write_research_files(root_path);
+  write_registry(root_path);
+  write_progress(root_path);
+  write_journey_fixture(root_path);
+
+  const sync_result = sync_review_design_rationale(root_path);
+  const progress = YAML.parse(fs.readFileSync(path.join(root_path, 'docs/delivery/progress.yaml'), 'utf8'));
+  const registry = YAML.parse(fs.readFileSync(path.join(root_path, 'docs/delivery/registry.yaml'), 'utf8'));
+  const health_result = assess_design_rationale_health(root_path, { progress, registry });
+
+  assert.equal(sync_result.ok, true, sync_result.errors.join('; '));
+  assert.deepEqual(sync_result.journey_client_updated, [
+    'docs/delivery/journeys/Journey-001-checkout/review/journey-client.da.md',
+  ]);
+  assert.equal(health_result.status, 'ok');
+  assert.equal(health_result.drift_files.length, 0);
+});
+
 test('assess_design_rationale_health returns ok when review markdown matches rationale', () => {
   const root_path = fs.mkdtempSync(path.join(os.tmpdir(), 'delivery-os-rationale-health-ok-'));
   write_research_files(root_path);
@@ -214,6 +237,23 @@ test('compute_delivery_brief includes design_rationale block when gate is active
   write_registry(root_path);
   write_progress(root_path);
   write_journey_fixture(root_path);
+  fs.mkdirSync(path.join(root_path, '.cursor/agents'), { recursive: true });
+  fs.writeFileSync(
+    path.join(root_path, '.cursor/agents/delivery-orchestrator.md'),
+    '# delivery-orchestrator\n',
+  );
+  fs.writeFileSync(
+    path.join(root_path, '.cursor/agents/delivery-interview.md'),
+    '# delivery-interview\n',
+  );
+  fs.writeFileSync(
+    path.join(root_path, '.cursor/agents/delivery-approval.md'),
+    '# delivery-approval\n',
+  );
+  fs.writeFileSync(
+    path.join(root_path, '.cursor/agents/delivery-verifier.md'),
+    '# delivery-verifier\n',
+  );
 
   const progress = YAML.parse(fs.readFileSync(path.join(root_path, 'docs/delivery/progress.yaml'), 'utf8'));
   const registry = YAML.parse(fs.readFileSync(path.join(root_path, 'docs/delivery/registry.yaml'), 'utf8'));
@@ -231,6 +271,26 @@ test('compute_delivery_brief includes design_rationale block when gate is active
   assert.ok(brief.design_rationale);
   assert.equal(brief.design_rationale.gate_active, true);
   assert.equal(brief.design_rationale.status, 'needs_sync');
-  assert.ok(brief.work_plan[0].includes('Design rationale remediation'));
+  assert.match(
+    brief.work_plan[0],
+    /^Delegation preflight:/,
+    JSON.stringify(brief.delegation.delegation_blockers),
+  );
+  const delegation_index = brief.work_plan.findIndex(
+    (step) => /Invoke the Cursor custom subagent/i.test(step),
+  );
+  const remediation_indices = brief.work_plan
+    .map((step, index) => (
+      step.startsWith('Specialist-owned design rationale remediation:')
+        ? index
+        : -1
+    ))
+    .filter((index) => index >= 0);
+  assert.ok(delegation_index > 0);
+  assert.ok(remediation_indices.length > 0);
+  assert.ok(remediation_indices.every((index) => index > delegation_index));
+  assert.ok(brief.work_plan
+    .slice(0, delegation_index + 1)
+    .every((step) => !/Design rationale remediation|journey-client-locales|sync review-official-docs/i.test(step)));
   assert.ok(brief.blockers.some((blocker) => blocker.kind === 'design_rationale_drift'));
 });

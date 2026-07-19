@@ -1,0 +1,241 @@
+version: 1
+phase_id: 02_research_and_standards
+rules:
+  - rule_id: standards_snapshot
+    description: Phase 02 requires standards-snapshot.yaml with official doc refs
+    authority: delivery_os_policy
+    research_notes: Delivery OS enforces a bounded authority registry before journey/feature work; follows ISO 9241-210 specify-solution-criteria after phase 01 context-of-use discovery.
+    recommendation: relabel_policy_only
+    user_decision: keep
+  - rule_id: documentation_first
+    description: No journey/feature without official doc refs
+    authority: delivery_os_policy
+    research_notes: "Delivery OS operationalizes vendor/standards authority: WCAG techniques come from documented sources; framework behavior from vendor docs cited in phase 02 snapshot."
+    recommendation: relabel_policy_only
+    user_decision: keep
+  - rule_id: online_source_verification_limits
+    description: Treat network verification warnings as fail-open diagnostics, not live authority proof
+    authority: delivery_os_policy
+    research_notes: Normative claims rely on fetched cache content, recorded hashes, and direct source checks. Network HEAD/availability warnings do not prove or disprove source content and must not be presented as live validator proof.
+    recommendation: relabel_policy_only
+    user_decision: keep
+  - rule_id: laravel_release_and_support_policy
+    description: Detect exact Laravel versions and risk-gate unsupported or security-only majors
+    authority: official_docs
+    source_url: "https://laravel.com/docs/13.x/releases"
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-releases.md
+    research_notes: "Laravel 13 released 2026-03-17 and requires PHP >=8.3; Laravel 12 security support ends 2027-02-24. Re-check the versioned support table before implementation and handoff."
+    recommendation: keep
+    user_decision: keep
+  - rule_id: php_support_lifecycle
+    description: Detect exact PHP runtimes and compare them with PHP support status
+    authority: official_docs
+    source_url: "https://www.php.net/supported-versions.php"
+    toolkit_cache_path: packages/official-docs/sources/php/php-supported-versions.md
+    research_notes: The PHP project distinguishes active support, security-fixes-only, and end-of-life branches.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: composer_lock_authority
+    description: Use composer.lock for exact installed PHP dependency versions
+    authority: official_docs
+    source_url: "https://getcomposer.org/doc/01-basic-usage.md"
+    toolkit_cache_path: packages/official-docs/sources/composer/composer-basic-usage.md
+    research_notes: composer.json declares constraints while a valid composer.lock records exact resolved versions.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: composer_platform_detection
+    description: Detect PHP and extension requirements and verify deployment platform compatibility
+    authority: official_docs
+    source_url: "https://getcomposer.org/doc/articles/composer-platform-dependencies.md"
+    toolkit_cache_path: packages/official-docs/sources/composer/composer-platform-dependencies.md
+    research_notes: Use Composer platform packages and check-platform-reqs; do not infer hosting compatibility from local resolution alone.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: frontend_lockfile_detection
+    description: Detect the frontend package manager and exact dependency versions from its lockfile
+    authority: official_docs
+    source_url: "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/"
+    toolkit_cache_path: packages/official-docs/sources/npm/npm-package-lock.md
+    research_notes: npm documents package-lock.json as the exact generated dependency tree; alternative managers require their matching first-party lockfile docs.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: laravel_test_layers
+    description: Select Laravel test layers according to behavior and risk
+    authority: official_docs
+    source_url: "https://laravel.com/docs/13.x/testing"
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-testing.md
+    research_notes: Laravel distinguishes Unit and Feature suites and provides HTTP, database, console, browser, mocking, and related test facilities.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: laravel_http_tests
+    description: Verify Laravel request and response behavior with first-party HTTP test APIs
+    authority: official_docs
+    source_url: "https://laravel.com/docs/13.x/http-tests"
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-http-tests.md
+    recommendation: keep
+    user_decision: keep
+  - rule_id: laravel_database_tests
+    description: Isolate database tests with the strategy appropriate to the runtime boundary
+    authority: official_docs
+    source_url: "https://laravel.com/docs/13.x/database-testing"
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-database-testing.md
+    research_notes: RefreshDatabase uses transactions where valid; migrations and truncation provide fuller resets at greater cost.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: laravel_browser_tests
+    description: Use the detected first-party browser test path for browser-visible Laravel behavior
+    authority: official_docs
+    source_url: "https://laravel.com/docs/13.x/dusk"
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-dusk.md
+    research_notes: Dusk browser requests cannot rely on RefreshDatabase transactions.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: laravel_deployment_operations
+    description: Apply Laravel deployment optimization, health, and process reload guidance
+    authority: official_docs
+    source_url: "https://laravel.com/docs/13.x/deployment"
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-deployment.md
+    research_notes: Laravel documents optimize, the health route, and reload; exact build and rollback commands remain hosting-platform specific.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: laravel_isolated_migrations
+    description: Prevent concurrent multi-server migration execution where deployment nodes can race
+    authority: official_docs
+    source_url: "https://laravel.com/docs/13.x/migrations"
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-migrations.md
+    research_notes: Laravel migration isolation depends on an atomic shared cache lock.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: laravel_queues_after_commit
+    description: Defer transaction-dependent queued work until database commit
+    authority: official_docs
+    source_url: "https://laravel.com/docs/13.x/queues"
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-queues.md
+    research_notes: Use connection after_commit or scoped afterCommit behavior when queued work depends on committed records.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: whatwg_html_authority
+    description: Use the WHATWG HTML Living Standard for HTML semantics and browser behavior
+    authority: industry_standard
+    source_url: "https://html.spec.whatwg.org/multipage/"
+    toolkit_cache_path: packages/official-docs/sources/whatwg/html-living-standard.md
+    research_notes: Record retrieval date because WHATWG HTML is continuously maintained.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: ietf_http_semantics
+    description: Use IETF RFC 9110 / STD 97 for HTTP semantics
+    authority: industry_standard
+    source_url: "https://www.rfc-editor.org/rfc/rfc9110.html"
+    toolkit_cache_path: packages/official-docs/sources/ietf/rfc-9110-http-semantics.md
+    research_notes: RFC 9110 defines semantics shared by HTTP versions.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: accessibility_iterative_lifecycle
+    description: Integrate accessibility requirements and user involvement throughout iterative delivery
+    authority: industry_standard
+    source_url: "https://www.w3.org/WAI/planning/involving-users/"
+    toolkit_cache_path: packages/official-docs/sources/wai/wai-involving-users.md
+    research_notes: W3C advises addressing accessibility from the earliest stage and throughout design and development; this does not prescribe a sequential lifecycle.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: owasp_samm_lifecycle_security
+    description: Apply risk-driven security activities throughout the complete software lifecycle
+    authority: industry_standard
+    source_url: "https://owaspsamm.org/about/"
+    toolkit_cache_path: packages/official-docs/sources/owasp/owasp-samm-about.md
+    research_notes: OWASP SAMM is technology- and process-agnostic, evolutive, and risk-driven.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: software_lifecycle_process_flexibility
+    description: Treat Delivery OS phases as governance checkpoints rather than a universal mandated lifecycle order
+    authority: industry_standard
+    source_url: "https://www.iso.org/standard/90219.html"
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-12207-2026-public-scope.md
+    research_notes: "The public ISO/IEC/IEEE 12207:2026 scope permits concurrent, iterative, recursive, and incremental process application. No paid clauses were accessed or reproduced."
+    recommendation: keep
+    user_decision: keep
+  - rule_id: stack_standards_mirror
+    description: Record adapter-specific vendor documentation in standards-snapshot.yaml
+    authority: official_docs
+    source_url: "https://herd.laravel.com/docs/macos/getting-started/installation"
+    toolkit_cache_path: packages/official-docs/sources/laravel/herd-installation.md
+    toolkit_cache_paths:
+      - packages/official-docs/sources/tailwind/tailwind-theme.md
+      - packages/official-docs/sources/shopify/shopify-theme-check.md
+    research_notes: Laravel/Herd, Tailwind theme, and Shopify Theme Check are example toolkit mirrors; each project cites its locked adapter vendor docs.
+    recommendation: keep
+    user_decision: keep
+  - rule_id: human_centred_design_authority
+    description: Confirm design standards authority after context-of-use discovery via human-centred design
+    authority: industry_standard
+    source_url: "https://www.iso.org/standard/77520.html"
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-9241-210-context-of-use.md
+    toolkit_cache_paths:
+      - packages/official-docs/sources/iso/iso-9241-210-context-of-use.md
+      - packages/official-docs/sources/iso/iso-9241-11-context-of-use.md
+    research_notes: "ISO 9241-210:2019 + ISO 9241-11:2018 — fetched public abstracts + SEVOCAB"
+    recommendation: keep
+    user_decision: keep
+  - rule_id: wcag_accessibility_floor
+    description: WCAG 2.2 AA as accessibility standard option
+    authority: industry_standard
+    source_url: "https://www.w3.org/TR/WCAG22/"
+    toolkit_cache_path: packages/official-docs/sources/wcag/wcag-22-spec.md
+    recommendation: keep
+    user_decision: keep
+  - rule_id: design_tokens_format
+    description: W3C Design Tokens Format for visual identity specs
+    authority: industry_standard
+    source_url: "https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/"
+    toolkit_cache_path: packages/official-docs/sources/design_tokens/w3c-dtcg-format-2025.10.md
+    recommendation: keep
+    user_decision: keep
+  - rule_id: wai_aria_interaction_patterns
+    description: WAI-ARIA APG for interaction standards in the snapshot
+    authority: industry_standard
+    source_url: "https://www.w3.org/WAI/ARIA/apg/"
+    toolkit_cache_path: packages/official-docs/sources/wai/wai-aria-apg.md
+    recommendation: keep
+    user_decision: keep
+  - rule_id: cursor_subagents_delegation
+    description: Phase specialists delegate as Cursor subagents with isolated context per cursor.com/docs/subagents
+    authority: official_docs
+    source_url: "https://cursor.com/docs/subagents"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+    recommendation: keep
+    user_decision: keep
+  - rule_id: npm_package_json_version_authority
+    description: Use npm package.json rules for package version and packed-file boundaries
+    authority: official_docs
+    source_url: "https://docs.npmjs.com/cli/v11/configuring-npm/package-json"
+    toolkit_cache_path: packages/official-docs/sources/npm/npm-package-json.md
+    recommendation: keep
+    user_decision: keep
+  - rule_id: npm_semantic_version_authority
+    description: Use npm semantic-version guidance for package compatibility meaning
+    authority: official_docs
+    source_url: "https://docs.npmjs.com/about-semantic-versioning"
+    toolkit_cache_path: packages/official-docs/sources/npm/npm-semantic-versioning.md
+    recommendation: keep
+    user_decision: keep
+  - rule_id: npm_publish_authority
+    description: Use npm publish rules for package contents and immutable name/version identity
+    authority: official_docs
+    source_url: "https://docs.npmjs.com/cli/v11/commands/npm-publish"
+    toolkit_cache_path: packages/official-docs/sources/npm/npm-publish.md
+    recommendation: keep
+    user_decision: keep
+  - rule_id: npm_unpublish_authority
+    description: Use npm unpublish rules for removal, deprecation preference, and non-reuse
+    authority: official_docs
+    source_url: "https://docs.npmjs.com/cli/v11/commands/npm-unpublish"
+    toolkit_cache_path: packages/official-docs/sources/npm/npm-unpublish.md
+    recommendation: keep
+    user_decision: keep
+  - rule_id: cursor_plugin_distribution_authority
+    description: Use Cursor's plugin manifest, component discovery, marketplace, and submission rules
+    authority: official_docs
+    source_url: "https://cursor.com/docs/reference/plugins"
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-plugins-ref.md
+    recommendation: keep
+    user_decision: keep

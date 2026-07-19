@@ -1,7 +1,7 @@
 ---
 source_id: iso-9241-11-context-of-use
 source_url: "https://www.iso.org/standard/63500.html"
-fetched_at: 2026-07-15T12:05:08.427Z
+fetched_at: 2026-07-19T12:23:28.095Z
 fetch_method: http
 relevance: "ISO 9241-11 usability definitions and context-of-use components"
 ---

@@ -2,7 +2,7 @@
 name: delivery-ui-ux-review
 description: Runs blocking prototype and production UI/UX review with browser evidence, screenshots, recordings, responsive checks, WCAG/ARIA review, visual design rubric, and issue loops. Use after prototype build and after implementation before handoff.
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 # Delivery UI/UX Review
 

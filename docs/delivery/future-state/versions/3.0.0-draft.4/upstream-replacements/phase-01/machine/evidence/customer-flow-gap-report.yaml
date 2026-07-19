@@ -1,0 +1,177 @@
+# Audience: internal (AI/machine)
+version: 1
+evidence_classification: supplementary_supporting_evidence
+phase_id: 01_discovery_current_state
+prepared_at: "2026-07-15T07:56:00.000Z"
+status: closed
+scope:
+  product: Delivery OS 2.x toolkit current state
+  surface_inventory: docs/delivery/machine/app-surfaces-scan.yaml
+  critical_journeys_catalog: docs/delivery/discovery/critical-journeys.yaml
+  journey_coverage: docs/delivery/discovery/current-state-journey-coverage.yaml
+  registry: docs/delivery/registry.yaml
+  legacy_classification: docs/delivery/legacy-source-map.yaml
+audit_method:
+  - Enumerate every top-level dispatch route from src/cli/delivery-os.mjs.
+  - Enumerate every nested workspace route from workspace_command.
+  - Enumerate package scripts, generators, tests, Cursor assets, and plugin distribution.
+  - Group entrypoints into distinct operational surfaces without collapsing business flows.
+  - Cross-map every surface to at least one CJ-NNN current-state journey.
+  - Cross-map every CJ-NNN journey to at least one code-derived surface.
+  - Treat classified outdated documents as migration evidence, not journey authority.
+recomputation:
+  cli_dispatch:
+    actual_routes: 72
+    inventoried_routes: 72
+    unregistered_routes: 0
+    evidence_path: docs/delivery/machine/app-surfaces-scan.yaml#coverage_summary.cli_dispatch
+  surface_registration:
+    discovered_surface_ids: 12
+    mapped_surface_ids: 12
+    unregistered_surface_ids: 0
+    formula: discovered_surface_ids minus keys(surface_to_flow_crosswalk)
+  journey_coverage:
+    catalog_journey_ids: 8
+    covered_journey_ids: 8
+    uncovered_journey_ids: 0
+    formula: catalog_ids minus keys(flow_to_surface_crosswalk)
+  mapping_consistency:
+    forward_pairs: 32
+    reverse_pairs: 32
+    missing_reverse_pairs: 0
+    missing_forward_pairs: 0
+    wrong_mappings: 0
+    formula: symmetric difference of surface_to_flow and flow_to_surface pairs
+surface_to_flow_crosswalk:
+  TSURF-001:
+    - CJ-001
+    - CJ-004
+    - CJ-007
+  TSURF-002:
+    - CJ-002
+    - CJ-003
+  TSURF-003:
+    - CJ-003
+    - CJ-004
+    - CJ-008
+  TSURF-004:
+    - CJ-002
+    - CJ-003
+    - CJ-004
+  TSURF-005:
+    - CJ-003
+    - CJ-005
+  TSURF-006:
+    - CJ-003
+    - CJ-004
+  TSURF-007:
+    - CJ-003
+    - CJ-004
+    - CJ-008
+  TSURF-008:
+    - CJ-001
+    - CJ-005
+    - CJ-007
+  TSURF-009:
+    - CJ-004
+    - CJ-006
+    - CJ-008
+  TSURF-010:
+    - CJ-005
+    - CJ-006
+  TSURF-011:
+    - CJ-004
+    - CJ-006
+    - CJ-007
+  TSURF-012:
+    - CJ-001
+    - CJ-007
+    - CJ-008
+flow_to_surface_crosswalk:
+  CJ-001:
+    - TSURF-001
+    - TSURF-008
+    - TSURF-012
+  CJ-002:
+    - TSURF-002
+    - TSURF-004
+  CJ-003:
+    - TSURF-002
+    - TSURF-003
+    - TSURF-004
+    - TSURF-005
+    - TSURF-006
+    - TSURF-007
+  CJ-004:
+    - TSURF-001
+    - TSURF-003
+    - TSURF-004
+    - TSURF-006
+    - TSURF-007
+    - TSURF-009
+    - TSURF-011
+  CJ-005:
+    - TSURF-005
+    - TSURF-008
+    - TSURF-010
+  CJ-006:
+    - TSURF-009
+    - TSURF-010
+    - TSURF-011
+  CJ-007:
+    - TSURF-001
+    - TSURF-008
+    - TSURF-011
+    - TSURF-012
+  CJ-008:
+    - TSURF-003
+    - TSURF-007
+    - TSURF-009
+    - TSURF-012
+registry_boundary:
+  registry_journey_count: 0
+  current_state_critical_journey_count: 8
+  disposition: phase_boundary
+  explanation: >-
+    No operational flow is unregistered in phase 01: all twelve toolkit
+    surfaces map to the CJ-NNN catalog and all eight CJ-NNN records have
+    structured current-state coverage. Journey-NNN is future-state registry
+    authority and remains empty until phase 03. Creating Journey-NNN records now
+    would invent future-state scope before data, permissions, validation, and
+    edge-case interviews are confirmed.
+  authority:
+    - docs/delivery/documentation-first-policy.md
+    - docs/delivery/discovery/current-state-journey-coverage.yaml
+    - docs/delivery/progress.yaml#interview.phase_interview_status
+  gate_before_phase_03:
+    - Register future-state Journey-NNN records from confirmed phase 03 answers.
+    - Set maps_to_journey_id for every CJ-NNN record.
+    - Ensure registry journey count covers every critical CJ-NNN flow.
+    - Rerun this audit and keep gaps empty.
+counts:
+  actual_cli_dispatch_routes: 72
+  inventoried_cli_dispatch_routes: 72
+  unregistered_cli_dispatch_routes: 0
+  toolkit_surfaces: 12
+  mapped_toolkit_surfaces: 12
+  critical_current_state_journeys: 8
+  covered_current_state_journeys: 8
+  unregistered_operational_flows: 0
+  orphan_current_state_journeys: 0
+  wrong_mappings: 0
+gaps: []
+canonical_phase_gate_evidence:
+  - evidence_id: EVD-001
+    artifact_role: current_state_capture
+  - evidence_id: EVD-002
+    artifact_role: existing_systems_map
+  - evidence_id: EVD-003
+    artifact_role: critical_journeys_catalog
+supplementary_evidence_policy: >-
+  This report, the toolkit surface scan, and current-state journey coverage are
+  supporting evidence only. They do not claim artifact roles and do not replace
+  EVD-001 through EVD-003 as the phase approval gate.
+closed_reason: >-
+  The code-derived toolkit surface inventory and the current-state catalog are
+  bidirectionally complete. Future-state registry mapping is an explicit phase
+  boundary, not an unregistered current-state flow.

@@ -2,7 +2,7 @@
 name: delivery-customer-flow-auditor
 description: Cross-walks critical journeys, registry.yaml, app surface inventory, visual-verification scripts, and legacy journey docs to produce a gap report before future-state approval. Use when journey scope may be under-registered.
 ---
-# @delivery-os/managed version=2.7.0
+# @delivery-os/managed version=3.0.0
 
 # Delivery Customer Flow Auditor
 

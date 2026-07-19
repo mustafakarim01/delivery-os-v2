@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/cursor-audit-session.schema.json",
+  "title": "Delivery OS Cursor Audit Session Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_role",
+    "schema_version",
+    "conversation_id",
+    "generated_at",
+    "event_count",
+    "first_event_at",
+    "last_event_at",
+    "terminal_digest",
+    "tamper_assurance",
+    "observable_complete",
+    "known_blind_spots"
+  ],
+  "properties": {
+    "artifact_role": { "const": "cursor_audit_session" },
+    "schema_version": { "const": 1 },
+    "conversation_id": { "type": "string", "minLength": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "event_count": { "type": "integer", "minimum": 0 },
+    "first_event_at": { "type": ["string", "null"] },
+    "last_event_at": { "type": ["string", "null"] },
+    "terminal_digest": {
+      "type": ["string", "null"],
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "tamper_assurance": { "const": "tamper_evident" },
+    "observable_complete": { "type": "boolean" },
+    "observable_coverage_percent": { "type": "number", "minimum": 0, "maximum": 100 },
+    "runtime_kind": { "type": "string" },
+    "models": { "type": "array", "items": { "type": "string" } },
+    "transcript_status": { "type": "string" },
+    "missing_events": { "type": "array", "items": { "type": "string" } },
+    "known_blind_spots": { "type": "array", "items": { "type": "string" } },
+    "unmatched_operations": { "type": "array" },
+    "unexplained_file_changes": { "type": "array", "items": { "type": "string" } }
+  }
+}

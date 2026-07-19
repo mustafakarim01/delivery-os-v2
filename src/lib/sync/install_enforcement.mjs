@@ -20,7 +20,11 @@ function gitignore_template_path() {
 function pre_commit_template() {
   return `#!/bin/sh
 set -e
-if [ -f scripts/delivery-os.mjs ]; then
+if [ -f package.json ] && [ "$(node -p "require('./package.json').name" 2>/dev/null)" = "@delivery-os/toolkit" ]; then
+  npm run lint
+  npm run catalog:check
+  npm run validate:proof
+elif [ -f scripts/delivery-os.mjs ]; then
   node scripts/delivery-os.mjs validate --validation-mode ci
 elif [ -x node_modules/.bin/delivery-os ]; then
   npx delivery-os validate --validation-mode ci

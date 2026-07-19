@@ -1,4 +1,4 @@
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 # Phase discovery current state — Discovery current state output contract
 
 Canonical human guide: `phases/01_discovery_current_state/README.md`

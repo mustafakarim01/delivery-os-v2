@@ -1,0 +1,49 @@
+artifact_role: feature_official_doc_refs
+feature_id: Feature-021
+journey_id: Journey-007
+contract_version: 3.0.0-draft.3
+revision: 3
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:2855183b53cb848b40eb8235aaba31a4f460d9fd0455f40058e59f171cd5f346
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
+updated_at: 2026-07-15T13:03:30.003Z
+official_doc_refs:
+  - source_type: official_docs
+    source_url: https://laravel.com/docs/13.x/deployment
+    standard_id: std-laravel-deployment
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-deployment.md
+    retrieved_on: 2026-07-15
+    topic: Laravel deployment and process lifecycle
+    implementation_rule: Use Laravel optimize and health facilities where applicable, reload long-running Laravel services after release, and obtain exact build, release, rollback, and process commands from the detected hosting platform's first-party docs.
+  - source_type: official_docs
+    source_url: https://laravel.com/docs/13.x/migrations
+    standard_id: std-laravel-isolated-migrations
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-migrations.md
+    retrieved_on: 2026-07-15
+    topic: Multi-server migration concurrency
+    implementation_rule: When deployment nodes can race, run migrations with isolation only after verifying the shared cache driver supports atomic locks; pair schema changes with an approved deployment and rollback strategy.
+  - source_type: official_docs
+    source_url: https://www.php.net/supported-versions.php
+    standard_id: std-php-support-lifecycle
+    toolkit_cache_path: packages/official-docs/sources/php/php-supported-versions.md
+    retrieved_on: 2026-07-15
+    topic: PHP runtime support
+    implementation_rule: Detect CLI, test, and hosting PHP versions. Classify each as active, security-only, or end-of-life; block end-of-life production targets and surface runtime parity differences.
+  - source_type: official_docs
+    source_url: https://getcomposer.org/doc/articles/composer-platform-dependencies.md
+    standard_id: std-composer-platform
+    toolkit_cache_path: packages/official-docs/sources/composer/composer-platform-dependencies.md
+    retrieved_on: 2026-07-15
+    topic: PHP and extension platform requirements
+    implementation_rule: Detect PHP and ext-*/lib-* requirements and run composer check-platform-reqs against deployment reality. Never infer hosting compatibility only from local dependency resolution or a configured fake platform.
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-evidence-privacy
+    retrieved_on: 2026-07-15
+    topic: Privacy-safe delivery evidence
+    implementation_rule: Minimize collected data; classify, redact, control access to, retain, and delete evidence throughout delivery. Detect and cite applicable legal/client authority per project instead of treating one jurisdiction's guidance as universal.

@@ -1,7 +1,8 @@
 ---
 source_id: frameio-index-index
 source_url: "https://next.developer.frame.io/llms.txt"
-fetched_at: 2026-07-15T12:04:35.507Z
+fetched_at: 2026-07-19T12:25:13.472Z
+fidelity: full
 relevance: "Full Frame.io V4 API index"
 title: "frameio-index index"
 ---

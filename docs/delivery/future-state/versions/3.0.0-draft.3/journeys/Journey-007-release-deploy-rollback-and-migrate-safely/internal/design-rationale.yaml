@@ -1,0 +1,53 @@
+artifact_role: design_rationale
+scope_type: journey
+scope_id: Journey-007
+contract_version: 3.0.0-draft.3
+revision: 3
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:7b95dff08e3175103fb470cb06430be1b36fec28d59f754f551f8a7fdbba0f5e
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
+status: proposed
+primary_role_ids:
+  - role_toolkit_maintainer
+  - role_builder
+  - role_product_owner
+  - role_capability_adapter
+  - role_independent_verifier
+interview_refs:
+  - Q-014
+  - Q-025
+  - Q-028
+  - Q-030
+  - Q-031
+  - Q-032
+  - Q-034
+  - Q-035
+  - Q-036
+visual_identity_standard_id: std-design-authority-selection
+because:
+  - pillar: official_documentation
+    standard_id: std-source-verification-evidence
+    statement_da: "English-project rationale: Honest source-cache and online verification claims directly constrains this operational flow."
+    statement_en: Honest source-cache and online verification claims directly constrains this operational flow.
+  - pillar: user_role
+    role_id: role_toolkit_maintainer
+    statement_da: "English-project rationale: the primary role needs explicit action, consequence, and recovery ownership."
+    statement_en: The primary role needs explicit action, consequence, and recovery ownership.
+  - pillar: visual_identity
+    standard_id: std-design-authority-selection
+    statement_da: "English-project rationale: owner-visible states use the approved project authority and accessible semantics."
+    statement_en: Owner-visible states use the approved project authority and accessible semantics.
+ai_guidance: Use English only for owner materials. Lead with decision, operational consequence, tradeoff, cost, and example; never imply approval.
+official_doc_refs:
+  - source_type: internal_policy
+    source_url: phases/02_research_and_standards/official-doc-manifest.yaml
+    standard_id: std-source-verification-evidence
+    retrieved_on: 2026-07-15
+    topic: Honest source-cache and online verification claims
+    implementation_rule: "Base research claims on fetched cache content, recorded cache/evidence hashes, and documented direct source checks. Treat online availability, HEAD, or secondary verification warnings as fail-open diagnostics: they may trigger review but are not live validator proof of content, currency, or authority. Never report an online warning-only check as successful live verification."
+updated_at: 2026-07-15T13:03:30.003Z

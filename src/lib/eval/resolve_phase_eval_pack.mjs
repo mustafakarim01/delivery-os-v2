@@ -11,6 +11,7 @@ const phase_packs_root = path.join(
 
 export const phase_specialist_skills = {
   '01_discovery_current_state': ['delivery-discovery'],
+  '03_future_state_journeys_features': ['delivery-future-state'],
   '04_workplace_journey_validation': ['delivery-workplace-validation'],
   '07_prototype_visual_ux_review': [
     'delivery-approval',
@@ -29,14 +30,22 @@ export function resolve_current_phase(project_root) {
 
 export function load_phase_eval_pack(phase_id) {
   const pack_path = path.join(phase_packs_root, `${phase_id}.json`);
-  if (!fs.existsSync(pack_path)) return null;
-  return JSON.parse(fs.readFileSync(pack_path, 'utf8'));
+  if (fs.existsSync(pack_path)) {
+    return JSON.parse(fs.readFileSync(pack_path, 'utf8'));
+  }
+  if (!fs.existsSync(phase_packs_root)) return null;
+  for (const file_name of fs.readdirSync(phase_packs_root).filter((name) => name.endsWith('.json'))) {
+    const candidate = JSON.parse(
+      fs.readFileSync(path.join(phase_packs_root, file_name), 'utf8'),
+    );
+    if (candidate.phase_id === phase_id) return candidate;
+  }
+  return null;
 }
 
 export function resolve_phase_eval_config(project_root) {
   const phase_id = process.env.EVAL_PHASE_PACK || resolve_current_phase(project_root);
-  const pack = (phase_id && load_phase_eval_pack(phase_id))
-    || load_phase_eval_pack('07_prototype_visual_ux_review');
+  const pack = phase_id ? load_phase_eval_pack(phase_id) : null;
 
   if (!pack) {
     throw new Error(`no eval pack found for phase ${phase_id || '(unknown)'}`);

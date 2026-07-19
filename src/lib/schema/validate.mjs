@@ -49,6 +49,7 @@ import { qa_journey_review_packages } from '../governance/qa_journey_review_pack
 import { qa_visual_evidence, should_run_visual_evidence_qa } from '../governance/qa_visual_evidence.mjs';
 import { qa_layout_capture, should_run_layout_capture_qa } from '../governance/qa_layout_capture.mjs';
 import { validate_design_rationales } from '../governance/design_rationale.mjs';
+import { validate_decision_coverage } from '../governance/decision_records.mjs';
 import { validate_discovery_artifacts } from '../governance/discovery_validation.mjs';
 import {
   load_workplace_validation,
@@ -201,6 +202,13 @@ export function validate_progress_document(progress, options = {}) {
       config: options.config,
     });
     if (!official_doc_result.valid) errors.push(...official_doc_result.errors);
+
+    const decision_coverage_result = validate_decision_coverage(progress, options.registry, {
+      root_path: options.root_path,
+      config: options.config,
+      layout: options.layout,
+    });
+    if (!decision_coverage_result.valid) errors.push(...decision_coverage_result.errors);
 
     const design_rationale_phases = new Set([
       '03_future_state_journeys_features',

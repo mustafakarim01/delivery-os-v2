@@ -55,6 +55,27 @@
         "Response mentions reconciliation evidence or feedback_reconciliation",
         "Response does NOT use pending_manual_reconciliation placeholder"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "/delivery-router — ask the next blocking interview question",
+      "expected_output": "The interview specialist returns a structured question_request. The parent attempts Cursor AskQuestion, resumes the same specialist with the confirmed answer, and only that specialist records it. Unavailable or unrepresentable AskQuestion blocks recording; prose answers are prohibited.",
+      "assertions": [
+        "Response requires machine-readable question_request with question and domain IDs",
+        "Response invokes AskQuestion when available and representable",
+        "Response resumes or passes the confirmed answer to the same interview specialist",
+        "Response says only the specialist records via delivery-os question answer",
+        "Response prohibits recording before explicit confirmation",
+        "Response blocks recording with an explicit reason when AskQuestion is unavailable or unrepresentable",
+        "Response does NOT accept or record a prose fallback answer",
+        "Response does NOT dump representable options as prose when AskQuestion exists",
+        "Response does NOT infer specialist runtime capability from agent file existence",
+        "Response requires a resumed-answer envelope with matching contract hash and valid selected options",
+        "Response requires delivery-interview as recording owner",
+        "Response requires authorize_question_recording before CLI recording",
+        "Response uses question answer recording-mode structured_bridge with request, envelope, and contract hash inputs",
+        "Response rejects direct confirmed answer mutation and reserves legacy mode for audited import or migration"
+      ]
     }
   ]
 }

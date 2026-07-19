@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// @delivery-os/managed version=2.9.0
+// @delivery-os/managed version=3.0.0
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';

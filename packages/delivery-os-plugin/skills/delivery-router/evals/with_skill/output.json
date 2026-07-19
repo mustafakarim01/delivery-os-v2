@@ -1,25 +1,30 @@
 {
   "version": 1,
-  "generated_at": "2026-07-10T16:15:53.501Z",
+  "generated_at": "2026-07-19T14:32:44.264Z",
   "project": {
-    "name": "app.byenshvidevareservice",
-    "root": "/Users/mustafakarim/Documents/GitHub/app.byenshvidevareservice",
+    "name": "delivery-os-v2",
+    "root": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2",
     "doc_language": "en",
-    "stack": "laravel",
-    "herd_domain": "app.byenshvidevareservice.test",
-    "golden": true
+    "stack": "node_js",
+    "herd_domain": null,
+    "golden": false
   },
   "phase": {
-    "id": "07_prototype_visual_ux_review",
-    "label": "Prototype visual UX review",
-    "status": "in_progress",
-    "specialist_skill": "delivery-ui-ux-review"
+    "id": "03_future_state_journeys_features",
+    "label": "Future state journeys and features",
+    "status": "blocked",
+    "effective_status": "blocked",
+    "specialist_skill": "delivery-interview",
+    "doc_path": "phases/03_future_state_journeys_features/README.md",
+    "interview_gate_path": "phases/03_future_state_journeys_features/interview-gate.yaml",
+    "ai_commands_path": "phases/03_future_state_journeys_features/ai-commands.md"
   },
   "next_step": {
-    "title": "Continue current phase: 07_prototype_visual_ux_review.",
-    "why": "Prototype visual UX review is marked in_progress in progress.yaml.",
-    "action": "Invoke delivery-ui-ux-review for all registry journeys (Journey-001, Journey-002, Journey-003, Journey-004, Journey-005, Journey-006, Journey-007): Capture desktop and mobile browser evidence for media journeys (Journey-001, Journey-002, Journey-004, Journey-005, Journey-006) at https://app.byenshvidevareservice.test. For boundary journeys (Journey-003, Journey-007), complete boundary exception review via future-state docs and registered exception artifacts — do not fabricate prototype media. Apply docs/delivery/reviews/visual-review-rubric.yaml for every registry journey (media capture or boundary_review), complete WCAG 2.2 AA accessibility review, then request PO approval for phase 06.",
-    "blocked_from": "Downstream phases until this phase is approved or explicitly marked not_applicable."
+    "title": "Resolve the highest upstream invalidation or blocking issue.",
+    "why": "Downstream progress cannot continue while invalidations or blocking issues are unresolved.",
+    "action": "Delegate via Task tool to subagent delivery-interview for 03_future_state_journeys_features; specialist reads .cursor/skills/delivery-interview/SKILL.md before any mutation.",
+    "blocked_from": "Any downstream phase depending on the invalidated artifact or blocked issue.",
+    "phase_doc_path": "phases/03_future_state_journeys_features/README.md"
   },
   "scope": {
     "journeys": [
@@ -29,7 +34,8 @@
       "Journey-004",
       "Journey-005",
       "Journey-006",
-      "Journey-007"
+      "Journey-007",
+      "Journey-008"
     ],
     "features": [
       "Feature-001",
@@ -48,58 +54,45 @@
       "Feature-014",
       "Feature-015",
       "Feature-016",
-      "Feature-017"
+      "Feature-017",
+      "Feature-018",
+      "Feature-019",
+      "Feature-020",
+      "Feature-021",
+      "Feature-022",
+      "Feature-023",
+      "Feature-024"
     ],
-    "boundary_journeys": [
-      "Journey-003",
-      "Journey-007"
-    ],
+    "boundary_journeys": [],
     "media_journeys": [
       "Journey-001",
       "Journey-002",
+      "Journey-003",
       "Journey-004",
       "Journey-005",
-      "Journey-006"
+      "Journey-006",
+      "Journey-007",
+      "Journey-008"
     ],
-    "journey_count": 7,
-    "feature_count": 17
+    "journey_count": 8,
+    "feature_count": 24
   },
   "requirements": {
     "evidence": [
       {
-        "requirement_id": "prototype_visual_review_desktop",
+        "requirement_id": "future_state_spec",
         "types": [
-          "screenshot",
-          "browser_snapshot"
+          "approval_file"
         ],
         "artifact_roles": [
-          "prototype_visual_review"
-        ],
-        "viewport": "desktop"
-      },
-      {
-        "requirement_id": "prototype_visual_review_mobile",
-        "types": [
-          "screenshot",
-          "browser_snapshot"
-        ],
-        "artifact_roles": [
-          "prototype_visual_review"
-        ],
-        "viewport": "mobile"
-      },
-      {
-        "requirement_id": "prototype_accessibility_review",
-        "types": [
-          "accessibility_report"
-        ],
-        "artifact_roles": [
-          "prototype_visual_review",
-          "prototype_accessibility_review"
+          "future_state_spec"
         ]
       }
     ],
-    "journey_artifact_types": []
+    "journey_artifact_types": [
+      "journey_markdown",
+      "journey_design_rationale"
+    ]
   },
   "quality_bar": {
     "accessibility_target": "wcag_2_2_aa",
@@ -107,14 +100,24 @@
     "refactor_review_required": true,
     "official_docs_required": true,
     "custom_code_naming": "snake_case",
-    "stack": "laravel"
+    "stack": "node_js"
+  },
+  "cursor_audit": {
+    "conversation_id": "0c840ffd-6666-4d92-ad7b-d8bf235ba6aa",
+    "observable_complete": false,
+    "observable_coverage_percent": 96.4,
+    "transcript_status": "captured",
+    "missing_events": [
+      "sessionStart",
+      "git_baseline_unavailable"
+    ],
+    "known_blind_spots": [
+      "Desktop AskQuestion/HITL has no separately documented hook event.",
+      "Local hash chains are tamper-evident, not tamper-proof without an external anchor."
+    ],
+    "terminal_digest": "sha256:26add82b4b39d4f2ee775c964c374d05537b4c57cefd957d3f231cacfa71e441"
   },
   "official_docs": [
-    {
-      "key": "agentskills_spec",
-      "path": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/official-docs/sources/agentskills/agentskills-spec.md",
-      "source": "packages/official-docs/sources/agentskills/agentskills-spec.md"
-    },
     {
       "key": "cursor_skills",
       "path": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/official-docs/sources/cursor/cursor-skills.md",
@@ -124,102 +127,909 @@
       "key": "cursor_mcp",
       "path": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/official-docs/sources/cursor/cursor-mcp.md",
       "source": "packages/official-docs/sources/cursor/cursor-mcp.md"
-    },
-    {
-      "key": "herd_installation",
-      "path": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/official-docs/sources/laravel/herd-installation.md",
-      "source": "packages/official-docs/sources/laravel/herd-installation.md"
-    },
-    {
-      "key": "wcag_22",
-      "path": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/official-docs/sources/wcag/wcag-22-spec.md",
-      "source": "packages/official-docs/sources/wcag/wcag-22-spec.md"
-    },
-    {
-      "key": "frameio_comments",
-      "path": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/official-docs/sources/frameio/frameio-comments-list.mdx",
-      "source": "packages/official-docs/sources/frameio/frameio-comments-list.mdx"
     }
   ],
   "mcp_actions": [
     {
-      "server": "cursor-ide-browser",
-      "action": "browser_navigate",
-      "url": "https://app.byenshvidevareservice.test",
-      "reason": "Open local Herd site for UI review and screenshot capture"
-    },
-    {
       "server": "user-herd",
       "action": "get_all_sites",
       "reason": "Resolve Herd site metadata for local development"
-    },
-    {
-      "server": "frameio",
-      "action": "use_official_mcp",
-      "url": "https://next.developer.frame.io/_mcp/server",
-      "reason": "Push review package, wait for user review, fetch comments via V4 API"
     }
   ],
-  "blockers": [],
+  "blockers": [
+    {
+      "kind": "interview_blocking",
+      "message": "Q-001: What is the client name folder in the shared a-round Frame.io project?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-001 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-002: What is the application name under 5. Programmering?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-002 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-003: Has delivery-os frameio interview been run and confirmed for this repo?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-003 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-037: Who will attend the workplace validation meeting from the client side?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-037 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-038: Does each drafted journey match what happens at the client workplace in real operations?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-038 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-039: Which journeys need revision after workplace walkthrough?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-039 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-040: Are there boundary or out-of-scope journeys that need explicit waiver metadata?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-040 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-041: For the primary record-detail screen: what is the single primary action in the early workflow state versus the ready-for-next-step state?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-041 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-042: What is the most dangerous user action in the app (e.g. destructive overwrite, wrong record match, bulk status change)?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-042 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-043: What must a field or mobile role user see above the fold on the primary task-detail screen?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-043 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-044: Name three visual qualities the design must embody (e.g. calm, precise, capable).",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-044 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-045: Name three visual qualities the design must avoid (e.g. playful, dashboard-y, card-heavy).",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-045 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-046: Which platform convention is the primary UI reference for this product (existing design system, shadcn, Fluent, other)?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-046 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-047: Who confirms design constitution decisions — product owner only, or product owner plus designer?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-047 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-048: Which journeys must the prototype cover for stakeholder review?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-048 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-049: Which screens can be stubbed vs must be fully interactive?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-049 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-050: What data may use fixtures vs must connect to real systems?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-050 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-051: Are design constitution screen specs confirmed for every prototype surface?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-051 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-052: Which prototype shortcuts are acceptable (mock data, hardcoded flows)?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-052 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-053: What must not be faked in the prototype (permissions, destructive actions)?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-053 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-054: Is WCAG 2.2 AA the acceptance floor for prototype review?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-054 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-055: Which viewports must be reviewed — desktop only, or desktop and mobile?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-055 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-056: What visual rubric score threshold blocks prototype approval?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-056 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-057: Who must approve the prototype before implementation planning?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-057 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-058: What evidence is required before prototype approval (screenshots, walkthrough, Frame.io)?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-058 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-059: How are change requests recorded after prototype review?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-059 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-069: Are production visual rubric thresholds stricter than prototype?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-069 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-070: Who must sign off production UX before handoff?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-070 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-071: Which production surfaces require fresh screenshot evidence?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-071 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-072: How should users recover from errors in production?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-072 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-073: What support or escalation path exists after launch?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-073 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-074: What monitoring or alerting is required?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-074 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-075: What must be included in the client handoff package?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-075 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "interview_blocking",
+      "message": "Q-076: Who provides final handoff signoff and walkthrough video approval?",
+      "remediation": "DEC-011 parent-asks-first: parent Agent invokes Cursor AskQuestion for Q-076 using brief/interview-gate prompts/options, validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; ACP cursor/ask_question is the durable alternate; if no structured surface appears, stop with cursor_hitl_surface_unspecified; delivery-interview may verify but does not provide identity authority"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "journey review markdown out of sync: docs/delivery/journeys/Journey-001-onboard-or-migrate-a-laravel-project/review/journey-client.da.md (missing_review_file)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "journey review markdown out of sync: docs/delivery/journeys/Journey-002-route-the-next-customer-flow-decision/review/journey-client.da.md (missing_review_file)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "journey review markdown out of sync: docs/delivery/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/review/journey-client.da.md (missing_review_file)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "journey review markdown out of sync: docs/delivery/journeys/Journey-004-enforce-one-quality-and-governance-floor/review/journey-client.da.md (missing_review_file)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "journey review markdown out of sync: docs/delivery/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/review/journey-client.da.md (missing_review_file)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "journey review markdown out of sync: docs/delivery/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/review/journey-client.da.md (missing_review_file)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "journey review markdown out of sync: docs/delivery/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/review/journey-client.da.md (missing_review_file)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "journey review markdown out of sync: docs/delivery/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/review/journey-client.da.md (missing_review_file)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-005-router-decision-engine/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-007-specialist-execution-contracts/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-008-behavior-based-state-evidence/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-013-canonical-generator-unification/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-015-central-version-and-managed-header-authority/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-018-authority-and-source-drift-verification/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-020-new-major-migration-tooling/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    },
+    {
+      "kind": "design_rationale_drift",
+      "message": "feature review markdown out of sync: docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/review/feature-summary.md (content_drift)",
+      "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+    }
+  ],
   "approval_gaps": [
     {
       "kind": "phase_not_approved",
-      "message": "07_prototype_visual_ux_review status is in_progress — approval required before downstream phases",
-      "remediation": "delivery-os approve --phase 07_prototype_visual_ux_review"
-    },
-    {
-      "kind": "frameio_reconciliation",
-      "message": "07_prototype_visual_ux_review feedback_reconciliation has reconciled: false",
-      "remediation": "Reconcile all comment threads before approval"
-    },
-    {
-      "kind": "frameio_reconciliation",
-      "message": "07_prototype_visual_ux_review missing explicit review_closed: true on reconciliation record",
-      "remediation": "Obtain stakeholder signoff and set review_closed: true"
+      "message": "03_future_state_journeys_features status is blocked — approval required before downstream phases",
+      "remediation": "delivery-os approve --phase 03_future_state_journeys_features"
     },
     {
       "kind": "downstream_blocked",
-      "message": "08_prototype_approval is blocked until 07_prototype_visual_ux_review is approved",
-      "remediation": "Complete 07_prototype_visual_ux_review and run delivery-os approve --phase 07_prototype_visual_ux_review"
+      "message": "04_workplace_journey_validation is blocked until 03_future_state_journeys_features is approved",
+      "remediation": "Complete 03_future_state_journeys_features and run delivery-os approve --phase 03_future_state_journeys_features"
     }
   ],
+  "design_rationale": {
+    "gate_active": true,
+    "status": "needs_sync",
+    "valid": true,
+    "blockers": [
+      {
+        "kind": "design_rationale_drift",
+        "message": "journey review markdown out of sync: docs/delivery/journeys/Journey-001-onboard-or-migrate-a-laravel-project/review/journey-client.da.md (missing_review_file)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "journey review markdown out of sync: docs/delivery/journeys/Journey-002-route-the-next-customer-flow-decision/review/journey-client.da.md (missing_review_file)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "journey review markdown out of sync: docs/delivery/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/review/journey-client.da.md (missing_review_file)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "journey review markdown out of sync: docs/delivery/journeys/Journey-004-enforce-one-quality-and-governance-floor/review/journey-client.da.md (missing_review_file)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "journey review markdown out of sync: docs/delivery/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/review/journey-client.da.md (missing_review_file)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "journey review markdown out of sync: docs/delivery/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/review/journey-client.da.md (missing_review_file)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "journey review markdown out of sync: docs/delivery/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/review/journey-client.da.md (missing_review_file)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "journey review markdown out of sync: docs/delivery/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/review/journey-client.da.md (missing_review_file)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-005-router-decision-engine/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-007-specialist-execution-contracts/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-008-behavior-based-state-evidence/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-013-canonical-generator-unification/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-015-central-version-and-managed-header-authority/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-018-authority-and-source-drift-verification/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-020-new-major-migration-tooling/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      },
+      {
+        "kind": "design_rationale_drift",
+        "message": "feature review markdown out of sync: docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/review/feature-summary.md (content_drift)",
+        "remediation": "node scripts/delivery-os.mjs sync review-official-docs"
+      }
+    ],
+    "drift_files": [
+      {
+        "path": "docs/delivery/journeys/Journey-001-onboard-or-migrate-a-laravel-project/review/journey-client.da.md",
+        "kind": "journey",
+        "reason": "missing_review_file"
+      },
+      {
+        "path": "docs/delivery/journeys/Journey-002-route-the-next-customer-flow-decision/review/journey-client.da.md",
+        "kind": "journey",
+        "reason": "missing_review_file"
+      },
+      {
+        "path": "docs/delivery/journeys/Journey-003-execute-scoped-work-and-independently-verify-behavior/review/journey-client.da.md",
+        "kind": "journey",
+        "reason": "missing_review_file"
+      },
+      {
+        "path": "docs/delivery/journeys/Journey-004-enforce-one-quality-and-governance-floor/review/journey-client.da.md",
+        "kind": "journey",
+        "reason": "missing_review_file"
+      },
+      {
+        "path": "docs/delivery/journeys/Journey-005-generate-and-distribute-unified-toolkit-behavior/review/journey-client.da.md",
+        "kind": "journey",
+        "reason": "missing_review_file"
+      },
+      {
+        "path": "docs/delivery/journeys/Journey-006-evaluate-contracts-with-portable-fixtures/review/journey-client.da.md",
+        "kind": "journey",
+        "reason": "missing_review_file"
+      },
+      {
+        "path": "docs/delivery/journeys/Journey-007-release-deploy-rollback-and-migrate-safely/review/journey-client.da.md",
+        "kind": "journey",
+        "reason": "missing_review_file"
+      },
+      {
+        "path": "docs/delivery/journeys/Journey-008-operate-recover-maintain-and-improve-delivery/review/journey-client.da.md",
+        "kind": "journey",
+        "reason": "missing_review_file"
+      },
+      {
+        "path": "docs/delivery/features/Feature-001-versioned-2-x-baseline-and-migration-input/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-002-adaptive-laravel-and-runtime-detection/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-003-localized-owner-context-and-jurisdiction-discovery/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-004-canonical-product-and-phase-contract-schemas/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-005-router-decision-engine/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-006-adaptive-interviews-and-risk-classified-unknowns/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-007-specialist-execution-contracts/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-008-behavior-based-state-evidence/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-009-independent-verification-and-claim-reconciliation/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-010-universal-quality-accessibility-security-and-evidence-gates/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-011-mandatory-ci-and-fail-closed-pre-commit-enforcement/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-012-impact-scoped-invalidation-and-deterministic-safe-repair/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-013-canonical-generator-unification/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-014-distribution-consolidation-and-managed-asset-boundaries/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-015-central-version-and-managed-header-authority/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-016-portable-isolated-evaluation-fixtures/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-017-contract-router-generator-and-migration-regression-suite/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-018-authority-and-source-drift-verification/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-019-release-readiness-and-distribution-gate/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-020-new-major-migration-tooling/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-021-deployment-rollback-and-production-readonly-gates/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-022-operations-maintenance-incident-and-recovery-lifecycle/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-023-capability-adapter-contracts-and-degraded-states/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      },
+      {
+        "path": "docs/delivery/features/Feature-024-audited-improvement-and-lifecycle-feedback/review/feature-summary.md",
+        "kind": "feature",
+        "reason": "content_drift"
+      }
+    ],
+    "remediation_steps": [
+      "node scripts/delivery-os.mjs generate journey-client-locales --overwrite-existing",
+      "node scripts/delivery-os.mjs sync review-official-docs",
+      "npm run delivery:validate -- --validation-mode ci"
+    ]
+  },
+  "delegation": {
+    "mode": "single_project",
+    "required": true,
+    "objective": "Reconfirm interview answers domain-by-domain; record only PO-confirmed answers",
+    "phase_id": "03_future_state_journeys_features",
+    "scope": {
+      "journeys": [
+        "Journey-001",
+        "Journey-002",
+        "Journey-003",
+        "Journey-004",
+        "Journey-005",
+        "Journey-006",
+        "Journey-007",
+        "Journey-008"
+      ],
+      "features": [
+        "Feature-001",
+        "Feature-002",
+        "Feature-003",
+        "Feature-004",
+        "Feature-005",
+        "Feature-006",
+        "Feature-007",
+        "Feature-008",
+        "Feature-009",
+        "Feature-010",
+        "Feature-011",
+        "Feature-012",
+        "Feature-013",
+        "Feature-014",
+        "Feature-015",
+        "Feature-016",
+        "Feature-017",
+        "Feature-018",
+        "Feature-019",
+        "Feature-020",
+        "Feature-021",
+        "Feature-022",
+        "Feature-023",
+        "Feature-024"
+      ]
+    },
+    "specialist": {
+      "id": "delivery-interview",
+      "agent_path": ".cursor/agents/delivery-interview.md",
+      "skill_path": ".cursor/skills/delivery-interview/SKILL.md",
+      "exists": true
+    },
+    "capability_preflight": {
+      "runtime_mode": "unknown",
+      "specialist_invocation": {
+        "status": "attempt_required",
+        "definition_available": true
+      },
+      "ask_question": {
+        "status": "attempt_required",
+        "required_for_representable_interview_questions": true,
+        "parent_asks_first": true,
+        "interview_ready_is_not_a_gate": true
+      },
+      "hitl_status": "attempt_required",
+      "file_existence_is_runtime_proof": false,
+      "agent_execution_allowed": false,
+      "interview_ready": false,
+      "dispatch_allowed": true,
+      "capability_evidence_role": "diagnostic_only",
+      "declared_cli_probe_is_not_certification": true
+    },
+    "allowed_commands": [],
+    "compatibility_fallback": {
+      "allowed_when": [],
+      "mode": "scoped_specialist_available",
+      "interview_recording_allowed": false,
+      "instructions": [
+        "State the runtime capability reason explicitly",
+        "Do not claim that a specialist ran when the parent performs the work",
+        "Do not infer or record interview answers without an explicit parent Cursor HITL result and schema-valid CLI input",
+        "DEC-011: the parent asks first; specialist subagents may prepare or verify context but never authorize recording",
+        "Do not present interview options as prose when Cursor HITL is unspecified; stop with cursor_hitl_surface_unspecified and follow interview-cursor-hitl-matrix.md; never invent tool-inventory unavailability or a Delivery OS CLI questionnaire",
+        "CLI runtime probes, hooks, and historical observations are diagnostic evidence only and never authorize a mutation",
+        "Do not record delegation audit flags for tools that did not run",
+        "Never select human or CI execution mode from an agent --actor string"
+      ]
+    },
+    "verifier": {
+      "id": "delivery-verifier",
+      "agent_path": ".cursor/agents/delivery-verifier.md",
+      "required_after_specialist": false,
+      "recommended_after_material_work": true,
+      "readonly": true,
+      "exists": true
+    },
+    "allowed_mutations": [],
+    "required_evidence": [
+      "design_rationale_remediation_complete"
+    ],
+    "prohibited_parent_actions": [],
+    "blocker_handling": {
+      "interview": "delivery-interview",
+      "setup": "delivery-orchestrator",
+      "design_rationale": "delivery-orchestrator",
+      "invalidation": "delivery-orchestrator"
+    },
+    "return_schema": {
+      "result_variants": [
+        "completion",
+        "question_request"
+      ],
+      "required_fields": [
+        "phase_id",
+        "objective",
+        "completed",
+        "artifacts",
+        "commands",
+        "evidence_ids",
+        "validation",
+        "blockers",
+        "contract_hash"
+      ],
+      "prohibited_claims": [
+        "phase_approved",
+        "interview_complete_without_recorded_answers",
+        "validation_passed_without_command_output"
+      ],
+      "question_request": {
+        "schema_path": "packages/schemas/question-request.schema.json",
+        "required_fields": [
+          "question_id",
+          "domain_id",
+          "prompt",
+          "context",
+          "options",
+          "allow_multiple",
+          "free_text_policy",
+          "recording_instruction",
+          "fallback_reason_required",
+          "contract_hash"
+        ],
+        "free_text_policy_values": [
+          "disallowed",
+          "allowed",
+          "required"
+        ],
+        "recording_instruction": "After the parent collects an explicit Cursor HITL result, record the schema-valid envelope through delivery-os question answer <id> --state confirmed --recording-mode structured_bridge --question-request <path> --resumed-answer <path> --contract-hash <active_hash>.",
+        "fallback_reason_required": true
+      },
+      "resumed_answer": {
+        "schema_path": "packages/schemas/resumed-answer-envelope.schema.json",
+        "validator": "src/lib/governance/question_bridge.mjs",
+        "required_fields": [
+          "question_id",
+          "domain_id",
+          "contract_hash",
+          "selected_option_ids",
+          "free_text",
+          "confirmation_state",
+          "user_actor",
+          "recording_owner",
+          "interaction_mode",
+          "structured_ui_status",
+          "fallback_reason"
+        ],
+        "confirmation_state_input": "confirmed",
+        "authorization_success_state": "confirmed_ready_to_record",
+        "required_before_recording": true,
+        "recording_owner": "workflow attribution only; it is not an authorization or identity proof",
+        "requires_fresh_specialist_execution": false
+      }
+    },
+    "contract_hash": "sha256:66cb5e0f73cbcfe961e3b49b947538d7c4e3d7440e2720d9b26b9aed4e707d84",
+    "delegation_ready": true,
+    "delegation_blockers": [],
+    "execution_sequence": [
+      "delivery-os brief --json",
+      "attempt Cursor custom-subagent invocation and retain the observed result",
+      "Task subagent delivery-interview",
+      "Task subagent delivery-verifier (readonly)",
+      "parent synthesis with Delegation status"
+    ]
+  },
   "work_plan": [
-    "Load specialist skill: delivery-ui-ux-review",
-    "Inspect phase output contract: references/phase-output-contracts/07_prototype_visual_ux_review.md",
-    "Scope journeys: Journey-001, Journey-002, Journey-003, Journey-004, Journey-005, Journey-006, Journey-007",
-    "Collect required evidence types: screenshot|browser_snapshot; screenshot|browser_snapshot; accessibility_report",
-    "Apply docs/delivery/reviews/visual-review-rubric.yaml for every registry journey (media capture or boundary_review)",
-    "Boundary journeys (Journey-003, Journey-007): review future-state docs and boundary-journey-exception.yaml — no fabricated media",
-    "Media journeys (Journey-001, Journey-002, Journey-004, Journey-005, Journey-006): capture desktop + mobile evidence when applicable",
-    "Capture browser evidence at https://app.byenshvidevareservice.test (desktop + mobile when required)",
-    "Push Frame.io package, ask user to review, wait for \"done\", fetch comments, draft reconciliation",
-    "Execute MCP actions: cursor-ide-browser, user-herd, frameio",
+    "Delegation preflight: contract sha256:66cb5e0f73cbcfe961e3b49b947538d7c4e3d7440e2720d9b26b9aed4e707d84",
+    "When specialist context materially improves the work, invoke the Cursor custom subagent delivery-interview (.cursor/agents/delivery-interview.md)",
+    "Specialist reads .cursor/skills/delivery-interview/SKILL.md before any mutation",
+    "Parent may perform the governed work directly through deterministic CLI and state contracts",
+    "After material work, use readonly subagent delivery-verifier (.cursor/agents/delivery-verifier.md) for independent verification",
+    "Specialist return must include artifacts, commands, evidence_ids, validation, blockers, contract_hash",
+    "Do not claim completion until verifier reports pass or explicit blockers remain",
+    "Specialist-owned design rationale remediation: node scripts/delivery-os.mjs generate journey-client-locales --overwrite-existing",
+    "Specialist-owned design rationale remediation: node scripts/delivery-os.mjs sync review-official-docs",
+    "Specialist-owned design rationale remediation: npm run delivery:validate -- --validation-mode ci",
+    "Read docs/delivery/documentation-first-policy.md",
+    "Review human-facing artifacts via docs/delivery/REVIEW-INDEX.md",
+    "Read phase guide: phases/03_future_state_journeys_features/README.md",
+    "Review phase interview gate: phases/03_future_state_journeys_features/interview-gate.yaml",
+    "Agent CLI reference: phases/03_future_state_journeys_features/ai-commands.md",
+    "Scope journeys: Journey-001, Journey-002, Journey-003, Journey-004, Journey-005, Journey-006, Journey-007, Journey-008",
+    "Ensure every journey step has feature_ids and every feature has feature_markdown + feature_official_doc_refs artifacts",
+    "Collect required feature artifact types: feature_markdown, feature_official_doc_refs, feature_design_rationale",
+    "Collect required evidence types: approval_file",
+    "Execute MCP actions: user-herd",
     "Run delivery-os validate before requesting phase approval"
   ],
   "frameio": {
-    "enabled": true,
-    "workflow": [
-      "push_package",
-      "notify_user_review",
-      "wait_for_user_done",
-      "fetch_comments",
-      "draft_reconciliation",
-      "confirm_signoff"
-    ],
+    "enabled": false,
+    "workflow": [],
     "doctor": {
       "valid": true,
-      "skipped": false,
+      "skipped": true,
+      "reason": "Frame.io adapter disabled",
       "errors": [],
       "warnings": [],
       "details": {
-        "config_path": "/Users/mustafakarim/Documents/GitHub/app.byenshvidevareservice/delivery.config.yaml",
-        "cache_path": "/Users/mustafakarim/Documents/GitHub/app.byenshvidevareservice/.frameio-upload.local.json",
-        "config_account_id": "3ee35dcc-5372-4c23-ab1c-06b7a6fb4095",
-        "config_project_id": "4cd475c0-dd06-448c-b3d2-1bb73c559e88",
-        "cache_account_id": "3ee35dcc-5372-4c23-ab1c-06b7a6fb4095",
-        "cache_parent_folder_id": "8d1e57c1-f114-439e-9635-717a81020880",
-        "cache_project_view_id": null,
-        "cache_project_id": null
+        "config_path": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/delivery.config.yaml",
+        "cache_path": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/.frameio-upload.local.json"
       }
     }
   },
@@ -229,6 +1039,7 @@
     "progress_exists": true,
     "adapter_locked": true,
     "config_exists": true,
-    "frameio_enabled": true
-  }
+    "frameio_enabled": false
+  },
+  "meeting_prompt": null
 }

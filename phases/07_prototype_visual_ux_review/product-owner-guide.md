@@ -57,7 +57,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Scoped 6-item WCAG 2.2 AA checklist during Prototype visual UX review.
 
-**Why (industry standard):** The fetched source states: Web Content Accessibility Guidelines (WCAG) 2.2 covers a wide range of recommendations for making web content more accessible. Following these guidelines will make content more accessible to a wider range of people with disabilities, including accommodations for blindness and low vision, deafness and hearing loss, limited movement, speech disabilit
+**Why (industry standard):** Scoped 6-item WCAG 2.2 AA checklist.
 
 **Source:** [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) — toolkit cache: [`packages/official-docs/sources/wcag/wcag-22-spec.md`](../../packages/official-docs/sources/wcag/wcag-22-spec.md) — manifest rule: `wcag_aa_checklist`
 
@@ -67,7 +67,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** ARIA APG for interaction patterns during Prototype visual UX review.
 
-**Why (industry standard):** The fetched source states: Accessibility resources free online from the international standards organization: W3C Web Accessibility Initiative (WAI). How to build accessibility semantics into web patterns and widgets Learn how to make accessible web components and widgets with ARIA roles, states and properties and by implementing keyboard support.
+**Why (industry standard):** ARIA APG for interaction patterns.
 
 **Source:** [https://www.w3.org/WAI/ARIA/apg/](https://www.w3.org/WAI/ARIA/apg/) — toolkit cache: [`packages/official-docs/sources/wai/wai-aria-apg.md`](../../packages/official-docs/sources/wai/wai-aria-apg.md) — manifest rule: `wai_aria_patterns`
 
@@ -125,7 +125,7 @@ Details for each part — including official doc sources — are below.
 
 #### Prototype UX review criteria (`prototype_ux_review`)
 
-**Why (industry standard):** WCAG 2.2 and Delivery OS visual rubric thresholds must be confirmed before blocking prototype UX review runs. The fetched source states: Web Content Accessibility Guidelines (WCAG) 2.2 covers a wide range of recommendations for making web content more accessible. Following these guidelines will make content more accessible to a wider range of people with disabilities, including accommodations for blindness and low vision, deafness and hearing loss, limited movement, speech disabilit
+**Why (industry standard):** WCAG 2.2 and Delivery OS visual rubric thresholds must be confirmed before blocking prototype UX review runs.
 
 **Source:** [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) — [`packages/official-docs/sources/wcag/wcag-22-spec.md`](../../packages/official-docs/sources/wcag/wcag-22-spec.md) — manifest rule: `wcag_accessibility_floor` — [interview-gate.yaml](./interview-gate.yaml)
 

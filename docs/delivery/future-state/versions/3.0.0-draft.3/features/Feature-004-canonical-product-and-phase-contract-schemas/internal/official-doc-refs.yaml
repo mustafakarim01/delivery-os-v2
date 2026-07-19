@@ -1,0 +1,40 @@
+artifact_role: feature_official_doc_refs
+feature_id: Feature-004
+journey_id: Journey-002
+contract_version: 3.0.0-draft.3
+revision: 3
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:ef737d2ff216bc7102238fcf980b587f0d666100a0a96b89df6def2906695960
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
+updated_at: 2026-07-15T13:03:30.003Z
+official_doc_refs:
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-authority-separation
+    retrieved_on: 2026-07-15
+    topic: Business and technical authority boundaries
+    implementation_rule: Business owners authorize outcomes, business rules, constraints, risk acceptance, and approvals. Applicable standards and detected first-party project/platform docs authorize technical behavior. Record conflicts and engineering decisions; never silently substitute one authority for another.
+  - source_type: industry_standard
+    source_url: https://www.iso.org/standard/90219.html
+    standard_id: std-iso-12207-2026-public-scope
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-12207-2026-public-scope.md
+    retrieved_on: 2026-07-15
+    topic: Flexible software lifecycle process application
+    implementation_rule: Allow processes to operate concurrently, iteratively, recursively, and incrementally. Delivery OS gates evidence and decisions but must not claim ISO mandates its phase order. Do not cite or paraphrase inaccessible paid clauses.
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-versioned-snapshot-drift
+    retrieved_on: 2026-07-15
+    topic: Versioned authority snapshots and drift handling
+    implementation_rule: Run drift checks before implementation planning and client handoff across composer.json, composer.lock, PHP runtimes/extensions, frontend manifests/lockfiles, CI/hosting configuration, official-source versions/retrieval dates, jurisdictions, and client constraints. Retain unchanged snapshots with check evidence, refresh non-material changes with a recorded diff, invalidate affected downstream artifacts on material change, and block touched scope when authority is stale or unavailable.
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-evidence-privacy
+    retrieved_on: 2026-07-15
+    topic: Privacy-safe delivery evidence
+    implementation_rule: Minimize collected data; classify, redact, control access to, retain, and delete evidence throughout delivery. Detect and cite applicable legal/client authority per project instead of treating one jurisdiction's guidance as universal.

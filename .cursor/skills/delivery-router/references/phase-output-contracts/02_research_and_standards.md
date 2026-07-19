@@ -1,4 +1,4 @@
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 # Phase research and standards — Research and standards output contract
 
 Canonical human guide: `phases/02_research_and_standards/README.md`

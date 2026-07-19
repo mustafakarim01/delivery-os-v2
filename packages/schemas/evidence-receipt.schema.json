@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/evidence-receipt.schema.json",
+  "title": "Delivery OS Evidence Receipt",
+  "type": "object",
+  "required": [
+    "receipt_id",
+    "claim_id",
+    "evidence_type",
+    "artifact_path",
+    "artifact_sha256",
+    "recorded_at",
+    "privacy_classification"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "receipt_id": {
+      "type": "string",
+      "pattern": "^RCPT-[A-Z0-9][A-Z0-9_-]*$"
+    },
+    "claim_id": {
+      "type": "string",
+      "pattern": "^CLAIM-[A-Z0-9][A-Z0-9_-]*$"
+    },
+    "evidence_type": {
+      "type": "string",
+      "enum": ["authority", "code_trace", "automated_test", "runtime_acceptance"]
+    },
+    "artifact_path": { "type": "string", "minLength": 1 },
+    "artifact_sha256": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "recorded_at": { "type": "string", "format": "date-time" },
+    "environment_id": {
+      "type": "string",
+      "pattern": "^ENV-[A-Z0-9][A-Z0-9_-]*$"
+    },
+    "actor": { "type": "string", "minLength": 1 },
+    "privacy_classification": {
+      "type": "string",
+      "enum": ["public", "internal", "confidential", "restricted"]
+    },
+    "retention_policy": { "type": "string", "minLength": 1 }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "evidence_type": { "const": "runtime_acceptance" } },
+        "required": ["evidence_type"]
+      },
+      "then": { "required": ["environment_id"] }
+    }
+  ]
+}

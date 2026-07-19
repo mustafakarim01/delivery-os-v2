@@ -40,8 +40,18 @@ export function plugin_source_root() {
   return plugin_root;
 }
 
+function is_distributable_plugin_file(file) {
+  if (!file.relative.includes('/evals/')) return true;
+  if (file.relative.includes('/evals/sdk/')) return false;
+  if (file.relative.includes('/evals/with_skill/')
+    || file.relative.includes('/evals/without_skill/')) return false;
+  return !/(^|\/)(output|progress|report|trigger-report)\.json$/.test(file.relative);
+}
+
 export function build_plugin_manifest() {
-  const skills = list_files_recursive(path.join(plugin_root, 'skills')).map((file) => ({ kind: 'skill', ...file }));
+  const skills = list_files_recursive(path.join(plugin_root, 'skills'))
+    .filter(is_distributable_plugin_file)
+    .map((file) => ({ kind: 'skill', ...file }));
   const agents = list_files_recursive(path.join(plugin_root, 'agents')).map((file) => ({ kind: 'agent', ...file }));
   const rules = list_files_recursive(path.join(plugin_root, 'rules')).map((file) => ({ kind: 'rule', ...file }));
   const hooks = list_files_recursive(path.join(plugin_root, 'hooks')).map((file) => ({ kind: 'hook', ...file }));
@@ -65,6 +75,16 @@ export function build_plugin_manifest() {
   };
 }
 
+export function portable_plugin_manifest(manifest) {
+  return {
+    version: manifest.version,
+    generated_at: manifest.generated_at,
+    plugin_name: manifest.plugin_name,
+    canonical_source: 'packages/delivery-os-plugin',
+    files: manifest.files.map(({ kind, relative, hash }) => ({ kind, relative, hash })),
+  };
+}
+
 function target_path_for_plugin_file(project_root, file) {
   if (file.kind === 'skill') return path.join(project_root, '.cursor', 'skills', file.relative);
   if (file.kind === 'agent') return path.join(project_root, '.cursor', 'agents', file.relative);
@@ -81,10 +101,7 @@ function target_path_for_plugin_file(project_root, file) {
 }
 
 function copy_plugin_file(source_path, target_path, dry_run) {
-  let content = fs.readFileSync(source_path, 'utf8');
-  if (/\.(md|mdc|mjs|js|sh)$/i.test(target_path)) {
-    content = with_managed_header(content, DELIVERY_OS_VERSION, target_path);
-  }
+  const content = expected_plugin_file_content(source_path, target_path);
   if (!dry_run) {
     mkdirp(path.dirname(target_path));
     fs.writeFileSync(target_path, content);
@@ -99,26 +116,67 @@ function copy_plugin_file(source_path, target_path, dry_run) {
   return { action: dry_run ? 'write' : 'write', target_path };
 }
 
+function expected_plugin_file_content(source_path, target_path) {
+  let content = fs.readFileSync(source_path, 'utf8');
+  if (/\.(md|mdc|mjs|js|sh)$/i.test(target_path)) {
+    content = with_managed_header(content, DELIVERY_OS_VERSION, target_path);
+  }
+  return content;
+}
+
+function copy_flattened_hooks_config(source_path, target_path, dry_run) {
+  const content = expected_flattened_hooks_content(source_path);
+  if (!dry_run) {
+    mkdirp(path.dirname(target_path));
+    fs.writeFileSync(target_path, content);
+  }
+  return { action: 'write', target_path };
+}
+
+function expected_flattened_hooks_content(source_path) {
+  const document = JSON.parse(fs.readFileSync(source_path, 'utf8'));
+  for (const definitions of Object.values(document.hooks || {})) {
+    for (const definition of definitions || []) {
+      if (typeof definition.command !== 'string') continue;
+      definition.command = definition.command.replace(
+        /^node hooks\//,
+        'node .cursor/hooks/',
+      );
+    }
+  }
+  return `${JSON.stringify(document, null, 2)}\n`;
+}
+
+function copy_flattened_plugin_manifest(source_path, target_path, dry_run) {
+  const content = expected_flattened_plugin_manifest_content(source_path);
+  if (!dry_run) {
+    mkdirp(path.dirname(target_path));
+    fs.writeFileSync(target_path, content);
+  }
+  return { action: 'write', target_path };
+}
+
+function expected_flattened_plugin_manifest_content(source_path) {
+  const document = JSON.parse(fs.readFileSync(source_path, 'utf8'));
+  document.skills = '.cursor/skills';
+  document.agents = '.cursor/agents';
+  document.rules = '.cursor/rules';
+  document.hooks = '.cursor/hooks.json';
+  document.mcpServers = '.cursor/mcp.json';
+  return `${JSON.stringify(document, null, 2)}\n`;
+}
+
 function build_mcp_config({ herd_domain = null, stack = null, frameio_enabled = true } = {}) {
   const config = {
     mcpServers: {},
-    _delivery_os_notes: {
-      browser_mcp: 'cursor-ide-browser — enable in Cursor Settings > MCP (user-global or project)',
-      herd_mcp: 'user-herd — Laravel Herd MCP for local .test site metadata',
-      herd_site_url: herd_domain ? `https://${herd_domain}` : 'https://__HERD_DOMAIN__',
-    },
   };
   if (frameio_enabled) {
     config.mcpServers.frameio = {
       url: 'https://next.developer.frame.io/_mcp/server',
     };
-  } else {
-    config._delivery_os_notes.frameio_mcp = 'Frame.io adapter disabled in delivery.config.yaml — use repo-native review policy; do not add Frame.io MCP.';
   }
-  if (stack === 'shopify') {
-    config._delivery_os_notes.shopify_mcp = 'user-shopify-dev-mcp — enable in Cursor Settings > MCP for Theme Check and theme dev';
-    config._delivery_os_notes.shopify_theme_check = 'Run node .cursor/skills/delivery-implementation/scripts/run_theme_check.mjs in theme directory';
-  }
+  void herd_domain;
+  void stack;
   return config;
 }
 
@@ -169,6 +227,49 @@ function prune_stale_plugin_files(project_root, manifest, dry_run) {
 
 export { build_mcp_config };
 
+export function verify_plugin_install(project_root) {
+  const errors = [];
+  const manifest = build_plugin_manifest();
+  const manifest_path = path.join(project_root, '.cursor', 'delivery-os-plugin-manifest.json');
+  if (!fs.existsSync(manifest_path)) {
+    return { valid: false, errors: ['installed plugin manifest missing'] };
+  }
+  const installed_manifest_text = fs.readFileSync(manifest_path, 'utf8');
+  if (installed_manifest_text.includes(project_root) || installed_manifest_text.includes('"absolute"')) {
+    errors.push('installed plugin manifest contains non-portable absolute paths');
+  }
+  const installed_manifest = JSON.parse(installed_manifest_text);
+  if (installed_manifest.version !== DELIVERY_OS_VERSION) {
+    errors.push(`installed plugin version ${installed_manifest.version} != ${DELIVERY_OS_VERSION}`);
+  }
+
+  for (const file of manifest.files) {
+    const target_path = target_path_for_plugin_file(project_root, file);
+    if (!fs.existsSync(target_path)) {
+      errors.push(`installed plugin file missing ${path.relative(project_root, target_path)}`);
+      continue;
+    }
+    let expected_content;
+    if (file.kind === 'hook' && file.relative === 'hooks.json') {
+      expected_content = expected_flattened_hooks_content(file.absolute);
+    } else if (file.kind === 'plugin_manifest') {
+      expected_content = expected_flattened_plugin_manifest_content(file.absolute);
+    } else {
+      expected_content = expected_plugin_file_content(file.absolute, target_path);
+    }
+    if (fs.readFileSync(target_path, 'utf8') !== expected_content) {
+      errors.push(`installed plugin drift ${path.relative(project_root, target_path)}`);
+    }
+  }
+
+  return {
+    valid: errors.length === 0,
+    errors,
+    files: manifest.files.length,
+    version: DELIVERY_OS_VERSION,
+  };
+}
+
 export function install_plugin_assets(project_root, options = {}) {
   const dry_run = Boolean(options.dry_run);
   const install_enforcement = Boolean(options.install_enforcement);
@@ -190,7 +291,13 @@ export function install_plugin_assets(project_root, options = {}) {
 
   for (const file of manifest.files) {
     const target_path = target_path_for_plugin_file(project_root, file);
-    actions.push(copy_plugin_file(file.absolute, target_path, dry_run));
+    if (file.kind === 'hook' && file.relative === 'hooks.json') {
+      actions.push(copy_flattened_hooks_config(file.absolute, target_path, dry_run));
+    } else if (file.kind === 'plugin_manifest') {
+      actions.push(copy_flattened_plugin_manifest(file.absolute, target_path, dry_run));
+    } else {
+      actions.push(copy_plugin_file(file.absolute, target_path, dry_run));
+    }
   }
 
   const rendered_mcp = render_mcp_template(project_root, {
@@ -207,7 +314,7 @@ export function install_plugin_assets(project_root, options = {}) {
   const manifest_path = path.join(project_root, '.cursor', 'delivery-os-plugin-manifest.json');
   if (!dry_run) {
     mkdirp(path.dirname(manifest_path));
-    fs.writeFileSync(manifest_path, JSON.stringify(manifest, null, 2));
+    fs.writeFileSync(manifest_path, JSON.stringify(portable_plugin_manifest(manifest), null, 2));
   }
 
   const legacy_manifest_path = path.join(project_root, '.cursor', 'delivery-os-manifest.json');

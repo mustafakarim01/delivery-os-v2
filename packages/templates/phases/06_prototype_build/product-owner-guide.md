@@ -57,7 +57,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Responsive layout per Tailwind docs when stack uses Tailwind during Prototype build.
 
-**Why (official documentation):** The fetched source states: Using responsive utility variants to build adaptive user interfaces. v 4.3 ⌘K Ctrl K Docs Blog Showcase Partners Plus Core concepts Responsive design Documentation Components Templates UI Kit Playground Course New Community Getting started Installation Editor setup Compatibility Upgrade guide Core concepts Styling with utility classes Hover, focus,
+**Why (official documentation):** Responsive layout per Tailwind docs when stack uses Tailwind.
 
 **Source:** [https://tailwindcss.com/docs/responsive-design](https://tailwindcss.com/docs/responsive-design) — toolkit cache: [`packages/official-docs/sources/tailwind/tailwind-responsive-design.md`](../../packages/official-docs/sources/tailwind/tailwind-responsive-design.md) — manifest rule: `tailwind_responsive`
 

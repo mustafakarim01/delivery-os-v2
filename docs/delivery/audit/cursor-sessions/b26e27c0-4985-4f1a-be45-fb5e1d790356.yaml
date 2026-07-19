@@ -1,0 +1,364 @@
+artifact_role: cursor_audit_session
+schema_version: 1
+conversation_id: b26e27c0-4985-4f1a-be45-fb5e1d790356
+generated_at: 2026-07-16T10:56:59.808Z
+event_count: 337
+first_event_at: 2026-07-16T09:57:30.758Z
+last_event_at: 2026-07-16T10:56:58.476Z
+terminal_digest: sha256:b9f90b18d56374fc9eedcc983c1875f04460dab98fd33eb5ed424dee28fac852
+tamper_assurance: tamper_evident
+observable_complete: false
+observable_coverage_percent: 55.7
+runtime_kind: desktop
+models:
+  - default
+  - gpt-5.6-sol-medium
+  - gpt-5.6-sol
+transcript_status: captured
+missing_events:
+  - sessionStart
+  - git_baseline_unavailable
+known_blind_spots:
+  - Desktop AskQuestion/HITL has no separately documented hook event.
+  - Local hash chains are tamper-evident, not tamper-proof without an external
+    anchor.
+unmatched_operations:
+  - kind: tool
+    operation_id: efa57214-531c-4003-8f84-015f045e1610
+    reason: terminal_without_start
+    event_id: CAE-1784195863555-cc45778ce61b
+  - kind: tool
+    operation_id: 4eb8d06a-5efd-4707-9f89-159282a711e0
+    reason: terminal_without_start
+    event_id: CAE-1784195872650-7eb7c438a9ad
+  - kind: tool
+    operation_id: 744b0f13-e97a-44b4-a640-dcb4919f6054
+    reason: terminal_without_start
+    event_id: CAE-1784195882832-64a3ffe7eb5f
+  - kind: tool
+    operation_id: |-
+      call_fQjNR4wLAXquDn0YUac0gZsJ
+      fc_047e9109f02822d9016a58aba6256081a0ba65ebcc6e45ed0b
+    reason: terminal_without_start
+    event_id: CAE-1784196006205-449033b902ef
+  - kind: tool
+    operation_id: |-
+      call_BffPnmGCEk1p3avoQctOVVVr
+      fc_047e9109f02822d9016a58aba6254c81a0ae20414e3aa143be
+    reason: terminal_without_start
+    event_id: CAE-1784196006277-1e1c0441aaa8
+  - kind: tool
+    operation_id: |-
+      call_HbwMFJl7fU5nkmGS7EJzXNE6
+      fc_047e9109f02822d9016a58aba6257481a086df588f363fd2d9
+    reason: terminal_without_start
+    event_id: CAE-1784196006319-260a8ec1c800
+  - kind: tool
+    operation_id: |-
+      call_RFbDHvAl19EM0X5S6RJrDTNN
+      fc_047e9109f02822d9016a58aba6256881a09ad28c9dfa5b2340
+    reason: terminal_without_start
+    event_id: CAE-1784196006361-0fcbf9e58a4a
+  - kind: tool
+    operation_id: 72a5d172-cca8-4da1-ac30-e89ae3efe362
+    reason: terminal_without_start
+    event_id: CAE-1784196745711-9ec99ebc3a9f
+  - kind: tool
+    operation_id: becff8c1-649a-4a9d-aacf-8b7a0eb6da6f
+    reason: terminal_without_start
+    event_id: CAE-1784196998800-4db416a1d683
+  - kind: tool
+    operation_id: 674abec8-99e1-4f29-ac90-613018a4c225
+    reason: terminal_without_start
+    event_id: CAE-1784197023410-1654bab354be
+  - kind: tool
+    operation_id: 12ae327c-1a67-4f01-be19-ccabc5fa856b
+    reason: terminal_without_start
+    event_id: CAE-1784197127722-df958574d877
+  - kind: tool
+    operation_id: 458d7e61-3eb0-4cd1-8fb9-203f46f137aa
+    reason: terminal_without_start
+    event_id: CAE-1784197130046-b83b443b6e3d
+  - kind: tool
+    operation_id: 42123433-57ca-4e9b-a12c-99484a934908
+    reason: terminal_without_start
+    event_id: CAE-1784199166414-c58eea76094f
+  - kind: tool
+    operation_id: |-
+      call_sqrX2HhaFfAmpxryaTHs34f1
+      fc_0bc51e8a14407b7e016a58b81556908195b2c4cdbad2dab935
+    reason: terminal_without_start
+    event_id: CAE-1784199190702-8c9291a81aaf
+  - kind: tool
+    operation_id: ddabcf48-78c0-43ac-9806-0a1c86eb6464
+    reason: terminal_without_start
+    event_id: CAE-1784199405257-7c0fc66e49da
+  - kind: shell
+    operation_id: shell:c94f65fd-5b58-43cc-b8fd-6889bab53c16:16
+    reason: terminal_without_start
+    event_id: CAE-1784195863456-f732d8767dcd
+  - kind: shell
+    operation_id: shell:c94f65fd-5b58-43cc-b8fd-6889bab53c16:29
+    reason: terminal_without_start
+    event_id: CAE-1784195882737-a2929ed04cc9
+  - kind: shell
+    operation_id: shell:b06b9f7e-d2c5-4657-b59e-8f335322ff85:169
+    reason: terminal_without_start
+    event_id: CAE-1784196998678-557271e6b5d5
+  - kind: shell
+    operation_id: shell:b06b9f7e-d2c5-4657-b59e-8f335322ff85:171
+    reason: terminal_without_start
+    event_id: CAE-1784197023310-89d6175e32d2
+  - kind: shell
+    operation_id: shell:b06b9f7e-d2c5-4657-b59e-8f335322ff85:183
+    reason: terminal_without_start
+    event_id: CAE-1784197129949-cc49a52cccb6
+  - kind: shell
+    operation_id: shell:b06b9f7e-d2c5-4657-b59e-8f335322ff85:186
+    reason: terminal_without_start
+    event_id: CAE-1784197171010-80dc324f68ac
+  - kind: mcp
+    operation_id: mcp:b06b9f7e-d2c5-4657-b59e-8f335322ff85:208
+    reason: terminal_without_start
+    event_id: CAE-1784197328058-20da8c75e1b8
+  - kind: subagent
+    operation_id: |-
+      call_rERlzl9uA2gtV1x4cKxdcoxX
+      fc_088726dfb6b4a082016a58b0d8b09881939d9379e6b844c71f
+    reason: terminal_without_start
+    event_id: CAE-1784197404701-42023ce6bc19
+  - kind: subagent
+    operation_id: |-
+      call_KGXPa82ouK2KitdMTo8hHvGu
+      fc_0b2cd2d5f54795d4016a58b2bf6b18819792314fbc3c5104cf
+    reason: terminal_without_start
+    event_id: CAE-1784197911226-b797d843e80e
+  - kind: tool
+    operation_id: a328c540-2eb7-4347-b83b-fff44dd5ea69
+    reason: start_without_terminal
+    event_id: CAE-1784195875018-006750bae6ee
+  - kind: tool
+    operation_id: tool:e7d2bb06-23e2-43c1-a74a-1076b27634d1:34
+    reason: start_without_terminal
+    event_id: CAE-1784195989548-743e43f4ebfe
+  - kind: tool
+    operation_id: |-
+      call_9B2NzSk87AYuwGBUOdKqomSO
+      fc_047e9109f02822d9016a58abb1198881a089276e6bc439fc2f
+    reason: start_without_terminal
+    event_id: CAE-1784196017385-1b64a819c6ee
+  - kind: tool
+    operation_id: 865e3e6f-5ccb-4880-ab27-a47e7a3d2a8e
+    reason: start_without_terminal
+    event_id: CAE-1784196121063-3854b62f7c6a
+  - kind: tool
+    operation_id: |-
+      call_GX68ShXfwpnCPvB58yTusNpl
+      fc_0a556a0cfdbcee2f016a58ac20749081a2bce45d85adee4eac
+    reason: start_without_terminal
+    event_id: CAE-1784196128456-fb71a20e88ef
+  - kind: tool
+    operation_id: |-
+      call_3X05bEJrplyMm7zo9ahtlLXc
+      fc_0a556a0cfdbcee2f016a58ac20748481a28d7a7816ba9e0bb0
+    reason: start_without_terminal
+    event_id: CAE-1784196128492-f225470ce5e3
+  - kind: tool
+    operation_id: |-
+      call_xMKIWQ1y5q9GDq38Sk40Al25
+      fc_0a556a0cfdbcee2f016a58ac20747081a2a8e9fdade128bc48
+    reason: start_without_terminal
+    event_id: CAE-1784196128526-f83b308aea51
+  - kind: tool
+    operation_id: tool:4db8d320-83f0-4994-a9bc-e38619a49dd8:71
+    reason: start_without_terminal
+    event_id: CAE-1784196143668-f280db7d3102
+  - kind: tool
+    operation_id: |-
+      call_LOxWEK0ApWH38E9swr2ZfZJx
+      fc_0448799e6d28086b016a58ac3646a8819f8bfbc0c464dc0ff0
+    reason: start_without_terminal
+    event_id: CAE-1784196150656-2d4b038b9b07
+  - kind: tool
+    operation_id: |-
+      call_Hv842wjWmE1KyORGlp8HcXaj
+      fc_0448799e6d28086b016a58ac3646b0819fa165b5e310022d78
+    reason: start_without_terminal
+    event_id: CAE-1784196150722-9674866df830
+  - kind: tool
+    operation_id: |-
+      call_v9b9QgkI0bnUKtkZR3HS4t3y
+      fc_0f4ee865d5bbb5ce016a58ad03012481a3ae051ff5e3f89f15
+    reason: start_without_terminal
+    event_id: CAE-1784196354900-40b68dc5edf0
+  - kind: tool
+    operation_id: |-
+      call_lWu5OpY2QXzivxJpw5s5r0im
+      fc_0f4ee865d5bbb5ce016a58ad03019881a3907a8d9848199c47
+    reason: start_without_terminal
+    event_id: CAE-1784196355019-a3de25b88726
+  - kind: tool
+    operation_id: |-
+      call_Cmr6Jz9EblvPYtxH4Uz2A78y
+      fc_0f4ee865d5bbb5ce016a58ad15596481a395449e18d1efb823
+    reason: start_without_terminal
+    event_id: CAE-1784196373230-bde49ed74dfc
+  - kind: tool
+    operation_id: 8d7dd3e7-f46c-4fa0-94d5-56abcd85455b
+    reason: start_without_terminal
+    event_id: CAE-1784196479133-4642b126d0a9
+  - kind: tool
+    operation_id: |-
+      call_YbgunozzXwhbTo6Kc6AzZh7B
+      ctc_0ef772ce0ab15203016a58adcb085c819799db799dd809a00c
+    reason: start_without_terminal
+    event_id: CAE-1784196562928-1d70f85b1a99
+  - kind: tool
+    operation_id: |-
+      call_rN3T3vM6AD2p3jMTwVcaEbkL
+      ctc_0ef772ce0ab15203016a58ae0bf6c08197b43a6a38892bb09d
+    reason: start_without_terminal
+    event_id: CAE-1784196631556-090c281a1a45
+  - kind: tool
+    operation_id: |-
+      call_seSvWAE65YmSRbp8qZ9oL13e
+      ctc_0ef772ce0ab15203016a58ae1a4d8c8197a52b28f59475b708
+    reason: start_without_terminal
+    event_id: CAE-1784196639908-229b9465c7ef
+  - kind: tool
+    operation_id: |-
+      call_McUWNsLiiNe2ZZ3BDVp6PQKs
+      ctc_0ef772ce0ab15203016a58ae4445748197a120d91810273558
+    reason: start_without_terminal
+    event_id: CAE-1784196698671-ab0aba7cdb7a
+  - kind: tool
+    operation_id: af311c2c-8da7-4c47-adfa-8098391adc98
+    reason: start_without_terminal
+    event_id: CAE-1784196738243-e32c929e16d1
+  - kind: tool
+    operation_id: eed93f83-8989-4aca-9c49-718217802aad
+    reason: start_without_terminal
+    event_id: CAE-1784196743547-5beedaeac013
+  - kind: tool
+    operation_id: |-
+      call_pJ07dekDvIeKxGjs8lsWsp46
+      fc_0ef772ce0ab15203016a58ae914e88819797ac6cb29af8fcc0
+    reason: start_without_terminal
+    event_id: CAE-1784196756452-c9da9a842289
+  - kind: tool
+    operation_id: |-
+      call_HBBDZied47lj2Q804GcvS9Bk
+      ctc_088726dfb6b4a082016a58afb261d08193ac90680ca308a8df
+    reason: start_without_terminal
+    event_id: CAE-1784197053046-ea40a3fca03c
+  - kind: tool
+    operation_id: 3a5bd775-5fd8-47ae-aa47-98a990ef611f
+    reason: start_without_terminal
+    event_id: CAE-1784197057741-f60ce07a4645
+  - kind: tool
+    operation_id: c1773d58-df56-4d90-8b84-657c9088881f
+    reason: start_without_terminal
+    event_id: CAE-1784197080813-02238f7e8f58
+  - kind: tool
+    operation_id: |-
+      call_Tk4AusG7PtdU64SO79OAe9SF
+      fc_088726dfb6b4a082016a58b01025208193a1c0d384f3fe7ee3
+    reason: start_without_terminal
+    event_id: CAE-1784197137214-e45f74325c52
+  - kind: tool
+    operation_id: 4028fc17-4435-479e-a356-78a66d18cb82
+    reason: start_without_terminal
+    event_id: CAE-1784197185828-1a8fa785bac9
+  - kind: tool
+    operation_id: 817941c6-50c2-487e-87b2-d84d0bc4848e
+    reason: start_without_terminal
+    event_id: CAE-1784197213414-23f08ab0f2d6
+  - kind: tool
+    operation_id: ac53f9f8-2a9b-455c-8973-0a38b64037d0
+    reason: start_without_terminal
+    event_id: CAE-1784197219680-eb2069ce297d
+  - kind: tool
+    operation_id: b4fcf903-4739-426c-b54b-c448d4280814
+    reason: start_without_terminal
+    event_id: CAE-1784197223319-952647b1e581
+  - kind: tool
+    operation_id: |-
+      call_qAt3evUitlRDJ64HIRKs6zgL
+      fc_088726dfb6b4a082016a58b0793e648193ba9255c455ae2c99
+    reason: start_without_terminal
+    event_id: CAE-1784197241265-49b43a6d04e6
+  - kind: tool
+    operation_id: |-
+      call_rERlzl9uA2gtV1x4cKxdcoxX
+      fc_088726dfb6b4a082016a58b0d8b09881939d9379e6b844c71f
+    reason: start_without_terminal
+    event_id: CAE-1784197344426-0179a219a2a0
+  - kind: tool
+    operation_id: |-
+      call_tRNvEAdWg5ltB70ZoH6RyTOH
+      fc_04c6fd07b474fc53016a58b32f3c1481978e4c3d66650ee448
+    reason: start_without_terminal
+    event_id: CAE-1784197935308-9835be3f008f
+  - kind: tool
+    operation_id: ebf91fa9-0ae4-422f-96a4-dc92f3319173
+    reason: start_without_terminal
+    event_id: CAE-1784197965096-29b28fc17d01
+  - kind: tool
+    operation_id: 00bbdcb1-6a13-4a3d-96b1-229f27595bd4
+    reason: start_without_terminal
+    event_id: CAE-1784197976173-3248a1182880
+  - kind: tool
+    operation_id: |-
+      call_OVGwCj10mI83OO9VEyw0yleV
+      fc_04c6fd07b474fc53016a58b3842be48197836ccc8ce48f173e
+    reason: start_without_terminal
+    event_id: CAE-1784198020227-d7e6566c8118
+  - kind: tool
+    operation_id: tool:60393779-1349-4676-b0cb-0a60aa307543:276
+    reason: start_without_terminal
+    event_id: CAE-1784198833229-898307a797e0
+  - kind: tool
+    operation_id: 589f254f-786d-4c89-ac63-647e37bccdb9
+    reason: start_without_terminal
+    event_id: CAE-1784198866108-899d59488600
+  - kind: tool
+    operation_id: |-
+      call_KXHFuYikdH9CZBa9aFkavzYF
+      fc_0bc51e8a14407b7e016a58b8087858819594ebee0973d4c5fc
+    reason: start_without_terminal
+    event_id: CAE-1784199177167-ea4c819af1b6
+  - kind: tool
+    operation_id: |-
+      call_CvzLBNrPVVJkjN4zvkEOIBf7
+      fc_0bc51e8a14407b7e016a58b80dff308195ae03d20b10449acb
+    reason: start_without_terminal
+    event_id: CAE-1784199183130-f9fb48260522
+  - kind: tool
+    operation_id: |-
+      call_aDDoFYQ4cG4BtzuB3xzDdtTE
+      fc_0bc51e8a14407b7e016a58b84e1dd48195b3794d2a85a9dd51
+    reason: start_without_terminal
+    event_id: CAE-1784199246076-d1b0352ee5f7
+  - kind: tool
+    operation_id: |-
+      call_1I3tAMhGCBUqpnkpCKSgLNqS
+      ctc_0bc51e8a14407b7e016a58b8a8ec388195938bd417532a6878
+    reason: start_without_terminal
+    event_id: CAE-1784199337730-34d5063b59cf
+  - kind: tool
+    operation_id: d32ce92e-5cb8-443d-9ac6-617f04efae8f
+    reason: start_without_terminal
+    event_id: CAE-1784199362906-6fd4512598b9
+  - kind: tool
+    operation_id: b189576d-16ff-4d17-bcae-b993367e0be5
+    reason: start_without_terminal
+    event_id: CAE-1784199378271-b47ba37b1991
+  - kind: shell
+    operation_id: shell:a7d55f59-6f1a-4e7e-a5bb-80e43412b995:328
+    reason: start_without_terminal
+    event_id: CAE-1784199363000-afe3bc4e60b1
+  - kind: shell
+    operation_id: shell:a7d55f59-6f1a-4e7e-a5bb-80e43412b995:332
+    reason: start_without_terminal
+    event_id: CAE-1784199378470-0f8acd6710f1
+unexplained_file_changes: []

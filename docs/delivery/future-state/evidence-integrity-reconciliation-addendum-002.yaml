@@ -1,0 +1,33 @@
+artifact_role: evidence_integrity_reconciliation_addendum
+phase_id: 03_future_state_journeys_features
+contract_version: 3.0.0-draft.3
+addendum_id: evidence-integrity-reconciliation-addendum-002
+generated_at: 2026-07-15T13:14:34.373Z
+timestamp_correction_id: timestamp-correction-001
+extends_evidence_id: EVD-408
+reason: >-
+  Final append-only count update after adding the phase-02 owner authority
+  guide snapshot and change-manifest addendum 002.
+final_counts:
+  historical_hashes_and_timestamps_recovered: 122
+  historical_records_restored_with_immutable_bytes: 6
+  historical_hash_only_recoveries: 116
+  unrecoverable_records_or_reused_event_identities: 12
+  evidence_records_invalidated_via_cli: 0
+  phase_scopes_invalidated_via_cli: 1
+  mutable_or_post_registration_records_contained_and_superseded: 257
+  newly_captured_records_before_this_addendum: 140
+  this_addendum_record_pending: 1
+  final_newly_captured_records: 141
+  final_valid_immutable_records: 140
+  superseded_new_records: 1
+post_previous_addendum_evidence_ids:
+  - EVD-409
+  - EVD-410
+pending_evidence_id: EVD-411
+remaining_blockers:
+  - INV-001 remains unresolved and intentionally blocks CI validation and phase approval.
+  - ISSUE-EVIDENCE-001 requires traced implementation of append-only evidence supersession/invalidation semantics.
+  - ISSUE-TEST-001 and ISSUE-TEST-002 remain governed test debt, not feature evidence.
+  - Twelve historical record/event identities remain explicitly unrecoverable.
+phase_03_approved: false

@@ -1,0 +1,16 @@
+artifact_role: timestamp_integrity_correction
+phase_id: 03_future_state_journeys_features
+contract_version: 3.0.0-draft.4
+generated_at: 2026-07-15T13:29:49.495Z
+supersedes_issue_metadata: ISSUE-TIME-001 in draft.3
+corrected_classification: manually_inserted_future_timestamps_were_fabricated_and_invalid
+fabricated: true
+invalid: true
+false_but_good_faith: false
+authoritative_timestamp_source: CLI evidence captured_at and append-only audit event timestamp only
+affected_evidence_ids:
+  - EVD-406
+  - EVD-407
+  - EVD-408
+  - EVD-410
+  - EVD-411

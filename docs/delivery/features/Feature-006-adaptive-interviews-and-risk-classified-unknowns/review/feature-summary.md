@@ -21,7 +21,7 @@ Ask only decision-relevant questions and classify unknowns as dependency-blockin
 - **Feature-006-AC-04:** [accessibility] Given the interview is browser-visible, when navigating and correcting answers, then labels, instructions, error summaries, focus movement, status announcements, target sizes, contrast, and reflow satisfy applicable WCAG 2.2 A/AA.
 - **Feature-006-AC-05:** [privacy] Given a question could solicit credentials or personal data, when presented or answered, then prohibited values are warned against, detected secrets are rejected/redacted, and retention/deletion rules are visible.
 - **Feature-006-AC-06:** [security] Given prompt injection, hostile markup, or a request to fabricate a default, when processed, then content is treated as data, no policy is bypassed, and unknown remains explicit.
-- **Feature-006-AC-07:** [performance] Given 200 questions with dependency metadata, when the active phase/flow interview is resolved locally, then P95 selection completes within 500 ms so irrelevant questions never delay routing.
+- **Feature-006-AC-07:** [performance] Given benchmark BF-006 (interview-selection-200) on BE-LOCAL-001 with 200 questions with phase, flow, role, risk, and dependency metadata, when 10 warm-up runs and 100 measured runs execute in warm state using nearest-rank p95 with a 2000 ms hard timeout, then nearest-rank p95; applicable-question selection <= 500 ms and no run > 2,000 ms; raw durations, median, p95, environment versions, and failures are retained.
 - **Feature-006-AC-08:** [resilience] Given research is asynchronous or unavailable, when an answer is research-owned, then owner, deadline, status, and affected scope persist without blocking unrelated questions.
 - **Feature-006-AC-09:** [failure_recovery] Given an answer changes from confirmed to disputed, when saved, then dependent artifacts are invalidated, previous history remains, and unrelated decisions remain confirmed.
 - **Feature-006-AC-10:** [operations] Given question definitions or dependencies change, when regenerated, then fixture coverage proves each route asks all and only applicable questions.
@@ -37,7 +37,7 @@ No provider-specific adapter is implied unless detection enables it and records 
 
 ## Contract lineage
 
-`3.0.0-draft.2`, revision 2, supersedes `3.0.0-draft.1` at `sha256:4e010d573544ad0d346fc9b52d7a1ded4c99023b5595a98568bf6b7919193a0c`. Stable feature ID retained; prior generic criteria are superseded.
+`3.0.0-draft.3`, revision 3, supersedes `3.0.0-draft.2` at `sha256:28fd8ec9cfeed508678daa94529ed2c658880061b0402fc9877e90eb8859b7e7`. Stable feature ID retained; prior generic criteria are superseded.
 
 ## Why this design makes sense
 

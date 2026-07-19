@@ -1,7 +1,10 @@
 delivery_os:
-  version: 2.9.0
+  version: 3.0.0
   source: local
   install_mode: synced
+  compatibility:
+    minimum_minor_releases: 2
+    minimum_days: 90
 layout:
   mode: legacy
   review_root: docs/delivery
@@ -14,7 +17,7 @@ project:
 stack:
   framework:
     name: node_js
-    version: ">=18"
+    version: ">=22.13"
   language:
     name: javascript
   package_manager:
@@ -34,6 +37,16 @@ standards:
   education_briefs_required: true
   custom_code_naming: snake_case
   public_api_naming_exceptions_allowed: true
+  decision_authority_required: true
+cursor_audit:
+  enabled: true
+  capture_content: metadata_only
+  capture_transcripts: false
+  blob_threshold_bytes: 65536
+  retention_days: 30
+  custom_redaction_patterns: []
+  raw_content_upload: false
+  commit_raw_evidence: false
 adapters:
   github:
     repository: local/delivery-os-v2

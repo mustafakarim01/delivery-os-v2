@@ -4,10 +4,10 @@
 
 ## Contract lineage
 
-- Contract version: `3.0.0-draft.2`
-- Revision: 2
-- Supersedes: `3.0.0-draft.1`
-- Previous artifact hash: `sha256:cbfbd205c26c0810f843e118fa897d1db823156154104d61866bbcd20e35f41d`
+- Contract version: `3.0.0-draft.3`
+- Revision: 3
+- Supersedes: `3.0.0-draft.2`
+- Previous artifact hash: `sha256:1a8efcd10217f89172df7efd13794188a4f18ea561b61f64d83c11bfba7a0ef0`
 - Compatibility: stable feature ID retained; generic draft criteria and padded citations are superseded.
 
 ## Outcome and authority
@@ -17,6 +17,32 @@
 - Outcome: Distinguish unchanged, non-material, material, stale, and unavailable authority inputs and invalidate only dependent scope.
 - Requirement authority: `role_product_owner` for business outcome/risk.
 - Technical authority: only the directly applicable refs below and detected first-party capability/project docs.
+
+## Structured actor roles and permissions
+
+- `role_builder`
+- `role_independent_verifier`
+- `role_product_owner`
+
+- Authorized actor roles: role_builder, role_independent_verifier, role_product_owner.
+- Given detected drift, when classified, then role_builder records observed changes, role_independent_verifier checks evidence, and role_product_owner decides business impact/risk; technical support status is not owner-overridable.
+- Any role not explicitly authorized above is denied mutation; role_independent_verifier remains read-only and no role may self-approve.
+
+## Reproducible performance benchmark
+
+```yaml
+benchmark_id: BF-018
+fixture: authority-drift-100
+environment: BE-LOCAL-001 with network disabled for comparison stage
+data_profile: 100 authority records, 20 changed manifests, 10 stale sources
+state: warm
+warm_up_runs: 5
+measured_runs: 50
+percentile_method: Nearest-rank p95 over measured runs; warm-up runs excluded; report raw durations and median.
+timeout_ms: 15000
+pass_threshold: nearest-rank p95; local comparison <= 5,000 ms and no run > 15,000 ms
+rationale: The fixture exercises the capability boundary at an interactive, CI, or provider-specific scale without substituting a broad universal provider claim.
+```
 
 ## Business-owner impact
 
@@ -33,7 +59,7 @@
 - Feature-018-AC-04 — [accessibility] Given owner-visible drift reports, when reviewed, then semantic comparison, keyboard access, focus, non-color change indicators, contrast, reflow, and status announcements meet applicable WCAG 2.2 A/AA.
 - Feature-018-AC-05 — [privacy] Given client/jurisdiction/provider metadata, when compared or reported, then account identifiers and sensitive configuration are minimized/redacted with retention and deletion authority.
 - Feature-018-AC-06 — [security] Given a poisoned cache, redirected source, forged retrieval result, or hash mismatch, when verification runs, then authority is marked unverified and no online/content claim is made.
-- Feature-018-AC-07 — [performance] Given 100 authority records and local project manifests, when local drift comparison runs, then P95 completes within 5 seconds; network refresh has explicit per-source timeout and asynchronous status.
+- Feature-018-AC-07 — [performance] Given benchmark BF-018 (authority-drift-100) on BE-LOCAL-001 with network disabled for comparison stage with 100 authority records, 20 changed manifests, 10 stale sources, when 5 warm-up runs and 50 measured runs execute in warm state using nearest-rank p95 with a 15000 ms hard timeout, then nearest-rank p95; local comparison <= 5,000 ms and no run > 15,000 ms; raw durations, median, p95, environment versions, and failures are retained.
 - Feature-018-AC-08 — [resilience] Given one official source is unavailable, when prior verified cache remains within policy, then the exact dependent scope is stale/blocked according to refresh rules while unrelated sources continue.
 - Feature-018-AC-09 — [failure_recovery] Given material drift, when remediation completes, then dependent artifacts are refreshed and reverified against new hashes while superseded snapshots remain auditable.
 - Feature-018-AC-10 — [operations] Given implementation planning or handoff begins, when checkpoint runs, then all required drift inputs have current status and no unavailable check is described as successful online verification.

@@ -1,9 +1,10 @@
 ---
-source_id: cursor-mcp
+source_id: cursor-mcp-refresh
 source_url: "https://cursor.com/docs/mcp"
-fetched_at: 2026-07-15T12:03:53.062Z
-relevance: ".cursor/mcp.json project MCP configuration"
-title: "cursor-mcp"
+fetched_at: 2026-07-19T12:48:37.210Z
+fidelity: full
+relevance: "MCP configuration in Cursor projects"
+title: "cursor-mcp-refresh"
 ---
 ## Fetched public source
 
@@ -416,4 +417,4 @@ Yes, but follow security best practices:
 
 ## Delivery OS interpretation
 
-.cursor/mcp.json project MCP configuration
+MCP configuration in Cursor projects

@@ -13,6 +13,8 @@ dist/
 .cursor/skills-archive/
 .cursor/rules-archive/
 docs/delivery/audit/backups/
+docs/delivery/runtime/cursor-audit/
+docs/delivery/machine/runtime/cursor-audit/
 docs/delivery/evidence/_quarantine/
 docs/delivery/evidence/prototype-recordings/**
 !/docs/delivery/evidence/prototype-recordings/.gitkeep

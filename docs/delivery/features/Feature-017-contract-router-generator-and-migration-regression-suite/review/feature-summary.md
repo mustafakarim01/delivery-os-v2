@@ -21,7 +21,7 @@ Test schema semantics, routing determinism, generation, gates, adapters, migrati
 - **Feature-017-AC-04:** [accessibility] Given browser tests, when executed, then keyboard/focus, accessible names/roles/states, announcements, errors, contrast/reflow evidence, and remaining manual WCAG checks are mapped.
 - **Feature-017-AC-05:** [privacy] Given test logs and artifacts, when retained, then secrets/personal data are scanned, fixtures are synthetic, sensitive diagnostics are redacted, and retention/deletion policy is applied.
 - **Feature-017-AC-06:** [security] Given hostile inputs, when mapped tests run, then authorization bypass, injection, secret exposure, cross-boundary data, path traversal, unsafe execution, and evidence forgery are asserted where applicable.
-- **Feature-017-AC-07:** [performance] Given the portable focused governance suite, when run in CI, then P95 completes within 15 minutes; individual local unit files target 60 seconds and timeouts identify the responsible capability.
+- **Feature-017-AC-07:** [performance] Given benchmark BF-017 (focused-governance-suite) on BE-CI-001 plus PHP 8.3, Composer 2.8, and Chromium stable with portable focused suite covering 24 features and conditional browser fixtures, when 1 warm-up runs and 10 measured runs execute in cold_and_warm state using nearest-rank p95 with a 900000 ms hard timeout, then nearest-rank p95; complete focused suite <= 900,000 ms and individual local test file <= 60,000 ms; raw durations, median, p95, environment versions, and failures are retained.
 - **Feature-017-AC-08:** [resilience] Given a flaky external provider, when adapter tests run, then contract fixtures isolate deterministic behavior and live checks report blocked/degraded separately.
 - **Feature-017-AC-09:** [failure_recovery] Given a failed assertion, when rerun, then seed/state isolation prevents leakage and the same input reproduces the failure or records justified nondeterminism.
 - **Feature-017-AC-10:** [operations] Given a release candidate, when the suite completes, then criterion coverage, pass/fail/blocked counts, durations, environment versions, fixture hashes, and changed expectations are published.
@@ -38,7 +38,7 @@ No provider-specific adapter is implied unless detection enables it and records 
 
 ## Contract lineage
 
-`3.0.0-draft.2`, revision 2, supersedes `3.0.0-draft.1` at `sha256:d3c08e6518008cdf50c09bdc166f81a145ba3fa906d87521d1e28f29196e7578`. Stable feature ID retained; prior generic criteria are superseded.
+`3.0.0-draft.3`, revision 3, supersedes `3.0.0-draft.2` at `sha256:43d71cd31cad41ac00e45115d041f9f5d57704ca20ad6744880155d9030c8572`. Stable feature ID retained; prior generic criteria are superseded.
 
 ## Why this design makes sense
 

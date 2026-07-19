@@ -75,7 +75,7 @@ export function compute_next_step({
       return format_next_step(
         `Complete phase ${target_phase} interview gate.`,
         `${phase_blocking.length} question(s) for ${PHASE_LABELS[target_phase] || target_phase} remain unanswered, unknown, or disputed.`,
-        `Ask the user the next blocking question(s), then record: delivery-os question answer <id> --state confirmed --answer "..." --actor user`,
+        'DEC-011 parent-asks-first: parent Agent uses Cursor AskQuestion (or ACP cursor/ask_question), validates the local operator envelope, and records through the deterministic structured_bridge CLI contract; if no structured surface appears, stop with cursor_hitl_surface_unspecified; a delivery-interview specialist may verify the envelope but never supplies identity authority',
         `${PHASE_LABELS[target_phase] || target_phase} and downstream phases until this phase interview is complete.`,
         `${PHASE_DOC_RELATIVE(target_phase)}/interview-gate.yaml`,
       );

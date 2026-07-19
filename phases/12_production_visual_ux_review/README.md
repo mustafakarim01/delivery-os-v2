@@ -52,7 +52,7 @@ Before this phase begins, you must answer the questions in [interview-gate.yaml]
 
 See [official-doc-manifest.yaml](./official-doc-manifest.yaml) for the full research matrix. Per-rule fetched excerpts:
 
-- **`production_wcag`** (industry standard) — [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) — cache [`packages/official-docs/sources/wcag/wcag-22-spec.md`](../../packages/official-docs/sources/wcag/wcag-22-spec.md) — excerpt: "Web Content Accessibility Guidelines (WCAG) 2.2 covers a wide range of recommendations for making web content more accessible. Following these guidelines will make content more accessible to a wider range of people with disabilities, including accommodations for blindness and low vision, deafness and hearing loss, limited movement, speech disabilit"
+- **`production_wcag`** (industry standard) — [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) — cache [`packages/official-docs/sources/wcag/wcag-22-spec.md`](../../packages/official-docs/sources/wcag/wcag-22-spec.md)
 - **`cursor_subagents_delegation`** (official docs) — [https://cursor.com/docs/subagents](https://cursor.com/docs/subagents) — cache [`packages/official-docs/sources/cursor/cursor-subagents.md`](../../packages/official-docs/sources/cursor/cursor-subagents.md) — excerpt: "Subagents are specialized AI assistants that Cursor's agent can delegate tasks to. Each subagent operates in its own context window, handles specific types of work, and returns its result to the parent agent."
 
 ## Delivery OS policy (no external official doc)

@@ -21,22 +21,25 @@ Block release until generation, tests, lint, fixtures, package contents, version
 - **Feature-019-AC-04:** [accessibility] Given release review is browser-visible, when used, then semantic structure, keyboard operation, focus, status announcements, non-color state, contrast, reflow, and link purpose satisfy applicable WCAG 2.2 A/AA.
 - **Feature-019-AC-05:** [privacy] Given package/log/evidence contents, when prepublish scans run, then secrets, personal data, local paths, and restricted evidence are excluded or publication blocks.
 - **Feature-019-AC-06:** [security] Given registry credential misuse, package tampering, dependency-script abuse, or hash mismatch, when release runs, then publication stops and credentials are never logged.
-- **Feature-019-AC-07:** [performance] Given cached dependencies and portable fixtures, when release readiness runs, then target P95 is 20 minutes; longer suites require an explicit release-plan budget and must remain visible rather than silently skipped.
+- **Feature-019-AC-07:** [performance] Given benchmark BF-019 (release-readiness-cached) on BE-CI-001 with npm registry calls replaced by signed contract fixture; live publication excluded with 100 MiB package candidate, 1,000 assets, complete portable fixture set, when 1 warm-up runs and 10 measured runs execute in cold_and_warm state using nearest-rank p95 with a 1200000 ms hard timeout, then nearest-rank p95; readiness <= 1,200,000 ms; live registry latency reported separately and cannot convert failure to pass; raw durations, median, p95, environment versions, and failures are retained.
 - **Feature-019-AC-08:** [resilience] Given registry outage after local readiness, when publish fails, then the candidate remains immutable/unreleased and retry reuses the same verified artifact hash.
 - **Feature-019-AC-09:** [failure_recovery] Given partial publication or wrong metadata, when detected, then incident/withdrawal guidance and a new corrective version are required; mutable replacement is not claimed as the same artifact.
 - **Feature-019-AC-10:** [operations] Given release completion, when recorded, then package digest, registry version, source revision, contract compatibility, approval, test report, migration guide, and release UTC time are linked.
 
 ## Why these authorities apply
 
+- [`std-npm-package-json-version` — npm package metadata, version, and packaged-file authority](https://docs.npmjs.com/cli/v11/configuring-npm/package-json): Use package.json as the direct authority for npm package version and declared package contents. Require a node-semver-parseable version and verify actual packed contents with npm pack --dry-run; do not substitute a generic lifecycle source for npm package semantics.
+- [`std-npm-publish` — npm registry publication and immutable name/version identity](https://docs.npmjs.com/cli/v11/commands/npm-publish): Inspect package contents with npm pack --dry-run, record registry/access/tag/provenance and tarball integrity, and treat a published package name/version as immutable and non-reusable.
+- [`std-npm-unpublish` — npm registry unpublish and non-reuse behavior](https://docs.npmjs.com/cli/v11/commands/npm-unpublish): Do not describe unpublish as rollback or mutable replacement. Prefer deprecation for upgrade guidance, require explicit authorization for removal, respect the 24-hour whole-package restriction, and publish corrections under a new version.
+- [`std-cursor-plugin-distribution` — Cursor plugin manifest and distribution structure](https://cursor.com/docs/reference/plugins): Require .cursor-plugin/plugin.json for a plugin, validate documented manifest fields and relative component paths, use the documented plugin/marketplace structure, test locally, and treat marketplace submission as a distinct detected distribution action.
 - [`std-source-verification-evidence` — Honest source-cache and online verification claims](phases/02_research_and_standards/official-doc-manifest.yaml): Base research claims on fetched cache content, recorded cache/evidence hashes, and documented direct source checks. Treat online availability, HEAD, or secondary verification warnings as fail-open diagnostics: they may trigger review but are not live validator proof of content, currency, or authority. Never report an online warning-only check as successful live verification.
-- [`std-iso-12207-2026-public-scope` — Flexible software lifecycle process application](https://www.iso.org/standard/90219.html): Allow processes to operate concurrently, iteratively, recursively, and incrementally. Delivery OS gates evidence and decisions but must not claim ISO mandates its phase order. Do not cite or paraphrase inaccessible paid clauses.
 - [`std-evidence-privacy` — Privacy-safe delivery evidence](docs/delivery/research/standards-snapshot.yaml): Minimize collected data; classify, redact, control access to, retain, and delete evidence throughout delivery. Detect and cite applicable legal/client authority per project instead of treating one jurisdiction's guidance as universal.
 
 No provider-specific adapter is implied unless detection enables it and records current first-party provider documentation, permissions, timeout, privacy, and recovery terms.
 
 ## Contract lineage
 
-`3.0.0-draft.2`, revision 2, supersedes `3.0.0-draft.1` at `sha256:ce48c07495348b4198031aaeda79d3b55bf023cacc4fb2198580795a23426f74`. Stable feature ID retained; prior generic criteria are superseded.
+`3.0.0-draft.3`, revision 3, supersedes `3.0.0-draft.2` at `sha256:3543cd942f16d299fd8bda45f3ac4a66cd690662ebb009d5b5d5a4614de6db56`. Stable feature ID retained; prior generic criteria are superseded.
 
 ## Why this design makes sense
 

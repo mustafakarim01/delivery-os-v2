@@ -21,7 +21,7 @@ Resolve one next action from canonical state, affected customer flows, dependenc
 - **Feature-005-AC-04:** [accessibility] Given router output is rendered in a browser/chat surface, when read with keyboard or assistive technology, then headings, lists, links, status changes, focus, contrast, zoom/reflow, and error identification meet applicable WCAG 2.2 A/AA.
 - **Feature-005-AC-05:** [privacy] Given evidence and adapter diagnostics inform routing, when the decision is rendered, then secrets and unnecessary personal data are omitted and sensitive evidence is referenced by classified ID only.
 - **Feature-005-AC-06:** [security] Given manipulated progress, prompt injection in evidence, forged approval, or path traversal, when routing runs, then untrusted content cannot alter policy evaluation and the route is blocked with diagnostics.
-- **Feature-005-AC-07:** [performance] Given a valid local project with 500 evidence records and 100 trace records, when routing runs, then P95 returns within 2 seconds; this supports the single-action interactive workflow.
+- **Feature-005-AC-07:** [performance] Given benchmark BF-005 (router-500-evidence) on BE-LOCAL-001 with 500 evidence records, 100 trace rows, 76 interview questions, when 5 warm-up runs and 50 measured runs execute in warm state using nearest-rank p95 with a 5000 ms hard timeout, then nearest-rank p95; deterministic route <= 2,000 ms and no run > 5,000 ms; raw durations, median, p95, environment versions, and failures are retained.
 - **Feature-005-AC-08:** [resilience] Given an optional adapter is unavailable, when repository evidence can satisfy policy, then only adapter-dependent work is degraded and the authorized fallback is named.
 - **Feature-005-AC-09:** [failure_recovery] Given status, brief, and next calculations disagree, when consistency validation runs, then no action is delegated and deterministic repair/revalidation steps are returned.
 - **Feature-005-AC-10:** [operations] Given identical versioned inputs, when routing is repeated, then action ID, blocker set, rationale, and delegated contract hash are identical and logged.
@@ -37,7 +37,7 @@ No provider-specific adapter is implied unless detection enables it and records 
 
 ## Contract lineage
 
-`3.0.0-draft.2`, revision 2, supersedes `3.0.0-draft.1` at `sha256:a1e8a18849d7d75b29bb028c6416eb90ac4ce4d8508a6cc376c5aab7827dbd36`. Stable feature ID retained; prior generic criteria are superseded.
+`3.0.0-draft.3`, revision 3, supersedes `3.0.0-draft.2` at `sha256:a53097e73766864db90a24b714a10253ca67c81ae80614ddb144b149a13168e1`. Stable feature ID retained; prior generic criteria are superseded.
 
 ## Why this design makes sense
 

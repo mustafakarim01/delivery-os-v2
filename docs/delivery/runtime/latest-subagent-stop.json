@@ -1,0 +1,9 @@
+{
+  "artifact_role": "subagent_stop_receipt",
+  "at": "2026-07-19T11:47:27.773Z",
+  "status": "completed",
+  "subagent_type": "explore",
+  "subagent_id": "call_5zN3EIuISK4Lars3Hd0fKKZB\nfc_0b2b79167dd6b4ba016a5cb8fb715081a0be32c2eae94ed659",
+  "auth_kind": "correlation_evidence",
+  "digest": "sha256:3b893295f1a99b67ac12a36f8e28d4eb47e048e5f0bdab43c75aac19a96a62a1"
+}

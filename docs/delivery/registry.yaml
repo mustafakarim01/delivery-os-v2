@@ -1,27 +1,28 @@
 version: 2
-contract_version: 3.0.0-draft.2
-revision: 2
+contract_version: 3.0.0-draft.3
+revision: 3
 lineage:
-  status: initial_version
-  initial_version_marker: true
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:aeb4217656be201239fcf9891d7db58a97e2992d46cc2dcec82f726fdf89d83f
   compatibility:
-    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
 journeys:
   Journey-001:
     title: Onboard or migrate a Laravel project
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:c4bc8e6f6d94665255cbde3563c76a57d0e2ee12d43ae14d8aae16d13d2e2a8a
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:3ca1d40f78964f41916f906c0efe84d757dc5ef71cb8b737d9df0a429eaaa350
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
     source_journey_ids:
       - CJ-001
     actor_role_ids:
@@ -34,16 +35,16 @@ journeys:
   Journey-002:
     title: Route the next customer-flow decision
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:846584ff59298d62ae415947691bcea714b1089ce200724edd7866f0e633a281
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:4539549e611d223359cb7618b19c35fd221cbc57d3cd99ed1c6743ab56f50cb2
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
     source_journey_ids:
       - CJ-002
     actor_role_ids:
@@ -56,16 +57,16 @@ journeys:
   Journey-003:
     title: Execute scoped work and independently verify behavior
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:af7f7accc5e42fa27838fb7edc02b48710158adf79e96765984b8bc9e86ba3ee
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:24816d1f61f7abf4a006beef16671ca74070fac96bbb65925ec97521b3c61692
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
     source_journey_ids:
       - CJ-003
     actor_role_ids:
@@ -78,16 +79,16 @@ journeys:
   Journey-004:
     title: Enforce one quality and governance floor
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:441ca16b655f6fff86bd9cf100eb450f1cfa7c8a123519d12de1ddd9b519e930
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:f0c57839409ad0127915dbdbba6be948216d244a55ae4e7ff540e5fbe7c46b0a
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
     source_journey_ids:
       - CJ-004
     actor_role_ids:
@@ -101,16 +102,16 @@ journeys:
   Journey-005:
     title: Generate and distribute unified toolkit behavior
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:e169a1ad78a05d9f017293a4bd04aa65e6a6984fb4c1d2cf0fb6f60671ca6b2a
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:7dda3ab922959fe79943eb9f055ec279242e7958756cfbdaea5e880bd4d37d9b
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
     source_journey_ids:
       - CJ-005
     actor_role_ids:
@@ -123,16 +124,16 @@ journeys:
   Journey-006:
     title: Evaluate contracts with portable fixtures
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:a8d38a37205304c5651af82f5c5c167224c57aee01eabd0af62727dbe315ccd7
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:af7e3fc95670aa31cb9462c93ba01aa28f783867414730c60f1693a7a1010a78
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
     source_journey_ids:
       - CJ-006
     actor_role_ids:
@@ -146,16 +147,16 @@ journeys:
   Journey-007:
     title: Release, deploy, rollback, and migrate safely
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:18080423912d92782b057c3f7147e0065f267b42571a2b203733177b92a909e2
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:86f59b721ba7eed2fcf189ba4b0a97bc1cbb4b5854ff3b4b9c6e84e45915ec42
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
     source_journey_ids:
       - CJ-007
     actor_role_ids:
@@ -171,16 +172,16 @@ journeys:
   Journey-008:
     title: Operate, recover, maintain, and improve delivery
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:90aceba2c0c04b2df637a3d6e6b933419fc240f330f107e6933959558a9bf174
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:db78ab79f0ba86e9cbf9f35eced72d9a862ad6e5d6edf4fd582d7f1a56ff5034
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
     source_journey_ids:
       - CJ-008
     actor_role_ids:
@@ -200,381 +201,381 @@ features:
     journey_ids:
       - Journey-001
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:f2cda5bc63b47411606259e32df544ccfce069c48cdea76bd54b50f0592d7f55
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:8345203ba1a221cda873f525de081ac802af92b3645a9dd6fb103a7b159e9ff3
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-002:
     title: Adaptive Laravel and runtime detection
     journey_id: Journey-001
     journey_ids:
       - Journey-001
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:45401d551a4b88a4fdf4b121425ed6ee3f57f8f4c2a3c95416758b674dbf1e6c
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:4f5a790f6ac722d073080eb02e2576b710d742d221b37ad2546df9fea206a8d4
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-003:
     title: Localized owner context and jurisdiction discovery
     journey_id: Journey-001
     journey_ids:
       - Journey-001
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:019334b936f61417ae740fd4065d464c6e07dcf033b1c34cf3c138320a40e03c
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:507cbc7a4e58e1d83344958ed617fa88529c083810811480a43b52af6fcac8d8
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-004:
     title: Canonical product and phase contract schemas
     journey_id: Journey-002
     journey_ids:
       - Journey-002
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:f2dc2da90fdd969a593d1dcdf98b373954e7b702d5295b02cdc73b6c65eaabe5
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:a14069003831fe3d1b70c825314433ade42ac785fa0c00e0b9624c5badb7dc66
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-005:
     title: Router decision engine
     journey_id: Journey-002
     journey_ids:
       - Journey-002
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:a1e8a18849d7d75b29bb028c6416eb90ac4ce4d8508a6cc376c5aab7827dbd36
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:a53097e73766864db90a24b714a10253ca67c81ae80614ddb144b149a13168e1
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-006:
     title: Adaptive interviews and risk-classified unknowns
     journey_id: Journey-002
     journey_ids:
       - Journey-002
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:4e010d573544ad0d346fc9b52d7a1ded4c99023b5595a98568bf6b7919193a0c
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:28fd8ec9cfeed508678daa94529ed2c658880061b0402fc9877e90eb8859b7e7
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-007:
     title: Specialist execution contracts
     journey_id: Journey-003
     journey_ids:
       - Journey-003
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:8e82b12ce27eeb0ec4282841ae64f8ccbc9f247a9f3b0d615e4cda073ecab7f6
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:e5708da9b2ceab5bd5f7d4ba10d4ff620bcd9a92eac59d3bfa0cc70fe1b26ed1
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-008:
     title: Behavior-based state evidence
     journey_id: Journey-003
     journey_ids:
       - Journey-003
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:0b9a1d59f9d583864372fc77ea139f4abb1f417d28e6d6e1280abef33f8ea033
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:ff076b51a0034bff2e95a9abcc82e68b756cc67cf47f779f7083d772fc7b4308
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-009:
     title: Independent verification and claim reconciliation
     journey_id: Journey-003
     journey_ids:
       - Journey-003
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:558169e470654e838afaf674b7a653db732d2541a57b37c68c5264dfa7505a3a
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:44f15e367b132a0504862dacc6bc59acc892eb6d5b04215211b5d2ae431b5d45
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-010:
     title: Universal quality, accessibility, security, and evidence gates
     journey_id: Journey-004
     journey_ids:
       - Journey-004
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:c1067674043608fc6f647cf759ddeb94586d28e39ab215d971e2290328f5113d
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:7a40d3630c72d3734561ad597ee2a2f4d2b3cdd6ac22d36683b19d02ca5227ba
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-011:
     title: Mandatory CI and fail-closed pre-commit enforcement
     journey_id: Journey-004
     journey_ids:
       - Journey-004
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:0fe80393058e328cd818364ccb44432ee3e77b3f01b76243482806e3ac224b1c
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:75e978d80ddd19ae5bf42e87e395bcf5e19c27ec722c1fc1943fb0e9a7f98506
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-012:
     title: Impact-scoped invalidation and deterministic safe repair
     journey_id: Journey-004
     journey_ids:
       - Journey-004
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:946a907431037c119614d95f3da8f77bb84f72b752d311b8e39eef1324d364fd
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:f2116f70dd06cff41354fee8c6baeaaa7c84a7e674dedd9d1669808830a5607a
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-013:
     title: Canonical generator unification
     journey_id: Journey-005
     journey_ids:
       - Journey-005
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:0bdbd5d2d5891ae06162746284a1a93fc4abb95f21117221ecd49c82fdb6a2d7
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:5fecd53eb490518b52ea2a6bb280d2a90cef9af2504625dfd965d10c8ff4044c
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-014:
     title: Distribution consolidation and managed asset boundaries
     journey_id: Journey-005
     journey_ids:
       - Journey-005
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:0fbe8e83983872238c699189771f0c26eb018f05dca6ab3fd6ed84dd1655845b
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:243a51c35a0790e84afcec2cca689d97e5228b40c25442fde02f11712591f374
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-015:
     title: Central version and managed-header authority
     journey_id: Journey-005
     journey_ids:
       - Journey-005
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:210c381f774655fb23d392e07172ae31347d361a1d7f05943519e1b9591e754e
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:90d4e96611db7443ddd3723bd899a962452c27ffef7369269e62909a0059ed99
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-016:
     title: Portable isolated evaluation fixtures
     journey_id: Journey-006
     journey_ids:
       - Journey-006
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:d210d3aa33e31cbd2ee33349b8ae522680aae787ea1ab5740d6a5b04e36bbaba
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:a011e4ba413c75362a2fa468cb2d56fd04a8702221b6417dcc20d035d5a788b3
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-017:
     title: Contract, router, generator, and migration regression suite
     journey_id: Journey-006
     journey_ids:
       - Journey-006
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:d3c08e6518008cdf50c09bdc166f81a145ba3fa906d87521d1e28f29196e7578
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:43d71cd31cad41ac00e45115d041f9f5d57704ca20ad6744880155d9030c8572
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-018:
     title: Authority and source drift verification
     journey_id: Journey-006
     journey_ids:
       - Journey-006
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:cbfbd205c26c0810f843e118fa897d1db823156154104d61866bbcd20e35f41d
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:1a8efcd10217f89172df7efd13794188a4f18ea561b61f64d83c11bfba7a0ef0
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-019:
     title: Release readiness and distribution gate
     journey_id: Journey-007
     journey_ids:
       - Journey-007
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:ce48c07495348b4198031aaeda79d3b55bf023cacc4fb2198580795a23426f74
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:3543cd942f16d299fd8bda45f3ac4a66cd690662ebb009d5b5d5a4614de6db56
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-020:
     title: New-major migration tooling
     journey_id: Journey-007
     journey_ids:
       - Journey-007
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:90a0c3376135a467c6b4d95603ab807664f1255ae6673580b8aa5c85c423d7d1
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:6df31a4acd5caf31a37926e2292be3b3e95929d2beb4d87858038c1caf026664
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-021:
     title: Deployment, rollback, and production-readonly gates
     journey_id: Journey-007
     journey_ids:
       - Journey-007
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:d7b5c3c92b04a3718454c93a3a1a0b4e5c3467c2a49d28065807c0bf76274fcf
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:7185b9d09f3a24f569c61c83e3ede345b54a321b84805dd08e4891a5f86fe9de
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-022:
     title: Operations, maintenance, incident, and recovery lifecycle
     journey_id: Journey-008
     journey_ids:
       - Journey-008
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:276732e2cd59b0e68d7b3977a494d22fb44ce4ceaf6cd60a4c0d63e711d73146
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:c172db1622998c8aa088be0ba63bc403835414c5b274a5254d7223bc137f5136
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-023:
     title: Capability adapter contracts and degraded states
     journey_id: Journey-008
     journey_ids:
       - Journey-008
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:bcdc65c90f84ac8698d996a5435a5faaa273dcde96fa1c5f8e2531de418ac1cd
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:3eac575d4d1e945e3d2f2d36b932e1d435185786b65aab230d3e0187ee6b25dd
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.
   Feature-024:
     title: Audited improvement and lifecycle feedback
     journey_id: Journey-008
     journey_ids:
       - Journey-008
     status: proposed
-    contract_version: 3.0.0-draft.2
-    revision: 2
+    contract_version: 3.0.0-draft.3
+    revision: 3
     lineage:
       status: supersedes
-      previous_contract_version: 3.0.0-draft.1
-      previous_hash: sha256:2f392944d3330367f5bb6212c37abb53ccbb0634c303992eaf0db234021a14be
+      previous_contract_version: 3.0.0-draft.2
+      previous_hash: sha256:a96e976c0fea51414f2f196ced4096f846035db5a6f4a7e5086c3756ddeebcd4
       compatibility:
-        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-        - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-        - No implementation compatibility is claimed before phase-09 planning and approved migration.
+        - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+        - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+        - No runtime implementation or phase-09 approval is claimed.

@@ -2,7 +2,7 @@
 description: "Hard governance gate for Delivery OS. Always interview before design or implementation when requirements are uncertain."
 alwaysApply: true
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 When Delivery OS is active in this project:
 
@@ -11,7 +11,7 @@ When Delivery OS is active in this project:
 - If any interview question is `unanswered`, `unknown`, or `disputed`, stop and interview the user.
 - Ask domain-by-domain questions across users, roles, workflows, data, permissions, validation, edge cases, integrations, approvals, client constraints, and recovery.
 - Do not invent requirements. Do not proceed on assumptions.
-- Record answers only after user confirmation via `delivery-os question answer`.
+- Record confirmed answers only through `delivery-os question answer --recording-mode structured_bridge` with schema-valid question/request envelopes and the active contract hash. Use `legacy_non_bridge` only for journal-linked migration compatibility.
 - Before journey or client-facing approval, verify all four journey artifacts exist: markdown, visual flow, PDF, and walkthrough video.
 - Before feature approval or implementation, verify each feature has `feature_markdown` and `feature_official_doc_refs` artifacts registered.
 - Every journey step must map to a documented feature; never approve thin journeys with orphan steps or features without official doc refs.

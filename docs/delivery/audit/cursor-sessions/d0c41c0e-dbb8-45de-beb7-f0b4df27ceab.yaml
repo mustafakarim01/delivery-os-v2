@@ -1,0 +1,77 @@
+artifact_role: cursor_audit_session
+schema_version: 1
+conversation_id: d0c41c0e-dbb8-45de-beb7-f0b4df27ceab
+generated_at: 2026-07-19T08:10:25.136Z
+event_count: 75
+first_event_at: 2026-07-19T08:07:53.218Z
+last_event_at: 2026-07-19T08:10:24.720Z
+terminal_digest: sha256:a63091910d588468b6214d1f224bf7894a3ec7bb1c87ef9512f2f4cdd8e4dcab
+tamper_assurance: tamper_evident
+observable_complete: false
+observable_coverage_percent: 69.44
+runtime_kind: desktop
+models:
+  - cursor-grok-4.5-high-fast
+  - grok-4.5
+transcript_status: captured
+missing_events: []
+known_blind_spots:
+  - Desktop AskQuestion/HITL has no separately documented hook event.
+  - Local hash chains are tamper-evident, not tamper-proof without an external
+    anchor.
+unmatched_operations:
+  - kind: tool
+    operation_id: fcdbc835-5225-4a88-a360-2cb9ad995ef8
+    reason: terminal_without_start
+    event_id: CAE-1784448573084-836d088cfc86
+  - kind: tool
+    operation_id: 29deda85-0ebe-4294-8b1c-108a7e97383b
+    reason: terminal_without_start
+    event_id: CAE-1784448624491-2204aabf03bd
+  - kind: subagent
+    operation_id: |-
+      2
+      fc_osibs4X-6SkKZu-6fb28f8d-aws_ue1_2
+    reason: terminal_without_start
+    event_id: CAE-1784448480597-95c19482819f
+  - kind: tool
+    operation_id: |-
+      1
+      fc_osibs4X-6SkKZu-6fb28f8d-aws_ue1_1
+    reason: start_without_terminal
+    event_id: CAE-1784448479099-20fd1d71fa33
+  - kind: tool
+    operation_id: |-
+      2
+      fc_osibs4X-6SkKZu-6fb28f8d-aws_ue1_2
+    reason: start_without_terminal
+    event_id: CAE-1784448480355-19b40fa3a866
+  - kind: tool
+    operation_id: |-
+      4
+      fc_osibs4X-6SkKZu-6fb28f8d-aws_ue1_4
+    reason: start_without_terminal
+    event_id: CAE-1784448482960-ad9462dcc4a3
+  - kind: tool
+    operation_id: 7bbf3528-9442-4fe5-96f8-a06555ca1b47
+    reason: start_without_terminal
+    event_id: CAE-1784448540918-795d0b1188ca
+  - kind: tool
+    operation_id: 6be34a3b-5439-4b32-bf12-a0f2f4e3e6c6
+    reason: start_without_terminal
+    event_id: CAE-1784448545735-2b7403827e79
+  - kind: tool
+    operation_id: |-
+      31
+      fc_osicGkk-6SkKZu-1d3966f0-aws_ue1_5
+    reason: start_without_terminal
+    event_id: CAE-1784448556571-953206b5bbce
+  - kind: tool
+    operation_id: d4e5202b-f386-4f7b-9756-1ea0dcd67083
+    reason: start_without_terminal
+    event_id: CAE-1784448558697-d30e0f377687
+  - kind: shell
+    operation_id: shell:889694c5-b172-4662-a716-74a437aa3cdf:71
+    reason: start_without_terminal
+    event_id: CAE-1784448613145-f483f46a67c4
+unexplained_file_changes: []

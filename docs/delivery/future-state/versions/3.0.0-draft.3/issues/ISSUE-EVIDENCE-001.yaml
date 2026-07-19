@@ -1,0 +1,24 @@
+artifact_role: governed_issue
+issue_id: ISSUE-EVIDENCE-001
+phase_id: 03_future_state_journeys_features
+status: open
+severity: critical
+title: Historical evidence hashes were rewritten in place
+detected_at: 2026-07-15T13:03:30.003Z
+cause: scripts/fix-stale-hashes.mjs rewrites every existing evidence and approval hash to current file bytes and deduplicates the future-state path without append-only replacement events.
+affected_scope:
+  - EVD-003
+  - EVD-014..EVD-140
+  - EVD-153
+  - EVD-185
+  - EVD-188
+  - EVD-261
+  - EVD-264
+  - APR-002
+  - APR-003
+containment:
+  - Do not run fix-stale-hashes during this remediation.
+  - Relocate current registration bytes to immutable audit paths before canonical draft.3 changes.
+  - Register draft.3 artifacts only from immutable versioned paths.
+  - Defer evidence-registration behavior changes to traced implementation planning.
+evidence_invalidation_support: No evidence-record invalidation/status command exists. Phase invalidation is used as the sanctioned containment boundary; evidence-level invalidation count remains zero.

@@ -1,0 +1,20 @@
+artifact_role: phase_change_manifest_addendum
+phase_id: 03_future_state_journeys_features
+contract_version: 3.0.0-draft.3
+addendum_id: phase-03-change-manifest-addendum-002
+generated_at: 2026-07-15T13:19:00Z
+extends_evidence_id: EVD-407
+reason: >-
+  Phase-document prose validation required owner-readable fetched-source
+  excerpts for the five direct npm/Cursor authorities. This append-only
+  addendum records the guide update without mutating EVD-407.
+additional_contract_document_change:
+  path: phases/02_research_and_standards/product-owner-guide.md
+  immutable_path: docs/delivery/future-state/versions/3.0.0-draft.3/phase02-authority-extension/product-owner-guide.md
+  classification: phase_02_generated_owner_authority_guide
+  change: Added five decision-readable first-party authority sections with fetched-source statements and cache links.
+validation_effect:
+  phase_document_prose_errors_removed: 5
+  remaining_phase_document_failure: tests/unit/phase_docs.test.mjs fixed cardinality assertion 25 !== 20
+runtime_implementation_delivered: false
+phase_03_approved: false

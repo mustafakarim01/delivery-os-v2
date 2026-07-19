@@ -25,7 +25,7 @@ Publish a verified major release and move a governed Laravel project through exp
 - **Tradeoff:** A late packaging, evidence, or lineage defect stops publication even if code tests pass.
 - **Cost/effort:** Release candidate build, verification time, package inspection, and owner decision.
 - **Example:** A package with mismatched managed headers fails before publish despite passing unit tests.
-- **Authority:** [`std-source-verification-evidence` — Honest source-cache and online verification claims](phases/02_research_and_standards/official-doc-manifest.yaml), [`std-iso-12207-2026-public-scope` — Flexible software lifecycle process application](https://www.iso.org/standard/90219.html), [`std-evidence-privacy` — Privacy-safe delivery evidence](docs/delivery/research/standards-snapshot.yaml).
+- **Authority:** [`std-npm-package-json-version` — npm package metadata, version, and packaged-file authority](https://docs.npmjs.com/cli/v11/configuring-npm/package-json), [`std-npm-publish` — npm registry publication and immutable name/version identity](https://docs.npmjs.com/cli/v11/commands/npm-publish), [`std-npm-unpublish` — npm registry unpublish and non-reuse behavior](https://docs.npmjs.com/cli/v11/commands/npm-unpublish), [`std-cursor-plugin-distribution` — Cursor plugin manifest and distribution structure](https://cursor.com/docs/reference/plugins), [`std-source-verification-evidence` — Honest source-cache and online verification claims](phases/02_research_and_standards/official-doc-manifest.yaml), [`std-evidence-privacy` — Privacy-safe delivery evidence](docs/delivery/research/standards-snapshot.yaml).
 
 ### New-major migration tooling
 

@@ -1,7 +1,8 @@
 ---
 source_id: herd-index-index
 source_url: "https://herd.laravel.com/docs/llms.txt"
-fetched_at: 2026-07-15T12:04:23.427Z
+fetched_at: 2026-07-19T12:25:00.319Z
+fidelity: full
 relevance: "Full Herd documentation index"
 title: "herd-index index"
 ---

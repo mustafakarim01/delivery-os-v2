@@ -1,0 +1,24 @@
+artifact_role: execution_lease
+lease_id: LEASE-1784455316968-17630f7d
+status: consumed
+contract_hash: sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+specialist_id: delivery-interview
+phase_id: 00_project_setup
+objective: AskQuestion injection smoke only — call AskQuestion once then return
+  JSON; no interview recording
+task_execution_id: 129 fc_osjCvf2-3LYxF7-89310137-aws_ue1_0
+parent_session_ref: 4558bf97-6989-4be4-b9f0-96cff5a0fba4
+allowed_commands:
+  - evidence_add
+allowed_path_globs:
+  - docs/delivery/**
+  - phases/**
+verifier_required: true
+reserved_at: 2026-07-19T10:01:56.967Z
+issued_at: 2026-07-19T10:01:56.967Z
+activated_at: 2026-07-19T10:01:57.354Z
+expires_at: 2026-07-19T14:01:56.968Z
+revoked_at: 2026-07-19T10:02:03.743Z
+nonce: 17630f7da891e349adc53a61ada0566d
+auth_kind: correlation_evidence
+digest: sha256:59f59d0790b0af553fafed2c3db305e2dca6261292f73bcf02329acadce8b45c

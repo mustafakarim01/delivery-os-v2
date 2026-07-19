@@ -1,0 +1,81 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Delivery OS benchmark environment",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "environment_id",
+    "os",
+    "architecture",
+    "cpu_logical_count",
+    "memory_bytes",
+    "node_version",
+    "npm_version",
+    "filesystem",
+    "network_mode",
+    "load_policy"
+  ],
+  "properties": {
+    "environment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "os": {
+      "type": "string",
+      "minLength": 1
+    },
+    "architecture": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cpu_logical_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "memory_bytes": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "node_version": {
+      "type": "string",
+      "pattern": "^v?[0-9]+\\.[0-9]+\\.[0-9]+"
+    },
+    "npm_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+"
+    },
+    "php_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "composer_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "browser_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "filesystem": {
+      "type": "string",
+      "minLength": 1
+    },
+    "network_mode": {
+      "enum": [
+        "disabled",
+        "loopback_only",
+        "provider_sandbox"
+      ]
+    },
+    "load_policy": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

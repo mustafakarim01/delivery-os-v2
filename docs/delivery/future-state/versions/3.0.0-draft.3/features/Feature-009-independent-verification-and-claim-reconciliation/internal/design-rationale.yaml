@@ -1,0 +1,50 @@
+artifact_role: design_rationale
+scope_type: feature
+scope_id: Feature-009
+journey_id: Journey-003
+contract_version: 3.0.0-draft.3
+revision: 3
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:2367615fa2711f90188988fa06a6f3ae8b45033466b0335d158fa036d952ff4b
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
+status: proposed
+primary_role_ids:
+  - role_builder
+  - role_independent_verifier
+interview_refs:
+  - Q-014
+  - Q-025
+  - Q-028
+  - Q-031
+  - Q-032
+  - Q-034
+  - Q-035
+  - Q-036
+visual_identity_standard_id: std-design-authority-selection
+because:
+  - pillar: official_documentation
+    standard_id: std-source-verification-evidence
+    statement_da: "English-project rationale: Honest source-cache and online verification claims directly governs the feature behavior described above."
+    statement_en: Honest source-cache and online verification claims directly governs the feature behavior described above.
+  - pillar: user_role
+    role_id: role_builder
+    statement_da: "English-project rationale: Approval decisions receive an adversarial evidence check rather than the worker’s self-assessment."
+    statement_en: Approval decisions receive an adversarial evidence check rather than the worker’s self-assessment.
+  - pillar: visual_identity
+    standard_id: std-design-authority-selection
+    statement_da: "English-project rationale: any visible state uses the approved project design authority and complete applicable accessibility behavior."
+    statement_en: Any visible state uses the approved project design authority and complete applicable accessibility behavior.
+ai_guidance: English owner materials only. Show decision, consequence, tradeoff, cost, example, and direct citation. Preserve N/A rationale exactly.
+official_doc_refs:
+  - source_type: internal_policy
+    source_url: phases/02_research_and_standards/official-doc-manifest.yaml
+    standard_id: std-source-verification-evidence
+    retrieved_on: 2026-07-15
+    topic: Honest source-cache and online verification claims
+    implementation_rule: "Base research claims on fetched cache content, recorded cache/evidence hashes, and documented direct source checks. Treat online availability, HEAD, or secondary verification warnings as fail-open diagnostics: they may trigger review but are not live validator proof of content, currency, or authority. Never report an online warning-only check as successful live verification."
+updated_at: 2026-07-15T13:03:30.003Z

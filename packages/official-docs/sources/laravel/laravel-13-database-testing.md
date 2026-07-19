@@ -1,7 +1,8 @@
 ---
 source_id: laravel-13-database-testing
 source_url: "https://laravel.com/docs/13.x/database-testing"
-fetched_at: 2026-07-15T12:04:54.565Z
+fetched_at: 2026-07-19T12:25:36.945Z
+fidelity: full
 relevance: "RefreshDatabase uses transactions when possible; DatabaseMigrations and DatabaseTruncation provide fuller resets at greater cost."
 title: "laravel-13-database-testing"
 ---
@@ -335,6 +336,12 @@ Copy as markdown
 Laravel is the most productive way to  
  build, deploy, and monitor software.
 
+First name
+
+Last name
+
+Email address
+
 Stay updated
 
 By submitting this form, you agree to our [terms](https://laravel.com/legal). You can opt-out anytime.
@@ -384,16 +391,16 @@ By submitting this form, you agree to our [terms](https://laravel.com/legal). Yo
 
 #### Partners
 
-* [Pixel](https://laravel.com/partners/pixel)
-* [64 Robots](https://laravel.com/partners/64-robots)
-* [Tighten](https://laravel.com/partners/tighten)
-* [Steadfast Collective](https://laravel.com/partners/steadfast-collective)
-* [Jump24](https://laravel.com/partners/jump24)
 * [UCodeSoft](https://laravel.com/partners/ucodesoft)
-* [Threadable](https://laravel.com/partners/threadable)
-* [Vehikl](https://laravel.com/partners/vehikl)
-* [Redberry](https://laravel.com/partners/redberry)
+* [Jump24](https://laravel.com/partners/jump24)
 * [CACI Limited](https://laravel.com/partners/caci-limited)
+* [Pixel](https://laravel.com/partners/pixel)
+* [Kirschbaum](https://laravel.com/partners/kirschbaum)
+* [Threadable](https://laravel.com/partners/threadable)
+* [byte5](https://laravel.com/partners/byte5)
+* [Redberry](https://laravel.com/partners/redberry)
+* [Curotec](https://laravel.com/partners/curotec)
+* [Vehikl](https://laravel.com/partners/vehikl)
 * [See All](https://laravel.com/partners)
 
 ## Delivery OS interpretation

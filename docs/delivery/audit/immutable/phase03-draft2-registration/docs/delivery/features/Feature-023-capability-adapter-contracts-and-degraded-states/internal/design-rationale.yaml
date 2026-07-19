@@ -1,0 +1,53 @@
+artifact_role: design_rationale
+scope_type: feature
+scope_id: Feature-023
+journey_id: Journey-008
+contract_version: 3.0.0-draft.2
+revision: 2
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.1
+  previous_hash: sha256:f3e59732523a34060ba2f0435469b9ded50814ddf1f45b2d6b88e180aa0008e0
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
+    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
+    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+status: proposed
+primary_role_ids:
+  - role_builder
+  - role_product_owner
+  - role_client_reviewer
+  - role_capability_adapter
+  - role_independent_verifier
+interview_refs:
+  - Q-014
+  - Q-025
+  - Q-028
+  - Q-031
+  - Q-032
+  - Q-034
+  - Q-035
+  - Q-036
+visual_identity_standard_id: std-design-authority-selection
+because:
+  - pillar: official_documentation
+    standard_id: std-authority-precedence
+    statement_da: "English-project rationale: Universal, toolkit-global, and project-specific authority selection directly governs the feature behavior described above."
+    statement_en: Universal, toolkit-global, and project-specific authority selection directly governs the feature behavior described above.
+  - pillar: user_role
+    role_id: role_builder
+    statement_da: "English-project rationale: An adapter failure cannot masquerade as successful online verification."
+    statement_en: An adapter failure cannot masquerade as successful online verification.
+  - pillar: visual_identity
+    standard_id: std-design-authority-selection
+    statement_da: "English-project rationale: any visible state uses the approved project design authority and complete applicable accessibility behavior."
+    statement_en: Any visible state uses the approved project design authority and complete applicable accessibility behavior.
+ai_guidance: English owner materials only. Show decision, consequence, tradeoff, cost, example, and direct citation. Preserve N/A rationale exactly.
+official_doc_refs:
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-authority-precedence
+    retrieved_on: 2026-07-15
+    topic: Universal, toolkit-global, and project-specific authority selection
+    implementation_rule: Use W3C, WHATWG, IETF, WCAG 2.2, and OWASP as universal web authorities; PHP, Composer, evidence privacy, traceability, and production safety as toolkit-global authorities; and exact Laravel/package/frontend/hosting/integration/brand/jurisdiction/client sources as project-specific authorities. GOV.UK is never universal and may be selected only when project context makes it applicable. Applicable public standards take precedence for their scope, then detected first-party project/platform docs, then a transparently labeled engineering decision.
+updated_at: 2026-07-15T12:40:29.525Z

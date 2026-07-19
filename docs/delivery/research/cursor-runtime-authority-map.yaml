@@ -1,0 +1,164 @@
+artifact_role: cursor_runtime_authority_map
+audience: internal
+lifecycle: superseded_historical_evidence
+support_status: historical
+superseded_by: docs/delivery/architecture/v3/authority-sources.json
+warning: DEC-009 lease and hook-identity guidance below is preserved for migration history and must not govern Delivery OS 3.
+phase_id: 02_research_and_standards
+generated_at: 2026-07-19T10:20:00Z
+corpus_refresh:
+  command: delivery-os docs fetch --cursor
+  npm_script: docs:fetch:cursor
+  fetch_script: packages/official-docs/scripts/fetch-official-docs.mjs --tier=cursor --force
+  fetch_report: packages/official-docs/fetch-report-cursor.json
+  fetched_tier: cursor
+  fetched_count: 156
+  failed_count: 0
+  authority_rule: Cite only packages/official-docs/sources/cursor/* with fetched_at from this refresh.
+  forum_secondary_only: true
+
+decision_binding: DEC-009
+split:
+  summary: >
+    Hooks govern Task/lease mutation authority. HITL interview answers are
+    parent Desktop Ask questions (parent-asks-first) or ACP cursor/ask_question.
+    Specialist records under lease. Hooks cannot observe or certify AskQuestion.
+    interview_ready is not a gate.
+  diagram_ref: docs/delivery/research/cursor-runtime-authority-map.md
+  happy_path:
+    - parent_brief
+    - parent_ask_questions
+    - delivery_interview_record_task
+    - phase_specialist_task
+    - delivery_verifier_task
+
+hooks_can_govern:
+  decision_binding: DEC-008 fail-closed leases via .cursor/hooks/delegation-gate.mjs
+  standard_ids:
+    - std-cursor-hooks-fail-closed
+    - cursor-hooks-fail-closed
+  citations:
+    - cache_path: packages/official-docs/sources/cursor/cursor-hooks.md
+      source_url: https://cursor.com/docs/hooks
+      fetched_at: 2026-07-19T10:15:27.581Z
+      claim: >
+        preToolUse / postToolUse / postToolUseFailure matchers filter by tool
+        type. Documented values include Shell, Read, Write, Grep, Delete, Task,
+        and MCP:<tool_name>.
+      quote_anchor: Available matchers by hook — preToolUse / postToolUse
+    - cache_path: packages/official-docs/sources/cursor/cursor-hooks.md
+      source_url: https://cursor.com/docs/hooks
+      fetched_at: 2026-07-19T10:15:27.581Z
+      claim: subagentStart / subagentStop govern Task/subagent lifecycle allow/deny.
+    - cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+      source_url: https://cursor.com/docs/subagents
+      fetched_at: 2026-07-19T10:15:27.171Z
+      claim: Task launches isolated specialist subagents; parent supplies the work envelope.
+  delivery_os_practice:
+    - Keep fail-closed preToolUse + subagentStart leases for specialist Task.
+    - Treat hook observation as proof of Task/hooks only — never of HITL.
+    - Do not weaken fail-closed Task leases.
+
+hooks_cannot_govern:
+  concern: Interview PO multi-choice answers / Desktop Ask questions HITL
+  citations:
+    - cache_path: packages/official-docs/sources/cursor/cursor-hooks.md
+      source_url: https://cursor.com/docs/hooks
+      fetched_at: 2026-07-19T10:15:27.581Z
+      claim: >
+        Documented preToolUse matcher list does not include AskQuestion,
+        Ask questions, or any HITL question tool name.
+  delivery_os_practice:
+    - Never hook-certify AskQuestion or interview_ready from session_attested.
+    - Never inherit attested ask_question into observed via subagentStart.
+    - Map HITL exclusively to interview bridge + RESUMED_ANSWER_ENVELOPE.
+
+hitl_parent_desktop:
+  primary_path: Desktop parent Ask questions when the interactive multi-choice UI is injected
+  standard_ids:
+    - std-cursor-agent-ask-questions
+  citations:
+    - cache_path: packages/official-docs/sources/cursor/cursor-agent-overview.md
+      source_url: https://cursor.com/docs/agent/overview
+      fetched_at: 2026-07-19T10:15:25.964Z
+      claim: >
+        Agent overview lists Ask questions as a first-class Agent tool that asks
+        clarifying questions during a task. No model denylist for Grok or
+        requirement for GPT.
+    - cache_path: packages/official-docs/sources/cursor/cursor-plan-mode.md
+      source_url: https://cursor.com/docs/agent/plan-mode
+      fetched_at: 2026-07-19T10:15:26.373Z
+      claim: >
+        Plan Mode asks clarifying questions. Only an observed interactive
+        multi-choice surface maps to Delivery OS available_representable —
+        CreatePlan prose does not.
+  delivery_os_practice:
+    - Parent Ask questions first from brief / interview-gate catalog (DEC-009).
+    - Specialist records only via structured_bridge under a fresh lease.
+    - question_request is fallback schema-export, not the default discovery path.
+    - Missing surface after a real parent attempt → cursor_hitl_surface_unspecified.
+    - Never invent answers from chat prose.
+
+hitl_acp_durable_alternate:
+  path: ACP client implementing blocking cursor/ask_question
+  standard_ids:
+    - std-cursor-acp-ask-question
+    - cursor-acp-ask-question
+  citations:
+    - cache_path: packages/official-docs/sources/cursor/cursor-acp.md
+      source_url: https://cursor.com/docs/cli/acp
+      fetched_at: 2026-07-19T10:15:26.795Z
+      claim: >
+        cursor/ask_question is a blocking JSON-RPC method for multiple-choice
+        questions; the agent waits for the client response.
+  delivery_os_practice:
+    - Map ACP selectedOptionIds → selected_option_ids; interaction_mode acp_ask_question.
+    - Prefer ACP when Desktop injection is unavailable in a custom client.
+
+model_tool_claims:
+  standard_ids:
+    - std-cursor-model-tool-claims
+  citations:
+    - cache_path: packages/official-docs/sources/cursor/cursor-model-composer-2-5.md
+      source_url: https://cursor.com/docs/models/cursor-composer-2-5
+      fetched_at: 2026-07-19T10:15:28.489Z
+      claim: Composer 2.5 has access to all agent tools when used with Cursor.
+    - cache_path: packages/official-docs/sources/cursor/cursor-model-grok-4-5.md
+      source_url: https://cursor.com/docs/models/grok-4-5
+      fetched_at: 2026-07-19T10:15:27.958Z
+      claim: Grok 4.5 has access to all agent tools when used with Cursor.
+    - cache_path: packages/official-docs/sources/cursor/cursor-agent-overview.md
+      source_url: https://cursor.com/docs/agent/overview
+      fetched_at: 2026-07-19T10:15:25.964Z
+      claim: >
+        Cursor tunes instructions and tools specifically for every frontier
+        model — product docs do not publish a Grok AskQuestion denylist.
+  delivery_os_practice:
+    - Treat model pages as capability claims, not injection SLAs.
+    - Observed late-bound injection is the only HITL certification evidence.
+    - Staff forum Composer Agent AskQuestion bugs are secondary research only —
+      never equal to packages/official-docs caches.
+
+anti_patterns:
+  - id: hook_certify_ask_question
+    ban: Certify HITL or interview_ready from hooks / preToolUse / subagentStart
+    why: Hooks matcher contract omits AskQuestion
+  - id: session_attested_interview_ready
+    ban: delivery-os runtime probe --session-attested --ask-question → interview_ready true
+    why: session_attested is diagnostic inventory only
+  - id: docs_ban_grok
+    ban: Claim official Cursor docs exclude Grok from Ask questions or require GPT
+    why: Agent overview + model pages contain no such denylist
+  - id: prose_chat_recording
+    ban: Record interview answers from chat prose while waiting for HITL
+    why: Unauthorized recording_mode; bridge requires observed structured UI
+  - id: inventory_false_negative
+    ban: Infer AskQuestion unavailable from MCP / Task / Shell tool inventories
+    why: HITL is late-bound; inventories are not the Ask questions surface
+  - id: specialist_first_ask_happy_path
+    ban: Require delivery-interview Task only to discover question text before parent Ask questions
+    why: Cursor documents Ask questions on the parent Agent; DEC-009 parent-asks-first
+
+operator_runbook: docs/delivery/runbooks/interview-cursor-hitl-matrix.md
+review_summary: docs/delivery/research/cursor-runtime-authority-map.md
+decision_record: docs/delivery/decisions/dec-009-cursor-native-interaction-model/internal/decision-record.yaml

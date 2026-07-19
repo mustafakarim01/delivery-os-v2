@@ -21,7 +21,7 @@ Have a read-only verifier classify every completion claim as confirmed, contradi
 - **Feature-009-AC-04:** [accessibility] Given owner-visible verifier output, when reviewed, then semantic headings/lists, keyboard navigation, focus, status announcements, non-color severity, contrast, reflow, and link purpose meet applicable WCAG 2.2 A/AA.
 - **Feature-009-AC-05:** [privacy] Given sensitive evidence, when verification reports findings, then it uses classified IDs and redacted excerpts, preserves access controls, and does not duplicate protected content.
 - **Feature-009-AC-06:** [security] Given forged hashes, prompt injection in artifacts, malicious links, or attempts to coerce approval, when verification runs, then claims remain data, hashes are recomputed, and policy cannot be overridden.
-- **Feature-009-AC-07:** [performance] Given 200 completion claims and local files, when verification excludes long-running delegated tests, then claim reconciliation P95 completes within 10 seconds; asynchronous tests report pending rather than timing out silently.
+- **Feature-009-AC-07:** [performance] Given benchmark BF-009 (claim-reconciliation-200) on BE-LOCAL-001 with 200 claims, 400 evidence links, 50 stale hashes, when 5 warm-up runs and 50 measured runs execute in warm state using nearest-rank p95 with a 30000 ms hard timeout, then nearest-rank p95; local claim classification <= 10,000 ms and asynchronous checks remain pending at 30,000 ms; raw durations, median, p95, environment versions, and failures are retained.
 - **Feature-009-AC-08:** [resilience] Given one evidence source is unavailable, when other claims are verifiable, then only dependent claims are blocked and confirmed claims retain their evidence.
 - **Feature-009-AC-09:** [failure_recovery] Given a contradiction, when remediation is submitted, then the verifier reruns the exact check against new hashes and retains the prior finding in history.
 - **Feature-009-AC-10:** [operations] Given verification completes, when handed to the parent, then result counts, blockers, checked commands, artifact hashes, and recommendation are machine-readable and contain no approval claim.
@@ -36,7 +36,7 @@ No provider-specific adapter is implied unless detection enables it and records 
 
 ## Contract lineage
 
-`3.0.0-draft.2`, revision 2, supersedes `3.0.0-draft.1` at `sha256:558169e470654e838afaf674b7a653db732d2541a57b37c68c5264dfa7505a3a`. Stable feature ID retained; prior generic criteria are superseded.
+`3.0.0-draft.3`, revision 3, supersedes `3.0.0-draft.2` at `sha256:44f15e367b132a0504862dacc6bc59acc892eb6d5b04215211b5d2ae431b5d45`. Stable feature ID retained; prior generic criteria are superseded.
 
 ## Why this design makes sense
 

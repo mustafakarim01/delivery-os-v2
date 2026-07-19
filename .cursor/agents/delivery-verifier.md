@@ -4,7 +4,7 @@ description: Skeptical Delivery OS validator. Use after a phase specialist subag
 model: inherit
 readonly: true
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 # delivery-verifier (subagent)
 

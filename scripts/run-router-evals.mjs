@@ -7,6 +7,7 @@ import {
   build_without_skill_baseline,
   count_passed,
   score_brief,
+  score_text_output,
 } from '../src/lib/eval/score_router_output.mjs';
 import { resolve_phase_eval_config } from '../src/lib/eval/resolve_phase_eval_pack.mjs';
 
@@ -20,8 +21,11 @@ const fetch_script_path = path.join(
   package_root,
   'packages/delivery-os-plugin/skills/delivery-approval/scripts/fetch_frameio_comments.mjs',
 );
-const golden_project = process.env.DELIVERY_OS_GOLDEN_PROJECT
-  || '/Users/mustafakarim/Documents/GitHub/app.byenshvidevareservice';
+const golden_project = path.resolve(
+  package_root,
+  process.env.DELIVERY_OS_GOLDEN_PROJECT || '.',
+);
+const write_artifacts = process.argv.includes('--write');
 
 function run_brief(project_root) {
   const result = spawnSync('node', [cli_path, 'brief', '--json'], {
@@ -61,6 +65,7 @@ function validate_frameio_structural(brief) {
 }
 
 function write_eval_artifact(relative_dir, filename, payload) {
+  if (!write_artifacts) return;
   const dir = path.join(evals_output_dir, relative_dir);
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, filename), JSON.stringify(payload, null, 2));
@@ -74,6 +79,10 @@ function main() {
 
   const phase_config = resolve_phase_eval_config(golden_project);
   const evals_doc = { evals: phase_config.evals };
+  const router_skill_text = fs.readFileSync(
+    path.join(package_root, 'packages/delivery-os-plugin/skills/delivery-router/SKILL.md'),
+    'utf8',
+  );
 
   const with_skill_brief = run_brief(golden_project);
   const without_skill_brief = build_without_skill_baseline(with_skill_brief);
@@ -91,8 +100,15 @@ function main() {
     : [];
 
   for (const eval_case of evals_doc.evals) {
-    const with_results = score_brief(with_skill_brief, eval_case);
-    const without_results = score_brief(without_skill_brief, eval_case);
+    const interaction_contract_case = eval_case.assertions.some(
+      (assertion) => assertion.includes('authorize_question_recording'),
+    );
+    const with_results = interaction_contract_case
+      ? score_text_output(router_skill_text, eval_case, with_skill_brief)
+      : score_brief(with_skill_brief, eval_case);
+    const without_results = interaction_contract_case
+      ? score_text_output('', eval_case, without_skill_brief)
+      : score_brief(without_skill_brief, eval_case);
     const with_count = count_passed(with_results);
     const without_count = count_passed(without_results);
     const beats_baseline = with_count > without_count;

@@ -1,0 +1,14 @@
+{
+  "artifact_role": "cursor_mcp_acceptance",
+  "observed_at": "2026-07-19T17:38:00Z",
+  "cursor_version": "3.12.17",
+  "server": "cursor-app-control",
+  "server_status": "ready",
+  "tool": "open_resource",
+  "operation": {
+    "uri": "file:///Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/docs/delivery/architecture/v3/runtime-acceptance-matrix.yaml#L1",
+    "result": "opened"
+  },
+  "conclusion": "pass",
+  "boundary": "Proves live MCP discovery, schema retrieval, invocation, and successful response in Cursor Desktop; it does not prove Frame.io, which is disabled for this repository."
+}

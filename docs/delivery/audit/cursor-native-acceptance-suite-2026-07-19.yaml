@@ -1,0 +1,77 @@
+artifact_role: cursor_native_acceptance_suite
+audience: internal
+lifecycle: superseded_historical_evidence
+support_status: historical
+superseded_by: docs/delivery/architecture/v3/runtime-acceptance-matrix.yaml
+warning: DEC-009 lease-verifier cells below are retained as pre-reset audit evidence and are not active Delivery OS 3 acceptance requirements.
+generated_at: 2026-07-19T10:45:00.000Z
+decision_binding: DEC-009
+purpose: >
+  Prove Cursor-native Delivery OS flow with evidence — not capability-bus folklore.
+  Unit tests cover inventory/HITL separation; operator cells require live Desktop/ACP.
+
+authority:
+  - docs/delivery/decisions/dec-009-cursor-native-interaction-model/internal/decision-record.yaml
+  - docs/delivery/research/cursor-runtime-authority-map.yaml
+  - packages/official-docs/sources/cursor/cursor-agent-overview.md
+  - packages/official-docs/sources/cursor/cursor-hooks.md
+  - packages/official-docs/sources/cursor/cursor-acp.md
+
+unit_proof:
+  - id: no_inventory_hitl_certification
+    command: node --test tests/unit/execution_lease.test.mjs
+    expects:
+      - interview_ready always false as a gate
+      - session_attested --ask-question does not set ask_question_available observed
+      - hooks ask_question_available=true ignored; record_observed_hitl_outcome sets hitl_status
+  - id: bridge_parent_asks_first_helpers
+    command: node --test tests/unit/question_bridge.test.mjs
+    expects:
+      - build_question_request_from_catalog
+      - build_resumed_answer_envelope Desktop + ACP
+      - map_acp_ask_question_response
+  - id: acp_harness_fixture
+    command: >
+      node packages/acp-interview-harness/bin/acp-interview.mjs
+      --question-request <fixture> --acp-response <fixture> --out-dir <tmp>
+
+operator_cells:
+  - id: parent_ask_questions_smoke
+    mode: agent
+    steps:
+      - Parent Agent: invoke Ask questions with 2 options
+      - Capture: UI observed yes/no, model, Request ID
+    status: operator_required
+  - id: parent_ask_then_record_task
+    mode: agent
+    steps:
+      - /delivery-router brief shows open interview question
+      - Parent Ask questions for that question
+      - Task delivery-interview record-only with envelope
+      - progress.yaml question answer_state confirmed
+    status: operator_required
+  - id: phase_task_lease_verifier
+    mode: agent
+    steps:
+      - Task phase specialist with DELEGATION_ENVELOPE_JSON
+      - Lease reserved then activated
+      - Task delivery-verifier
+    status: operator_required
+  - id: acp_harness_path
+    mode: cli_acp
+    steps:
+      - Build question_request
+      - Answer via ACP client or fixture
+      - acp-interview.mjs emits resumed-answer
+      - Record Task as above
+    status: harness_ready
+
+anti_patterns_must_fail:
+  - interview_ready true from session_attested
+  - interview_ready true from subagentStart inheritance
+  - prose chat recorded as interview answer
+  - specialist-first ask as required happy path
+
+operator_next: >
+  Run unit_proof commands in CI/local. Complete operator_cells in a Desktop
+  Agent session where Ask questions injects; capture Request ID if it does not.

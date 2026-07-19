@@ -1,4 +1,4 @@
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 # WCAG 2.2 AA checklist (summary)
 
 Review against official spec at packages/official-docs/sources/wcag/wcag-22-spec.md.

@@ -1,0 +1,48 @@
+artifact_role: feature_official_doc_refs
+feature_id: Feature-010
+journey_id: Journey-004
+contract_version: 3.0.0-draft.2
+revision: 2
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.1
+  previous_hash: sha256:c827059df399616f40c9cad94e29000907e5ceed1dda9df1c0cbcd824075a1a3
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
+    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
+    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+updated_at: 2026-07-15T12:40:29.525Z
+official_doc_refs:
+  - source_type: industry_standard
+    source_url: https://www.w3.org/TR/WCAG22/
+    standard_id: std-wcag-22-aa
+    toolkit_cache_path: packages/official-docs/sources/wcag/wcag-22-spec.md
+    retrieved_on: 2026-07-15
+    topic: Complete WCAG 2.2 Level AA conformance floor
+    implementation_rule: Treat WCAG 2.2 Level AA as the universal floor for web projects. A six-item subset is only a smoke check and cannot support a conformance claim; evaluate every applicable A and AA criterion and add stricter jurisdictional duties when detected.
+  - source_type: industry_standard
+    source_url: https://owaspsamm.org/about/
+    standard_id: std-owasp-samm
+    toolkit_cache_path: packages/official-docs/sources/owasp/owasp-samm-about.md
+    retrieved_on: 2026-07-15
+    topic: Risk-driven lifecycle security
+    implementation_rule: Select and scale security activities from project risk and target maturity across the complete lifecycle. SAMM is technology- and process-agnostic; do not turn it into one universal phase sequence or require maximum maturity everywhere.
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-crosscutting-lifecycle
+    retrieved_on: 2026-07-15
+    topic: Concurrent lifecycle accessibility, security, and privacy
+    implementation_rule: Treat Delivery OS phases as evidence and decision checkpoints, not a universal claim about work sequence. Apply complete applicable WCAG 2.2 A+AA accessibility, risk-driven OWASP security, and data minimization/classification/redaction/access/retention/deletion throughout discovery, design, implementation, verification, release, operation, and improvement; activities may be concurrent and iterative.
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-evidence-privacy
+    retrieved_on: 2026-07-15
+    topic: Privacy-safe delivery evidence
+    implementation_rule: Minimize collected data; classify, redact, control access to, retain, and delete evidence throughout delivery. Detect and cite applicable legal/client authority per project instead of treating one jurisdiction's guidance as universal.
+  - source_type: official_docs
+    source_url: https://laravel.com/docs/13.x/testing
+    standard_id: std-laravel-testing
+    toolkit_cache_path: packages/official-docs/sources/laravel/laravel-13-testing.md
+    retrieved_on: 2026-07-15
+    topic: Layered Laravel testing
+    implementation_rule: Map each acceptance criterion to the least broad reliable test layer, while retaining HTTP, database, console, integration, and browser coverage where behavior crosses those boundaries.

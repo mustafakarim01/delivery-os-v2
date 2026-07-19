@@ -21,7 +21,7 @@ Represent product and phase behavior in versioned structured contracts that gene
 - **Feature-004-AC-04:** [accessibility] N/A — schema data has no direct UI; generated UI and documents remain subject to Feature-010.
 - **Feature-004-AC-05:** [privacy] Given a contract model, when fields are defined, then it stores classifications and retention rules but contains no credentials or live personal data.
 - **Feature-004-AC-06:** [security] Given untrusted contract input, when parsed or generated, then arbitrary code, external entity expansion, path escape, and template execution are rejected.
-- **Feature-004-AC-07:** [performance] Given the complete 14-phase contract set, when schema validation runs locally, then P95 completes within 2 seconds to keep router and pre-commit feedback interactive.
+- **Feature-004-AC-07:** [performance] Given benchmark BF-004 (contract-validation-14-phases) on BE-LOCAL-001 with 14 phase contracts, 8 journeys, 24 features, 240 criteria, when 5 warm-up runs and 50 measured runs execute in warm state using nearest-rank p95 with a 5000 ms hard timeout, then nearest-rank p95; schema and reference validation <= 2,000 ms and no run > 5,000 ms; raw durations, median, p95, environment versions, and failures are retained.
 - **Feature-004-AC-08:** [resilience] Given an unknown future field or incompatible major, when a consumer loads the contract, then it rejects unsupported semantics with the supported version range rather than ignoring them.
 - **Feature-004-AC-09:** [failure_recovery] Given generation fails after a valid contract change, when recovery runs, then no partial generated set is promoted and the prior complete generated revision remains usable.
 - **Feature-004-AC-10:** [operations] Given a contract release, when distributed, then source hash, semantic version, compatibility range, generated-output manifest, and superseded revision remain auditable.
@@ -37,7 +37,7 @@ No provider-specific adapter is implied unless detection enables it and records 
 
 ## Contract lineage
 
-`3.0.0-draft.2`, revision 2, supersedes `3.0.0-draft.1` at `sha256:f2dc2da90fdd969a593d1dcdf98b373954e7b702d5295b02cdc73b6c65eaabe5`. Stable feature ID retained; prior generic criteria are superseded.
+`3.0.0-draft.3`, revision 3, supersedes `3.0.0-draft.2` at `sha256:a14069003831fe3d1b70c825314433ade42ac785fa0c00e0b9624c5badb7dc66`. Stable feature ID retained; prior generic criteria are superseded.
 
 ## Why this design makes sense
 

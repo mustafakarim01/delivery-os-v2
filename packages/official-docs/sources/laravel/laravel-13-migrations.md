@@ -1,7 +1,8 @@
 ---
 source_id: laravel-13-migrations
 source_url: "https://laravel.com/docs/13.x/migrations"
-fetched_at: 2026-07-15T12:04:58.114Z
+fetched_at: 2026-07-19T12:25:39.947Z
+fidelity: full
 relevance: "Laravel's --isolated option uses an atomic cache lock and therefore requires a compatible shared cache driver."
 title: "laravel-13-migrations"
 ---
@@ -1545,6 +1546,12 @@ Copy as markdown
 Laravel is the most productive way to  
  build, deploy, and monitor software.
 
+First name
+
+Last name
+
+Email address
+
 Stay updated
 
 By submitting this form, you agree to our [terms](https://laravel.com/legal). You can opt-out anytime.
@@ -1594,16 +1601,16 @@ By submitting this form, you agree to our [terms](https://laravel.com/legal). Yo
 
 #### Partners
 
-* [Pixel](https://laravel.com/partners/pixel)
-* [CACI Limited](https://laravel.com/partners/caci-limited)
-* [Redberry](https://laravel.com/partners/redberry)
-* [UCodeSoft](https://laravel.com/partners/ucodesoft)
-* [Threadable](https://laravel.com/partners/threadable)
-* [64 Robots](https://laravel.com/partners/64-robots)
-* [Jump24](https://laravel.com/partners/jump24)
-* [Curotec](https://laravel.com/partners/curotec)
-* [Tighten](https://laravel.com/partners/tighten)
 * [Vehikl](https://laravel.com/partners/vehikl)
+* [byte5](https://laravel.com/partners/byte5)
+* [CACI Limited](https://laravel.com/partners/caci-limited)
+* [Kirschbaum](https://laravel.com/partners/kirschbaum)
+* [Threadable](https://laravel.com/partners/threadable)
+* [Curotec](https://laravel.com/partners/curotec)
+* [UCodeSoft](https://laravel.com/partners/ucodesoft)
+* [Tighten](https://laravel.com/partners/tighten)
+* [Jump24](https://laravel.com/partners/jump24)
+* [Pixel](https://laravel.com/partners/pixel)
 * [See All](https://laravel.com/partners)
 
 ## Delivery OS interpretation

@@ -6,12 +6,15 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const project_root = process.cwd();
+const toolkit_root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../../..');
 const args = process.argv.slice(2);
 
 function resolve_delivery_os_cli() {
   const candidates = [
+    path.join(toolkit_root, 'src', 'cli', 'delivery-os.mjs'),
     path.join(project_root, 'node_modules', '@delivery-os', 'toolkit', 'src', 'cli', 'delivery-os.mjs'),
     path.join(project_root, '..', 'delivery-os-v2', 'src', 'cli', 'delivery-os.mjs'),
     path.join(project_root, '..', '..', 'delivery-os-v2', 'src', 'cli', 'delivery-os.mjs'),

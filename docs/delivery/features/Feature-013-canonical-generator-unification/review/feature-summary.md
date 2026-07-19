@@ -21,7 +21,7 @@ Generate phase guides, router/specialist contracts, rules, validators, schemas, 
 - **Feature-013-AC-04:** [accessibility] N/A — no independent UI; generated owner documents must preserve semantic headings, links, and language metadata under Feature-010.
 - **Feature-013-AC-05:** [privacy] Given source contracts and fixtures, when generation runs, then secrets/live personal data are rejected and only synthetic placeholders with classification may be emitted.
 - **Feature-013-AC-06:** [security] Given hostile template text, output path escape, symlink target, or executable injection, when generation runs, then writes remain within declared managed roots and templates cannot execute arbitrary code.
-- **Feature-013-AC-07:** [performance] Given the full toolkit contract set, when generation runs on the supported runtime, then P95 completes within 60 seconds; this supports prepublish and local review.
+- **Feature-013-AC-07:** [performance] Given benchmark BF-013 (generator-full-toolkit) on BE-LOCAL-001 with 14 phases and every declared guide, agent, rule, validator, schema, command, and fixture output, when 3 warm-up runs and 30 measured runs execute in cold_and_warm state using nearest-rank p95 with a 120000 ms hard timeout, then nearest-rank p95; generation <= 60,000 ms and second run is byte-identical; raw durations, median, p95, environment versions, and failures are retained.
 - **Feature-013-AC-08:** [resilience] Given generation is interrupted, when rerun, then temporary output is replaced atomically and the second successful run is byte-identical.
 - **Feature-013-AC-09:** [failure_recovery] Given one output fails validation, when generation ends, then no partial distribution is promoted and diagnostics identify source contract, template, output, and rule.
 - **Feature-013-AC-10:** [operations] Given generation succeeds twice without source changes, when repository state is compared, then the second run has zero managed-file diff and a complete source-to-output manifest.
@@ -37,7 +37,7 @@ No provider-specific adapter is implied unless detection enables it and records 
 
 ## Contract lineage
 
-`3.0.0-draft.2`, revision 2, supersedes `3.0.0-draft.1` at `sha256:0bdbd5d2d5891ae06162746284a1a93fc4abb95f21117221ecd49c82fdb6a2d7`. Stable feature ID retained; prior generic criteria are superseded.
+`3.0.0-draft.3`, revision 3, supersedes `3.0.0-draft.2` at `sha256:5fecd53eb490518b52ea2a6bb280d2a90cef9af2504625dfd965d10c8ff4044c`. Stable feature ID retained; prior generic criteria are superseded.
 
 ## Why this design makes sense
 

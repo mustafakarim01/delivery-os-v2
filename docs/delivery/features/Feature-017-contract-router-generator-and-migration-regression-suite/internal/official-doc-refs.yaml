@@ -1,17 +1,17 @@
 artifact_role: feature_official_doc_refs
 feature_id: Feature-017
 journey_id: Journey-006
-contract_version: 3.0.0-draft.2
-revision: 2
+contract_version: 3.0.0-draft.3
+revision: 3
 lineage:
   status: supersedes
-  previous_contract_version: 3.0.0-draft.1
-  previous_hash: sha256:d86e6ee750c348a9f57add3c8be3bfbb4876578660ce9ce47d6a9342e975db2d
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:4a502ab6aacedba316a839966dd15f5446925cffaab1c0645d49f49b57bea93b
   compatibility:
-    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-    - No implementation compatibility is claimed before phase-09 planning and approved migration.
-updated_at: 2026-07-15T12:40:29.525Z
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
+updated_at: 2026-07-15T13:03:30.003Z
 official_doc_refs:
   - source_type: official_docs
     source_url: https://laravel.com/docs/13.x/testing

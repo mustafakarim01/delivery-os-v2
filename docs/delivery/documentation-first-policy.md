@@ -9,6 +9,7 @@ This project follows **documentation-first** delivery. No journey, feature, or i
 1. **No journey or feature doc without official doc refs.** Every journey spec and feature spec must cite `official_doc_refs` tied to phase 02 `research/standards-snapshot.yaml` or the toolkit cache under `packages/official-docs/sources/`.
 2. **No code without mapped journey + feature + acceptance criteria + official doc refs.** Implementation trace rows must link `journey_id`, `feature_id`, acceptance criteria, and `official_doc_refs`.
 3. **No journey step without a corresponding feature doc.** Every step in `happy_path` and `alternate_paths` must reference at least one `feature_id` that has registered `feature_markdown` and `feature_official_doc_refs` artifacts.
+4. **No material design or code decision without an accepted decision record.** Material decisions must be recorded in `docs/delivery/decisions/` with typed `authority_refs` (vendor docs, standards, confirmed stakeholder evidence, user research, brand authority, or explicit product-owner judgment). AI output, repository code, and prior Delivery OS artifacts may be proposals or observed evidence only — never primary authority.
 
 ## Audience badges
 

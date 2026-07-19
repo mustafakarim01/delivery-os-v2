@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/execution-lease.schema.json",
+  "title": "Delivery OS Execution Lease",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "artifact_role",
+    "lease_id",
+    "status",
+    "contract_hash",
+    "specialist_id",
+    "phase_id",
+    "objective",
+    "task_execution_id",
+    "parent_session_ref",
+    "allowed_commands",
+    "allowed_path_globs",
+    "verifier_required",
+    "issued_at",
+    "expires_at",
+    "nonce",
+    "digest"
+  ],
+  "properties": {
+    "artifact_role": { "type": "string", "const": "execution_lease" },
+    "lease_id": { "type": "string", "pattern": "^LEASE-[A-Za-z0-9._:-]+$" },
+    "status": { "type": "string", "enum": ["reserved", "active", "revoked", "expired", "consumed", "suspended"] },
+    "contract_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "specialist_id": { "type": "string", "minLength": 1 },
+    "phase_id": { "type": ["string", "null"] },
+    "objective": { "type": "string", "minLength": 1 },
+    "task_execution_id": { "type": "string", "minLength": 1 },
+    "parent_session_ref": { "type": "string", "minLength": 1 },
+    "allowed_commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "allowed_path_globs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "verifier_required": { "type": "boolean" },
+    "reserved_at": { "type": ["string", "null"], "format": "date-time" },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "activated_at": { "type": ["string", "null"], "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "revoked_at": { "type": ["string", "null"], "format": "date-time" },
+    "nonce": { "type": "string", "minLength": 8 },
+    "digest": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "auth_kind": {
+      "type": "string",
+      "enum": ["correlation_evidence", "hmac_receipt"],
+      "default": "correlation_evidence"
+    },
+    "hmac": { "type": ["string", "null"] }
+  }
+}

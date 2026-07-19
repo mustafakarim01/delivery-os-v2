@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 # Validate browser evidence prerequisites from delivery-os brief.
 # Does not drive the browser — use cursor-ide-browser MCP for capture.
 # Usage: ./scripts/capture_browser_evidence.sh [--project-root <path>]

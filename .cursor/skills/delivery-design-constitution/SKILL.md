@@ -2,7 +2,7 @@
 name: delivery-design-constitution
 description: Runs the Product Design Constitution interview, screen specs, and red-team audit before prototype approval. Use when design_constitution domain is incomplete, screen specs are missing, or constitution gate blocks phases 06/07.
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 # Delivery Design Constitution
 

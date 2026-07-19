@@ -1,7 +1,8 @@
 ---
 source_id: shopify-theme-check-commands
 source_url: "https://shopify.dev/docs/storefronts/themes/tools/theme-check/commands"
-fetched_at: 2026-07-15T12:04:42.370Z
+fetched_at: 2026-07-19T12:25:19.614Z
+fidelity: full
 relevance: "CI integration with --fail-level"
 title: "shopify-theme-check-commands"
 ---

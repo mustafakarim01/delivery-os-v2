@@ -1,4 +1,4 @@
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 # Product Design Constitution
 
 Delivery OS design governance reference. Every UI decision must trace to evidence — not model preference.

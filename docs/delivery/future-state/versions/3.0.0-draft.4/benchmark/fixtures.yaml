@@ -1,0 +1,174 @@
+artifact_role: benchmark_fixture_manifest
+contract_version: 3.0.0-draft.4
+generated_at: 2026-07-15T13:29:49.495Z
+generator_status: specification_only_future_implementation
+generator_spec_path: docs/delivery/future-state/versions/3.0.0-draft.4/benchmark/fixture-generation.yaml
+fixtures:
+  - feature_id: Feature-001
+    benchmark_id: BF-001
+    fixture_id: phase03-baseline-10k
+    record_count: 10000
+    seed_input: 3.0.0-draft.4|Feature-001
+    seed_sha256: sha256:8e52fdfbeccb1d339f223227cef04536e0be19b49c15098a8a76d70bc503eaa8
+    source_data_profile: 10,000 tracked non-vendor files, 500 evidence records, 50 MiB total
+  - feature_id: Feature-002
+    benchmark_id: BF-002
+    fixture_id: laravel-detection-20mb
+    record_count: 10000
+    seed_input: 3.0.0-draft.4|Feature-002
+    seed_sha256: sha256:968162c40de4ff0ac24b43ec6a449f11ba6d1ac1418c845cfb04a86f2a4ea33a
+    source_data_profile: 20 MiB composer.lock, 10,000 package/file metadata records
+  - feature_id: Feature-003
+    benchmark_id: BF-003
+    fixture_id: owner-context-200-answers
+    record_count: 200
+    seed_input: 3.0.0-draft.4|Feature-003
+    seed_sha256: sha256:9a50c9e1f4f744e382d3eb87d6311ea47fd04fd62bd3827621ebe41a0ab3561e
+    source_data_profile: 200 confirmed context answers with 20 validation errors
+  - feature_id: Feature-004
+    benchmark_id: BF-004
+    fixture_id: contract-validation-14-phases
+    record_count: 240
+    seed_input: 3.0.0-draft.4|Feature-004
+    seed_sha256: sha256:28cf5434235e580172ee6888591556c772bca40820677628553d11ebafcb52c9
+    source_data_profile: 14 phase contracts, 8 journeys, 24 features, 240 criteria
+  - feature_id: Feature-005
+    benchmark_id: BF-005
+    fixture_id: router-500-evidence
+    record_count: 500
+    seed_input: 3.0.0-draft.4|Feature-005
+    seed_sha256: sha256:d487bf42a0d77f6b4ec6b4cb425a0e042595b267e766a4b055af29226d5d3588
+    source_data_profile: 500 evidence records, 100 trace rows, 76 interview questions
+  - feature_id: Feature-006
+    benchmark_id: BF-006
+    fixture_id: interview-selection-200
+    record_count: 200
+    seed_input: 3.0.0-draft.4|Feature-006
+    seed_sha256: sha256:a8fd5b46639db7c0a5daa2343da58176938ad3ab139afd1c8697670482d8ee02
+    source_data_profile: 200 questions with phase, flow, role, risk, and dependency metadata
+  - feature_id: Feature-007
+    benchmark_id: BF-007
+    fixture_id: delegation-contract-1000-refs
+    record_count: 1000
+    seed_input: 3.0.0-draft.4|Feature-007
+    seed_sha256: sha256:e6873e6dadbe450afce1f0c963301f0527dd5b79c78a7967e3d05e0f3557f79f
+    source_data_profile: 1,000 classified evidence references and 100 allowed paths
+  - feature_id: Feature-008
+    benchmark_id: BF-008
+    fixture_id: meaningful-state-capture
+    record_count: 8
+    seed_input: 3.0.0-draft.4|Feature-008
+    seed_sha256: sha256:e507819c740d2c93c218daff255ccec908f715d261efa1c1915bf5380e6669d8
+    source_data_profile: 8 meaningful states, desktop and mobile viewport, synthetic data only
+  - feature_id: Feature-009
+    benchmark_id: BF-009
+    fixture_id: claim-reconciliation-200
+    record_count: 200
+    seed_input: 3.0.0-draft.4|Feature-009
+    seed_sha256: sha256:776889c67d5177255b5459b5d0a1331fee80525abe97a155e05d7e707f17f7de
+    source_data_profile: 200 claims, 400 evidence links, 50 stale hashes
+  - feature_id: Feature-010
+    benchmark_id: BF-010
+    fixture_id: quality-gate-24-features
+    record_count: 240
+    seed_input: 3.0.0-draft.4|Feature-010
+    seed_sha256: sha256:764d43bead7b75849cf2eb11eaf450e59064e4639cfdbb406a2bbf5c8203b9db
+    source_data_profile: 24 features, 240 criteria, 88 journey steps, 8 browser states
+  - feature_id: Feature-011
+    benchmark_id: BF-011
+    fixture_id: enforcement-doc-change
+    record_count: 388
+    seed_input: 3.0.0-draft.4|Feature-011
+    seed_sha256: sha256:41f0c713d944dc84f725a150a973dcf3dbecf58005520b23a95d5c5c13438319
+    source_data_profile: documentation-only change plus full 388-test suite
+  - feature_id: Feature-012
+    benchmark_id: BF-012
+    fixture_id: impact-graph-5000
+    record_count: 5000
+    seed_input: 3.0.0-draft.4|Feature-012
+    seed_sha256: sha256:7e7de9e061774e14496f3ef5d963472bd83a6c2890169dc35f6ced81bcb54930
+    source_data_profile: 5,000 trace edges, 500 artifacts, 100 invalidations
+  - feature_id: Feature-013
+    benchmark_id: BF-013
+    fixture_id: generator-full-toolkit
+    record_count: 1000
+    seed_input: 3.0.0-draft.4|Feature-013
+    seed_sha256: sha256:c44886d7e692b2d78e5ba733c780be89b8d2d4a285396a7ec1fb485493cacf3b
+    source_data_profile: 14 phases and every declared guide, agent, rule, validator, schema, command, and fixture output
+  - feature_id: Feature-014
+    benchmark_id: BF-014
+    fixture_id: distribution-100mb
+    record_count: 1000
+    seed_input: 3.0.0-draft.4|Feature-014
+    seed_sha256: sha256:7b8e9a7e8ceadf4415bde27570f82e6e4aa11ff725b4bbc3c6e1f00b8deff071
+    source_data_profile: 100 MiB package candidate, 1,000 managed assets, Cursor plugin manifest and npm files rules
+  - feature_id: Feature-015
+    benchmark_id: BF-015
+    fixture_id: version-scan-1000-assets
+    record_count: 1000
+    seed_input: 3.0.0-draft.4|Feature-015
+    seed_sha256: sha256:4f04c39446853f4b098315ce4105573301e14abe6ec9aafc1ca9a6f02d8208b0
+    source_data_profile: 1 release manifest and 1,000 managed headers/contracts
+  - feature_id: Feature-016
+    benchmark_id: BF-016
+    fixture_id: portable-fixture-cached
+    record_count: 1000
+    seed_input: 3.0.0-draft.4|Feature-016
+    seed_sha256: sha256:747fd637ad2a63aa098aaa5ab97e6b00502beb3c2af1254baada7a06784180ea
+    source_data_profile: one declared Laravel fixture, 500 files, 1,000 synthetic records
+  - feature_id: Feature-017
+    benchmark_id: BF-017
+    fixture_id: focused-governance-suite
+    record_count: 240
+    seed_input: 3.0.0-draft.4|Feature-017
+    seed_sha256: sha256:f499fc6c5f377f6a0188f8f6902345882fd4354cf1c1b8ff2c5db30bd36135d1
+    source_data_profile: portable focused suite covering 24 features and conditional browser fixtures
+  - feature_id: Feature-018
+    benchmark_id: BF-018
+    fixture_id: authority-drift-100
+    record_count: 100
+    seed_input: 3.0.0-draft.4|Feature-018
+    seed_sha256: sha256:9a5b52967e46437ebb4f9a0e700bdb7ae8fc9c3bc919c81e0f0b7964b8c411df
+    source_data_profile: 100 authority records, 20 changed manifests, 10 stale sources
+  - feature_id: Feature-019
+    benchmark_id: BF-019
+    fixture_id: release-readiness-cached
+    record_count: 1000
+    seed_input: 3.0.0-draft.4|Feature-019
+    seed_sha256: sha256:b1f63022129dd17a6e623304417040759c415ac5bf273a5cd402bf4a105771a6
+    source_data_profile: 100 MiB package candidate, 1,000 assets, complete portable fixture set
+  - feature_id: Feature-020
+    benchmark_id: BF-020
+    fixture_id: migration-10000-governance-files
+    record_count: 10000
+    seed_input: 3.0.0-draft.4|Feature-020
+    seed_sha256: sha256:bbcd564a2e2e7799314ca41ca15840367200c6403f44bfe04b89f0d1dbed27c6
+    source_data_profile: 10,000 governance/managed files, 500 evidence records, 50 conflicts
+  - feature_id: Feature-021
+    benchmark_id: BF-021
+    fixture_id: provider-staging-deployment
+    record_count: 10
+    seed_input: 3.0.0-draft.4|Feature-021
+    seed_sha256: sha256:8086c655591def5bf2abcd5df16d973aa394bd7976a6aaa01cf97484e5879a89
+    source_data_profile: one immutable release, representative database, workers, health checks, and rollback rehearsal
+  - feature_id: Feature-022
+    benchmark_id: BF-022
+    fixture_id: operations-status-1000-events
+    record_count: 1000
+    seed_input: 3.0.0-draft.4|Feature-022
+    seed_sha256: sha256:b0641f98e34b675737917d3f86cbc271f309c5ea0e4a99ee841ab672c33df56c
+    source_data_profile: 1,000 synthetic operational events across 8 customer flows
+  - feature_id: Feature-023
+    benchmark_id: BF-023
+    fixture_id: adapter-contract-30-calls
+    record_count: 30
+    seed_input: 3.0.0-draft.4|Feature-023
+    seed_sha256: sha256:810bdbf36d5b5978159cbeb35a5b9e6b6f4a696faf70212f5bf564eaf4b5a014
+    source_data_profile: 30 idempotent requests including success, timeout, rate-limit, retry, duplicate, and denial states
+  - feature_id: Feature-024
+    benchmark_id: BF-024
+    fixture_id: improvement-trace-1000
+    record_count: 1000
+    seed_input: 3.0.0-draft.4|Feature-024
+    seed_sha256: sha256:8d647112538738620a9130458b9847870d6bd9b0dd81612e8ae9fc54eabfee56
+    source_data_profile: 1,000 improvement records, 5,000 trace edges, 100 evidence changes

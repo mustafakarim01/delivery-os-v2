@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-decision-record.schema.json",
+  "title": "Delivery Decision Record",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "decision_id",
+    "category",
+    "scope_type",
+    "scope_refs",
+    "status",
+    "decision",
+    "context",
+    "alternatives",
+    "rationale",
+    "consequences",
+    "authority_refs",
+    "owner",
+    "created_at",
+    "updated_at"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "contract_lineage": {
+      "type": "object",
+      "required": ["status", "compatibility"],
+      "additionalProperties": false,
+      "properties": {
+        "status": { "type": "string", "enum": ["initial_version", "supersedes"] },
+        "initial_version_marker": { "type": "boolean" },
+        "previous_decision_id": { "type": "string", "pattern": "^DEC-[0-9]{3,}$" },
+        "previous_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "compatibility": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "initial_version" } }, "required": ["status"] },
+          "then": {
+            "required": ["initial_version_marker"],
+            "properties": { "initial_version_marker": { "const": true } }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "supersedes" } }, "required": ["status"] },
+          "then": { "required": ["previous_decision_id", "previous_hash"] }
+        }
+      ]
+    },
+    "authority_ref": {
+      "type": "object",
+      "required": [
+        "authority_type",
+        "source_url",
+        "authority_id",
+        "supported_claim",
+        "retrieved_on"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "authority_type": {
+          "type": "string",
+          "enum": [
+            "vendor_documentation",
+            "industry_standard",
+            "confirmed_stakeholder",
+            "user_research",
+            "brand_authority",
+            "product_owner_judgment",
+            "internal_policy"
+          ]
+        },
+        "authority_id": { "type": "string", "minLength": 1 },
+        "source_url": { "type": "string", "minLength": 1 },
+        "toolkit_cache_path": { "type": "string", "minLength": 1 },
+        "version_scope": { "type": "string", "minLength": 1 },
+        "retrieved_on": { "type": "string", "format": "date" },
+        "topic": { "type": "string", "minLength": 1 },
+        "supported_claim": { "type": "string", "minLength": 1 },
+        "refresh_trigger": { "type": "string", "minLength": 1 },
+        "interview_ref": { "type": "string", "minLength": 1 },
+        "evidence_id": { "type": "string", "pattern": "^EVD-[0-9]{3,}$" }
+      }
+    },
+    "alternative": {
+      "type": "object",
+      "required": ["label", "rejected_because"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "rejected_because": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "properties": {
+    "artifact_role": { "type": "string", "const": "decision_record" },
+    "decision_id": { "type": "string", "pattern": "^DEC-[0-9]{3,}$" },
+    "category": {
+      "type": "string",
+      "enum": [
+        "business_rule",
+        "architecture",
+        "dependency",
+        "data_security_privacy",
+        "integration",
+        "accessibility",
+        "visual_foundation",
+        "ui_pattern",
+        "deliberate_deviation"
+      ]
+    },
+    "scope_type": {
+      "type": "string",
+      "enum": ["project", "journey", "feature", "implementation", "design"]
+    },
+    "scope_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["proposed", "accepted", "superseded", "rejected"]
+    },
+    "decision": { "type": "string", "minLength": 1 },
+    "context": { "type": "string", "minLength": 1 },
+    "alternatives": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/alternative" }
+    },
+    "rationale": { "type": "string", "minLength": 1 },
+    "consequences": { "type": "string", "minLength": 1 },
+    "authority_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/authority_ref" }
+    },
+    "owner": { "type": "string", "minLength": 1 },
+    "approver": { "type": "string", "minLength": 1 },
+    "approved_at": { "type": "string", "format": "date-time" },
+    "affected_artifacts": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "lineage": { "$ref": "#/$defs/contract_lineage" },
+    "revision": { "type": "integer", "minimum": 1 },
+    "created_at": { "type": "string", "format": "date-time" },
+    "updated_at": { "type": "string", "format": "date-time" }
+  }
+}

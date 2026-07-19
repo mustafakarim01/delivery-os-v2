@@ -1,4 +1,8 @@
-# Migration From delivery-os-v1.1.zip
+# Historical v1-to-v2 Migration Map
+
+> Audience: internal (AI/machine)
+> Status: quarantined compatibility evidence; not active Delivery OS 3 guidance.
+> Current runbook: `docs/delivery/architecture/v3/MIGRATION-RUNBOOK.md`.
 
 This document maps the legacy archive to Delivery OS v2.
 

@@ -21,7 +21,7 @@ Capture a read-only 2.x baseline as migration input and regression evidence with
 - **Feature-001-AC-04:** [accessibility] N/A — this feature emits machine metadata only; any human-readable report must use the accessible review contract in Feature-010.
 - **Feature-001-AC-05:** [privacy] Given candidate baseline content, when capture runs, then secrets and unnecessary personal data are rejected, evidence is classified, redaction is recorded, and retention/deletion authority is attached under std-evidence-privacy.
 - **Feature-001-AC-06:** [security] Given a symlink outside the repository, secret-like value, path traversal, or unmanaged executable file, when scanning occurs, then the item is excluded and reported without dereferencing or executing it.
-- **Feature-001-AC-07:** [performance] Given at most 10,000 tracked non-vendor files, when baseline capture runs on the supported local runtime, then P95 completes within 30 seconds; this budget keeps onboarding interactive while allowing hashing.
+- **Feature-001-AC-07:** [performance] Given benchmark BF-001 (phase03-baseline-10k) on BE-LOCAL-001: arm64 8-core, 16 GiB RAM, APFS, Node.js 22 LTS, npm 11, network disabled with 10,000 tracked non-vendor files, 500 evidence records, 50 MiB total, when 3 warm-up runs and 30 measured runs execute in cold_and_warm state using nearest-rank p95 with a 45000 ms hard timeout, then nearest-rank p95; cold run <= 45,000 ms and warm p95 <= 30,000 ms; raw durations, median, p95, environment versions, and failures are retained.
 - **Feature-001-AC-08:** [resilience] Given capture interruption, when the command is rerun, then incomplete temporary output is discarded and the same source state yields the same baseline hash.
 - **Feature-001-AC-09:** [failure_recovery] Given an unreadable or inconsistent source, when capture fails, then the prior project remains unchanged and recovery identifies the exact file, parser error, and safe retry condition.
 - **Feature-001-AC-10:** [operations] Given a completed baseline, when migration planning begins, then the snapshot hash, capture tool version, actor, UTC time, and retention policy are available for audit.
@@ -36,7 +36,7 @@ No provider-specific adapter is implied unless detection enables it and records 
 
 ## Contract lineage
 
-`3.0.0-draft.2`, revision 2, supersedes `3.0.0-draft.1` at `sha256:f2cda5bc63b47411606259e32df544ccfce069c48cdea76bd54b50f0592d7f55`. Stable feature ID retained; prior generic criteria are superseded.
+`3.0.0-draft.3`, revision 3, supersedes `3.0.0-draft.2` at `sha256:8345203ba1a221cda873f525de081ac802af92b3645a9dd6fb103a7b159e9ff3`. Stable feature ID retained; prior generic criteria are superseded.
 
 ## Why this design makes sense
 

@@ -15,6 +15,18 @@ export const ARTIFACT_ROLE_CONTRACTS = Object.freeze({
     schema_name: 'delivery-design-rationale.schema.json',
     structured: true,
   },
+  decision_record: {
+    schema_name: 'delivery-decision-record.schema.json',
+    structured: true,
+  },
+  decision_registry: {
+    schema_name: 'delivery-decision-registry.schema.json',
+    structured: true,
+  },
+  design_standards_decision: {
+    schema_name: 'delivery-design-standards-decision.schema.json',
+    structured: true,
+  },
   design_constitution_decision: {
     schema_name: 'delivery-design-constitution-decision.schema.json',
     structured: true,

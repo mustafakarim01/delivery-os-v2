@@ -1,0 +1,126 @@
+artifact_role: decision_record
+decision_id: DEC-009
+category: architecture
+scope_type: project
+scope_refs:
+  - delivery-os-v2
+status: superseded
+decision: >
+  Delivery OS uses Cursor as Cursor documents it. Parent Desktop Agent owns Ask
+  questions HITL collection. Task/subagents plus fail-closed hooks own
+  specialist mutation leases and interview recording. Plan Mode owns planning
+  clarifying questions. ACP cursor/ask_question is the durable custom-client
+  path. HITL is never a hooks-certified capability bus: interview_ready /
+  session_attested AskQuestion / subagentStart inheritance must not gate or
+  certify interview collection. Happy path is parent-asks-first, then a short
+  delivery-interview Task records via structured_bridge under a fresh lease.
+context: >
+  Prior bridge design (DEC-006 / Q-032 reading) and capability registry treated
+  Cursor like a certified tool inventory: specialist-first question_request,
+  then hope the parent had a literal AskQuestion tool, with interview_ready
+  derived from hooks or session_attested probes. Official hooks matchers omit
+  AskQuestion; Agent docs list Ask questions as parent Agent behavior; smoke
+  evidence showed injection is late-bound. Continuing the capability-bus model
+  fights Cursor and blocks honest interview completion.
+alternatives:
+  - label: Keep specialist-first question_request as the happy path
+    rejected_because: >
+      Makes the specialist the asker while Cursor documents Ask questions on the
+      parent Agent; requires a portable AskQuestion SLA Cursor does not publish.
+  - label: Certify HITL via hooks or session_attested probes
+    rejected_because: >
+      Hooks preToolUse matchers document Shell|Read|Write|Grep|Delete|Task|MCP:*
+      only. session_attested is inventory, not observation of Ask questions UI.
+  - label: Accept prose chat as interview answers when Ask questions missing
+    rejected_because: Violates structured confirmation and audit requirements.
+rationale: >
+  Align runtime, skills, and recording with the Cursor product mapping in
+  cursor-runtime-authority-map. Parent asks; specialist records; hooks lease
+  Task mutations only. Reinterprets Q-032 / DEC-006 bridge ownership without
+  weakening recording ownership or fail-closed Task leases (DEC-008).
+consequences: >
+  Router skills invert to parent-asks-first. Capability registry stops gating on
+  interview_ready. question_request remains a fallback schema-export artifact
+  for mid-specialist clarification, not the default discovery path. ACP harness
+  becomes first-class for cli_acp. Desktop remains primary for /delivery-router.
+authority_refs:
+  - authority_type: vendor_documentation
+    authority_id: std-cursor-agent-ask-questions
+    source_url: https://cursor.com/docs/agent/overview
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-agent-overview.md
+    version_scope: Cursor Agent overview fetched 2026-07-19
+    retrieved_on: 2026-07-19
+    topic: Parent Agent Ask questions
+    supported_claim: >
+      Ask questions is a listed Agent tool for clarifying questions during a
+      task; Cursor tunes tools per frontier model with no Grok denylist.
+    refresh_trigger: Cursor Agent tools documentation change
+  - authority_type: vendor_documentation
+    authority_id: std-cursor-hooks-fail-closed
+    source_url: https://cursor.com/docs/hooks
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-hooks.md
+    version_scope: Cursor hooks fetched 2026-07-19
+    retrieved_on: 2026-07-19
+    topic: Task/hooks matchers exclude AskQuestion
+    supported_claim: >
+      preToolUse matchers include Shell|Read|Write|Grep|Delete|Task|MCP:* — not
+      AskQuestion. Hooks cannot certify HITL.
+    refresh_trigger: Cursor hooks matcher documentation change
+  - authority_type: vendor_documentation
+    authority_id: std-cursor-acp-ask-question
+    source_url: https://cursor.com/docs/cli/acp
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-acp.md
+    version_scope: Cursor ACP fetched 2026-07-19
+    retrieved_on: 2026-07-19
+    topic: Blocking ACP ask_question for custom clients
+    supported_claim: >
+      cursor/ask_question is the durable blocking multi-choice API for ACP
+      clients; answered/skipped/cancelled are distinct outcomes.
+    refresh_trigger: Cursor ACP ask_question schema change
+  - authority_type: vendor_documentation
+    authority_id: cursor-subagents-specialization
+    source_url: https://cursor.com/docs/subagents
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+    version_scope: Cursor subagents fetched 2026-07-19
+    retrieved_on: 2026-07-19
+    topic: Isolated specialist Task work
+    supported_claim: >
+      Multi-step mutation and recording run in isolated subagents; parent
+      supplies a complete machine-readable envelope.
+    refresh_trigger: Cursor subagent documentation change
+  - authority_type: internal_policy
+    authority_id: std-cursor-runtime-authority-map
+    source_url: docs/delivery/research/cursor-runtime-authority-map.yaml
+    toolkit_cache_path: docs/delivery/research/cursor-runtime-authority-map.yaml
+    version_scope: Authority map bound to Cursor corpus 2026-07-19
+    retrieved_on: 2026-07-19
+    topic: Hooks vs HITL vs ACP split
+    supported_claim: >
+      Hooks govern Task/leases; HITL is parent Desktop Ask questions or ACP;
+      never hook-certify interview_ready.
+    refresh_trigger: After Cursor docs corpus refresh or runtime policy change
+  - authority_type: product_owner_judgment
+    authority_id: po-q032-structured-question-bridge
+    source_url: docs/delivery/progress.yaml#Q-032
+    retrieved_on: 2026-07-19
+    topic: Recording ownership with parent-owned Ask questions
+    supported_claim: >
+      Reinterpreted under DEC-009: parent Agent is the asker via Ask questions;
+      delivery-interview remains the sole recorder after structured
+      confirmation.
+    refresh_trigger: Product owner changes Q-032
+    interview_ref: Q-032
+owner: product_owner
+revision: 1
+created_at: 2026-07-19T10:30:00.000Z
+updated_at: 2026-07-19T12:08:41.837Z
+lineage:
+  status: reinterprets
+  previous_decision_id: DEC-006
+  compatibility:
+    - Reinterprets DEC-006 question bridge ownership (parent asks, specialist
+      records)
+    - Preserves DEC-008 fail-closed Task leases
+    - Rejects capability-bus HITL certification
+approver: product_owner
+approved_at: 2026-07-19T10:30:00.000Z

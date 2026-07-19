@@ -352,11 +352,19 @@ test('validate --stamp records last_validated_at', () => {
 });
 
 test('package metadata is release-ready', () => {
-  assert.equal(package_json.version, '2.9.0');
+  assert.equal(package_json.version, '3.0.0');
+  assert.equal(package_json.engines.node, '>=22.13');
   assert.ok(package_json.repository?.url);
   assert.ok(package_json.bugs?.url);
   assert.ok(package_json.homepage);
   assert.ok(package_json.publishConfig?.access);
   assert.match(package_json.scripts.prepublishOnly, /npm test/);
   assert.match(package_json.scripts.prepublishOnly, /npm run lint/);
+  assert.match(package_json.scripts.prepublishOnly, /catalog:check/);
+  assert.match(package_json.scripts.prepublishOnly, /eval:router:sdk/);
+  assert.match(package_json.scripts.prepublishOnly, /eval:skills:sdk/);
+  assert.match(package_json.scripts.prepublishOnly, /validate:release/);
+  assert.ok(package_json.files.includes('docs/delivery/architecture/v3'));
+  assert.ok(package_json.files.includes('!packages/delivery-os-plugin/skills/**/evals/sdk/**'));
+  assert.ok(package_json.files.includes('!packages/delivery-os-plugin/skills/**/evals/report.json'));
 });

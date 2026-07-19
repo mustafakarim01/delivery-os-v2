@@ -1,0 +1,31 @@
+%% Audience: internal (AI/machine)
+%% Contract 3.0.0-draft.3, revision 3
+flowchart TD
+  A["A meaningful file change, iteration close, commit, pull request, release, repair, or approval attempt occurs."]
+  H1["Builder changes scoped artifacts and pre-commit resolves touched journeys/features."]
+  H2["Fast gates validate schemas, trace, refs, privacy, accessibility applicability, secrets, and focused tests."]
+  H3["CI performs clean-install full gates and publishes criterion-level results."]
+  H4["Material upstream changes trigger impact-scoped invalidation and dry-run repair."]
+  H5["Builder repairs failures, refreshes evidence hashes through CLI, and reruns until verifier-confirmed pass."]
+  V["Verified outcome: Prevent commit, merge, release, or approval when mandatory applicable behavior and governance evidence fails."]
+  X11["Enforcement reports fail-closed or blocked; local success is not called CI success."]
+  X12["Builder restores/synchronizes enforcement or waits for required provider evidence."]
+  X21["Gate identifies criterion, state, role, evidence, owner, and rerun command."]
+  X22["Only dependent scope remains blocked while unaffected pass results remain visible."]
+  X31["Repair stops before unsafe promotion and preserves the previous coherent state."]
+  X32["Builder resolves the explicit conflict and reruns dry-run before apply."]
+  A --> H1
+  H1 --> H2
+  H2 --> H3
+  H3 --> H4
+  H4 --> H5
+  H5 --> V
+  H1 -. "Hook/CI is missing, bypassed, stale, or provider unavailable." .-> X11
+  X11 --> X12
+  X12 --> H1
+  H2 -. "A universal or project-specific quality dimension fails." .-> X21
+  X21 --> X22
+  X22 --> H2
+  H3 -. "Repair encounters unmanaged conflict, path escape, or validation failure." .-> X31
+  X31 --> X32
+  X32 --> H3

@@ -2,7 +2,7 @@
 name: delivery-prototype
 description: Plans and builds prototypes from approved future-state journeys/features with visual evidence and blocking review readiness. Use for prototype planning and prototype build phases.
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 # Delivery Prototype
 

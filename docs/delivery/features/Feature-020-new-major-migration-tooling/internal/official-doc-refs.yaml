@@ -1,17 +1,17 @@
 artifact_role: feature_official_doc_refs
 feature_id: Feature-020
 journey_id: Journey-007
-contract_version: 3.0.0-draft.2
-revision: 2
+contract_version: 3.0.0-draft.3
+revision: 3
 lineage:
   status: supersedes
-  previous_contract_version: 3.0.0-draft.1
-  previous_hash: sha256:2fd753c74ed3172534ce14645c0e716bab908372eb5eb641c978b315a15ab2e8
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:3c68a5778a2a6cca43b658dd2340728634fac62ee33cc4ecd4c35b3df6c10231
   compatibility:
-    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-    - No implementation compatibility is claimed before phase-09 planning and approved migration.
-updated_at: 2026-07-15T12:40:29.525Z
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
+updated_at: 2026-07-15T13:03:30.003Z
 official_doc_refs:
   - source_type: industry_standard
     source_url: https://www.iso.org/standard/90219.html

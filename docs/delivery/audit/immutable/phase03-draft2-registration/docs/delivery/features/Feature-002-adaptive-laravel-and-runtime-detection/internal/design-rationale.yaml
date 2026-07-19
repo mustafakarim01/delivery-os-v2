@@ -1,0 +1,50 @@
+artifact_role: design_rationale
+scope_type: feature
+scope_id: Feature-002
+journey_id: Journey-001
+contract_version: 3.0.0-draft.2
+revision: 2
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.1
+  previous_hash: sha256:0c59fc5094dfab3cc9fe005dfb959edfdb82c73089e59f42ea0b2af652ddbf5d
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
+    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
+    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+status: proposed
+primary_role_ids:
+  - role_builder
+  - role_product_owner
+interview_refs:
+  - Q-014
+  - Q-025
+  - Q-028
+  - Q-031
+  - Q-032
+  - Q-034
+  - Q-035
+  - Q-036
+visual_identity_standard_id: std-design-authority-selection
+because:
+  - pillar: official_documentation
+    standard_id: std-project-authority-detection
+    statement_da: "English-project rationale: Exact project and platform authority detection directly governs the feature behavior described above."
+    statement_en: Exact project and platform authority detection directly governs the feature behavior described above.
+  - pillar: user_role
+    role_id: role_builder
+    statement_da: "English-project rationale: The project receives authorities and gates matching what is installed rather than a guessed Laravel stack."
+    statement_en: The project receives authorities and gates matching what is installed rather than a guessed Laravel stack.
+  - pillar: visual_identity
+    standard_id: std-design-authority-selection
+    statement_da: "English-project rationale: any visible state uses the approved project design authority and complete applicable accessibility behavior."
+    statement_en: Any visible state uses the approved project design authority and complete applicable accessibility behavior.
+ai_guidance: English owner materials only. Show decision, consequence, tradeoff, cost, example, and direct citation. Preserve N/A rationale exactly.
+official_doc_refs:
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-project-authority-detection
+    retrieved_on: 2026-07-15
+    topic: Exact project and platform authority detection
+    implementation_rule: For every Laravel project, detect the exact Laravel framework version from composer.lock; CLI, test, and hosting PHP versions; Composer runtime, constraints, and locked packages; frontend manager, manifests, lockfiles, architecture, build tool, first- and third-party packages; and CI/hosting platforms. Do not assume Blade, Livewire, Inertia, Vite, Tailwind, a JavaScript framework, component library, package, or provider merely because Laravel can use it. Block unsupported Laravel majors and unresolved runtime/platform mismatches; require an explicit risk and upgrade decision for security-only majors.
+updated_at: 2026-07-15T12:40:29.525Z

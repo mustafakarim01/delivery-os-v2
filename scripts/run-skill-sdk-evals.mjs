@@ -22,8 +22,10 @@ import { resolve_phase_eval_config } from '../src/lib/eval/resolve_phase_eval_pa
 
 const package_root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const plugin_skills_root = path.join(package_root, 'packages/delivery-os-plugin/skills');
-const golden_project = process.env.DELIVERY_OS_GOLDEN_PROJECT
-  || '/Users/mustafakarim/Documents/GitHub/app.byenshvidevareservice';
+const golden_project = path.resolve(
+  package_root,
+  process.env.DELIVERY_OS_GOLDEN_PROJECT || '.',
+);
 
 function resolve_skill_names() {
   if (process.env.EVAL_SPECIALIST_SKILLS) {

@@ -1,0 +1,56 @@
+artifact_role: phase_change_manifest
+phase_id: 03_future_state_journeys_features
+contract_version: 3.0.0-draft.3
+revision: 3
+generated_at: 2026-07-15T13:07:31.766Z
+repository_baseline:
+  pre_phase_git_commit_exists: false
+  repository_diff_claimed: false
+  post_phase_initial_commit: c7d6713ef2bdc457c88f66115335ff04aeba9959
+  post_phase_commit_created_at: 2026-07-15T12:50:38Z
+  statement: There was no pre-phase Git commit. The later initial commit captures post-remediation draft.2 and is evidence for subsequent draft.3 edits, not a baseline for the original phase diff.
+change_classification:
+  contract_documents:
+    status: changed
+    scope:
+      - docs/delivery/future-state/
+      - docs/delivery/journeys/
+      - docs/delivery/features/
+      - docs/delivery/registry.yaml
+      - docs/delivery/research/standards-snapshot.yaml
+      - docs/delivery/research/role-registry.yaml
+  contract_schema_artifacts:
+    status: changed_before_implementation_planning
+    issue: ISSUE-CONTRACT-SCHEMA-001
+    paths:
+      - packages/schemas/delivery-future-state-spec.schema.json
+      - packages/schemas/delivery-feature-official-doc-refs.schema.json
+      - packages/schemas/delivery-design-rationale.schema.json
+      - packages/schemas/official-doc-ref.schema.json
+      - packages/schemas/registry.schema.json
+    rationale: Strict documentation schemas could not represent required phase-03 contract fields. These are classified as contract schemas, not runtime product implementation.
+  runtime_implementation:
+    delivered: false
+    reverted_path: src/lib/governance/design_rationale_review.mjs
+    note: The locale-sync runtime edit made during draft.2 was reverted to the objective prior behavior and deferred to traced implementation.
+  tests:
+    delivered_phase03_test: false
+    removed_deferred_test: tests/unit/phase03_contract_lineage.test.mjs
+    governed_debt_issue: ISSUE-TEST-001
+    note: The state-sensitive viability test debt is an issue, not feature evidence.
+  evidence_integrity:
+    issue: ISSUE-EVIDENCE-001
+    invalidation: INV-001
+    report: docs/delivery/future-state/evidence-integrity-reconciliation.yaml
+    immutable_current_root: docs/delivery/future-state/versions/3.0.0-draft.3
+    snapshot_index_incident: EVD-395
+    current_snapshot_index: docs/delivery/future-state/versions/3.0.0-draft.3/snapshot-index-v2.yaml
+authority_additions:
+  - std-npm-package-json-version
+  - std-npm-semantic-versioning
+  - std-npm-publish
+  - std-npm-unpublish
+  - std-cursor-plugin-distribution
+approval_claims:
+  phase_03_approved: false
+  phase_09_approved: false

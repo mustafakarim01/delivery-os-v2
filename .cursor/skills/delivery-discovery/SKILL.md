@@ -2,9 +2,7 @@
 name: delivery-discovery
 description: Documents current-state workflows, users, systems, rules, edge cases, pain points, constraints, and legacy-source classifications after the exhaustive interview is complete. Use for current-state journey evidence, not initial requirement guessing.
 ---
-# @delivery-os/managed version=2.9.0
-# @delivery-os/managed version=2.8.0
-# @delivery-os/managed version=2.6.0
+# @delivery-os/managed version=3.0.0
 
 # Delivery Discovery
 

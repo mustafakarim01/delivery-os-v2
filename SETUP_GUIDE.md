@@ -1,4 +1,4 @@
-# Delivery OS v2 Setup Guide
+# Delivery OS 3 Setup Guide
 
 ## 1. Install the toolkit
 
@@ -15,7 +15,7 @@ npm link
 
 ## 2. Run the setup wizard
 
-**Canonical Day 1 path:** [docs/DAY1.md](docs/DAY1.md) (`install-plugin` → `init --from-detect` → `setup` → `validate` → `/delivery-router`).
+**Canonical architecture:** [docs/delivery/architecture/v3/README.md](docs/delivery/architecture/v3/README.md) (`install-plugin` → `init --from-detect` → `setup` → `validate` → `/delivery-router`).
 
 Preferred path for new repos, v1 migrations, and incomplete installations:
 

@@ -2,7 +2,7 @@
 name: delivery-future-state
 description: Designs future-state journeys, features, acceptance criteria, business logic, validation rules, and edge cases from approved discovery and confirmed interview answers. Use when defining what the product should do before prototype or implementation work.
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 # Delivery Future State
 

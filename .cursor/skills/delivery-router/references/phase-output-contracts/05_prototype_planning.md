@@ -1,4 +1,4 @@
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 # Phase prototype planning — Prototype planning output contract
 
 Canonical human guide: `phases/05_prototype_planning/README.md`

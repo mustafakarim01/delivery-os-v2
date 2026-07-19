@@ -1,0 +1,35 @@
+- authority_type: vendor_documentation
+  authority_id: cursor-hooks-documented-events
+  source_url: https://cursor.com/docs/hooks
+  toolkit_cache_path: packages/official-docs/sources/cursor/cursor-hooks.md
+  version_scope: Cursor hooks documentation fetched 2026-07-19
+  retrieved_on: 2026-07-19
+  topic: Documented hook events, matchers, payloads, and runtime limitations
+  supported_claim: Hooks may enforce or observe only documented events and payloads; Delivery OS must not infer agent identity or lifecycle events that Cursor does not guarantee.
+  refresh_trigger: Cursor hook event, matcher, payload, or runtime documentation changes.
+- authority_type: vendor_documentation
+  authority_id: cursor-subagents-scoped-helpers
+  source_url: https://cursor.com/docs/subagents
+  toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+  version_scope: Cursor subagent documentation fetched 2026-07-19
+  retrieved_on: 2026-07-19
+  topic: Isolated specialist context
+  supported_claim: Custom subagents provide scoped context and tool configuration; the documentation does not provide cryptographic agent identity or a mutation-authorization primitive.
+  refresh_trigger: Cursor subagent guarantees or Task tool contract changes.
+- authority_type: vendor_documentation
+  authority_id: cursor-acp-structured-hitl
+  source_url: https://cursor.com/docs/cli/acp
+  toolkit_cache_path: packages/official-docs/sources/cursor/cursor-acp.md
+  version_scope: Cursor ACP documentation fetched 2026-07-19
+  retrieved_on: 2026-07-19
+  topic: Structured ask_question interaction
+  supported_claim: ACP exposes structured question outcomes for compatible clients; unsupported clients must remain explicitly blocked rather than inferred from repository configuration.
+  refresh_trigger: Cursor ACP ask_question protocol changes.
+- authority_type: product_owner_judgment
+  authority_id: po-delivery-os-3-evidence-reset
+  source_url: cursor-chat:delivery-os-3-evidence-reset-2026-07-19
+  retrieved_on: 2026-07-19
+  topic: Breaking 3.x reset and proof standard
+  supported_claim: Replace fragile lease and identity enforcement with a breaking 3.x architecture; require accepted authority, code trace, automated tests, and observed runtime evidence for verified claims; retain a two-minor and at-least-90-day 2.x compatibility window.
+  refresh_trigger: Product owner changes the reset scope, proof standard, or compatibility window.
+  interview_ref: Q-060

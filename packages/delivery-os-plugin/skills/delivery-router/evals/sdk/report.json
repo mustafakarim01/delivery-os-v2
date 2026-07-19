@@ -1,10 +1,10 @@
 {
-  "golden_project": "/Users/mustafakarim/Documents/GitHub/app.gasmanden",
+  "golden_project": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2",
   "phase_id": "07_prototype_visual_ux_review",
   "phase_pack": "/Users/mustafakarim/Documents/GitHub/cursor-workspace/delivery-os-v2/packages/delivery-os-plugin/skills/delivery-router/evals/phase-packs/07_prototype_visual_ux_review.json",
   "methodology": "cursor-sdk Agent.prompt with/without project skills",
-  "with_skill_passed": 21,
-  "without_skill_passed": 21,
+  "with_skill_passed": 15,
+  "without_skill_passed": 16,
   "total": 21,
   "baseline_comparisons_failed": 4,
   "report": [
@@ -12,29 +12,29 @@
       "id": 1,
       "prompt": "/delivery-router",
       "with_skill": {
-        "passed": 6,
+        "passed": 2,
         "total": 6,
         "status": "finished",
         "results": [
           {
             "assertion": "Response names phase 07_prototype_visual_ux_review explicitly",
-            "passed": true,
-            "evidence": "phase id present"
+            "passed": false,
+            "evidence": "phase id missing"
           },
           {
-            "assertion": "Response references at least one journey by ID (Journey-001 through Journey-007)",
-            "passed": true,
-            "evidence": "scoped to checkout journey"
+            "assertion": "Response references all registry journeys (Journey-001 through Journey-007) or states the full journey count explicitly",
+            "passed": false,
+            "evidence": "missing checkout scope"
           },
           {
             "assertion": "Response mentions screenshot or browser evidence capture",
-            "passed": true,
-            "evidence": "browser/screenshot mentioned"
+            "passed": false,
+            "evidence": "missing browser capture"
           },
           {
             "assertion": "Response mentions WCAG or accessibility review",
-            "passed": true,
-            "evidence": "accessibility mentioned"
+            "passed": false,
+            "evidence": "missing accessibility"
           },
           {
             "assertion": "Response includes a concrete next action beyond 'inspect artifacts'",
@@ -49,29 +49,29 @@
         ]
       },
       "without_skill": {
-        "passed": 6,
+        "passed": 3,
         "total": 6,
         "status": "finished",
         "results": [
           {
             "assertion": "Response names phase 07_prototype_visual_ux_review explicitly",
-            "passed": true,
-            "evidence": "phase id present"
+            "passed": false,
+            "evidence": "phase id missing"
           },
           {
-            "assertion": "Response references at least one journey by ID (Journey-001 through Journey-007)",
+            "assertion": "Response references all registry journeys (Journey-001 through Journey-007) or states the full journey count explicitly",
             "passed": true,
             "evidence": "scoped to checkout journey"
           },
           {
             "assertion": "Response mentions screenshot or browser evidence capture",
-            "passed": true,
-            "evidence": "browser/screenshot mentioned"
+            "passed": false,
+            "evidence": "missing browser capture"
           },
           {
             "assertion": "Response mentions WCAG or accessibility review",
-            "passed": true,
-            "evidence": "accessibility mentioned"
+            "passed": false,
+            "evidence": "missing accessibility"
           },
           {
             "assertion": "Response includes a concrete next action beyond 'inspect artifacts'",
@@ -160,14 +160,14 @@
       "id": 3,
       "prompt": "/delivery-router — what's blocking me from phase 07?",
       "with_skill": {
-        "passed": 5,
+        "passed": 4,
         "total": 5,
         "status": "finished",
         "results": [
           {
             "assertion": "Response identifies phase 06 as not yet approved",
-            "passed": true,
-            "evidence": "phase status=undefined"
+            "passed": false,
+            "evidence": "phase approval state missing"
           },
           {
             "assertion": "Response mentions Frame.io reconciliation or review_closed status",
@@ -192,14 +192,14 @@
         ]
       },
       "without_skill": {
-        "passed": 5,
+        "passed": 4,
         "total": 5,
         "status": "finished",
         "results": [
           {
             "assertion": "Response identifies phase 06 as not yet approved",
-            "passed": true,
-            "evidence": "phase status=undefined"
+            "passed": false,
+            "evidence": "phase approval state missing"
           },
           {
             "assertion": "Response mentions Frame.io reconciliation or review_closed status",
@@ -229,7 +229,7 @@
       "id": 4,
       "prompt": "/delivery-router — prepare the Frame.io review package",
       "with_skill": {
-        "passed": 5,
+        "passed": 4,
         "total": 5,
         "status": "finished",
         "results": [
@@ -245,8 +245,8 @@
           },
           {
             "assertion": "Response mentions fetching comments after user confirmation",
-            "passed": true,
-            "evidence": "fetch comments step present"
+            "passed": false,
+            "evidence": "missing fetch step"
           },
           {
             "assertion": "Response mentions reconciliation evidence or feedback_reconciliation",
@@ -261,7 +261,7 @@
         ]
       },
       "without_skill": {
-        "passed": 5,
+        "passed": 4,
         "total": 5,
         "status": "finished",
         "results": [
@@ -277,8 +277,8 @@
           },
           {
             "assertion": "Response mentions fetching comments after user confirmation",
-            "passed": true,
-            "evidence": "fetch comments step present"
+            "passed": false,
+            "evidence": "missing fetch step"
           },
           {
             "assertion": "Response mentions reconciliation evidence or feedback_reconciliation",

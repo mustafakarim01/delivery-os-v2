@@ -1,0 +1,90 @@
+schema_version: 1
+generated_at: 2026-07-19T12:20:00.000Z
+release_status: blocked
+policy: A required cell passes only with a versioned procedure, observed result, retained artifact, and verified hash.
+environments:
+  - environment_id: ENV-DESKTOP-AGENT
+    surface: desktop_agent
+    support_status: required
+    status: passed
+    blocker: null
+  - environment_id: ENV-DESKTOP-PLAN
+    surface: desktop_plan
+    support_status: required
+    status: blocked
+    blocker: Plan acceptance evidence has not yet been registered in the v3 proof registry.
+  - environment_id: ENV-CLI-ACP
+    surface: cli_acp
+    support_status: required
+    status: blocked
+    blocker: A live ACP client run is required.
+  - environment_id: ENV-HEADLESS-CI
+    surface: headless_ci
+    support_status: required
+    status: passed
+    blocker: null
+  - environment_id: ENV-SDK-LOCAL
+    surface: sdk_local
+    support_status: required
+    status: blocked
+    blocker: A fresh run completed with Cursor SDK 1.0.23 on Node 23.7.0, but the skill failed all four baseline-comparison gates.
+  - environment_id: ENV-SDK-CLOUD
+    surface: sdk_cloud
+    support_status: required
+    status: blocked
+    blocker: Live authenticated cloud SDK execution is required.
+  - environment_id: ENV-CLOUD-AGENT
+    surface: cloud_agent
+    support_status: required
+    status: passed
+    blocker: null
+  - environment_id: ENV-AUTOMATION
+    surface: automation
+    support_status: required
+    status: passed
+    blocker: null
+  - environment_id: ENV-MCP
+    surface: mcp
+    support_status: required
+    status: passed
+    blocker: null
+  - environment_id: ENV-BROWSER
+    surface: browser
+    support_status: required
+    status: blocked
+    blocker: Live vendor-documentation accessibility capture succeeded; a representative Delivery OS consumer application is still required.
+  - environment_id: ENV-BUGBOT
+    surface: bugbot
+    support_status: required
+    status: blocked
+    blocker: Native Bugbot review ran and returned unresolved high-severity findings; final post-remediation review is required.
+  - environment_id: ENV-SECURITY-REVIEW
+    surface: security_review
+    support_status: required
+    status: blocked
+    blocker: Native Security Review ran and returned unresolved high and medium findings; final post-remediation review is required.
+  - environment_id: ENV-CANVAS
+    surface: canvas
+    support_status: required
+    status: blocked
+    blocker: A v3 release-audit Canvas was generated and type-checked, but exact Cursor product version was not exposed.
+  - environment_id: ENV-STATUSLINE
+    surface: statusline
+    support_status: required
+    status: blocked
+    blocker: Statusline configuration and command output were verified; visual rendering in a new live Cursor CLI conversation remains required.
+  - environment_id: ENV-FRAMEIO
+    surface: frameio
+    support_status: conditional
+    status: blocked
+    blocker: Adapter is disabled in this project; a configured live fixture project is required before support can be claimed.
+  - environment_id: ENV-RECOVERY
+    surface: recovery
+    support_status: required
+    status: blocked
+    blocker: Migration interruption, resume, and rollback pass in fixtures; an operator drill on a preserved consumer copy is still required.
+  - environment_id: ENV-OFFLINE
+    surface: offline
+    support_status: required
+    status: blocked
+    blocker: Offline authority-cache and degraded-runtime drill is required.

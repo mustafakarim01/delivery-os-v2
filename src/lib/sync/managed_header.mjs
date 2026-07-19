@@ -43,9 +43,11 @@ export function with_managed_header(content, version = DELIVERY_OS_VERSION, file
     if (closing_index !== -1) {
       const frontmatter_end = closing_index + 4;
       const frontmatter = content.slice(0, frontmatter_end);
-      const rest = content.slice(frontmatter_end).replace(/^\n?/, '\n');
-      return `${frontmatter}\n${header_line}${rest}`;
+      const rest = content.slice(frontmatter_end)
+        .replace(/^(?:\r?\n)?(?:(?:#|\/\/) @delivery-os\/managed version=\S+\r?\n)+/, '\n');
+      return `${frontmatter}\n${header_line}${rest.startsWith('\n') ? rest : `\n${rest}`}`;
     }
   }
-  return `${header_line}\n${content}`;
+  const stripped = content.replace(/^(?:(?:#|\/\/) @delivery-os\/managed version=\S+\r?\n)+/, '');
+  return `${header_line}\n${stripped}`;
 }

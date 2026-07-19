@@ -1,0 +1,32 @@
+artifact_role: phase_change_manifest_addendum
+phase_id: 03_future_state_journeys_features
+contract_version: 3.0.0-draft.3
+addendum_id: phase-03-change-manifest-addendum-001
+generated_at: 2026-07-15T13:12:10.521Z
+timestamp_correction_id: timestamp-correction-001
+superseded_artifact: null
+extends_evidence_id: EVD-403
+reason: >-
+  Full-suite validation after EVD-403 exposed a stale fixed-count phase-02
+  authority test. This append-only addendum records the subsequent contract
+  documentation changes without mutating the registered manifest.
+additional_contract_document_changes:
+  - path: phases/02_research_and_standards/official-doc-manifest.yaml
+    classification: phase_02_authority_manifest
+    change: Added direct current npm package/version/publish/unpublish and Cursor plugin-distribution rules.
+  - path: phases/02_research_and_standards/README.md
+    classification: phase_02_generated_authority_guide
+    change: Added the five cache paths required to cover every external standard.
+additional_governed_issue:
+  issue_id: ISSUE-TEST-002
+  path: docs/delivery/internal/issues/ISSUE-TEST-002.yaml
+  classification: test_debt_not_feature_evidence
+test_status:
+  focused_schema_role_ref_coverage_suites: passed
+  full_suite: failed_2_of_382
+  known_failures:
+    - tests/unit/phase_docs.test.mjs hard-codes 20 external standards while 25 are now directly applicable.
+    - tests/unit/viability_audit.test.mjs reads mutable repository phase state instead of an isolated phase-00 fixture.
+runtime_implementation_delivered: false
+phase_03_approved: false
+phase_09_approved: false

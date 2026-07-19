@@ -1,0 +1,31 @@
+%% Audience: internal (AI/machine)
+%% Contract 3.0.0-draft.3, revision 3
+flowchart TD
+  A["The router returns a confirmed work contract with no blocking dependency."]
+  H1["Parent delegates the signed scope and specialist validates inputs before mutation."]
+  H2["Specialist executes only allowed work and captures mapped evidence for each meaningful state."]
+  H3["Specialist returns changed paths, commands, criteria results, evidence IDs, and blockers without approval claims."]
+  H4["Independent verifier recomputes hashes, reruns checks, and classifies every claim."]
+  H5["Parent receives confirmed/contradicted/blocked results and either accepts remediation work or prepares owner review."]
+  V["Verified outcome: Produce the delegated phase outcome and reconcile every claim against current behavior evidence."]
+  X11["Specialist stops before unauthorized mutation and returns the exact blocker."]
+  X12["Router repairs scope/input or issues a new contract version before retry."]
+  X21["Verifier records the failed claim, method, current hash, and missing behavior evidence."]
+  X22["Builder remediates; verifier reruns the exact check while prior finding remains auditable."]
+  X31["Parent records pending/failed status without claiming completion and preserves safe diagnostics."]
+  X32["Work resumes from canonical artifacts or is re-delegated with an explicit capability timeout."]
+  A --> H1
+  H1 --> H2
+  H2 --> H3
+  H3 --> H4
+  H4 --> H5
+  H5 --> V
+  H1 -. "Required input is missing or specialist encounters out-of-scope work." .-> X11
+  X11 --> X12
+  X12 --> H1
+  H2 -. "Verifier contradicts a claim or evidence is stale/incomplete." .-> X21
+  X21 --> X22
+  X22 --> H2
+  H3 -. "Specialist, asynchronous test, or external evidence capture times out." .-> X31
+  X31 --> X32
+  X32 --> H3

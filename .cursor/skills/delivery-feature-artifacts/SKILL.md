@@ -2,7 +2,7 @@
 name: delivery-feature-artifacts
 description: Enforces per-feature markdown spec, official doc refs, and review summary artifacts before feature approval or implementation. Use when creating, reviewing, or approving feature documentation.
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 # Delivery Feature Artifacts
 

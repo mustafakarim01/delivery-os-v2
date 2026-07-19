@@ -1,0 +1,31 @@
+%% Audience: internal (AI/machine)
+%% Contract 3.0.0-draft.3, revision 3
+flowchart TD
+  A["Monitoring, a user, adapter, validator, maintenance schedule, or improvement review reports an operational event."]
+  H1["Builder opens an event with severity, affected flows, evidence class, owner, and current impact."]
+  H2["Adapter diagnostics classify capability as ready, degraded, unavailable, retryable, or blocked."]
+  H3["Product owner selects authorized containment/recovery/communication based on consequence and runbook."]
+  H4["Builder/adapter executes scoped recovery; verifier checks customer-flow health and evidence read-only."]
+  H5["Team records resolution, maintenance follow-up, and evidence-backed improvement with impact-scoped lifecycle re-entry."]
+  V["Verified outcome: Contain and recover operational failures safely, maintain authority/capabilities, and feed verified learning into customer-flow improvements."]
+  X11["Adapter refuses the action and records sanitized permission diagnostics."]
+  X12["Authorized owner provisions least privilege or selects a non-mutating containment path."]
+  X21["System marks degraded state and names exactly which evidence/action is unavailable."]
+  X22["Builder uses the approved equivalent fallback; unavailable online verification remains unclaimed."]
+  X31["Unsafe retries and normal mutations stop; security/incident escalation preserves evidence."]
+  X32["Product owner coordinates accurate communication and rollback/containment until verifier confirms return-to-service criteria."]
+  A --> H1
+  H1 --> H2
+  H2 --> H3
+  H3 --> H4
+  H4 --> H5
+  H5 --> V
+  H1 -. "Credentials are missing, privilege is excessive, or production mutation is not authorized." .-> X11
+  X11 --> X12
+  X12 --> H1
+  H2 -. "Optional capability is unavailable but policy permits an equivalent fallback." .-> X21
+  X21 --> X22
+  X22 --> H2
+  H3 -. "Recovery fails, impact expands, or security/privacy compromise is suspected." .-> X31
+  X31 --> X32
+  X32 --> H3

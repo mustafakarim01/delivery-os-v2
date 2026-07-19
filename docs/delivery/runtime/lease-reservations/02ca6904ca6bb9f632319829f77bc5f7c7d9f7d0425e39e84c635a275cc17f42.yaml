@@ -1,0 +1,26 @@
+artifact_role: execution_lease
+lease_id: LEASE-1784461064674-64054ecc
+status: reserved
+contract_hash: sha256:8523bd013bb17c9380a77607cd2eaa723a89f706f05243c862df2b3f5cd81efc
+specialist_id: delivery-interview
+phase_id: 03_future_state_journeys_features
+objective: Record the product-owner-confirmed hardening implementation answers
+  for Q-060 through Q-068
+task_execution_id: call_FBEuFiKATdl7oiHxZk4TuCkT
+  fc_0b4c08ea3924263b016a5cb705aba0819f87ff3c0f96030a1e
+parent_session_ref: 0c840ffd-6666-4d92-ad7b-d8bf235ba6aa
+allowed_commands:
+  - evidence_add
+  - question_answer
+allowed_path_globs:
+  - docs/delivery/**
+  - phases/**
+verifier_required: true
+reserved_at: 2026-07-19T11:37:44.674Z
+issued_at: 2026-07-19T11:37:44.674Z
+activated_at: null
+expires_at: 2026-07-19T15:37:44.674Z
+revoked_at: null
+nonce: 64054ecc8c56f17e151b48d64217ce41
+auth_kind: correlation_evidence
+digest: sha256:ed656cb7b106f4634143ec5d09a29404cd4962a9bdb6e5b2188c8aa336f355d8

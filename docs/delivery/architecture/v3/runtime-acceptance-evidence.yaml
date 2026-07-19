@@ -1,0 +1,114 @@
+# Audience: internal (AI/machine)
+schema_version: 1
+generated_at: 2026-07-19T17:38:00.000Z
+owner: delivery_os_maintainer
+version: 3.0.0
+freshness_trigger: Any runtime, product-version, acceptance-procedure, or implementation change
+overall_status: blocked
+observations:
+  - environment_id: ENV-DESKTOP-AGENT
+    outcome: passed
+    product_version: 3.12.17
+    product_build: 0fb762053c34788bb7760d5673f8a6d4c8589d50
+    procedure: Execute the reset in Cursor Desktop Agent mode, invoke native subagents, and retain returned findings.
+    artifact: docs/delivery/evidence/v3/desktop-agent-session-2026-07-19.yaml
+    artifact_sha256: sha256:ecb72e5084258f000a0c410ceeb47d2ec217c4d231122740ffbdf2c651540c31
+    observed_behavior: Cursor Desktop Agent 3.12.17 executed the reset; independent migration-integrity and active-reference audits passed after remediation.
+    blocker: null
+  - environment_id: ENV-DESKTOP-PLAN
+    outcome: observed_with_blockers
+    procedure: Load the versioned reset plan in Cursor Plan mode, preserve its todo contract, and transition to Agent mode for implementation.
+    observed_behavior: The plan and todo contract were loaded and the session transitioned to Agent mode without editing the plan.
+    blocker: Exact Cursor Desktop product version and a separately retained Plan-mode acceptance receipt are unavailable.
+  - environment_id: ENV-CLI-ACP
+    outcome: unavailable
+    procedure: Record and resume an interview through a live ACP client using the structured question bridge.
+    observed_behavior: Deterministic CLI and ACP-response mapping contracts passed automated tests; no live ACP client was available.
+    blocker: A live ACP client observation is required.
+  - environment_id: ENV-HEADLESS-CI
+    outcome: passed
+    node_version: 22.14.0
+    procedure: Push the reset branch and run the release workflow on GitHub Actions.
+    artifact: docs/delivery/evidence/v3/github-actions-29696860552.json
+    artifact_sha256: sha256:6ce9eb02e988dc70fa4da8b7b4dca2c2622a8a5588a65984741c212ae501b936
+    observed_behavior: GitHub Actions run 29696860552 passed every pull-request validation step for commit 11886ae91494ce854a2462b0367e449e080b3e8f.
+    blocker: null
+  - environment_id: ENV-SDK-LOCAL
+    outcome: failed
+    product: "@cursor/sdk"
+    product_version: 1.0.23
+    node_version: 23.7.0
+    procedure: Run EVAL_REQUIRE_SDK=1 EVAL_FORCE=1 npm run eval:router:sdk against the current repository.
+    artifact: packages/delivery-os-plugin/skills/delivery-router/evals/sdk/report.json
+    observed_behavior: Four fresh with-skill and baseline pairs completed; the skill failed the baseline-comparison gate.
+    blocker: The router skill did not outperform the no-skill baseline.
+  - environment_id: ENV-SDK-CLOUD
+    outcome: unavailable
+    procedure: Run the router evaluation through an authenticated Cursor SDK cloud runtime.
+    observed_behavior: No authenticated cloud SDK runtime was available to this session.
+    blocker: Live authenticated cloud SDK execution is required.
+  - environment_id: ENV-CLOUD-AGENT
+    outcome: passed
+    procedure: Run the reset validation in a Cursor Cloud Agent branch and retain its result.
+    artifact: docs/delivery/evidence/v3/cursor-cloud-bc-d8e81bd6.json
+    artifact_sha256: sha256:31a93fec8e81024b690542bbaffbf25d73aa07bde1e825a8b275ad8f7a7b0136
+    observed_behavior: Cursor Cloud run bc-d8e81bd6-8052-4027-85c0-70f21a4f77a5 passed install, 445 tests, validation, eval, proof, migration, package, and clean-worktree checks on Node 22.14.0.
+    blocker: null
+  - environment_id: ENV-AUTOMATION
+    outcome: passed
+    procedure: Install and complete a Cursor Automation that executes the release validation contract.
+    artifact: docs/delivery/evidence/v3/cursor-automation-bc-a6912dca.json
+    artifact_sha256: sha256:66cc9a94b30a547a53c14460f14dcad3bf501d09a61153e84b3c712746047bac
+    observed_behavior: Cursor Automation "Delivery OS 3 PR acceptance" completed successfully for PR 1 and commit 11886ae91494ce854a2462b0367e449e080b3e8f.
+    blocker: null
+  - environment_id: ENV-MCP
+    outcome: passed
+    product_version: 3.12.17
+    procedure: Discover a ready native MCP server, retrieve the exact tool schema, invoke it, and verify its response.
+    artifact: docs/delivery/evidence/v3/cursor-mcp-session-2026-07-19.json
+    artifact_sha256: sha256:000efa3cd6091d4ddb5610835ec3387c3982b7ec112f4013a967a829e6613757
+    observed_behavior: The cursor-app-control server reported ready; open_resource schema discovery and invocation opened the versioned runtime matrix successfully.
+    blocker: null
+  - environment_id: ENV-BROWSER
+    outcome: observed_with_blockers
+    procedure: Navigate to the canonical Cursor Subagents documentation and capture an accessibility snapshot.
+    artifact: cursor_browser_log:snapshot-2026-07-19T13-13-33-311Z-7x14he.log
+    observed_behavior: Snapshot captured 391 accessibility references from the live page.
+    blocker: The target was vendor documentation, not a representative Delivery OS consumer application.
+  - environment_id: ENV-BUGBOT
+    outcome: observed_with_blockers
+    procedure: Run the native Bugbot reviewer against uncommitted reset changes.
+    observed_behavior: Review completed and reported five findings, including high-severity CI and stale lease-guidance issues.
+    blocker: Findings require remediation and re-review before release.
+  - environment_id: ENV-SECURITY-REVIEW
+    outcome: observed_with_blockers
+    procedure: Run the native Security Review against uncommitted reset changes.
+    observed_behavior: Review completed and reported three high and four medium findings.
+    blocker: Security findings require remediation and re-review before release.
+  - environment_id: ENV-CANVAS
+    outcome: observed
+    procedure: Generate and type-check a Cursor Canvas summarizing release audit findings.
+    artifact: cursor_canvas:delivery-os-3-release-audit.canvas.tsx
+    observed_behavior: Canvas TypeScript check completed with no errors.
+    blocker: Exact Cursor product version was not exposed for the observation.
+  - environment_id: ENV-STATUSLINE
+    outcome: observed
+    procedure: Configure ~/.cursor/cli-config.json statusLine and execute its jq command with a representative payload.
+    artifact: cursor_user_config:cli-config.json
+    observed_behavior: Command rendered "Delivery OS 3 | GPT-5.6 Sol | context 42%".
+    blocker: A new live Cursor CLI conversation has not yet visually confirmed rendering.
+  - environment_id: ENV-FRAMEIO
+    outcome: unavailable
+    procedure: Run the configured Frame.io MCP review workflow against a live fixture project.
+    observed_behavior: The Frame.io adapter is disabled in this repository, so no external review mutation was attempted.
+    blocker: A configured live fixture project and explicit external-write authorization are required.
+  - environment_id: ENV-RECOVERY
+    outcome: observed_with_blockers
+    procedure: Run inspect, plan, dry_run, apply, verify, resume, and rollback contracts against clean, conflicting, and interrupted fixtures; verify this repository after migration.
+    observed_behavior: Automated migration and rollback fixtures pass, and this repository reports target version 3.0.0 with valid verification.
+    blocker: A separate operator drill on a preserved consumer-repository copy is required.
+  - environment_id: ENV-OFFLINE
+    outcome: observed_with_blockers
+    procedure: Validate accepted authority hashes and local contracts without re-fetching remote documentation.
+    observed_behavior: Offline proof and authority validation completed against retained full-fidelity caches.
+    blocker: A versioned degraded-network drill covering all runtime-dependent commands is still required.

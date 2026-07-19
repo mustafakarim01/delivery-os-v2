@@ -8,32 +8,37 @@ import { run_setup_compliance_checks } from '../../src/lib/compliance/setup_comp
 
 const package_root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-test('build_mcp_config references native cursor browser and herd MCPs', () => {
+test('build_mcp_config emits only documented mcpServers configuration', () => {
   const config = build_mcp_config({ herd_domain: 'app.example.test' });
   assert.ok(config.mcpServers.frameio.url.includes('frame.io'));
-  assert.match(config._delivery_os_notes.browser_mcp, /cursor-ide-browser/);
-  assert.match(config._delivery_os_notes.herd_mcp, /user-herd/);
-  assert.equal(config._delivery_os_notes.herd_site_url, 'https://app.example.test');
+  assert.deepEqual(Object.keys(config), ['mcpServers']);
   assert.equal(config.mcpServers['cursor-ide-browser'], undefined);
 });
 
 test('build_mcp_config omits frameio MCP when adapter disabled', () => {
   const config = build_mcp_config({ herd_domain: 'app.forenica.test', frameio_enabled: false });
   assert.equal(config.mcpServers.frameio, undefined);
-  assert.match(config._delivery_os_notes.frameio_mcp, /disabled/);
+  assert.deepEqual(config, { mcpServers: {} });
 });
 
-test('build_mcp_config adds shopify notes when stack is shopify', () => {
+test('build_mcp_config does not invent native or user MCP server definitions', () => {
   const config = build_mcp_config({ stack: 'shopify' });
-  assert.match(config._delivery_os_notes.shopify_mcp, /user-shopify-dev-mcp/);
-  assert.match(config._delivery_os_notes.shopify_theme_check, /run_theme_check/);
+  assert.equal(config.mcpServers['user-shopify-dev-mcp'], undefined);
+  assert.deepEqual(Object.keys(config), ['mcpServers']);
 });
 
-test('plugin hooks.json parses and references session-brief script', () => {
+test('plugin hooks.json uses documented audit hooks without retired delegation gate', () => {
   const hooks_path = path.join(package_root, 'packages/delivery-os-plugin/hooks/hooks.json');
   const hooks_config = JSON.parse(fs.readFileSync(hooks_path, 'utf8'));
   assert.equal(hooks_config.version, 1);
-  assert.equal(hooks_config.hooks.sessionStart[0].command, 'node .cursor/hooks/session-brief.mjs');
+  assert.equal(hooks_config.hooks.sessionStart[0].command, 'node hooks/session-brief.mjs');
+  assert.doesNotMatch(JSON.stringify(hooks_config), /delegation-gate/);
+  assert.ok(hooks_config.hooks.preToolUse.some((entry) => (
+    entry.command === 'node hooks/cursor-audit.mjs preToolUse'
+      && entry.failClosed === undefined
+  )));
+  assert.ok(!fs.existsSync(path.join(package_root, 'packages/delivery-os-plugin/hooks/delegation-gate.mjs')));
+  assert.ok(fs.existsSync(path.join(package_root, 'packages/delivery-os-plugin/hooks/cursor-audit.mjs')));
 });
 
 test('setup compliance checks pass for current toolkit', () => {

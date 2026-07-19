@@ -1,0 +1,51 @@
+artifact_role: design_rationale
+scope_type: journey
+scope_id: Journey-003
+contract_version: 3.0.0-draft.2
+revision: 2
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.1
+  previous_hash: sha256:ed028448830060090e70d8c6f0552917d23b8c1eb79395ffed41cfa371d472dc
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
+    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
+    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+status: proposed
+primary_role_ids:
+  - role_builder
+  - role_independent_verifier
+interview_refs:
+  - Q-014
+  - Q-025
+  - Q-028
+  - Q-030
+  - Q-031
+  - Q-032
+  - Q-034
+  - Q-035
+  - Q-036
+visual_identity_standard_id: std-design-authority-selection
+because:
+  - pillar: official_documentation
+    standard_id: std-iso-12207-2026-public-scope
+    statement_da: "English-project rationale: Flexible software lifecycle process application directly constrains this operational flow."
+    statement_en: Flexible software lifecycle process application directly constrains this operational flow.
+  - pillar: user_role
+    role_id: role_builder
+    statement_da: "English-project rationale: the primary role needs explicit action, consequence, and recovery ownership."
+    statement_en: The primary role needs explicit action, consequence, and recovery ownership.
+  - pillar: visual_identity
+    standard_id: std-design-authority-selection
+    statement_da: "English-project rationale: owner-visible states use the approved project authority and accessible semantics."
+    statement_en: Owner-visible states use the approved project authority and accessible semantics.
+ai_guidance: Use English only for owner materials. Lead with decision, operational consequence, tradeoff, cost, and example; never imply approval.
+official_doc_refs:
+  - source_type: industry_standard
+    source_url: https://www.iso.org/standard/90219.html
+    standard_id: std-iso-12207-2026-public-scope
+    toolkit_cache_path: packages/official-docs/sources/iso/iso-12207-2026-public-scope.md
+    retrieved_on: 2026-07-15
+    topic: Flexible software lifecycle process application
+    implementation_rule: Allow processes to operate concurrently, iteratively, recursively, and incrementally. Delivery OS gates evidence and decisions but must not claim ISO mandates its phase order. Do not cite or paraphrase inaccessible paid clauses.
+updated_at: 2026-07-15T12:40:29.525Z

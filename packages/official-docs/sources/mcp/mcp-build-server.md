@@ -1,7 +1,8 @@
 ---
 source_id: mcp-build-server
 source_url: "https://modelcontextprotocol.io/docs/develop/build-server.md"
-fetched_at: 2026-07-15T12:03:55.305Z
+fetched_at: 2026-07-19T12:24:30.929Z
+fidelity: full
 relevance: "Building Frame.io/browser MCP adapters"
 title: "mcp-build-server"
 ---

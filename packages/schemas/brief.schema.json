@@ -16,6 +16,7 @@
     "blockers",
     "approval_gaps",
     "work_plan",
+    "delegation",
     "frameio",
     "setup"
   ],
@@ -146,6 +147,161 @@
       "type": "array",
       "items": { "type": "string" },
       "minItems": 1
+    },
+    "delegation": {
+      "type": "object",
+      "required": [
+        "mode",
+        "required",
+        "objective",
+        "contract_hash",
+        "delegation_ready",
+        "delegation_blockers",
+        "capability_preflight",
+        "compatibility_fallback",
+        "verifier",
+        "execution_sequence"
+      ],
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["single_project", "workspace_summary", "blocked_parent_only"]
+        },
+        "required": { "type": "boolean" },
+        "objective": { "type": "string" },
+        "phase_id": { "type": ["string", "null"] },
+        "contract_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+        "delegation_ready": { "type": "boolean" },
+        "scope": {
+          "type": "object",
+          "properties": {
+            "journeys": { "type": "array", "items": { "type": "string" } },
+            "features": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "specialist": {
+          "type": ["object", "null"],
+          "required": ["id", "agent_path", "skill_path", "exists"],
+          "properties": {
+            "id": { "type": "string" },
+            "agent_path": { "type": "string" },
+            "skill_path": { "type": "string" },
+            "exists": { "type": "boolean" }
+          }
+        },
+        "capability_preflight": {
+          "type": "object",
+          "required": [
+            "specialist_invocation",
+            "ask_question",
+            "file_existence_is_runtime_proof",
+            "agent_execution_allowed",
+            "interview_ready",
+            "dispatch_allowed",
+            "capability_evidence_role",
+            "declared_cli_probe_is_not_certification"
+          ],
+          "properties": {
+            "runtime_mode": {
+              "type": "string",
+              "enum": ["desktop_agent", "desktop_plan", "cli_acp", "cloud", "unknown"]
+            },
+            "specialist_invocation": {
+              "type": "object",
+              "required": ["status", "definition_available"],
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": ["available", "unavailable", "attempt_required"]
+                },
+                "definition_available": { "type": "boolean" }
+              }
+            },
+            "ask_question": {
+              "type": "object",
+              "required": ["status", "required_for_representable_interview_questions"],
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": ["available", "unavailable", "attempt_required", "observed_after_ui"]
+                },
+                "required_for_representable_interview_questions": { "type": "boolean" }
+              }
+            },
+            "file_existence_is_runtime_proof": { "type": "boolean", "const": false },
+            "agent_execution_allowed": { "type": "boolean" },
+            "interview_ready": { "type": "boolean" },
+            "dispatch_allowed": { "type": "boolean" },
+            "capability_evidence_role": { "type": "string", "const": "diagnostic_only" },
+            "declared_cli_probe_is_not_certification": { "type": "boolean", "const": true }
+          }
+        },
+        "compatibility_fallback": {
+          "type": "object",
+          "required": ["allowed_when", "mode", "interview_recording_allowed", "instructions"],
+          "properties": {
+            "allowed_when": {
+              "type": "array",
+              "items": { "type": "string" },
+              "minItems": 0
+            },
+            "mode": {
+              "type": "string",
+              "enum": [
+                "deterministic_parent_workflow",
+                "scoped_specialist_available"
+              ]
+            },
+            "interview_recording_allowed": { "type": "boolean", "const": false },
+            "instructions": {
+              "type": "array",
+              "items": { "type": "string" },
+              "minItems": 1
+            }
+          }
+        },
+        "verifier": {
+          "type": "object",
+          "required": ["id", "agent_path", "required_after_specialist", "readonly", "exists"],
+          "properties": {
+            "id": { "type": "string" },
+            "agent_path": { "type": "string" },
+            "required_after_specialist": { "type": "boolean" },
+            "readonly": { "type": "boolean" },
+            "exists": { "type": "boolean" }
+          }
+        },
+        "allowed_mutations": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "required_evidence": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "prohibited_parent_actions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "blocker_handling": { "type": "object" },
+        "return_schema": { "type": "object" },
+        "delegation_blockers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "message", "remediation"],
+            "properties": {
+              "kind": { "type": "string" },
+              "message": { "type": "string" },
+              "remediation": { "type": "string" }
+            }
+          }
+        },
+        "execution_sequence": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
     },
     "frameio": {
       "type": "object",

@@ -1,0 +1,41 @@
+artifact_role: feature_official_doc_refs
+feature_id: Feature-003
+journey_id: Journey-001
+contract_version: 3.0.0-draft.3
+revision: 3
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:fd01518da7fc3c55bc18b6085b6e1df4fd35f78e6d0d56d04be3d2310ed734aa
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
+updated_at: 2026-07-15T13:03:30.003Z
+official_doc_refs:
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-authority-precedence
+    retrieved_on: 2026-07-15
+    topic: Universal, toolkit-global, and project-specific authority selection
+    implementation_rule: Use W3C, WHATWG, IETF, WCAG 2.2, and OWASP as universal web authorities; PHP, Composer, evidence privacy, traceability, and production safety as toolkit-global authorities; and exact Laravel/package/frontend/hosting/integration/brand/jurisdiction/client sources as project-specific authorities. GOV.UK is never universal and may be selected only when project context makes it applicable. Applicable public standards take precedence for their scope, then detected first-party project/platform docs, then a transparently labeled engineering decision.
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-evidence-privacy
+    retrieved_on: 2026-07-15
+    topic: Privacy-safe delivery evidence
+    implementation_rule: Minimize collected data; classify, redact, control access to, retain, and delete evidence throughout delivery. Detect and cite applicable legal/client authority per project instead of treating one jurisdiction's guidance as universal.
+  - source_type: industry_standard
+    source_url: https://www.w3.org/TR/WCAG22/
+    standard_id: std-wcag-22-aa
+    toolkit_cache_path: packages/official-docs/sources/wcag/wcag-22-spec.md
+    retrieved_on: 2026-07-15
+    topic: Complete WCAG 2.2 Level AA conformance floor
+    implementation_rule: Treat WCAG 2.2 Level AA as the universal floor for web projects. A six-item subset is only a smoke check and cannot support a conformance claim; evaluate every applicable A and AA criterion and add stricter jurisdictional duties when detected.
+  - source_type: industry_standard
+    source_url: https://www.w3.org/WAI/planning/involving-users/
+    standard_id: std-w3c-accessibility-lifecycle
+    toolkit_cache_path: packages/official-docs/sources/wai/wai-involving-users.md
+    retrieved_on: 2026-07-15
+    topic: Iterative accessibility practice
+    implementation_rule: Address accessibility from planning onward, involve people with disabilities where proportionate and feasible, test iteratively, and monitor after change. These activities may overlap and do not imply a mandatory sequential lifecycle.

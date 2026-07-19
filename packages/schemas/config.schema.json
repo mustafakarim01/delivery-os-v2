@@ -62,6 +62,26 @@
           }
         }
       }
+    },
+    "cursor_audit": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean", "default": true },
+        "capture_content": {
+          "type": "string",
+          "enum": ["metadata_only", "full_local"],
+          "default": "metadata_only"
+        },
+        "capture_transcripts": { "type": "boolean", "default": false },
+        "blob_threshold_bytes": { "type": "integer", "minimum": 1024 },
+        "retention_days": { "type": "integer", "minimum": 1 },
+        "custom_redaction_patterns": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "raw_content_upload": { "const": false },
+        "commit_raw_evidence": { "const": false }
+      }
     }
   },
   "constitution": {

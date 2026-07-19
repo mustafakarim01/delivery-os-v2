@@ -1,0 +1,89 @@
+artifact_role: decision_record
+decision_id: DEC-006
+category: architecture
+scope_type: implementation
+scope_refs:
+  - governance-maintenance-invalidation-replacement
+  - governance-maintenance-question-bridge
+status: accepted
+decision: Authorize only the source, test, plugin, and skill changes needed to
+  make replacement approval validation ignore unrelated open invalidations while
+  validating the target invalidation in isolation, and to implement the
+  structured question_request to parent AskQuestion to resumed specialist to
+  CLI-recorded confirmation bridge. Do not resolve or mutate any current
+  invalidation, approval, phase status, or downstream gate.
+context: INV-001, INV-002, and INV-003 are all open. Current replacement
+  validation removes only its target, so each remaining invalidation blocks
+  repair of every other invalidation. Q-032 separately requires a structured
+  interview handoff that current router and specialist contracts do not
+  implement. The product owner authorized this narrow governance-maintenance
+  exception while preserving all downstream blocks.
+alternatives:
+  - label: Wait for all invalidations to be resolved under current logic
+    rejected_because: "Impossible: each target repair is blocked by the other
+      unresolved invalidations, creating a circular deadlock."
+  - label: Temporarily clear or resolve invalidations by editing progress.yaml
+    rejected_because: Would bypass integrity, audit, and replacement approval
+      workflows and could falsely unblock downstream phases.
+  - label: Handle specialist questions only in parent prose
+    rejected_because: Would violate Q-032 ownership, confirmation, and structured
+      fallback requirements and lose resumable specialist context.
+rationale: A scoped implementation exception is required to break the circular
+  repair deadlock and honor the confirmed interaction policy without converting
+  maintenance authorization into lifecycle approval. Cursor documentation
+  supplies capability guidance for isolated resumable subagents; Q-032 and Q-035
+  supply product-owner policy and recovery authority.
+consequences: Only paths enumerated by the linked implementation plan may
+  change. Replacement approval must remain target-scoped, evidence- and
+  integrity-gated, atomic, and unable to advance unrelated phases. The question
+  bridge must preserve specialist ownership of recording, explicit fallback
+  reasons, and parent-only user interaction. Existing phase statuses, approvals,
+  invalidations, plans, and downstream blocks remain unchanged. Focused and
+  regression tests plus decision/trace validation are mandatory before
+  implementation is considered complete.
+authority_refs:
+  - authority_type: vendor_documentation
+    authority_id: cursor-subagents-specialization
+    source_url: https://cursor.com/docs/subagents
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+    version_scope: Cursor public subagent documentation retrieved 2026-07-15
+    retrieved_on: 2026-07-15
+    topic: Specialist context isolation and resumable subagent execution
+    supported_claim: Cursor supports specialized subagents with isolated context and
+      permits a parent to resume a prior subagent with its context preserved.
+    refresh_trigger: Cursor subagent or Task tool contract changes.
+  - authority_type: product_owner_judgment
+    authority_id: po-q032-structured-question-bridge
+    source_url: docs/delivery/progress.yaml#Q-032
+    retrieved_on: 2026-07-15
+    topic: Structured specialist question handoff policy
+    supported_claim: The interview specialist returns a structured question_request;
+      the parent uses AskQuestion when available, resumes or passes the
+      confirmed answer to the specialist, and only the specialist records the
+      answer; prose fallback requires an explicit capability reason.
+    refresh_trigger: Product owner changes Q-032 or the supported Cursor interaction
+      capability changes.
+    interview_ref: Q-032
+  - authority_type: product_owner_judgment
+    authority_id: po-q035-narrow-governance-recovery
+    source_url: docs/delivery/progress.yaml#Q-035
+    retrieved_on: 2026-07-15
+    topic: Narrow deterministic governance recovery
+    supported_claim: Safe deterministic recovery is authorized for the affected
+      governance mechanism, while unrelated downstream approvals, open
+      invalidations, and scope remain blocked and unchanged.
+    refresh_trigger: The product owner withdraws the maintenance exception or the
+      named deadlock and bridge defects are repaired and verified.
+    interview_ref: Q-035
+owner: product_owner
+revision: 2
+created_at: 2026-07-15T18:15:19.548Z
+updated_at: 2026-07-15T18:15:21.966Z
+lineage:
+  status: supersedes
+  previous_decision_id: DEC-005
+  previous_hash: sha256:05b3cb1a360560f59956f987eddcf7b0f713f1f6316f1377355bac7e3612b01d
+  compatibility:
+    - Supersedes DEC-005
+approver: product_owner
+approved_at: 2026-07-15T18:15:21.966Z

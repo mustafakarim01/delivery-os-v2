@@ -27,11 +27,11 @@ When all phases are approved and the lifecycle is closed:
 
 | Path | When to choose |
 | --- | --- |
-| **Maintain v1.0** (default) | Engineering backlog / TD items only; no new Delivery OS cycle until new journeys or features are registered |
+| **Maintain current delivery cycle** (default) | Engineering backlog / TD items only; no new Delivery OS cycle until new journeys or features are registered |
 | **Frame.io remediation** | Distinct production/handoff folders missing in Frame.io UI — re-upload with new version subfolder, update manifests, keep phase approvals |
-| **New delivery cycle (v2.0)** | New scope: boundary journey media (Journey-006+), major features, or explicit v2 charter |
+| **Start a new major delivery cycle** | New scope: boundary journey media (Journey-006+), major features, or an explicit new-cycle charter |
 
-Confirm production assets in Frame.io before choosing v2.0. The router must not invent ad-hoc “which path next?” prompts without mapping to one of the rows above.
+Confirm production assets in Frame.io before starting a new major cycle. The router must not invent ad-hoc “which path next?” prompts without mapping to one of the rows above.
 
 ## Required handoff evidence semantics
 

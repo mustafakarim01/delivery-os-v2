@@ -2,7 +2,7 @@
 name: delivery-journey-artifacts
 description: Enforces per-journey markdown spec, visual flow, client PDF, and walkthrough video artifacts before journey or client-facing approvals. Use when creating, reviewing, or approving journey documentation.
 ---
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 
 # Delivery Journey Artifacts
 

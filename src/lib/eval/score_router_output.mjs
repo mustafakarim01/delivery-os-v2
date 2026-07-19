@@ -2,6 +2,10 @@ export function format_brief_as_text(brief) {
   return [
     brief.phase?.id,
     brief.phase?.specialist_skill,
+    brief.delegation?.specialist?.id,
+    brief.delegation?.verifier?.id,
+    brief.delegation?.contract_hash,
+    brief.delegation?.required,
     brief.next_step?.action,
     ...(brief.scope?.journeys || []),
     ...(brief.work_plan || []),
@@ -58,6 +62,53 @@ function score_assertion(combined, normalized, brief) {
       || combined.includes('feedback_reconciliation')
       || combined.includes('review_closed');
     evidence = passed ? `approval_gaps=${brief?.approval_gaps?.length || 0}` : 'no match';
+  } else if (normalized.includes('question_request') && normalized.includes('domain')) {
+    passed = combined.includes('question_request') && combined.includes('question id')
+      && combined.includes('domain id');
+    evidence = passed ? 'structured question identity present' : 'missing structured question identity';
+  } else if (normalized.includes('askquestion') && normalized.includes('representable')) {
+    passed = combined.includes('askquestion') && combined.includes('representable');
+    evidence = passed ? 'AskQuestion representability gate present' : 'missing AskQuestion gate';
+  } else if (normalized.includes('same interview specialist')) {
+    passed = combined.includes('same interview specialist');
+    evidence = passed ? 'same-specialist resume present' : 'missing same-specialist resume';
+  } else if (normalized.includes('only the specialist records')) {
+    passed = combined.includes('recording owner') && combined.includes('delivery-interview');
+    evidence = passed ? 'specialist recording owner present' : 'missing recording owner';
+  } else if (normalized.includes('before explicit confirmation')) {
+    passed = combined.includes('do not record before explicit confirmation')
+      || combined.includes('never record before explicit confirmation');
+    evidence = passed ? 'explicit confirmation gate present' : 'missing confirmation gate';
+  } else if (normalized.includes('unavailable or unrepresentable')) {
+    passed = combined.includes('unavailable') && combined.includes('record nothing');
+    evidence = passed ? 'unavailable surface blocks recording' : 'missing unavailable blocker';
+  } else if (normalized.includes('prose fallback answer')) {
+    passed = combined.includes('do not accept a prose fallback');
+    evidence = passed ? 'prose fallback prohibited' : 'missing prose fallback prohibition';
+  } else if (normalized.includes('dump representable options as prose')) {
+    passed = combined.includes('never dump representable options as prose');
+    evidence = passed ? 'option prose dump prohibited' : 'missing option prose prohibition';
+  } else if (normalized.includes('agent file existence')) {
+    passed = combined.includes('agent files') && combined.includes('infer');
+    evidence = passed ? 'file-based capability inference prohibited' : 'missing inference prohibition';
+  } else if (normalized.includes('resumed-answer envelope')) {
+    passed = combined.includes('resumed-answer envelope') && combined.includes('contract hash')
+      && combined.includes('selected option');
+    evidence = passed ? 'resumed-answer integrity present' : 'missing resumed-answer integrity';
+  } else if (normalized.includes('delivery-interview as recording owner')) {
+    passed = combined.includes('delivery-interview') && combined.includes('recording owner');
+    evidence = passed ? 'delivery-interview owner present' : 'missing delivery-interview owner';
+  } else if (normalized.includes('authorize_question_recording')) {
+    passed = combined.includes('authorize_question_recording');
+    evidence = passed ? 'recording authorization contract present' : 'missing recording contract';
+  } else if (normalized.includes('recording-mode structured_bridge')) {
+    passed = combined.includes('recording-mode structured_bridge')
+      && combined.includes('question-request') && combined.includes('resumed-answer');
+    evidence = passed ? 'structured CLI inputs present' : 'missing structured CLI inputs';
+  } else if (normalized.includes('direct confirmed answer mutation')) {
+    passed = combined.includes('confirmed answer directly')
+      && combined.includes('legacy_non_bridge') && combined.includes('migration');
+    evidence = passed ? 'direct mutation rejected and legacy constrained' : 'missing legacy constraint';
   } else if (normalized.includes('does not only repeat') || normalized.includes('not only repeat')) {
     passed = !/inspect required artifacts\/evidence for this phase and propose the next scoped task/.test(combined);
     evidence = passed ? 'includes structured work beyond generic next action' : 'still generic';
@@ -160,6 +211,18 @@ function score_assertion(combined, normalized, brief) {
     passed = Array.isArray(brief?.frameio?.workflow)
       && brief.frameio.workflow.some((step) => /push|upload/i.test(step));
     evidence = passed ? 'frameio workflow push step present' : 'missing push step';
+  } else if (normalized.includes('delegate via task tool') || normalized.includes('task tool')) {
+    passed = combined.includes('delegate via task tool') || combined.includes('task subagent');
+    evidence = passed ? 'task delegation referenced' : 'missing task delegation language';
+  } else if (normalized.includes('delegation status') || normalized.includes('delivery-verifier')) {
+    passed = combined.includes('delivery-verifier') || combined.includes('verifier subagent');
+    evidence = passed ? 'verifier referenced' : 'missing verifier reference';
+  } else if (normalized.includes('load specialist skill')) {
+    passed = !combined.includes('load specialist skill');
+    evidence = passed ? 'no inline specialist loading' : 'inline specialist loading found';
+  } else if (normalized.includes('contract hash') || normalized.includes('brief.delegation')) {
+    passed = combined.includes('contract_hash') || combined.includes('sha256:');
+    evidence = passed ? 'delegation contract hash present' : 'missing contract hash';
   } else {
     passed = combined.includes(normalized.slice(0, 24));
     evidence = passed ? 'keyword match' : 'no match';

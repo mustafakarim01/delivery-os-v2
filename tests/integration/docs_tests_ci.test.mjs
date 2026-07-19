@@ -23,12 +23,9 @@ test('docs and generated docs stay aligned with current CLI examples', () => {
   const docs_to_check = [
     'README.md',
     'SETUP_GUIDE.md',
-    'generated-docs/delivery-os-project-files-guide.md',
-    'generated-docs/delivery-os-project-files-guide.html',
-    'generated-docs/delivery-os-v2-explain-like-im-5.md',
-    'generated-docs/delivery-os-v2-explain-like-im-5.html',
-    'generated-docs/delivery-os-v2-explain-with-file-references.md',
-    'generated-docs/delivery-os-v2-explain-with-file-references.html',
+    'docs/delivery/architecture/v3/README.md',
+    'docs/delivery/architecture/v3/PROOF-CONTRACT.md',
+    'docs/delivery/architecture/v3/MIGRATION-RUNBOOK.md',
     'packages/templates/prompt-cards/delivery-router-plan-mode.md',
     'packages/adapters/frameio/README.md',
   ];
@@ -41,19 +38,7 @@ test('docs and generated docs stay aligned with current CLI examples', () => {
     assert.doesNotMatch(content, /delivery-os journey artifact add[^\n]*--file\b/);
   }
 
-  const versioned_docs = [
-    'generated-docs/delivery-os-v2-explain-like-im-5.md',
-    'generated-docs/delivery-os-v2-explain-like-im-5.html',
-    'generated-docs/delivery-os-v2-explain-with-file-references.md',
-    'generated-docs/delivery-os-v2-explain-with-file-references.html',
-  ];
-  const escaped_version = version.replaceAll('.', '\\.');
-  for (const relative_path of versioned_docs) {
-    const full_path = path.join(package_root, relative_path);
-    if (!fs.existsSync(full_path)) continue;
-    const content = fs.readFileSync(full_path, 'utf8');
-    assert.match(content, new RegExp(`version ${escaped_version}`));
-  }
+  assert.equal(version, '3.0.0');
 
   const setup_guide = fs.readFileSync(path.join(package_root, 'SETUP_GUIDE.md'), 'utf8');
   assert.match(setup_guide, /--artifact-role/);

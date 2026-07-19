@@ -1,0 +1,174 @@
+version: 1
+artifact_role: existing_systems_map
+phase_id: 01_discovery_current_state
+prepared_at: "2026-07-15T07:45:00.000Z"
+systems:
+  - id: SYS-001
+    name: Delivery progress state
+    role: source_of_truth
+    description: >-
+      docs/delivery/progress.yaml is the 2.x canonical lifecycle, interview,
+      evidence, approval, invalidation, and issue state.
+    critical_journey_refs:
+      - CJ-001
+      - CJ-002
+      - CJ-003
+      - CJ-004
+      - CJ-007
+      - CJ-008
+  - id: SYS-002
+    name: Delivery OS CLI governance
+    role: source_of_truth
+    description: >-
+      src/cli/delivery-os.mjs and src/lib/governance implement substantive
+      setup, routing, evidence, validation, approval, migration, and QA
+      behavior.
+    critical_journey_refs:
+      - CJ-001
+      - CJ-002
+      - CJ-003
+      - CJ-004
+      - CJ-005
+      - CJ-007
+      - CJ-008
+  - id: SYS-003
+    name: Phase registry
+    role: source_of_truth
+    description: >-
+      src/lib/governance/phases.mjs defines the 2.9.0 version, ordered phase
+      lifecycle, labels, statuses, and legacy phase renumbering map.
+    critical_journey_refs:
+      - CJ-002
+      - CJ-003
+      - CJ-005
+      - CJ-007
+  - id: SYS-004
+    name: Locked project adapter configuration
+    role: source_of_truth
+    description: >-
+      delivery.config.yaml records the current project stack, quality settings,
+      layout, and capability adapters; its hash is locked in progress.yaml.
+    critical_journey_refs:
+      - CJ-001
+      - CJ-002
+      - CJ-004
+      - CJ-008
+  - id: SYS-005
+    name: Toolkit source and generators
+    role: source_of_truth
+    description: >-
+      src, scripts, package templates, schemas, and generators contain the npm
+      toolkit source, but behavioral facts are repeated across these surfaces.
+    critical_journey_refs:
+      - CJ-004
+      - CJ-005
+      - CJ-006
+      - CJ-007
+  - id: SYS-006
+    name: Generated phase and skill assets
+    role: manual
+    description: >-
+      phases, .cursor/skills, package cursor-skills, templates, and generated
+      guides repeat phase behavior and managed version markers and depend on
+      explicit generation and synchronization.
+    critical_journey_refs:
+      - CJ-002
+      - CJ-003
+      - CJ-005
+      - CJ-006
+  - id: SYS-007
+    name: Cursor plugin distribution
+    role: integration
+    description: >-
+      packages/delivery-os-plugin is the intended Cursor distribution source
+      for skills, rules, agents, hooks, prompt cards, and phase contracts.
+    critical_journey_refs:
+      - CJ-001
+      - CJ-005
+      - CJ-007
+  - id: SYS-008
+    name: Installed Cursor project assets
+    role: integration
+    description: >-
+      The repository-local .cursor tree is the runtime agent surface consumed
+      by Cursor and is synchronized from toolkit distribution assets.
+    critical_journey_refs:
+      - CJ-001
+      - CJ-002
+      - CJ-003
+      - CJ-005
+  - id: SYS-009
+    name: Git and enforcement
+    role: integration
+    description: >-
+      Local Git, managed CI, and pre-commit execute governance checks, but 2.x
+      setup and sync flags allowed enforcement and pre-commit to be optional.
+    critical_journey_refs:
+      - CJ-001
+      - CJ-004
+      - CJ-007
+  - id: SYS-010
+    name: Official documentation cache
+    role: source_of_truth
+    description: >-
+      packages/official-docs/sources stores cached official and industry
+      authorities used by phase guides and documentation-first validation.
+    critical_journey_refs:
+      - CJ-002
+      - CJ-003
+      - CJ-004
+      - CJ-005
+  - id: SYS-011
+    name: Evaluation and regression harness
+    role: integration
+    description: >-
+      Unit, integration, router, skill, and SDK evals test behavior, while
+      multiple eval configurations reference developer-local golden project
+      paths and copied outputs.
+    critical_journey_refs:
+      - CJ-004
+      - CJ-006
+      - CJ-007
+  - id: SYS-012
+    name: npm release channel
+    role: integration
+    description: >-
+      package.json, npm scripts, prepublish checks, changelog, and migration
+      guides package and distribute the toolkit.
+    critical_journey_refs:
+      - CJ-005
+      - CJ-006
+      - CJ-007
+  - id: SYS-013
+    name: Conditional capability adapters
+    role: integration
+    description: >-
+      Browser evidence, Frame.io, GitHub, Herd, hosting, Shopify, and deployment
+      capabilities are detected or configured integrations rather than a single
+      universal runtime.
+    critical_journey_refs:
+      - CJ-001
+      - CJ-003
+      - CJ-004
+      - CJ-008
+  - id: SYS-014
+    name: Legacy documentation and mirrors
+    role: legacy
+    description: >-
+      Classified outdated 2.x documents and legacy mirrors remain migration
+      evidence only and cannot define the new-major contract.
+    critical_journey_refs:
+      - CJ-005
+      - CJ-006
+      - CJ-007
+  - id: SYS-015
+    name: Cursor guided delivery interface
+    role: integration
+    description: >-
+      Cursor chat, the router, specialist agents, and the independent verifier
+      mediate decisions between the developer and business owner.
+    critical_journey_refs:
+      - CJ-001
+      - CJ-002
+      - CJ-003
+      - CJ-008

@@ -1,4 +1,4 @@
-# @delivery-os/managed version=2.9.0
+# @delivery-os/managed version=3.0.0
 # Phase workplace journey validation — Workplace journey validation output contract
 
 Canonical human guide: `phases/04_workplace_journey_validation/README.md`

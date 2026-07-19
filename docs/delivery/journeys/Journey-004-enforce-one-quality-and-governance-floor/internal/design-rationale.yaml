@@ -1,16 +1,16 @@
 artifact_role: design_rationale
 scope_type: journey
 scope_id: Journey-004
-contract_version: 3.0.0-draft.2
-revision: 2
+contract_version: 3.0.0-draft.3
+revision: 3
 lineage:
   status: supersedes
-  previous_contract_version: 3.0.0-draft.1
-  previous_hash: sha256:b6b0eafe7d185a86bbff22aa4761f372128234676d43f0bc2eff4dae898c030c
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:7d4451659113060f9b3244c525b438d3d0b3a90ce4cbefc85bb1d10dcd884d9e
   compatibility:
-    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-    - No implementation compatibility is claimed before phase-09 planning and approved migration.
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
 status: proposed
 primary_role_ids:
   - role_builder
@@ -49,4 +49,4 @@ official_doc_refs:
     retrieved_on: 2026-07-15
     topic: Complete WCAG 2.2 Level AA conformance floor
     implementation_rule: Treat WCAG 2.2 Level AA as the universal floor for web projects. A six-item subset is only a smoke check and cannot support a conformance claim; evaluate every applicable A and AA criterion and add stricter jurisdictional duties when detected.
-updated_at: 2026-07-15T12:40:29.525Z
+updated_at: 2026-07-15T13:03:30.003Z

@@ -47,7 +47,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Production WCAG AA checklist during Production visual UX review.
 
-**Why (industry standard):** The fetched source states: Web Content Accessibility Guidelines (WCAG) 2.2 covers a wide range of recommendations for making web content more accessible. Following these guidelines will make content more accessible to a wider range of people with disabilities, including accommodations for blindness and low vision, deafness and hearing loss, limited movement, speech disabilit
+**Why (industry standard):** Production WCAG AA checklist.
 
 **Source:** [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) — toolkit cache: [`packages/official-docs/sources/wcag/wcag-22-spec.md`](../../packages/official-docs/sources/wcag/wcag-22-spec.md) — manifest rule: `production_wcag`
 
@@ -92,7 +92,7 @@ Details for each part — including official doc sources — are below.
 
 #### Production UX review criteria (`production_ux_review`)
 
-**Why (industry standard):** Production UX review applies WCAG 2.2 and visual rubric on live Herd URLs — criteria must match PO expectations. The fetched source states: Web Content Accessibility Guidelines (WCAG) 2.2 covers a wide range of recommendations for making web content more accessible. Following these guidelines will make content more accessible to a wider range of people with disabilities, including accommodations for blindness and low vision, deafness and hearing loss, limited movement, speech disabilit
+**Why (industry standard):** Production UX review applies WCAG 2.2 and visual rubric on live Herd URLs — criteria must match PO expectations.
 
 **Source:** [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) — [`packages/official-docs/sources/wcag/wcag-22-spec.md`](../../packages/official-docs/sources/wcag/wcag-22-spec.md) — manifest rule: `wcag_accessibility_floor` — [interview-gate.yaml](./interview-gate.yaml)
 

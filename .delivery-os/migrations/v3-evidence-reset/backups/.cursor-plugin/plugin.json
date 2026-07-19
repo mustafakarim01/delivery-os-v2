@@ -1,0 +1,19 @@
+{
+  "name": "delivery-os",
+  "version": "2.10.0",
+  "description": "Hard-gated Cursor delivery governance plugin with skills, rules, MCP, and hooks.",
+  "author": {
+    "name": "Delivery OS"
+  },
+  "keywords": [
+    "delivery",
+    "governance",
+    "cursor",
+    "skills"
+  ],
+  "skills": ".cursor/skills",
+  "agents": ".cursor/agents",
+  "rules": ".cursor/rules",
+  "hooks": ".cursor/hooks.json",
+  "mcpServers": ".cursor/mcp.json"
+}

@@ -1,0 +1,31 @@
+artifact_role: cursor_audit_session
+schema_version: 1
+conversation_id: d627f323-7845-4007-9b47-37ab008aca4e
+generated_at: 2026-07-16T09:32:29.484Z
+event_count: 405
+first_event_at: 2026-07-16T09:15:11.050Z
+last_event_at: 2026-07-16T09:32:27.826Z
+terminal_digest: sha256:77984bc0376ee3b40c148973e091c11044c7a446234c7fa2ab27e4e71f2aa5aa
+tamper_assurance: tamper_evident
+observable_complete: false
+observable_coverage_percent: 98.76
+runtime_kind: desktop
+models:
+  - gpt-5.6-sol-medium
+  - gpt-5.6-sol
+transcript_status: captured
+missing_events:
+  - sessionStart
+  - git_baseline_unavailable
+known_blind_spots:
+  - Desktop AskQuestion/HITL has no separately documented hook event.
+  - Local hash chains are tamper-evident, not tamper-proof without an external
+    anchor.
+unmatched_operations:
+  - kind: tool
+    operation_id: |-
+      call_zIeW9Ie89HBX1UBVGAJNT3H9
+      fc_0afe3f56a555bcf8016a58a365123481a29c8c177aa2ba1d83
+    reason: start_without_terminal
+    event_id: CAE-1784193893310-54fde74342c9
+unexplained_file_changes: []

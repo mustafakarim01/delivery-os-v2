@@ -1,0 +1,49 @@
+artifact_role: decision_record
+decision_id: DEC-004
+category: architecture
+scope_type: project
+scope_refs:
+  - delivery-os-v2
+status: superseded
+decision: Every routed Delivery OS work item executes in a capability-matched
+  specialist subagent; parent only routes, supplies contracts, coordinates
+  dependencies, and reconciles results.
+context: Router runs were completing with parent-inline remediation and
+  inconsistent specialist deployment despite documented subagent workflow.
+alternatives:
+  - label: Parent loads specialist skills inline
+    rejected_because: Violates context isolation, hides scope expansion, and allows
+      self-verification.
+  - label: Delegate only when phase work proceeds; skip for blockers
+    rejected_because: Blocker remediation still mutates canonical artifacts and must
+      remain specialist-owned with verifier review.
+rationale: Context isolation, explicit scope boundaries, and independent
+  verification reduce false-green progress and unauthorized scope expansion.
+consequences: Brief emits machine-readable delegation contracts; missing agents
+  fail closed; verifier is mandatory before completion claims.
+authority_refs:
+  - authority_type: vendor_documentation
+    authority_id: cursor-subagents-specialization
+    source_url: https://cursor.com/docs/subagents
+    toolkit_cache_path: packages/official-docs/sources/cursor/cursor-subagents.md
+    version_scope: Cursor subagents public documentation
+    retrieved_on: 2026-07-15
+    topic: Specialized subagent delegation and context isolation
+    supported_claim: Delivery OS should delegate specialized multi-step work to
+      isolated subagents instead of loading specialist skills inline in the
+      parent context.
+    refresh_trigger: Cursor subagent documentation or Task tool contract change.
+  - authority_type: internal_policy
+    authority_id: std-specialist-execution-contracts
+    source_url: docs/delivery/features/Feature-007-specialist-execution-contracts/internal/feature-spec.md
+    retrieved_on: 2026-07-15
+    topic: Specialist execution contracts and router delegation boundaries
+    supported_claim: Routed work items must carry versioned scope, permitted
+      mutations, evidence obligations, and verifier separation.
+    refresh_trigger: Feature-007 contract version change.
+owner: product_owner
+revision: 1
+created_at: 2026-07-15T17:26:47.712Z
+updated_at: 2026-07-15T20:19:01.242Z
+approver: product_owner
+approved_at: 2026-07-15T17:27:08.344Z

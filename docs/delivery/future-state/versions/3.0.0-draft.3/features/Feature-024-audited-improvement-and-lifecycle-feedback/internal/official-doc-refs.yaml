@@ -1,0 +1,47 @@
+artifact_role: feature_official_doc_refs
+feature_id: Feature-024
+journey_id: Journey-008
+contract_version: 3.0.0-draft.3
+revision: 3
+lineage:
+  status: supersedes
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:c430c54b9bf77742181a3a210e4ab0b079a79e981da278ad034e72c2487d4129
+  compatibility:
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
+updated_at: 2026-07-15T13:03:30.003Z
+official_doc_refs:
+  - source_type: industry_standard
+    source_url: https://www.w3.org/WAI/planning/involving-users/
+    standard_id: std-w3c-accessibility-lifecycle
+    toolkit_cache_path: packages/official-docs/sources/wai/wai-involving-users.md
+    retrieved_on: 2026-07-15
+    topic: Iterative accessibility practice
+    implementation_rule: Address accessibility from planning onward, involve people with disabilities where proportionate and feasible, test iteratively, and monitor after change. These activities may overlap and do not imply a mandatory sequential lifecycle.
+  - source_type: industry_standard
+    source_url: https://owaspsamm.org/about/
+    standard_id: std-owasp-samm
+    toolkit_cache_path: packages/official-docs/sources/owasp/owasp-samm-about.md
+    retrieved_on: 2026-07-15
+    topic: Risk-driven lifecycle security
+    implementation_rule: Select and scale security activities from project risk and target maturity across the complete lifecycle. SAMM is technology- and process-agnostic; do not turn it into one universal phase sequence or require maximum maturity everywhere.
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-crosscutting-lifecycle
+    retrieved_on: 2026-07-15
+    topic: Concurrent lifecycle accessibility, security, and privacy
+    implementation_rule: Treat Delivery OS phases as evidence and decision checkpoints, not a universal claim about work sequence. Apply complete applicable WCAG 2.2 A+AA accessibility, risk-driven OWASP security, and data minimization/classification/redaction/access/retention/deletion throughout discovery, design, implementation, verification, release, operation, and improvement; activities may be concurrent and iterative.
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-evidence-privacy
+    retrieved_on: 2026-07-15
+    topic: Privacy-safe delivery evidence
+    implementation_rule: Minimize collected data; classify, redact, control access to, retain, and delete evidence throughout delivery. Detect and cite applicable legal/client authority per project instead of treating one jurisdiction's guidance as universal.
+  - source_type: internal_policy
+    source_url: docs/delivery/research/standards-snapshot.yaml
+    standard_id: std-authority-separation
+    retrieved_on: 2026-07-15
+    topic: Business and technical authority boundaries
+    implementation_rule: Business owners authorize outcomes, business rules, constraints, risk acceptance, and approvals. Applicable standards and detected first-party project/platform docs authorize technical behavior. Record conflicts and engineering decisions; never silently substitute one authority for another.

@@ -1,0 +1,104 @@
+artifact_role: official_source_cache_index
+generated_at: 2026-07-15T13:29:49.495Z
+entry_count: 25
+entries:
+  - standard_id: std-laravel-release-support
+    source_path: packages/official-docs/sources/laravel/laravel-13-releases.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/laravel/laravel-13-releases.md
+    hash: sha256:e420080868ae150a0d1297825a09dbfd6113af49bde92888054c9c51de9e999c
+  - standard_id: std-php-support-lifecycle
+    source_path: packages/official-docs/sources/php/php-supported-versions.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/php/php-supported-versions.md
+    hash: sha256:68ee635b5ea4911cfd0ef063441fd25174c659ac2e3f77ecaa85d6794cef13cc
+  - standard_id: std-composer-lock
+    source_path: packages/official-docs/sources/composer/composer-basic-usage.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/composer/composer-basic-usage.md
+    hash: sha256:fb77c1037310e1346fa477747b85e8469ee76b5964493a6ed92d864a997ca04e
+  - standard_id: std-composer-platform
+    source_path: packages/official-docs/sources/composer/composer-platform-dependencies.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/composer/composer-platform-dependencies.md
+    hash: sha256:4e336bb6420848d2454c310f3e2a5a9e34b813081d620fb42a8d20915fef2a77
+  - standard_id: std-frontend-lockfile
+    source_path: packages/official-docs/sources/npm/npm-package-lock.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/npm/npm-package-lock.md
+    hash: sha256:3f112f46176104ff06e8686aed1397c60bba067773ddd2cc896f549a6f4d8294
+  - standard_id: std-laravel-testing
+    source_path: packages/official-docs/sources/laravel/laravel-13-testing.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/laravel/laravel-13-testing.md
+    hash: sha256:2beec32466dd92cef2264c32b3b4139770021357fcb769c43a02a80f9f49cdf0
+  - standard_id: std-laravel-http-tests
+    source_path: packages/official-docs/sources/laravel/laravel-13-http-tests.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/laravel/laravel-13-http-tests.md
+    hash: sha256:ae4fed54cf728904d2700af21c82350e256aca5a8fd00ee7b952356864ce9525
+  - standard_id: std-laravel-database-tests
+    source_path: packages/official-docs/sources/laravel/laravel-13-database-testing.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/laravel/laravel-13-database-testing.md
+    hash: sha256:839518f67d3d313f7b83f9837569772f1c39843ad2acd53a74d66a93e0fb30b1
+  - standard_id: std-laravel-browser-tests
+    source_path: packages/official-docs/sources/laravel/laravel-13-dusk.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/laravel/laravel-13-dusk.md
+    hash: sha256:20d0cb29a6eed5bd46faedccb37f187ed42b7764c018bae3d08add42e37d5a4b
+  - standard_id: std-laravel-deployment
+    source_path: packages/official-docs/sources/laravel/laravel-13-deployment.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/laravel/laravel-13-deployment.md
+    hash: sha256:940add26700da324055fd677d422eca180153e6c4e5b9303bd2829f9a429d68a
+  - standard_id: std-laravel-isolated-migrations
+    source_path: packages/official-docs/sources/laravel/laravel-13-migrations.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/laravel/laravel-13-migrations.md
+    hash: sha256:89dd38fe3f5643c7e2329a36ff085cdec7fed1573dfb20e74de6dcc804c76045
+  - standard_id: std-laravel-queues-after-commit
+    source_path: packages/official-docs/sources/laravel/laravel-13-queues.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/laravel/laravel-13-queues.md
+    hash: sha256:3150aab3b75c7fb24ea86547cecc4247c26719e77c1cacb775afdc169d344e59
+  - standard_id: std-whatwg-html
+    source_path: packages/official-docs/sources/whatwg/html-living-standard.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/whatwg/html-living-standard.md
+    hash: sha256:4a26b0d9086d9e0c7f605061b0944ea5ef46ed34fccb729f83ccf77e40caea40
+  - standard_id: std-ietf-rfc9110
+    source_path: packages/official-docs/sources/ietf/rfc-9110-http-semantics.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/ietf/rfc-9110-http-semantics.md
+    hash: sha256:969f1f92da69861fa3d0817355ed3f5929cb72c64a913df01c719254c266fe56
+  - standard_id: std-wcag-22-aa
+    source_path: packages/official-docs/sources/wcag/wcag-22-spec.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/wcag/wcag-22-spec.md
+    hash: sha256:0b2619b4cf18eef92c561ca8f16ed53416760a5b50048afdb31d347e903ab1d1
+  - standard_id: std-w3c-accessibility-lifecycle
+    source_path: packages/official-docs/sources/wai/wai-involving-users.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/wai/wai-involving-users.md
+    hash: sha256:2554e5e2f938cb4b169e77599b0343bdd122cee92925e1d845d9a62552329a7e
+  - standard_id: std-wai-aria-apg
+    source_path: packages/official-docs/sources/wai/wai-aria-apg.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/wai/wai-aria-apg.md
+    hash: sha256:b2a4e1cc5da73aab19aa09ec3db963f1e7cf1bc96658a959f5f327c3e720f445
+  - standard_id: std-owasp-samm
+    source_path: packages/official-docs/sources/owasp/owasp-samm-about.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/owasp/owasp-samm-about.md
+    hash: sha256:c5a141151a9d746c34710e74d8a17e59277bed154f540bf10ef8fdd8b03e437f
+  - standard_id: std-iso-12207-2026-public-scope
+    source_path: packages/official-docs/sources/iso/iso-12207-2026-public-scope.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/iso/iso-12207-2026-public-scope.md
+    hash: sha256:0fd797bb17d64c245f8c805e33d4b690e9de8c97630af20b8d774be39ff49e25
+  - standard_id: std-design-token-format
+    source_path: packages/official-docs/sources/design_tokens/w3c-dtcg-format-2025.10.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/design_tokens/w3c-dtcg-format-2025.10.md
+    hash: sha256:0bf8e90c6b71da8145451a3f6a61ffb1c04b6b541432b4cc8e8ba90068ad14d5
+  - standard_id: std-npm-package-json-version
+    source_path: packages/official-docs/sources/npm/npm-package-json.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/npm/npm-package-json.md
+    hash: sha256:31c272be9328faab475bff241a815d93863d25a93090d284404f7ae50054fae4
+  - standard_id: std-npm-semantic-versioning
+    source_path: packages/official-docs/sources/npm/npm-semantic-versioning.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/npm/npm-semantic-versioning.md
+    hash: sha256:bed08034e17d52a434574b72c891a659b69dacf2025f4ca05763cf8d293804f2
+  - standard_id: std-npm-publish
+    source_path: packages/official-docs/sources/npm/npm-publish.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/npm/npm-publish.md
+    hash: sha256:9e5749a3467d082e08d29974a796d38b2ffc4c4bfef88db6351fe5d74fa9dc0d
+  - standard_id: std-npm-unpublish
+    source_path: packages/official-docs/sources/npm/npm-unpublish.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/npm/npm-unpublish.md
+    hash: sha256:8de501d626391e4079b065ea1508c906e53955326a9330ab1bd6ee48a0f2b6d9
+  - standard_id: std-cursor-plugin-distribution
+    source_path: packages/official-docs/sources/cursor/cursor-plugins-ref.md
+    immutable_path: upstream-replacements/phase-02/source-cache/packages/official-docs/sources/cursor/cursor-plugins-ref.md
+    hash: sha256:958c1504316b264ff9fe66ea684a46958554354e299e0b10153f519b717acbe7

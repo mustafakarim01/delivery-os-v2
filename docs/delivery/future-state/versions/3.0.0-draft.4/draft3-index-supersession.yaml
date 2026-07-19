@@ -1,0 +1,14 @@
+artifact_role: evidence_supersession_declaration
+phase_id: 03_future_state_journeys_features
+contract_version: 3.0.0-draft.4
+generated_at: 2026-07-15T13:29:49.495Z
+primary_superseded_evidence_id: EVD-401
+stale_draft3_index_entries:
+  - evidence_id: EVD-395
+    path: docs/delivery/future-state/versions/3.0.0-draft.3/snapshot-index.yaml
+    defect: The file was mutated after evidence registration; its original registered bytes were not retained.
+  - evidence_id: EVD-401
+    path: docs/delivery/future-state/versions/3.0.0-draft.3/snapshot-index-v2.yaml
+    defect: The index was finalized before later draft.3 evidence/addendum files, so it is hash-valid but semantically incomplete.
+replacement_index: docs/delivery/future-state/versions/3.0.0-draft.4/snapshot-index.yaml
+cli_boundary: The current CLI has no evidence-record supersedes flag. This registered declaration is the explicit append-only supersession record; old records are preserved.

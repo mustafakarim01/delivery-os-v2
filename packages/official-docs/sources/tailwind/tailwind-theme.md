@@ -1,7 +1,7 @@
 ---
 source_id: tailwind-theme
 source_url: "https://tailwindcss.com/docs/theme"
-fetched_at: 2026-07-15T12:05:09.800Z
+fetched_at: 2026-07-19T12:23:30.302Z
 fetch_method: http
 relevance: "Design tokens via Tailwind theme variables"
 ---

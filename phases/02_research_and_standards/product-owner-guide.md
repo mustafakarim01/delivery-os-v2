@@ -87,7 +87,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Detect exact PHP runtimes and compare them with PHP support status during Research and standards.
 
-**Why (official documentation):** The fetched source states: PHP is a popular general-purpose scripting language that powers everything from your blog to the most popular websites in the world. Downloads Documentation Get Involved Help Search docs International PHP Conference Munich 2026 Getting Started Introduction A simple tutorial Language Reference Basic syntax Types Variables Constants Expressions Opera
+**Why (official documentation):** Detect exact PHP runtimes and compare them with PHP support status. The PHP project distinguishes active support, security-fixes-only, and end-of-life branches.
 
 **Source:** [https://www.php.net/supported-versions.php](https://www.php.net/supported-versions.php) — toolkit cache: [`packages/official-docs/sources/php/php-supported-versions.md`](../../packages/official-docs/sources/php/php-supported-versions.md) — manifest rule: `php_support_lifecycle`
 
@@ -97,7 +97,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Use composer.lock for exact installed PHP dependency versions during Research and standards.
 
-**Why (official documentation):** The fetched source states: A Dependency Manager for PHP For our basic usage introduction, we will be installing monolog/monolog , a logging library. If you have not yet installed Composer, refer to the Intro chapter.
+**Why (official documentation):** Use composer.lock for exact installed PHP dependency versions. composer.json declares constraints while a valid composer.lock records exact resolved versions.
 
 **Source:** [https://getcomposer.org/doc/01-basic-usage.md](https://getcomposer.org/doc/01-basic-usage.md) — toolkit cache: [`packages/official-docs/sources/composer/composer-basic-usage.md`](../../packages/official-docs/sources/composer/composer-basic-usage.md) — manifest rule: `composer_lock_authority`
 
@@ -107,7 +107,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Detect PHP and extension requirements and verify deployment platform compatibility during Research and standards.
 
-**Why (official documentation):** The fetched source states: A Dependency Manager for PHP Composer makes information about the environment Composer runs in available as virtual packages. This allows other packages to define dependencies ( require , conflict , provide , replace ) on different aspects of the platform, like PHP, extensions or system libraries, including version constraints.
+**Why (official documentation):** Detect PHP and extension requirements and verify deployment platform compatibility. Use Composer platform packages and check-platform-reqs; do not infer hosting compatibility from local resolution alone.
 
 **Source:** [https://getcomposer.org/doc/articles/composer-platform-dependencies.md](https://getcomposer.org/doc/articles/composer-platform-dependencies.md) — toolkit cache: [`packages/official-docs/sources/composer/composer-platform-dependencies.md`](../../packages/official-docs/sources/composer/composer-platform-dependencies.md) — manifest rule: `composer_platform_detection`
 
@@ -117,7 +117,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Detect the frontend package manager and exact dependency versions from its lockfile during Research and standards.
 
-**Why (official documentation):** The fetched source states: A manifestation of the manifest npm Docs npmjs.com Status Support Site navigation About npm Getting started Setting up your npm user account Creating a new user account on the public registry Creating a strong password Receiving a one-time password over email About two-factor authentication Configuring two-factor authentication Accessing npm using 
+**Why (official documentation):** Detect the frontend package manager and exact dependency versions from its lockfile. npm documents package-lock.json as the exact generated dependency tree; alternative managers require their matching first-party lockfile docs.
 
 **Source:** [https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/](https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/) — toolkit cache: [`packages/official-docs/sources/npm/npm-package-lock.md`](../../packages/official-docs/sources/npm/npm-package-lock.md) — manifest rule: `frontend_lockfile_detection`
 
@@ -197,7 +197,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Use the WHATWG HTML Living Standard for HTML semantics and browser behavior during Research and standards.
 
-**Why (industry standard):** The fetched source states: HTML Standard HTML Living Standard — Last Updated 13 July 2026 One-Page Version html.spec.whatwg.org Multipage Version /multipage Version for Web Devs /dev PDF Version /print.pdf Translations 日本語 • 简体中文 FAQ on GitHub Chat on Matrix Contribute on GitHub whatwg/html repository Commits on GitHub Snapshot as of this commit Open Issues filed on GitHub O
+**Why (industry standard):** Use the WHATWG HTML Living Standard for HTML semantics and browser behavior. Record retrieval date because WHATWG HTML is continuously maintained.
 
 **Source:** [https://html.spec.whatwg.org/multipage/](https://html.spec.whatwg.org/multipage/) — toolkit cache: [`packages/official-docs/sources/whatwg/html-living-standard.md`](../../packages/official-docs/sources/whatwg/html-living-standard.md) — manifest rule: `whatwg_html_authority`
 
@@ -207,7 +207,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Use IETF RFC 9110 / STD 97 for HTTP semantics during Research and standards.
 
-**Why (industry standard):** The fetched source states: The Hypertext Transfer Protocol (HTTP) is a stateless application-level protocol for distributed, collaborative, hypertext information systems. This document describes the overall architecture of HTTP, establishes common terminology, and defines aspects of the protocol that are shared by all versions.
+**Why (industry standard):** Use IETF RFC 9110 / STD 97 for HTTP semantics. RFC 9110 defines semantics shared by HTTP versions.
 
 **Source:** [https://www.rfc-editor.org/rfc/rfc9110.html](https://www.rfc-editor.org/rfc/rfc9110.html) — toolkit cache: [`packages/official-docs/sources/ietf/rfc-9110-http-semantics.md`](../../packages/official-docs/sources/ietf/rfc-9110-http-semantics.md) — manifest rule: `ietf_http_semantics`
 
@@ -217,7 +217,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Integrate accessibility requirements and user involvement throughout iterative delivery during Research and standards.
 
-**Why (industry standard):** The fetched source states: This page gets you started reaping the benefits of involving people with disabilities early and throughout different types of projects. Web Accessibility Initiative (WAI) homepage Strategies, standards, resources to make the Web accessible to people with disabilities Menu Get Involved About W3C WAI Search: Accessibility Fundamentals Planning &amp; 
+**Why (industry standard):** Integrate accessibility requirements and user involvement throughout iterative delivery. W3C advises addressing accessibility from the earliest stage and throughout design and development; this does not prescribe a sequential lifecycle.
 
 **Source:** [https://www.w3.org/WAI/planning/involving-users/](https://www.w3.org/WAI/planning/involving-users/) — toolkit cache: [`packages/official-docs/sources/wai/wai-involving-users.md`](../../packages/official-docs/sources/wai/wai-involving-users.md) — manifest rule: `accessibility_iterative_lifecycle`
 
@@ -227,7 +227,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Apply risk-driven security activities throughout the complete software lifecycle during Research and standards.
 
-**Why (industry standard):** The fetched source states: About SAMM What is SAMM The team The Model Docs Blog Community User Day SAMM Users Practitioners Sponsors Benchmark What is OWASP SAMM? SAMM stands for Software Assurance Maturity Model.
+**Why (industry standard):** Apply risk-driven security activities throughout the complete software lifecycle. OWASP SAMM is technology- and process-agnostic, evolutive, and risk-driven.
 
 **Source:** [https://owaspsamm.org/about/](https://owaspsamm.org/about/) — toolkit cache: [`packages/official-docs/sources/owasp/owasp-samm-about.md`](../../packages/official-docs/sources/owasp/owasp-samm-about.md) — manifest rule: `owasp_samm_lifecycle_security`
 
@@ -237,7 +237,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Treat Delivery OS phases as governance checkpoints rather than a universal mandated lifecycle order during Research and standards.
 
-**Why (industry standard):** The fetched source states: Systems and software engineering — Software life cycle processes Preview this standard in our Online Browsing Platform (OBP) This document establishes a common framework for software life cycle processes. Its terminology can be referenced and applied across the software industry.
+**Why (industry standard):** Treat Delivery OS phases as governance checkpoints rather than a universal mandated lifecycle order. The public ISO/IEC/IEEE 12207:2026 scope permits concurrent, iterative, recursive, and incremental process application. No paid clauses were accessed or reproduced.
 
 **Source:** [https://www.iso.org/standard/90219.html](https://www.iso.org/standard/90219.html) — toolkit cache: [`packages/official-docs/sources/iso/iso-12207-2026-public-scope.md`](../../packages/official-docs/sources/iso/iso-12207-2026-public-scope.md) — manifest rule: `software_lifecycle_process_flexibility`
 
@@ -247,7 +247,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Record adapter-specific vendor documentation in standards-snapshot.yaml during Research and standards.
 
-**Why (official documentation):** The fetched source states: Herd is a blazing fast, native Laravel and PHP development environment for macOS. It provides everything that you need to get started with Laravel development.
+**Why (official documentation):** The fetched source states: export const InlineNewsletterForm = ({id}) => <div className="newsletter-card-container"> <div className="newsletter-card-content"> <h1 className="font-medium text-2xl sm:text-3xl text-gray-800 dark:text-white">Laravel Herd Quick Wins</h1> <div className="text-lg text-gray-800 dark:text-white mb-4">Make the most of Herd in your first week — even if
 
 **Source:** [https://herd.laravel.com/docs/macos/getting-started/installation](https://herd.laravel.com/docs/macos/getting-started/installation) — toolkit cache: [`packages/official-docs/sources/laravel/herd-installation.md`](../../packages/official-docs/sources/laravel/herd-installation.md) — [`packages/official-docs/sources/tailwind/tailwind-theme.md`](../../packages/official-docs/sources/tailwind/tailwind-theme.md) — [`packages/official-docs/sources/shopify/shopify-theme-check.md`](../../packages/official-docs/sources/shopify/shopify-theme-check.md) — manifest rule: `stack_standards_mirror`
 
@@ -257,7 +257,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** Confirm design standards authority after context-of-use discovery via human-centred design during Research and standards.
 
-**Why (industry standard):** The fetched source states: Ergonomics of human-system interaction — Part 210: Human-centred design for interactive systems This document provides requirements and recommendations for human-centred design principles and activities throughout the life cycle of computer-based interactive systems. It is intended to be used by those managing design processes, and is concerned wit
+**Why (industry standard):** The fetched source states: Ergonomics of human-system interaction — Part 11: Usability: Definitions and concepts ISO 9241-11:2018 provides a framework for understanding the concept of usability and applying it to situations where people use interactive systems, and other types of systems (including built environments), and products (including industrial and consumer products
 
 **Source:** [https://www.iso.org/standard/77520.html](https://www.iso.org/standard/77520.html) — toolkit cache: [`packages/official-docs/sources/iso/iso-9241-210-context-of-use.md`](../../packages/official-docs/sources/iso/iso-9241-210-context-of-use.md) — [`packages/official-docs/sources/iso/iso-9241-11-context-of-use.md`](../../packages/official-docs/sources/iso/iso-9241-11-context-of-use.md) — manifest rule: `human_centred_design_authority`
 
@@ -267,7 +267,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** WCAG 2.2 AA as accessibility standard option during Research and standards.
 
-**Why (industry standard):** The fetched source states: Web Content Accessibility Guidelines (WCAG) 2.2 covers a wide range of recommendations for making web content more accessible. Following these guidelines will make content more accessible to a wider range of people with disabilities, including accommodations for blindness and low vision, deafness and hearing loss, limited movement, speech disabilit
+**Why (industry standard):** WCAG 2.2 AA as accessibility standard option.
 
 **Source:** [https://www.w3.org/TR/WCAG22/](https://www.w3.org/TR/WCAG22/) — toolkit cache: [`packages/official-docs/sources/wcag/wcag-22-spec.md`](../../packages/official-docs/sources/wcag/wcag-22-spec.md) — manifest rule: `wcag_accessibility_floor`
 
@@ -277,7 +277,7 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** W3C Design Tokens Format for visual identity specs during Research and standards.
 
-**Why (industry standard):** The fetched source states: This document describes the technical specification for a file format to exchange design tokens between different tools.
+**Why (industry standard):** W3C Design Tokens Format for visual identity specs.
 
 **Source:** [https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/](https://www.w3.org/community/reports/design-tokens/CG-FINAL-format-20251028/) — toolkit cache: [`packages/official-docs/sources/design_tokens/w3c-dtcg-format-2025.10.md`](../../packages/official-docs/sources/design_tokens/w3c-dtcg-format-2025.10.md) — manifest rule: `design_tokens_format`
 
@@ -287,9 +287,149 @@ Details for each part — including official doc sources — are below.
 
 **What we do:** WAI-ARIA APG for interaction standards in the snapshot during Research and standards.
 
-**Why (industry standard):** The fetched source states: Accessibility resources free online from the international standards organization: W3C Web Accessibility Initiative (WAI). How to build accessibility semantics into web patterns and widgets Learn how to make accessible web components and widgets with ARIA roles, states and properties and by implementing keyboard support.
+**Why (industry standard):** WAI-ARIA APG for interaction standards in the snapshot.
 
 **Source:** [https://www.w3.org/WAI/ARIA/apg/](https://www.w3.org/WAI/ARIA/apg/) — toolkit cache: [`packages/official-docs/sources/wai/wai-aria-apg.md`](../../packages/official-docs/sources/wai/wai-aria-apg.md) — manifest rule: `wai_aria_interaction_patterns`
+
+---
+
+### std-npm-package-json-version
+
+**What we do:** npm package metadata, version, and packaged-file authority during Research and standards.
+
+**Why (official documentation):** npm package metadata, version, and packaged-file authority. Use package.json as the direct authority for npm package version and declared package contents. Require a node-semver-parseable version and verify actual packed contents with npm pack --dry-run; do not substitute a generic lifecycle source for npm package semantics.
+
+**Source:** [https://docs.npmjs.com/cli/v11/configuring-npm/package-json](https://docs.npmjs.com/cli/v11/configuring-npm/package-json) — toolkit cache: [`packages/official-docs/sources/npm/npm-package-json.md`](../../packages/official-docs/sources/npm/npm-package-json.md) — manifest rule: `std-npm-package-json-version`
+
+---
+
+### std-npm-semantic-versioning
+
+**What we do:** npm semantic version meaning during Research and standards.
+
+**Why (official documentation):** npm semantic version meaning. Use patch for backward-compatible fixes, minor for backward-compatible features, and major for backward-incompatible package changes. Keep npm package version, Delivery OS contract version, and schema version explicit rather than inferring one from another.
+
+**Source:** [https://docs.npmjs.com/about-semantic-versioning](https://docs.npmjs.com/about-semantic-versioning) — toolkit cache: [`packages/official-docs/sources/npm/npm-semantic-versioning.md`](../../packages/official-docs/sources/npm/npm-semantic-versioning.md) — manifest rule: `std-npm-semantic-versioning`
+
+---
+
+### std-npm-publish
+
+**What we do:** npm registry publication and immutable name/version identity during Research and standards.
+
+**Why (official documentation):** npm registry publication and immutable name/version identity. Inspect package contents with npm pack --dry-run, record registry/access/tag/provenance and tarball integrity, and treat a published package name/version as immutable and non-reusable.
+
+**Source:** [https://docs.npmjs.com/cli/v11/commands/npm-publish](https://docs.npmjs.com/cli/v11/commands/npm-publish) — toolkit cache: [`packages/official-docs/sources/npm/npm-publish.md`](../../packages/official-docs/sources/npm/npm-publish.md) — manifest rule: `std-npm-publish`
+
+---
+
+### std-npm-unpublish
+
+**What we do:** npm registry unpublish and non-reuse behavior during Research and standards.
+
+**Why (official documentation):** npm registry unpublish and non-reuse behavior. Do not describe unpublish as rollback or mutable replacement. Prefer deprecation for upgrade guidance, require explicit authorization for removal, respect the 24-hour whole-package restriction, and publish corrections under a new version.
+
+**Source:** [https://docs.npmjs.com/cli/v11/commands/npm-unpublish](https://docs.npmjs.com/cli/v11/commands/npm-unpublish) — toolkit cache: [`packages/official-docs/sources/npm/npm-unpublish.md`](../../packages/official-docs/sources/npm/npm-unpublish.md) — manifest rule: `std-npm-unpublish`
+
+---
+
+### std-cursor-plugin-distribution
+
+**What we do:** Cursor plugin manifest and distribution structure during Research and standards.
+
+**Why (official documentation):** The fetched source states: Reference documentation for building, structuring, and submitting Cursor plugins. Plugins package rules, skills, agents, commands, MCP servers, and hooks into distributable bundles that work in the Cursor IDE.
+
+**Source:** [https://cursor.com/docs/reference/plugins](https://cursor.com/docs/reference/plugins) — toolkit cache: [`packages/official-docs/sources/cursor/cursor-plugins-ref.md`](../../packages/official-docs/sources/cursor/cursor-plugins-ref.md) — manifest rule: `std-cursor-plugin-distribution`
+
+---
+
+### std-cursor-hooks-fail-closed
+
+**What we do:** Fail-closed Cursor Task and preToolUse hooks during Research and standards.
+
+**Why (official documentation):** The fetched source states: Hooks let you observe, control, and extend the agent loop using custom scripts. Define hooks in `hooks.json` files at the project or user level, or install them through plugins from **Customize**.
+
+**Source:** [https://cursor.com/docs/hooks](https://cursor.com/docs/hooks) — toolkit cache: [`packages/official-docs/sources/cursor/cursor-hooks.md`](../../packages/official-docs/sources/cursor/cursor-hooks.md) — manifest rule: `std-cursor-hooks-fail-closed`
+
+---
+
+### std-cursor-agent-ask-questions
+
+**What we do:** Desktop Agent Ask questions HITL surface during Research and standards.
+
+**Why (official documentation):** The fetched source states: Agent is Cursor's assistant that can complete complex coding tasks independently, run terminal commands, and edit code. Access in sidepane with Cmd+I.
+
+**Source:** [https://cursor.com/docs/agent/overview](https://cursor.com/docs/agent/overview) — toolkit cache: [`packages/official-docs/sources/cursor/cursor-agent-overview.md`](../../packages/official-docs/sources/cursor/cursor-agent-overview.md) — manifest rule: `std-cursor-agent-ask-questions`
+
+---
+
+### std-cursor-plan-mode-questions
+
+**What we do:** Plan Mode clarifying questions during Research and standards.
+
+**Why (official documentation):** The fetched source states: Plan Mode creates detailed implementation plans before writing any code. Agent researches your codebase, asks clarifying questions, and generates a reviewable plan you can edit before building.
+
+**Source:** [https://cursor.com/docs/agent/plan-mode](https://cursor.com/docs/agent/plan-mode) — toolkit cache: [`packages/official-docs/sources/cursor/cursor-plan-mode.md`](../../packages/official-docs/sources/cursor/cursor-plan-mode.md) — manifest rule: `std-cursor-plan-mode-questions`
+
+---
+
+### std-cursor-acp-ask-question
+
+**What we do:** Blocking ACP ask_question and task telemetry during Research and standards.
+
+**Why (official documentation):** Blocking ACP ask_question and task telemetry. Use blocking structured cursor/ask_question when available; treat answered, skipped, and cancelled as distinct outcomes; Task telemetry is evidence not a routing gate. ACP is the durable HITL alternate when Desktop injection is unavailable.
+
+**Source:** [https://cursor.com/docs/cli/acp](https://cursor.com/docs/cli/acp) — toolkit cache: [`packages/official-docs/sources/cursor/cursor-acp.md`](../../packages/official-docs/sources/cursor/cursor-acp.md) — manifest rule: `std-cursor-acp-ask-question`
+
+---
+
+### std-cursor-model-tool-claims
+
+**What we do:** Model pages claim all agent tools; injection is late-bound during Research and standards.
+
+**Why (official documentation):** The fetched source states: Composer 2.5 is Cursor's own agentic model. It builds on [Composer 2](/blog/composer-2) with stronger intelligence on long agentic tasks, better effort calibration, tool selection, intent understanding, and reliability.
+
+**Source:** [https://cursor.com/docs/models/cursor-composer-2-5](https://cursor.com/docs/models/cursor-composer-2-5) — toolkit cache: [`packages/official-docs/sources/cursor/cursor-model-composer-2-5.md`](../../packages/official-docs/sources/cursor/cursor-model-composer-2-5.md) — manifest rule: `std-cursor-model-tool-claims`
+
+---
+
+### std-nist-sp-800-53-ac-au
+
+**What we do:** Separation of duties, least privilege, audit protection during Research and standards.
+
+**Why (industry standard):** Separation of duties, least privilege, audit protection. Separate specialist mutation from verifier and approval; deny by least privilege; protect audit records against unauthorized modification or deletion.
+
+**Source:** [https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) — toolkit cache: [`packages/official-docs/sources/nist/nist-sp-800-53-r5-public-scope.md`](../../packages/official-docs/sources/nist/nist-sp-800-53-r5-public-scope.md) — manifest rule: `std-nist-sp-800-53-ac-au`
+
+---
+
+### std-owasp-authorization
+
+**What we do:** Deny-by-default authorization during Research and standards.
+
+**Why (industry standard):** Deny-by-default authorization. Authorize every protected mutation server-side; treat missing/expired/unknown policy as denial; test negative authorization paths.
+
+**Source:** [https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) — toolkit cache: [`packages/official-docs/sources/owasp/owasp-authorization-cheat-sheet.md`](../../packages/official-docs/sources/owasp/owasp-authorization-cheat-sheet.md) — manifest rule: `std-owasp-authorization`
+
+---
+
+### std-fips-180-4-sha2
+
+**What we do:** SHA-2 integrity digests during Research and standards.
+
+**Why (industry standard):** SHA-2 integrity digests. Use SHA-256 digests for contract, receipt, and audit chaining; do not claim producer identity from digests alone.
+
+**Source:** [https://csrc.nist.gov/pubs/fips/180-4/upd1/final](https://csrc.nist.gov/pubs/fips/180-4/upd1/final) — toolkit cache: [`packages/official-docs/sources/nist/nist-fips-180-4-sha2.md`](../../packages/official-docs/sources/nist/nist-fips-180-4-sha2.md) — manifest rule: `std-fips-180-4-sha2`
+
+---
+
+### std-json-schema-2020-12
+
+**What we do:** JSON Schema structural validation during Research and standards.
+
+**Why (industry standard):** JSON Schema structural validation. Validate governed JSON instances before acting; structural validity is not authorization or approval.
+
+**Source:** [https://json-schema.org/draft/2020-12/json-schema-validation](https://json-schema.org/draft/2020-12/json-schema-validation) — toolkit cache: [`packages/official-docs/sources/json-schema/json-schema-2020-12-validation.md`](../../packages/official-docs/sources/json-schema/json-schema-2020-12-validation.md) — manifest rule: `std-json-schema-2020-12`
 
 ---
 
@@ -322,7 +462,7 @@ Details for each part — including official doc sources — are below.
 
 #### Design standards and visual authority (`design_standards`)
 
-**Why (industry standard):** ISO 9241-210 requires establishing design criteria after context-of-use discovery; phase 02 records accessibility floor, visual authority, and stack standards in standards-snapshot.yaml. The fetched source states: Ergonomics of human-system interaction — Part 210: Human-centred design for interactive systems This document provides requirements and recommendations for human-centred design principles and activities throughout the life cycle of computer-based interactive systems. It is intended to be used by those managing design processes, and is concerned wit
+**Why (industry standard):** ISO 9241-210 requires establishing design criteria after context-of-use discovery; phase 02 records accessibility floor, visual authority, and stack standards in standards-snapshot.yaml.
 
 **Source:** [https://www.iso.org/standard/77520.html](https://www.iso.org/standard/77520.html) — [`packages/official-docs/sources/iso/iso-9241-210-context-of-use.md`](../../packages/official-docs/sources/iso/iso-9241-210-context-of-use.md) — [`packages/official-docs/sources/iso/iso-9241-11-context-of-use.md`](../../packages/official-docs/sources/iso/iso-9241-11-context-of-use.md) — [`packages/official-docs/sources/wcag/wcag-22-spec.md`](../../packages/official-docs/sources/wcag/wcag-22-spec.md) — [`packages/official-docs/sources/design_tokens/w3c-dtcg-format-2025.10.md`](../../packages/official-docs/sources/design_tokens/w3c-dtcg-format-2025.10.md) — manifest rule: `human_centred_design_authority` — [interview-gate.yaml](./interview-gate.yaml)
 
@@ -374,6 +514,20 @@ Phase 02 is complete when all manifest-backed outcomes and output-contract crite
 | WCAG 2.2 AA as accessibility standard option | `wcag_accessibility_floor` |
 | W3C Design Tokens Format for visual identity specs | `design_tokens_format` |
 | WAI-ARIA APG for interaction standards in the snapshot | `wai_aria_interaction_patterns` |
+| npm package metadata, version, and packaged-file authority | `std-npm-package-json-version` |
+| npm semantic version meaning | `std-npm-semantic-versioning` |
+| npm registry publication and immutable name/version identity | `std-npm-publish` |
+| npm registry unpublish and non-reuse behavior | `std-npm-unpublish` |
+| Cursor plugin manifest and distribution structure | `std-cursor-plugin-distribution` |
+| Fail-closed Cursor Task and preToolUse hooks | `std-cursor-hooks-fail-closed` |
+| Desktop Agent Ask questions HITL surface | `std-cursor-agent-ask-questions` |
+| Plan Mode clarifying questions | `std-cursor-plan-mode-questions` |
+| Blocking ACP ask_question and task telemetry | `std-cursor-acp-ask-question` |
+| Model pages claim all agent tools; injection is late-bound | `std-cursor-model-tool-claims` |
+| Separation of duties, least privilege, audit protection | `std-nist-sp-800-53-ac-au` |
+| Deny-by-default authorization | `std-owasp-authorization` |
+| SHA-2 integrity digests | `std-fips-180-4-sha2` |
+| JSON Schema structural validation | `std-json-schema-2020-12` |
 | Phase specialists delegate as Cursor subagents with isolated context per cursor.com/docs/subagents | `cursor_subagents_delegation` |
 | Stack standards documented with official doc citations | (output contract) |
 | Research artifacts registered in progress.yaml evidence | (output contract) |

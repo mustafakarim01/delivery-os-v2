@@ -76,6 +76,36 @@
           "items": { "type": "string", "pattern": "^Feature-[0-9]{3,}$" }
         }
       }
+    },
+    "performance_benchmark": {
+      "type": "object",
+      "required": [
+        "benchmark_id",
+        "fixture",
+        "environment",
+        "data_profile",
+        "state",
+        "warm_up_runs",
+        "measured_runs",
+        "percentile_method",
+        "timeout_ms",
+        "pass_threshold",
+        "rationale"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "benchmark_id": { "type": "string", "pattern": "^BF-[0-9]{3,}$" },
+        "fixture": { "type": "string", "minLength": 1 },
+        "environment": { "type": "string", "minLength": 1 },
+        "data_profile": { "type": "string", "minLength": 1 },
+        "state": { "type": "string", "enum": ["cold", "warm", "cold_and_warm", "provider_bound"] },
+        "warm_up_runs": { "type": "integer", "minimum": 0 },
+        "measured_runs": { "type": "integer", "minimum": 1 },
+        "percentile_method": { "type": "string", "minLength": 1 },
+        "timeout_ms": { "type": "integer", "minimum": 1 },
+        "pass_threshold": { "type": "string", "minLength": 1 },
+        "rationale": { "type": "string", "minLength": 1 }
+      }
     }
   },
   "properties": {
@@ -87,6 +117,7 @@
     },
     "revision": { "type": "integer", "minimum": 1 },
     "lineage": { "$ref": "#/$defs/contract_lineage" },
+    "immutable_snapshot_path": { "type": "string", "minLength": 1 },
     "updated_at": { "type": "string", "format": "date-time" },
     "journey_specs": {
       "type": "array",
@@ -215,6 +246,18 @@
           "revision": { "type": "integer", "minimum": 1 },
           "lineage": { "$ref": "#/$defs/contract_lineage" },
           "title": { "type": "string", "minLength": 1 },
+          "actor_role_ids": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": { "type": "string", "pattern": "^role_[a-z0-9_]+$" }
+          },
+          "permission_rules": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "performance_benchmark": { "$ref": "#/$defs/performance_benchmark" },
           "business_rules": {
             "type": "array",
             "minItems": 1,
@@ -235,7 +278,18 @@
             "minItems": 1,
             "items": { "$ref": "#/$defs/official_doc_ref" }
           }
-        }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": { "contract_version": { "const": "3.0.0-draft.3" } },
+              "required": ["contract_version"]
+            },
+            "then": {
+              "required": ["actor_role_ids", "permission_rules", "performance_benchmark"]
+            }
+          }
+        ]
       }
     }
   }

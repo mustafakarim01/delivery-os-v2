@@ -25,6 +25,16 @@ Research audit for Delivery OS phases 00–13. Default `user_decision: keep` app
 | 02_research_and_standards | laravel_isolated_migrations | Prevent concurrent multi-server migration execution where deployment nodes can race | keep | keep |
 | 02_research_and_standards | laravel_queues_after_commit | Defer transaction-dependent queued work until database commit | keep | keep |
 | 02_research_and_standards | stack_standards_mirror | Record adapter-specific vendor documentation in standards-snapshot.yaml | keep | keep |
+| 02_research_and_standards | std-npm-package-json-version | npm package metadata, version, and packaged-file authority | keep | keep |
+| 02_research_and_standards | std-npm-semantic-versioning | npm semantic version meaning | keep | keep |
+| 02_research_and_standards | std-npm-publish | npm registry publication and immutable name/version identity | keep | keep |
+| 02_research_and_standards | std-npm-unpublish | npm registry unpublish and non-reuse behavior | keep | keep |
+| 02_research_and_standards | std-cursor-plugin-distribution | Cursor plugin manifest and distribution structure | keep | keep |
+| 02_research_and_standards | std-cursor-hooks-fail-closed | Fail-closed Cursor Task and preToolUse hooks | keep | keep |
+| 02_research_and_standards | std-cursor-agent-ask-questions | Desktop Agent Ask questions HITL surface | keep | keep |
+| 02_research_and_standards | std-cursor-plan-mode-questions | Plan Mode clarifying questions | keep | keep |
+| 02_research_and_standards | std-cursor-acp-ask-question | Blocking ACP ask_question and task telemetry | keep | keep |
+| 02_research_and_standards | std-cursor-model-tool-claims | Model pages claim all agent tools; injection is late-bound | keep | keep |
 | 02_research_and_standards | cursor_subagents_delegation | Phase specialists delegate as Cursor subagents with isolated context per cursor.com/docs/subagents | keep | keep |
 | 03_future_state_journeys_features | cursor_subagents_delegation | Phase specialists delegate as Cursor subagents with isolated context per cursor.com/docs/subagents | keep | keep |
 | 04_workplace_journey_validation | cursor_subagents_delegation | Phase specialists delegate as Cursor subagents with isolated context per cursor.com/docs/subagents | keep | keep |
@@ -58,6 +68,10 @@ Research audit for Delivery OS phases 00–13. Default `user_decision: keep` app
 | 02_research_and_standards | wcag_accessibility_floor | WCAG 2.2 AA as accessibility standard option | keep | keep |
 | 02_research_and_standards | design_tokens_format | W3C Design Tokens Format for visual identity specs | keep | keep |
 | 02_research_and_standards | wai_aria_interaction_patterns | WAI-ARIA APG for interaction standards in the snapshot | keep | keep |
+| 02_research_and_standards | std-nist-sp-800-53-ac-au | Separation of duties, least privilege, audit protection | keep | keep |
+| 02_research_and_standards | std-owasp-authorization | Deny-by-default authorization | keep | keep |
+| 02_research_and_standards | std-fips-180-4-sha2 | SHA-2 integrity digests | keep | keep |
+| 02_research_and_standards | std-json-schema-2020-12 | JSON Schema structural validation | keep | keep |
 | 03_future_state_journeys_features | requirements_traceability | Structured requirements in future-state-spec.yaml | keep | keep |
 | 04_workplace_journey_validation | usability_validation | Validate designs against real context of use | keep | keep |
 | 07_prototype_visual_ux_review | wcag_aa_checklist | Scoped 6-item WCAG 2.2 AA checklist | keep | keep |

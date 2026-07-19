@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://delivery-os.dev/schemas/delivery-decision-registry.schema.json",
+  "title": "Delivery Decision Registry",
+  "type": "object",
+  "required": [
+    "artifact_role",
+    "generated_at",
+    "decisions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "artifact_role": { "type": "string", "const": "decision_registry" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["decision_id", "category", "scope_type", "scope_refs", "status", "path"],
+        "additionalProperties": false,
+        "properties": {
+          "decision_id": { "type": "string", "pattern": "^DEC-[0-9]{3,}$" },
+          "category": { "type": "string", "minLength": 1 },
+          "scope_type": { "type": "string", "minLength": 1 },
+          "scope_refs": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "status": {
+            "type": "string",
+            "enum": ["proposed", "accepted", "superseded", "rejected"]
+          },
+          "path": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

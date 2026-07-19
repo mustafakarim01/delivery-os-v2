@@ -83,13 +83,18 @@ function ref_matches_authority(ref, standards_authority, manifest_urls) {
   if (!has_non_empty_string(ref.implementation_rule)) return false;
 
   const standard = standards_authority.get(ref.standard_id);
-  if (standard) {
+    if (standard) {
     if (ref_url_matches_standard(ref.source_url, standard.source_url)) return true;
-    if (has_non_empty_string(ref.toolkit_cache_path)) return true;
+    if (has_non_empty_string(ref.toolkit_cache_path)
+      && ref.toolkit_cache_path.startsWith('packages/official-docs/sources/')
+      && fs.existsSync(path.join(package_root, ref.toolkit_cache_path))) {
+      return true;
+    }
   }
   if (manifest_urls.has(ref.source_url)) return true;
   if (has_non_empty_string(ref.toolkit_cache_path)
-    && ref.toolkit_cache_path.startsWith('packages/official-docs/sources/')) {
+    && ref.toolkit_cache_path.startsWith('packages/official-docs/sources/')
+    && fs.existsSync(path.join(package_root, ref.toolkit_cache_path))) {
     return true;
   }
   return false;
@@ -115,6 +120,13 @@ function validate_ref_list(refs, label, standards_authority, manifest_urls, erro
     if (!ref_matches_authority(ref, standards_authority, manifest_urls)) {
       errors.push(
         `${label} official_doc_refs[${index}] source_url/standard_id not found in standards-snapshot or toolkit MANIFEST`,
+      );
+    }
+    if (has_non_empty_string(ref.toolkit_cache_path)
+      && ref.toolkit_cache_path.startsWith('packages/official-docs/sources/')
+      && !fs.existsSync(path.join(package_root, ref.toolkit_cache_path))) {
+      errors.push(
+        `${label} official_doc_refs[${index}] toolkit_cache_path missing on disk: ${ref.toolkit_cache_path}`,
       );
     }
   }

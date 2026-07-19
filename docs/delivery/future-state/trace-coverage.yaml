@@ -1,16 +1,16 @@
 artifact_role: future_state_trace_coverage
 phase_id: 03_future_state_journeys_features
-contract_version: 3.0.0-draft.2
-revision: 2
+contract_version: 3.0.0-draft.3
+revision: 3
 lineage:
   status: supersedes
-  previous_contract_version: 3.0.0-draft.1
-  previous_hash: sha256:d4f0646bba9f9d4e7806b180f35fda6c3eacb3a1d83a191e147908b56baf9dfc
+  previous_contract_version: 3.0.0-draft.2
+  previous_hash: sha256:3b1149ca54f5ed201afc80ccabdaa1ecf7b140a708b567dba3117782080702b2
   compatibility:
-    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers from draft.1.
-    - "Breaking documentation-contract revision: generic paths/criteria and padded citations are superseded."
-    - No implementation compatibility is claimed before phase-09 planning and approved migration.
-updated_at: 2026-07-15T12:40:29.525Z
+    - Preserves stable CJ, Journey, Feature, and acceptance-criterion identifiers.
+    - Adds structured feature roles, permission rules, reproducible benchmarks, and evidence-integrity remediation.
+    - No runtime implementation or phase-09 approval is claimed.
+updated_at: 2026-07-15T13:03:30.003Z
 current_to_future:
   - current_journey_id: CJ-001
     future_journey_ids:
@@ -220,5 +220,5 @@ totals:
   alternate_steps: 48
   steps_with_feature_ids: 88
   acceptance_criteria: 240
-  feature_refs: 99
+  feature_refs: 104
   coverage_percent: 100
