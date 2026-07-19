@@ -89,8 +89,7 @@ function disposition(relative_path) {
     || relative_path.startsWith('docs/delivery/runtime/lease-reservations/')) {
     return 'quarantine';
   }
-  if (relative_path.startsWith('.cursor/delivery-os-backup/')
-    || relative_path.startsWith('packages/official-docs/fetch-report')
+  if (relative_path.startsWith('packages/official-docs/fetch-report')
     || relative_path === 'packages/official-docs/compliance-report.json'
     || relative_path.startsWith('docs/delivery/runtime/cursor-audit/')
     || relative_path.startsWith('docs/delivery/audit/cursor-sessions/')
@@ -126,6 +125,7 @@ function surface_id(relative_path) {
 export function build_capability_catalog(root_path, options = {}) {
   const files = catalog_roots
     .flatMap((catalog_root) => walk_files(root_path, catalog_root))
+    .filter((relative_path) => !relative_path.startsWith('.cursor/delivery-os-backup/'))
     .sort();
   const surfaces = files.map((relative_path) => {
     const surface_disposition = disposition(relative_path);

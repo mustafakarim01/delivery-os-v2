@@ -19,6 +19,10 @@ test('capability catalog inventories active source, distribution, tests, and wor
   assert.ok(paths.has('packages/delivery-os-plugin/.cursor-plugin/plugin.json'));
   assert.ok(paths.has('tests/unit/capability_catalog.test.mjs'));
   assert.ok(paths.has('.github/workflows/delivery-os-validate.yml'));
+  assert.equal(
+    [...paths].some((relative_path) => relative_path.startsWith('.cursor/delivery-os-backup/')),
+    false,
+  );
 });
 
 test('lease implementation is quarantined instead of represented as supported 3.x authority', () => {
